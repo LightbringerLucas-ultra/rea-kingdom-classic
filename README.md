@@ -1,5 +1,12 @@
 # 王国：经典版 · REA 逆向复刻
 
+<p align="center">
+  <a href="https://lightbringerlucas-ultra.github.io/rea-kingdom-classic/"><img src="https://img.shields.io/badge/%E2%96%B6%20%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%8E%A9-%E7%82%B9%E6%AD%A4%E5%BC%80%E4%B8%80%E5%B1%80-2ea043?style=for-the-badge" alt="▶ 在线试玩，点此开一局" height="40"></a>
+  <a href="https://github.com/LightbringerLucas-ultra/rea-kingdom-classic"><img src="https://img.shields.io/badge/GitHub-%E6%BA%90%E7%A0%81-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub 源码" height="40"></a>
+</p>
+
+<p align="center"><b><a href="https://lightbringerlucas-ultra.github.io/rea-kingdom-classic/">▶ 点这里直接开一局</a></b>　·　免安装、免注册，浏览器打开即玩（GitHub Pages）</p>
+
 **用 [REA](https://github.com/morluto/rea) 逆向《王国：经典版》，再用原生 JavaScript + Canvas 把它的规则重写成一份能在浏览器里跑、能逐帧对照、能被测试用例钉住的复刻版。**
 
 A browser rebuild of *Kingdom: Classic* (Steam app 368230, build 1062187), produced by reverse-engineering the shipped Unity build with [REA](https://github.com/morluto/rea) 6.10.1 — static analysis of the managed assemblies, cross-checked against instrumented runs of the real game, then re-implemented in vanilla JS.
