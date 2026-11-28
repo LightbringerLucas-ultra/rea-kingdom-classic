@@ -4,6 +4,8 @@
 
 A browser rebuild of *Kingdom: Classic* (Steam app 368230, build 1062187), produced by reverse-engineering the shipped Unity build with [REA](https://github.com/morluto/rea) 6.10.1 — static analysis of the managed assemblies, cross-checked against instrumented runs of the real game, then re-implemented in vanilla JS.
 
+![标题页](docs/screenshot-title.png)
+
 > [!WARNING]
 > **这是非官方、非商业的逆向研习项目，不是游戏发行物。**
 >
@@ -29,7 +31,9 @@ REA 本身是 MIT 许可的开源项目：<https://github.com/morluto/rea>。它
 
 ## 快速开始
 
-无需构建、无需 npm install、无任何外网请求（字体以外的依赖全部在仓库里）。
+**在线试玩**：<https://lightbringerlucas-ultra.github.io/rea-kingdom-classic/>
+
+本地跑无需构建、无需 npm install、无任何外网请求（依赖全部在仓库里）。
 
 ```bash
 git clone https://github.com/LightbringerLucas-ultra/rea-kingdom-classic.git
