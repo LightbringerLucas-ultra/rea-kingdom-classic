@@ -1,0 +1,185 @@
+{
+  "build": "1062187",
+  "hz": 30,
+  "feetY": 0.875,
+  "cases": {
+    "bow-full": {
+      "kind": "ShopBow",
+      "targetX": 0.5,
+      "targetZ": 1.5,
+      "playerX": 0.3493616,
+      "playerZ": 1.004996,
+      "price": 2,
+      "paymentWallet": 12,
+      "walletOnRead": 10,
+      "walletAfterContact": 10,
+      "menuFrame": 2581,
+      "firstDebitFrame": 2559,
+      "purchaseFrame": 2579,
+      "slotZ": 1.49,
+      "firstFlightDuration": 0.2030166,
+      "coins": [
+        [
+          "Coin P2",
+          0.85999995,
+          2.46902
+        ],
+        [
+          "Coin P1",
+          1.26,
+          2.46902
+        ]
+      ],
+      "receipts": [],
+      "targetData": [
+        {
+          "name": "ShopBow(Clone)",
+          "x": 0.5,
+          "type": "PayableShop",
+          "fields": {
+            "items": {
+              "count": 1
+            }
+          }
+        },
+        {
+          "name": "ShopBow(Clone)",
+          "x": 0.5,
+          "type": "WorkableBuilding",
+          "fields": {
+            "currentBuildPoints": 4.0
+          }
+        }
+      ],
+      "nativeSaveSHA256": "fbcf1716b95cf8d4bfca35ebc8d2b5feec3d5ca2b703904c3e43e0281d285dc5",
+      "menuTraceSHA256": "cd9aec63f9fe9f659173e1e8fb525597d8d5c65893f34ee42e290cef84378769",
+      "reloadTraceSHA256": "91fd2f89b7c13ec77706fdfe1a9b3e6a53f463d369d2b61fc28a3d388e7161cd"
+    },
+    "wall-full": {
+      "kind": "Wall3 Wreck",
+      "targetX": 4.5,
+      "targetZ": 0.106898509,
+      "playerX": 4.404354,
+      "playerZ": 1.004996,
+      "price": 2,
+      "paymentWallet": 12,
+      "walletOnRead": 10,
+      "walletAfterContact": 12,
+      "menuFrame": 1671,
+      "firstDebitFrame": 1649,
+      "purchaseFrame": 1669,
+      "slotZ": 0.09689851,
+      "firstFlightDuration": 0.2501614,
+      "coins": [
+        [
+          "Coin P2",
+          4.3,
+          2.49402
+        ],
+        [
+          "Coin P1",
+          4.7,
+          2.49402
+        ]
+      ],
+      "receipts": [
+        [
+          334,
+          10,
+          "Coin P1",
+          4.7
+        ],
+        [
+          334,
+          11,
+          "Coin P2",
+          4.3
+        ]
+      ],
+      "targetData": [
+        {
+          "name": "Wall3(Clone)",
+          "x": 4.5,
+          "type": "WorkableBuilding",
+          "fields": {
+            "currentBuildPoints": 0.0
+          }
+        },
+        {
+          "name": "Wall3(Clone)",
+          "x": 4.5,
+          "type": "PayableUpgrade",
+          "fields": {
+            "cooldown": 0.0
+          }
+        },
+        {
+          "name": "Wall3(Clone)",
+          "x": 4.5,
+          "type": "Damageable",
+          "fields": {
+            "hitPoints": 200,
+            "invulnerable": false
+          }
+        }
+      ],
+      "nativeSaveSHA256": "381d24e75305fa76a6e6c3726e5e736ab72b8316abad4f3b7b53a787cf3c6dbe",
+      "menuTraceSHA256": "b1ccdc57b5eeeb7cf9508b8d7668382af9de79a523b67112fb5de5c8fe6c5f73",
+      "reloadTraceSHA256": "9e9c1b46b73962927972f5d25ec8caf302bf17d3b9d385ded05b384dc8cfb3a6"
+    },
+    "bow-partial": {
+      "kind": "ShopBow",
+      "targetX": 0.5,
+      "targetZ": 1.5,
+      "playerX": 0.3855669,
+      "playerZ": 1.000584,
+      "price": 2,
+      "paymentWallet": 12,
+      "walletOnRead": 11,
+      "walletAfterContact": 12,
+      "menuFrame": 481,
+      "firstDebitFrame": 480,
+      "purchaseFrame": null,
+      "slotZ": 1.49,
+      "firstFlightDuration": 0.2008063,
+      "coins": [
+        [
+          "Coin P2",
+          0.6598597,
+          2.0085118
+        ]
+      ],
+      "receipts": [
+        [
+          760,
+          11,
+          "Coin P2",
+          0.6598597
+        ]
+      ],
+      "targetData": [
+        {
+          "name": "ShopBow(Clone)",
+          "x": 0.5,
+          "type": "PayableShop",
+          "fields": {
+            "items": {
+              "count": 0
+            }
+          }
+        },
+        {
+          "name": "ShopBow(Clone)",
+          "x": 0.5,
+          "type": "WorkableBuilding",
+          "fields": {
+            "currentBuildPoints": 4.0
+          }
+        }
+      ],
+      "nativeSaveSHA256": "4e7b94ab63795c8d5fbbfa2669c26882f8fb60fca7ee1ca176fdc3d51d05172c",
+      "menuTraceSHA256": "278705f7f6052f5b41c0e0398de3814ccb1e6fe17659667db417d80203cee111",
+      "reloadTraceSHA256": "3ad5a4b979da9a8f4c12819c2a3d90efeffe9328747ff2d37c75563ec043cac8"
+    }
+  }
+}

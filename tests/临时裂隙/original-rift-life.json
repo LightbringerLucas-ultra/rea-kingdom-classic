@@ -1,0 +1,58 @@
+[
+  {
+    "name": "idle",
+    "nativeSHA256": "d7e58a6f33c7ce675a0093c2130b911b0c3460410a7b5c95324a780a68a3b6d8",
+    "born": [
+      "rift-born",
+      "462",
+      "TeleporterRift(Clone)@-55422",
+      "16.0201015",
+      "30",
+      "10"
+    ],
+    "vanished": [
+      "lifetime",
+      "900",
+      "46.0201",
+      "0",
+      "10",
+      "0"
+    ],
+    "previous": [
+      "lifetime",
+      "899",
+      "45.9867668",
+      "1",
+      "10",
+      "0"
+    ]
+  },
+  {
+    "name": "partial",
+    "nativeSHA256": "89d0d05bb8e60704d58fa5083dfee540c4d469900228d6c3957c03bef451d31a",
+    "born": [
+      "rift-born",
+      "462",
+      "TeleporterRift(Clone)@-55422",
+      "16.4592838",
+      "30",
+      "10"
+    ],
+    "vanished": [
+      "lifetime",
+      "900",
+      "46.4592857",
+      "0",
+      "9",
+      "0"
+    ],
+    "previous": [
+      "lifetime",
+      "899",
+      "46.42595",
+      "1",
+      "9",
+      "0"
+    ]
+  }
+]

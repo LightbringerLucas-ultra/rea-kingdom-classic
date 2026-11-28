@@ -1,0 +1,210 @@
+{
+  "build": 1062187,
+  "rate": 30,
+  "traceSha256": "35f8abde9588adafb4b0b2722cabc0cab243a170e9e9fd5f01365aae557a8141",
+  "fields": [
+    "frame",
+    "oldBalance",
+    "oldPaying",
+    "nextBalance",
+    "nextPaying",
+    "stunned"
+  ],
+  "retained": {
+    "initial": 3,
+    "oldWalletID": -54072,
+    "newWalletID": -54072,
+    "changeFrame": 6,
+    "newCapacity": 3,
+    "final": 1,
+    "transitions": [
+      [
+        "1",
+        "3",
+        "True",
+        "gone",
+        "gone",
+        "-"
+      ],
+      [
+        "6",
+        "2",
+        "True",
+        "2",
+        "True",
+        "True"
+      ],
+      [
+        "14",
+        "1",
+        "True",
+        "1",
+        "True",
+        "True"
+      ],
+      [
+        "18",
+        "1",
+        "False",
+        "1",
+        "False",
+        "True"
+      ],
+      [
+        "53",
+        "1",
+        "False",
+        "1",
+        "False",
+        "False"
+      ]
+    ],
+    "onHit": 2
+  },
+  "archer": {
+    "initial": 9,
+    "oldWalletID": -54282,
+    "newWalletID": -54374,
+    "changeFrame": 16,
+    "newCapacity": 3,
+    "final": 3,
+    "transitions": [
+      [
+        "1",
+        "9",
+        "True",
+        "gone",
+        "gone",
+        "-"
+      ],
+      [
+        "14",
+        "8",
+        "True",
+        "gone",
+        "gone",
+        "-"
+      ],
+      [
+        "16",
+        "8",
+        "True",
+        "3",
+        "False",
+        "True"
+      ],
+      [
+        "17",
+        "gone",
+        "gone",
+        "3",
+        "False",
+        "True"
+      ],
+      [
+        "76",
+        "gone",
+        "gone",
+        "3",
+        "False",
+        "False"
+      ]
+    ],
+    "onHit": 3,
+    "beforeHit": 8
+  },
+  "promoted": {
+    "initial": 3,
+    "oldWalletID": -54446,
+    "newWalletID": -54604,
+    "changeFrame": 16,
+    "newCapacity": 12,
+    "final": 2,
+    "transitions": [
+      [
+        "1",
+        "3",
+        "True",
+        "gone",
+        "gone",
+        "-"
+      ],
+      [
+        "14",
+        "2",
+        "True",
+        "gone",
+        "gone",
+        "-"
+      ],
+      [
+        "16",
+        "2",
+        "True",
+        "2",
+        "False",
+        "-"
+      ],
+      [
+        "17",
+        "gone",
+        "gone",
+        "2",
+        "False",
+        "-"
+      ]
+    ],
+    "onChange": 2
+  },
+  "contact": {
+    "initial": 3,
+    "oldWalletID": -54708,
+    "newWalletID": -54708,
+    "changeFrame": 6,
+    "newCapacity": 3,
+    "final": 1,
+    "transitions": [
+      [
+        "1",
+        "3",
+        "False",
+        "gone",
+        "gone",
+        "-"
+      ],
+      [
+        "6",
+        "2",
+        "False",
+        "2",
+        "False",
+        "True"
+      ],
+      [
+        "28",
+        "2",
+        "True",
+        "2",
+        "True",
+        "True"
+      ],
+      [
+        "42",
+        "1",
+        "True",
+        "1",
+        "True",
+        "True"
+      ],
+      [
+        "46",
+        "1",
+        "False",
+        "1",
+        "False",
+        "True"
+      ]
+    ],
+    "onHit": 2
+  }
+}

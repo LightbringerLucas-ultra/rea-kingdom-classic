@@ -1,0 +1,311 @@
+{
+  "build": 1062187,
+  "source": {
+    "path": "two-front-classic/prepaylast19/progress-points/gate-106-hp-at-most-25-four-gates-prepaylast19.dat",
+    "sha256": "da0cb5092515796d36d1bd73715ba0f1eed066e818eccb8fef4d57a6c3c96d38",
+    "gates": [
+      [
+        106,
+        17
+      ],
+      [
+        166,
+        100
+      ]
+    ],
+    "rifts": []
+  },
+  "restoredSHA256": "da0cb5092515796d36d1bd73715ba0f1eed066e818eccb8fef4d57a6c3c96d38",
+  "morning": {
+    "path": "two-front-classic/safereturn19/progress-points/day-20.dat",
+    "sha256": "369285c110d6072322fa0f2f62480c50ccfcdded5f92cbad3d087d916fa83693",
+    "gates": [
+      [
+        106,
+        17
+      ],
+      [
+        166,
+        100
+      ]
+    ],
+    "rifts": []
+  },
+  "aftermath": {
+    "path": "two-front-classic/safereturn19/progress-points/remaining-1-four-gates-safereturn19.dat",
+    "sha256": "478e59be1e562688cf67c65c89b3733e7cdb85faa65d65b56434ac1aee3bfedc",
+    "gates": [
+      [
+        166,
+        100
+      ]
+    ],
+    "rifts": [
+      106
+    ]
+  },
+  "saveType": "观察器调用原版保存程序生成的战况断点",
+  "log": "two-front-classic/safereturn19/four-gates-safereturn19-observations.log",
+  "lines": 611,
+  "sha256LfUtf8": "ca3436e8ddbd8f4416445602fbd6c9c946afc4773538fe49587ce340fad03520",
+  "rows": {
+    "morning": [
+      360,
+      "natural|day=20|hour=7.009207|scaled=140.634|real=435.229|event=survey|x=-83.215|wallet=7|castle=Castle6|archers=7|workers=0|knights=2|regularGates=2|farmers=0|fields=2|peasants=1|walls=Wall1(Clone)@-99.995|attackers=0|retreatFlag=34|enemies=34|daytime=True|safe=True|chest=1|crowned=True"
+    ],
+    "company": [
+      358,
+      "natural|day=20|hour=7.009207|scaled=140.634|real=434.970|event=army-detail|borders=119.325:True,-100.745:False|knights=119.114:Assemble:1:Right,-100.643:Assemble:4:Left"
+    ],
+    "approach": [
+      363,
+      "natural|day=20|hour=7.299214|scaled=143.534|real=441.895|event=decision|action=fund-east-field-column|target=119.325|wallet=7"
+    ],
+    "wallet": [
+      [
+        379,
+        "natural|day=20|hour=14.87605|scaled=219.301|real=546.196|event=western-front|playerX=119.124|wallet=6|shields=-5.906:6:False,-5.375:6:True|flags=-100.745:4:False|knights=Right:119.546:Assemble:1,Left:-100.287:Assemble:4|site=Wall1(Clone)@-99.995:3:True|gates=106.000:17:False,166.000:100:False,189.000:100:True,-240.781:100:True"
+      ],
+      [
+        383,
+        "natural|day=20|hour=14.90939|scaled=219.634|real=546.666|event=western-front|playerX=119.124|wallet=5|shields=-5.906:6:False,-5.375:6:True|flags=-100.745:4:False|knights=Right:119.546:Assemble:1,Left:-100.287:Assemble:4|site=Wall1(Clone)@-99.995:3:True|gates=106.000:17:False,166.000:100:False,189.000:100:True,-240.781:100:True"
+      ],
+      [
+        387,
+        "natural|day=20|hour=14.94272|scaled=219.968|real=547.774|event=western-front|playerX=119.124|wallet=4|shields=-5.906:6:False,-5.375:6:True|flags=-100.745:4:False|knights=Right:119.546:Assemble:1,Left:-100.287:Assemble:4|site=Wall1(Clone)@-99.995:3:True|gates=106.000:17:False,166.000:100:False,189.000:100:True,-240.781:100:True"
+      ],
+      [
+        391,
+        "natural|day=20|hour=14.97606|scaled=220.301|real=548.981|event=western-front|playerX=119.124|wallet=3|shields=-5.906:6:False,-5.375:6:True|flags=-100.745:4:False|knights=Right:119.546:Assemble:1,Left:-100.287:Assemble:4|site=Wall1(Clone)@-99.995:3:True|gates=106.000:17:False,166.000:100:False,189.000:100:True,-240.781:100:True"
+      ]
+    ],
+    "receipt": [
+      395,
+      "natural|day=20|hour=15.00939|scaled=220.634|real=550.325|event=two-front-receipt|object=Border(Clone)|x=119.325|purse=3"
+    ],
+    "order": [
+      397,
+      "natural|day=20|hour=15.00939|scaled=220.634|real=550.326|event=AttackOrder|type=Border(Clone)|x=119.325|hp=-"
+    ],
+    "charge": [
+      423,
+      "natural|day=20|hour=16.98944|scaled=240.434|real=588.477|event=army-detail|borders=119.325:False,-100.745:False|knights=109.584:Charge:1:Right,-100.060:Assemble:4:Left"
+    ],
+    "arrowDamage": [
+      [
+        401,
+        "natural|day=20|hour=15.90942|scaled=229.680|real=565.828|event=native-gate-damage-request|gate=106.000|before=17|amount=1|source=Archer(Clone)|category=Arrow"
+      ],
+      [
+        405,
+        "natural|day=20|hour=16.10942|scaled=231.660|real=571.080|event=native-gate-damage-request|gate=106.000|before=16|amount=1|source=Archer(Clone)|category=Arrow"
+      ],
+      [
+        410,
+        "natural|day=20|hour=16.42943|scaled=235.000|real=575.357|event=native-gate-damage-request|gate=106.000|before=15|amount=1|source=Archer(Clone)|category=Arrow"
+      ],
+      [
+        414,
+        "natural|day=20|hour=16.62943|scaled=237.000|real=578.614|event=native-gate-damage-request|gate=106.000|before=14|amount=1|source=Archer(Clone)|category=Arrow"
+      ],
+      [
+        418,
+        "natural|day=20|hour=16.96944|scaled=240.420|real=585.840|event=native-gate-damage-request|gate=106.000|before=13|amount=1|source=Archer(Clone)|category=Arrow"
+      ],
+      [
+        429,
+        "natural|day=20|hour=17.16945|scaled=242.400|real=592.977|event=native-gate-damage-request|gate=106.000|before=12|amount=1|source=Archer(Clone)|category=Arrow"
+      ],
+      [
+        434,
+        "natural|day=20|hour=17.70946|scaled=247.800|real=600.701|event=native-gate-damage-request|gate=106.000|before=11|amount=1|source=Archer(Clone)|category=Arrow"
+      ],
+      [
+        439,
+        "natural|day=20|hour=18.06947|scaled=251.280|real=610.080|event=native-gate-damage-request|gate=106.000|before=10|amount=1|source=Archer(Clone)|category=Arrow"
+      ],
+      [
+        443,
+        "natural|day=20|hour=18.58948|scaled=256.620|real=620.536|event=native-gate-damage-request|gate=106.000|before=9|amount=1|source=Archer(Clone)|category=Arrow"
+      ],
+      [
+        447,
+        "natural|day=20|hour=18.80948|scaled=258.640|real=624.255|event=native-gate-damage-request|gate=106.000|before=8|amount=1|source=Archer(Clone)|category=Arrow"
+      ],
+      [
+        456,
+        "natural|day=20|hour=19.12949|scaled=262.020|real=628.360|event=native-gate-damage-request|gate=106.000|before=7|amount=1|source=Archer(Clone)|category=Arrow"
+      ],
+      [
+        460,
+        "natural|day=20|hour=19.34949|scaled=264.100|real=635.208|event=native-gate-damage-request|gate=106.000|before=6|amount=1|source=Archer(Clone)|category=Arrow"
+      ],
+      [
+        465,
+        "natural|day=20|hour=20.20951|scaled=272.800|real=646.448|event=native-gate-damage-request|gate=106.000|before=5|amount=1|source=Archer(Clone)|category=Arrow"
+      ],
+      [
+        469,
+        "natural|day=20|hour=20.42952|scaled=274.840|real=651.107|event=native-gate-damage-request|gate=106.000|before=4|amount=1|source=Archer(Clone)|category=Arrow"
+      ],
+      [
+        474,
+        "natural|day=20|hour=20.74953|scaled=278.220|real=654.575|event=native-gate-damage-request|gate=106.000|before=3|amount=1|source=Archer(Clone)|category=Arrow"
+      ],
+      [
+        478,
+        "natural|day=20|hour=20.94953|scaled=280.220|real=659.639|event=native-gate-damage-request|gate=106.000|before=2|amount=1|source=Archer(Clone)|category=Arrow"
+      ],
+      [
+        486,
+        "natural|day=20|hour=21.30954|scaled=283.680|real=671.696|event=native-gate-damage-request|gate=106.000|before=1|amount=1|source=Archer(Clone)|category=Arrow"
+      ]
+    ],
+    "hits": [
+      [
+        402,
+        "natural|day=20|hour=15.90942|scaled=229.680|real=565.829|event=GateHit|type=Portal(Clone)|x=106.000|hp=16"
+      ],
+      [
+        406,
+        "natural|day=20|hour=16.10942|scaled=231.660|real=571.081|event=GateHit|type=Portal(Clone)|x=106.000|hp=15"
+      ],
+      [
+        411,
+        "natural|day=20|hour=16.42943|scaled=235.000|real=575.358|event=GateHit|type=Portal(Clone)|x=106.000|hp=14"
+      ],
+      [
+        415,
+        "natural|day=20|hour=16.62943|scaled=237.000|real=578.995|event=GateHit|type=Portal(Clone)|x=106.000|hp=13"
+      ],
+      [
+        419,
+        "natural|day=20|hour=16.96944|scaled=240.420|real=585.842|event=GateHit|type=Portal(Clone)|x=106.000|hp=12"
+      ],
+      [
+        430,
+        "natural|day=20|hour=17.16945|scaled=242.400|real=592.978|event=GateHit|type=Portal(Clone)|x=106.000|hp=11"
+      ],
+      [
+        435,
+        "natural|day=20|hour=17.70946|scaled=247.800|real=600.702|event=GateHit|type=Portal(Clone)|x=106.000|hp=10"
+      ],
+      [
+        440,
+        "natural|day=20|hour=18.06947|scaled=251.280|real=610.080|event=GateHit|type=Portal(Clone)|x=106.000|hp=9"
+      ],
+      [
+        444,
+        "natural|day=20|hour=18.58948|scaled=256.620|real=620.537|event=GateHit|type=Portal(Clone)|x=106.000|hp=8"
+      ],
+      [
+        448,
+        "natural|day=20|hour=18.80948|scaled=258.640|real=624.256|event=GateHit|type=Portal(Clone)|x=106.000|hp=7"
+      ],
+      [
+        457,
+        "natural|day=20|hour=19.12949|scaled=262.020|real=628.361|event=GateHit|type=Portal(Clone)|x=106.000|hp=6"
+      ],
+      [
+        461,
+        "natural|day=20|hour=19.34949|scaled=264.100|real=635.209|event=GateHit|type=Portal(Clone)|x=106.000|hp=5"
+      ],
+      [
+        466,
+        "natural|day=20|hour=20.20951|scaled=272.800|real=646.449|event=GateHit|type=Portal(Clone)|x=106.000|hp=4"
+      ],
+      [
+        470,
+        "natural|day=20|hour=20.42952|scaled=274.840|real=651.108|event=GateHit|type=Portal(Clone)|x=106.000|hp=3"
+      ],
+      [
+        475,
+        "natural|day=20|hour=20.74953|scaled=278.220|real=654.576|event=GateHit|type=Portal(Clone)|x=106.000|hp=2"
+      ],
+      [
+        479,
+        "natural|day=20|hour=20.94953|scaled=280.220|real=659.640|event=GateHit|type=Portal(Clone)|x=106.000|hp=1"
+      ],
+      [
+        487,
+        "natural|day=20|hour=21.30954|scaled=283.680|real=671.697|event=GateHit|type=Portal(Clone)|x=106.000|hp=0"
+      ]
+    ],
+    "fell": [
+      488,
+      "natural|day=20|hour=21.30954|scaled=283.680|real=671.698|event=GateFell|type=Portal(Clone)|x=106.000|hp=0"
+    ],
+    "return": [
+      561,
+      "natural|day=20|hour=22.98958|scaled=300.434|real=707.516|event=army-detail|borders=119.325:False,-100.745:False|knights=116.943:GoToWall:0:Right,-98.419:GoToWall:4:Left"
+    ],
+    "unregistered": [
+      609,
+      "natural|day=21|hour=0.03960159|scaled=310.934|real=730.788|event=registered-gates-changed|registered=1|portals=106.000:0:False,166.000:100:False,189.000:100:True,-240.781:100:True"
+    ],
+    "archived": [
+      611,
+      "natural|day=21|hour=0.03960159|scaled=310.934|real=732.126|event=remaining-gates-save|registered=1|file=<project>\\work\\two-front-classic\\safereturn19\\progress-points\\remaining-1-four-gates-safereturn19.dat"
+    ]
+  },
+  "menuBranch": {
+    "sourceAtOne": {
+      "path": "two-front-classic/safereturn19/progress-points/portal-106-hp-1-four-gates-safereturn19.dat",
+      "sha256": "1657cf1b44167837e82e88ae4c8adb1a5ec4f0199cd1dc0ae2328c69c45d16ac",
+      "gates": [
+        [
+          106,
+          1
+        ],
+        [
+          166,
+          100
+        ]
+      ],
+      "rifts": []
+    },
+    "copiedSHA256": "1657cf1b44167837e82e88ae4c8adb1a5ec4f0199cd1dc0ae2328c69c45d16ac",
+    "savedByGameMenu": {
+      "path": "two-front-classic/eastrallymenu20/progress-points/menu-after-walking-eastern-inner.dat",
+      "sha256": "867971faf9159c900d3713126800965d7e39c2e34ad6ff6ea236a7623861fdc3",
+      "gates": [
+        [
+          166,
+          100
+        ]
+      ],
+      "rifts": []
+    },
+    "log": "two-front-classic/eastrallymenu20/four-gates-eastrallymenu20-observations.log",
+    "rows": {
+      "loaded": [
+        3,
+        "natural|day=20|hour=20.96953|scaled=0.992|real=62.862|event=portal-health-on-load|portals=-240.781:100:True,189.000:100:True,106.000:1:False,166.000:100:False"
+      ],
+      "hit": [
+        18,
+        "natural|day=20|hour=21.11954|scaled=2.500|real=69.618|event=GateHit|type=Portal(Clone)|x=106.000|hp=0"
+      ],
+      "fell": [
+        20,
+        "natural|day=20|hour=21.11954|scaled=2.500|real=69.620|event=GateFell|type=Portal(Clone)|x=106.000|hp=0"
+      ],
+      "return": [
+        23,
+        "natural|day=20|hour=21.15954|scaled=2.892|real=70.900|event=officer-walking-from-fallen-gate|x=108.806|escorts=1"
+      ],
+      "pause": [
+        25,
+        "natural|day=20|hour=21.16954|scaled=2.992|real=71.274|event=normal-pause-input|frame=317"
+      ],
+      "submit": [
+        34,
+        "submit|347|Save and Quit|save=True"
+      ],
+      "nativeSave": [
+        35,
+        "native-save|347|AUTO|   at System.Environment.get_StackTrace() /    at StudyObserver.MenuSaving(System.String slot) /    at PersistentManager.Save(System.String slotName) /    at Menu.OnButtonSaveAndQuit() /    at UnityEngine.Events.InvokableCall.Invoke(System.Object[] args) /    at UnityEngine.Events.InvokableCallList.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEventBase.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEvent.Invoke() /    at UnityEngine.UI.Button.Press() /    at UnityEngine.UI.Button.OnSubmit(UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(ISubmitHandler handler, UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(UnityEngine.GameObject target, UnityEngine.EventSystems.BaseEventData eventData, UnityEngine.EventSystems.EventFunction`1 functor) /    at StudyObserver.MenuInput(UnityEngine.Component game) /    at StudyObserver.WestMenuFrame() /    at StudyObserver.NaturalFrame() /    at StudyObserver.Update()"
+      ]
+    }
+  }
+}

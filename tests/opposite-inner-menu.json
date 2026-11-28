@@ -1,0 +1,94 @@
+{
+  "说明": "由相同战役东内门还剩2点的原生断点另行恢复，原版再次判定东内门倒下。倒门后从真实暂停菜单选择保存并退出。读入该菜单档时原机登记普通门2座。这个菜单续局与先前不暂停直至失冠的记录分别保留。",
+  "source": {
+    "file": "portal-106-hp-2-four-gates-eastturn16.dat",
+    "sha256": "4fad8861f475092ea75f8fb99850188f2241c0be1ee428e12e874e23db7559f6",
+    "regular": [
+      [
+        -198,
+        100
+      ],
+      [
+        106,
+        2
+      ],
+      [
+        166,
+        100
+      ]
+    ],
+    "rifts": [
+      -146
+    ]
+  },
+  "menuEvents": {
+    "fell": {
+      "line": 20,
+      "raw": "natural|day=16|hour=17.70464|scaled=1.600|real=35.068|event=GateFell|type=Portal(Clone)|x=106.000|hp=0"
+    },
+    "pause": {
+      "line": 24,
+      "raw": "natural|day=16|hour=17.73465|scaled=1.875|real=35.946|event=request-pause-after-visible-fall|frame=2201|delta=0.275"
+    },
+    "open": {
+      "line": 25,
+      "raw": "natural|day=16|hour=17.73798|scaled=1.908|real=36.250|event=normal-pause-input|frame=2202"
+    },
+    "submit": {
+      "line": 34,
+      "raw": "submit|2232|Save and Quit|save=True"
+    },
+    "saveCall": {
+      "line": 35,
+      "raw": "native-save|2232|AUTO|   at System.Environment.get_StackTrace() /    at StudyObserver.MenuSaving(System.String slot) /    at PersistentManager.Save(System.String slotName) /    at Menu.OnButtonSaveAndQuit() /    at UnityEngine.Events.InvokableCall.Invoke(System.Object[] args) /    at UnityEngine.Events.InvokableCallList.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEventBase.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEvent.Invoke() /    at UnityEngine.UI.Button.Press() /    at UnityEngine.UI.Button.OnSubmit(UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(ISubmitHandler handler, UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(UnityEngine.GameObject target, UnityEngine.EventSystems.BaseEventData eventData, UnityEngine.EventSystems.EventFunction`1 functor) /    at StudyObserver.MenuInput(UnityEngine.Component game) /    at StudyObserver.WestMenuFrame() /    at StudyObserver.NaturalFrame() /    at StudyObserver.Update()"
+    }
+  },
+  "menuSave": {
+    "file": "menu-after-eastern-inner.dat",
+    "sha256": "3467574185fe5684e312156b005b37963c437be4d0ff3b63fe9f653aad130f4c",
+    "regular": [
+      [
+        -198,
+        100
+      ],
+      [
+        166,
+        100
+      ]
+    ],
+    "rifts": [
+      -146
+    ]
+  },
+  "resumed": {
+    "load": {
+      "line": 3,
+      "raw": "natural|day=16|hour=17.76361|scaled=0.795|real=46.800|event=portal-health-on-load|portals=166.000:100:False,-198.000:100:False,189.000:100:True,-240.781:100:True"
+    },
+    "registered": {
+      "line": 11,
+      "raw": "natural|day=16|hour=17.76361|scaled=0.795|real=51.578|event=remaining-gates-save|registered=2|file=<project>\\work\\two-front-classic\\outereast16\\progress-points\\remaining-2-four-gates-outereast16.dat"
+    },
+    "wall": {
+      "line": 27,
+      "raw": "natural|day=16|hour=18.42361|scaled=7.395|real=60.316|event=two-front-receipt|object=Wall0(Clone)|x=118.575|purse=1"
+    }
+  },
+  "afterRegistration": {
+    "file": "remaining-2-four-gates-outereast16.dat",
+    "sha256": "8763b3dbda92d970096d12ad32c1d3c7380a41fc04638afcd25e7ad3956eae9a",
+    "regular": [
+      [
+        -198,
+        100
+      ],
+      [
+        166,
+        100
+      ]
+    ],
+    "rifts": [
+      -146
+    ]
+  }
+}

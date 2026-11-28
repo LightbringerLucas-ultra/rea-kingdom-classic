@@ -1,0 +1,56 @@
+{
+  "testedTree": "field-final-release/study",
+  "freeze": "394d76bd8d9b",
+  "method": "离线无头 Edge，实际按 Escape、点击保存并返回标题、点击继续旅程。只在远门结果快进阶段停用画布绘制。",
+  "observations": [
+    {
+      "framesInMenu": 0,
+      "explicitMenuCharges": 2,
+      "outerHp": 99
+    },
+    {
+      "framesInMenu": 1,
+      "explicitMenuCharges": 2,
+      "outerHp": 99
+    },
+    {
+      "framesInMenu": 2,
+      "explicitMenuCharges": 0,
+      "outerHp": 100
+    },
+    {
+      "framesInMenu": 30,
+      "explicitMenuCharges": 0,
+      "outerHp": 100
+    }
+  ],
+  "files": {
+    "game.js": "8885bc73155df8a358898c071304ac802747d69052d4c38a768bccf6a6bad8bf",
+    "waves.js": "b73d923b5e866183d6d8d40531b38fdad6705a08836202364b81db59a6216fd3",
+    "monarch.js": "32cf223f11fe8beecab187a7ae22543fccb98d0e908b3b7ac30e2925d0e602fd",
+    "ui.js": "fac9b7d8880078ada73f3df18401ecd65e225fd19302f7e4a0a6e604a2204e26",
+    "tests/western-menu.cjs": "5b14b45b0f8fb823ac85115e22876ace9413db6aab78eabe390b71f7ab40734e",
+    "tests/original-western-menu.json": "1b932ccc911411375c295696ed21c78f8bc9a7cfa9138c52075ffeaa8e45e9f5",
+    "assets/price-layout.js": "d3dbcbbab616c4f6afd76a7f142bf40522393a9f0dd9dadb86a58d3dc11f01fd",
+    "background-trees.js": "de7f2ff088b1b87892e231f3b4666eee60209e347050338fd034601057744327",
+    "combat.js": "c3ca9ac4d1995c8501a1b3c9c00ebfa2b78af86b2408dc91b1bb735a523150be",
+    "crown.js": "274d8b83299808af1df2f495bfd95d9a3944c52cc5050f3da92320c11a19d5d0",
+    "fauna.js": "610724c01cf904b8283f117af46a11d37f4c8e452cd970505d4c5ce15753bcba",
+    "forest-regions.js": "58b5d55c3107e4a8db0ebc4dc3b364d426f5cf76280dc4002eae0f67bb6aed1f",
+    "initial-colours.js": "fa81c1edfe83f493bc98fd7ac81229e0fbddfe15fba4293f510b92648ebf99c6",
+    "layout.js": "c38cf5b38c4a114de9eae4886f6de9a0fe611d8af44b30fc64875623cdf35975",
+    "purse.js": "f61a469dd9276aacab9c78b1a3dc8191e64b56201abbc7452724908c332eb6ac",
+    "scatter-settings.js": "a74572062929e35a3dec77b0b4c3c4da3458cf154a4b8a06ced7fac8d4c0198d",
+    "scatter.js": "9aa98987a46732658c50b264cea343a80493b054395e26edc9a29850ef04bf1d",
+    "scene-transition.js": "6735794b9b639190e70525107695f6add8df794f6d5114fd15f3d1c6911af418",
+    "scene-variants.js": "f93f2c751b385390dc9758ed96d7d8555826fbf92401a053f0349c053018df2f",
+    "tree-appearance.js": "d44cc6cf38b7bcf87f396838b15e12712829581c61884419cc2fd1294b7daacd",
+    "tutorial.js": "8a5d9c2bbcea3312f04fb93e870dfeaebb6bea4ec08addaf6a3b2685bb843af4",
+    "variant-settings.js": "a05c68136a583d3f4de1ced980cbf3624ff6ca56deb2634fa10dcb49e6d66419",
+    "vendor/planck.js": "a658235961119ed6849ff97392642d1e0e9b038241aa1dbc01c6ad08b0280ce9",
+    "world-coins.js": "482c094e7c63b37e5accda8d287b62e4fcf54aacc7e6b29b9016265c70c1cee5",
+    "world.js": "fa5159347693d659edb6e766f393ec71162f01af8ceeb6b4a6be544fbeb099bc",
+    "tower-posts.js": "0c4a6a679321f9c9fca344c5df51e034646a8a9b971451dd7faa86ec1247621e"
+  },
+  "scriptSHA256": "b282563fe5c0f703dd829d1705e6a25479b9c20ca097dbe8dafd363bc4078417"
+}

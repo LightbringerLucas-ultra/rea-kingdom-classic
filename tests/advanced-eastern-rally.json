@@ -1,0 +1,88 @@
+{
+  "build": 1062187,
+  "scope": "原版同一双西门存档另行试走东侧。记录提前建哨、骑士与弓手集结、军旗允许付款时的状态。",
+  "source": {
+    "path": "west-early/dawnescort/progress-points/portal-106-hp-75-four-gates-dawnescort.dat",
+    "sha256": "dd9ff26711a47f8e0ffabd51b77b1890cb71adcf10c7a018c2a40ae3a9ac8846",
+    "regular": [
+      [
+        106,
+        75
+      ],
+      [
+        166,
+        100
+      ]
+    ]
+  },
+  "copiedSource": {
+    "path": "two-front-classic/prepaylast19/progress-points/portal-106-hp-75-four-gates-dawnescort.dat",
+    "sha256": "dd9ff26711a47f8e0ffabd51b77b1890cb71adcf10c7a018c2a40ae3a9ac8846"
+  },
+  "checkpoint": {
+    "path": "two-front-classic/prepaylast19/progress-points/gate-106-hp-at-most-25-four-gates-prepaylast19.dat",
+    "sha256": "da0cb5092515796d36d1bd73715ba0f1eed066e818eccb8fef4d57a6c3c96d38",
+    "regular": [
+      [
+        106,
+        17
+      ],
+      [
+        166,
+        100
+      ]
+    ]
+  },
+  "checkpointKind": "观察器调用原版序列化的战况断点",
+  "log": "two-front-classic/prepaylast19/four-gates-prepaylast19-observations.log",
+  "rows": {
+    "load": [
+      3,
+      "natural|day=19|hour=11.55218|scaled=0.998|real=60.087|event=portal-health-on-load|portals=-240.781:100:True,189.000:100:True,166.000:100:False,106.000:75:False"
+    ],
+    "approach": [
+      13,
+      "natural|day=19|hour=11.55218|scaled=0.998|real=66.311|event=decision|action=build-the-outpost-while-the-first-column-is-fighting|target=118.575|wallet=1"
+    ],
+    "spend": [
+      39,
+      "natural|day=19|hour=12.30554|scaled=8.532|real=77.941|event=survey|x=119.247|wallet=0|castle=Castle6|archers=8|workers=1|knights=2|regularGates=2|farmers=0|fields=3|peasants=0|walls=Wall1(Clone)@-99.995,Wall2(Clone)@11.500,Wall3(Clone)@-12.500|attackers=1|retreatFlag=0|enemies=1|daytime=True|safe=True|chest=1|crowned=True"
+    ],
+    "purchase": [
+      40,
+      "natural|day=19|hour=12.33887|scaled=8.865|real=78.627|event=two-front-receipt|object=Wall0(Clone)|x=118.575|purse=0"
+    ],
+    "receipt": [
+      41,
+      "natural|day=19|hour=12.33887|scaled=8.865|real=78.628|event=PurchaseCompleted|item=Wall0(Clone)|action=build-the-outpost-while-the-first-column-is-fighting|x=118.575"
+    ],
+    "beforeOpen": [
+      86,
+      "natural|day=19|hour=14.31892|scaled=28.665|real=136.158|event=army-detail|borders=119.325:False,-100.745:False|knights=-101.755:Assemble:4:Left,107.818:Assemble:1:Right"
+    ],
+    "open": [
+      123,
+      "natural|day=19|hour=16.31897|scaled=48.665|real=265.589|event=army-detail|borders=119.325:True,-100.745:False|knights=-101.332:Assemble:4:Left,117.020:Assemble:1:Right"
+    ],
+    "escort": [
+      124,
+      "natural|day=19|hour=16.31897|scaled=48.665|real=265.596|event=escort-detail|archers=114.089:FollowKnight,-100.459:FollowKnight,-100.849:FollowKnight,-99.872:FollowKnight,-68.681:Hunt,-11.031:GoToTower,3.031:GoToTower,-100.828:FollowKnight|villagers="
+    ],
+    "lastHitAtCheckpoint": [
+      119,
+      "natural|day=19|hour=15.97896|scaled=45.420|real=250.840|event=GateHit|type=Portal(Clone)|x=106.000|hp=17"
+    ],
+    "checkpointWritten": [
+      126,
+      "natural|day=19|hour=16.99898|scaled=55.465|real=290.290|event=gate-health-save|file=<project>\\work\\two-front-classic\\prepaylast19\\progress-points\\gate-106-hp-at-most-25-four-gates-prepaylast19.dat|portals=-240.781:100:True,189.000:100:True,166.000:100:False,106.000:17:False"
+    ],
+    "laterOpen": [
+      132,
+      "natural|day=19|hour=18.31901|scaled=68.665|real=338.168|event=army-detail|borders=119.325:True,-100.745:False|knights=-100.475:Assemble:4:Left,119.842:Assemble:1:Right"
+    ]
+  },
+  "logPrefix": {
+    "lineCount": 132,
+    "sha256LfUtf8": "57d70bd67c4135274ab1626bf723e004ba2928ff74a38900d25eba4934dafeea"
+  }
+}

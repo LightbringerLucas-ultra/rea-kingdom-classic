@@ -1,0 +1,449 @@
+{
+  "map": 731615947,
+  "firstPlayableSeed": 8283861,
+  "keysSHA256": "538ec89ba65a9920f5ea54f6c5d79e776f523bb631bf8563989605da156f8ae2",
+  "original": {
+    "a": {
+      "rawSHA256": "a4a6a0d92c9a15f304a3ed7f8f12927ba2c6a6a050a6053d85918e5314073ff8",
+      "excerptSHA256": "4bc175f1903ac66564b030b8731399b58c8ce189c5b02cdaf870d69f86cac1ff"
+    },
+    "b": {
+      "rawSHA256": "fcffbb1454988c399f97171a7906da11b61a1d69aa8ed2ffd2e3d23247bf282b",
+      "excerptSHA256": "c5ffe2c16f4c6835e922842aa1c221d02df3b685f9288ac2e4a0c9f7ed2c96f5"
+    },
+    "c": {
+      "rawSHA256": "ce0034f8a6d6f7ad82756f8063b927f543eb7b656e5c01de6090427415151531",
+      "excerptSHA256": "db07372d9879c4bf4c12ab84e1648f7955d8b7bd69d62efc8ea322f263cc6db9"
+    }
+  },
+  "versions": {
+    "394d76bd8d9b": {
+      "sources": {
+        "assets/price-layout.js": "d3dbcbbab616c4f6afd76a7f142bf40522393a9f0dd9dadb86a58d3dc11f01fd",
+        "background-trees.js": "de7f2ff088b1b87892e231f3b4666eee60209e347050338fd034601057744327",
+        "combat.js": "c3ca9ac4d1995c8501a1b3c9c00ebfa2b78af86b2408dc91b1bb735a523150be",
+        "crown.js": "274d8b83299808af1df2f495bfd95d9a3944c52cc5050f3da92320c11a19d5d0",
+        "fauna.js": "610724c01cf904b8283f117af46a11d37f4c8e452cd970505d4c5ce15753bcba",
+        "forest-regions.js": "58b5d55c3107e4a8db0ebc4dc3b364d426f5cf76280dc4002eae0f67bb6aed1f",
+        "game.js": "8885bc73155df8a358898c071304ac802747d69052d4c38a768bccf6a6bad8bf",
+        "initial-colours.js": "fa81c1edfe83f493bc98fd7ac81229e0fbddfe15fba4293f510b92648ebf99c6",
+        "layout.js": "c38cf5b38c4a114de9eae4886f6de9a0fe611d8af44b30fc64875623cdf35975",
+        "monarch.js": "32cf223f11fe8beecab187a7ae22543fccb98d0e908b3b7ac30e2925d0e602fd",
+        "purse.js": "f61a469dd9276aacab9c78b1a3dc8191e64b56201abbc7452724908c332eb6ac",
+        "scatter-settings.js": "a74572062929e35a3dec77b0b4c3c4da3458cf154a4b8a06ced7fac8d4c0198d",
+        "scatter.js": "9aa98987a46732658c50b264cea343a80493b054395e26edc9a29850ef04bf1d",
+        "scene-transition.js": "6735794b9b639190e70525107695f6add8df794f6d5114fd15f3d1c6911af418",
+        "scene-variants.js": "f93f2c751b385390dc9758ed96d7d8555826fbf92401a053f0349c053018df2f",
+        "tower-posts.js": "0c4a6a679321f9c9fca344c5df51e034646a8a9b971451dd7faa86ec1247621e",
+        "tree-appearance.js": "d44cc6cf38b7bcf87f396838b15e12712829581c61884419cc2fd1294b7daacd",
+        "tutorial.js": "8a5d9c2bbcea3312f04fb93e870dfeaebb6bea4ec08addaf6a3b2685bb843af4",
+        "variant-settings.js": "a05c68136a583d3f4de1ced980cbf3624ff6ca56deb2634fa10dcb49e6d66419",
+        "vendor/planck.js": "a658235961119ed6849ff97392642d1e0e9b038241aa1dbc01c6ad08b0280ce9",
+        "waves.js": "b73d923b5e866183d6d8d40531b38fdad6705a08836202364b81db59a6216fd3",
+        "world-coins.js": "482c094e7c63b37e5accda8d287b62e4fcf54aacc7e6b29b9016265c70c1cee5",
+        "world.js": "fa5159347693d659edb6e766f393ec71162f01af8ceeb6b4a6be544fbeb099bc"
+      },
+      "pages": [
+        {
+          "run": "field-final",
+          "wallet": [
+            8202,
+            13,
+            1
+          ],
+          "receipts": [
+            [
+              3741,
+              33,
+              1,
+              293
+            ],
+            [
+              3745,
+              33,
+              2,
+              294
+            ],
+            [
+              3749,
+              33,
+              3,
+              295
+            ],
+            [
+              3753,
+              33,
+              4,
+              296
+            ],
+            [
+              6067,
+              33,
+              5,
+              323
+            ],
+            [
+              6071,
+              33,
+              6,
+              324
+            ],
+            [
+              6075,
+              33,
+              7,
+              325
+            ],
+            [
+              6079,
+              33,
+              8,
+              326
+            ],
+            [
+              6083,
+              33,
+              9,
+              327
+            ],
+            [
+              6087,
+              33,
+              10,
+              328
+            ],
+            [
+              6627,
+              32,
+              11,
+              335
+            ],
+            [
+              6631,
+              32,
+              12,
+              336
+            ],
+            [
+              6651,
+              32,
+              13,
+              337
+            ]
+          ],
+          "stepCount": 8553,
+          "reportSHA256": "e2e342ba9754d5a39584eb4f1a5814bf9615986268c447e1181f3419793965c2",
+          "imageSHA256": "caa638baf13fa46bb12b5f9c441dfeaca6ba42cb127abdf760bd6685d6a3be38",
+          "saveSHA256": "824cc2924d82139024b7c2a909a7ed4a7e5237399969052c55d5e3868071ac16"
+        },
+        {
+          "run": "field-repeat",
+          "wallet": [
+            8202,
+            13,
+            1
+          ],
+          "receipts": [
+            [
+              3741,
+              33,
+              1,
+              293
+            ],
+            [
+              3745,
+              33,
+              2,
+              294
+            ],
+            [
+              3749,
+              33,
+              3,
+              295
+            ],
+            [
+              3753,
+              33,
+              4,
+              296
+            ],
+            [
+              6067,
+              33,
+              5,
+              323
+            ],
+            [
+              6071,
+              33,
+              6,
+              324
+            ],
+            [
+              6075,
+              33,
+              7,
+              325
+            ],
+            [
+              6079,
+              33,
+              8,
+              326
+            ],
+            [
+              6083,
+              33,
+              9,
+              327
+            ],
+            [
+              6087,
+              33,
+              10,
+              328
+            ],
+            [
+              6627,
+              32,
+              11,
+              335
+            ],
+            [
+              6631,
+              32,
+              12,
+              336
+            ],
+            [
+              6651,
+              32,
+              13,
+              337
+            ]
+          ],
+          "stepCount": 8553,
+          "reportSHA256": "e2e342ba9754d5a39584eb4f1a5814bf9615986268c447e1181f3419793965c2",
+          "imageSHA256": "caa638baf13fa46bb12b5f9c441dfeaca6ba42cb127abdf760bd6685d6a3be38",
+          "saveSHA256": "824cc2924d82139024b7c2a909a7ed4a7e5237399969052c55d5e3868071ac16"
+        }
+      ],
+      "fixedEndSHA256": "cb394cedb5cbab9eed71f0d19f2d4f1b52392cff0174b4ef7b7e3c099e12a71a",
+      "openings": [
+        {
+          "wait": -180,
+          "dawn": [
+            8203,
+            0,
+            9
+          ],
+          "sha256": "81b08161c571ce7c0a47aa6b0d90e9e51f8f4ba0feff38afea21564b1a4ed3fb"
+        },
+        {
+          "wait": 134,
+          "dawn": [
+            8202,
+            13,
+            1
+          ],
+          "sha256": "cb394cedb5cbab9eed71f0d19f2d4f1b52392cff0174b4ef7b7e3c099e12a71a"
+        },
+        {
+          "wait": 238,
+          "dawn": [
+            8203,
+            8,
+            1
+          ],
+          "sha256": "025bf508a63668df7d346ef47172480d77477b996f1fac3c627f9524d716af12"
+        }
+      ],
+      "openingsFileSHA256": "b3e5677752cc205ed8ad3d9895a311173030f56fd669dd6ccaae2bc33bb857c9"
+    },
+    "76472ae9419d": {
+      "sources": {
+        "assets/price-layout.js": "d3dbcbbab616c4f6afd76a7f142bf40522393a9f0dd9dadb86a58d3dc11f01fd",
+        "background-trees.js": "de7f2ff088b1b87892e231f3b4666eee60209e347050338fd034601057744327",
+        "combat.js": "23e537f31d387958ef16103a812576e69215248e889e1b874b512ce973de8a55",
+        "crown.js": "274d8b83299808af1df2f495bfd95d9a3944c52cc5050f3da92320c11a19d5d0",
+        "fauna.js": "610724c01cf904b8283f117af46a11d37f4c8e452cd970505d4c5ce15753bcba",
+        "forest-regions.js": "58b5d55c3107e4a8db0ebc4dc3b364d426f5cf76280dc4002eae0f67bb6aed1f",
+        "game.js": "8885bc73155df8a358898c071304ac802747d69052d4c38a768bccf6a6bad8bf",
+        "initial-colours.js": "fa81c1edfe83f493bc98fd7ac81229e0fbddfe15fba4293f510b92648ebf99c6",
+        "layout.js": "c38cf5b38c4a114de9eae4886f6de9a0fe611d8af44b30fc64875623cdf35975",
+        "monarch.js": "32cf223f11fe8beecab187a7ae22543fccb98d0e908b3b7ac30e2925d0e602fd",
+        "purse.js": "f61a469dd9276aacab9c78b1a3dc8191e64b56201abbc7452724908c332eb6ac",
+        "scatter-settings.js": "a74572062929e35a3dec77b0b4c3c4da3458cf154a4b8a06ced7fac8d4c0198d",
+        "scatter.js": "9aa98987a46732658c50b264cea343a80493b054395e26edc9a29850ef04bf1d",
+        "scene-transition.js": "6735794b9b639190e70525107695f6add8df794f6d5114fd15f3d1c6911af418",
+        "scene-variants.js": "f93f2c751b385390dc9758ed96d7d8555826fbf92401a053f0349c053018df2f",
+        "tower-posts.js": "0c4a6a679321f9c9fca344c5df51e034646a8a9b971451dd7faa86ec1247621e",
+        "tree-appearance.js": "d44cc6cf38b7bcf87f396838b15e12712829581c61884419cc2fd1294b7daacd",
+        "tutorial.js": "8a5d9c2bbcea3312f04fb93e870dfeaebb6bea4ec08addaf6a3b2685bb843af4",
+        "variant-settings.js": "a05c68136a583d3f4de1ced980cbf3624ff6ca56deb2634fa10dcb49e6d66419",
+        "vendor/planck.js": "a658235961119ed6849ff97392642d1e0e9b038241aa1dbc01c6ad08b0280ce9",
+        "waves.js": "b73d923b5e866183d6d8d40531b38fdad6705a08836202364b81db59a6216fd3",
+        "world-coins.js": "482c094e7c63b37e5accda8d287b62e4fcf54aacc7e6b29b9016265c70c1cee5",
+        "world.js": "fa5159347693d659edb6e766f393ec71162f01af8ceeb6b4a6be544fbeb099bc"
+      },
+      "pages": [
+        {
+          "run": "hunter-range",
+          "wallet": [
+            8202,
+            6,
+            1
+          ],
+          "receipts": [
+            [
+              2718,
+              33,
+              0,
+              268
+            ],
+            [
+              2722,
+              33,
+              1,
+              269
+            ],
+            [
+              6193,
+              33,
+              0,
+              305
+            ],
+            [
+              6197,
+              33,
+              1,
+              306
+            ],
+            [
+              6201,
+              33,
+              2,
+              307
+            ],
+            [
+              6205,
+              33,
+              3,
+              308
+            ],
+            [
+              7303,
+              32,
+              4,
+              316
+            ],
+            [
+              7307,
+              32,
+              5,
+              317
+            ]
+          ],
+          "stepCount": 8553,
+          "reportSHA256": "45f6ca0bce6d57ff81e480e40fd9c92768d867eab456e0e763df7c89fadbab09",
+          "imageSHA256": "94c37385335c6bc6b18efae909ce17c0c3d75db9aeb3892036377b6082e662bc",
+          "saveSHA256": "07a6b8dea7dfb520522673acf3d496a3faab9762e2156772194da045607447e3"
+        },
+        {
+          "run": "hunter-range-repeat",
+          "wallet": [
+            8202,
+            6,
+            1
+          ],
+          "receipts": [
+            [
+              2718,
+              33,
+              0,
+              268
+            ],
+            [
+              2722,
+              33,
+              1,
+              269
+            ],
+            [
+              6193,
+              33,
+              0,
+              305
+            ],
+            [
+              6197,
+              33,
+              1,
+              306
+            ],
+            [
+              6201,
+              33,
+              2,
+              307
+            ],
+            [
+              6205,
+              33,
+              3,
+              308
+            ],
+            [
+              7303,
+              32,
+              4,
+              316
+            ],
+            [
+              7307,
+              32,
+              5,
+              317
+            ]
+          ],
+          "stepCount": 8553,
+          "reportSHA256": "45f6ca0bce6d57ff81e480e40fd9c92768d867eab456e0e763df7c89fadbab09",
+          "imageSHA256": "94c37385335c6bc6b18efae909ce17c0c3d75db9aeb3892036377b6082e662bc",
+          "saveSHA256": "07a6b8dea7dfb520522673acf3d496a3faab9762e2156772194da045607447e3"
+        }
+      ],
+      "fixedEndSHA256": "e1b41978b6743dccb6c16f710e4464e278d3af6fefd354d422bd341d1e70c294",
+      "openings": [
+        {
+          "wait": -180,
+          "dawn": [
+            8203,
+            0,
+            9
+          ],
+          "sha256": "f97c18ec4a84cfbdd89d1f2273aa7ed980affb7bae7f56311bc42e430562fb9a"
+        },
+        {
+          "wait": 134,
+          "dawn": [
+            8202,
+            6,
+            1
+          ],
+          "sha256": "e1b41978b6743dccb6c16f710e4464e278d3af6fefd354d422bd341d1e70c294"
+        },
+        {
+          "wait": 238,
+          "dawn": [
+            8203,
+            8,
+            1
+          ],
+          "sha256": "ba6dce26d577466486ea5c57c5926dc01667967034161cd467d051299dfd469b"
+        }
+      ],
+      "openingsFileSHA256": "c052bb5f15cb8f2800829ba748a773469910531abae6110b9de6faf66d21f7a8"
+    }
+  }
+}

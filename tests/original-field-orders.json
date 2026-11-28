@@ -1,0 +1,29 @@
+{
+  "build": 1062187,
+  "day": 7,
+  "controlledScene": "Two original farmers, one original farmland; the first is 8 units away, the newcomer is 1 unit away.",
+  "savedWorldSha256": "7be8563df330c5613c82d39dcd18bf949b20e35f54d34a460b861031657fd52e",
+  "logSha256": "80c319d7e7d18152a13a3df226d22de84c478dcef83982e30f23b472f62b6ca1",
+  "before": [
+    true,
+    false
+  ],
+  "after": [
+    true,
+    true
+  ],
+  "distances": [
+    0.5,
+    1.5,
+    2.5,
+    3.5
+  ],
+  "costs": [
+    6,
+    8,
+    8,
+    10
+  ],
+  "crop": 6,
+  "harvestAt": 12
+}

@@ -1,0 +1,19 @@
+{
+  "build": 1062187,
+  "assemblySha256": "f74f9e2266eb1d1b97557a15a249adc46cbe20ddc977d5754fe06e392ec14b8e",
+  "observationLog": "work/runtime-arrow-study-1062187/arrow-crossing-observations.log",
+  "observationLogSha256": "e264154f0bb1d5cadf8ff90e8cd56d832eeeb40aeca0e3b56570baa19aef4baae",
+  "setup": "隔离经典版内的原箭和原角色、墙体预制件。目标固定，均设为10点生命以量出伤害。各试验横向8.5世界单位/秒，不受重力；前目标位于1.3，后方小怪位于3，后者中心对准箭。各轨迹在地图上空分开，保留原碰撞层、墙体子轮廓、触发器和受伤类型。绝对引擎物理时间从0.340至1.100秒。",
+  "columns": ["name", "front", "arrowHeightAboveFrontPivot", "frontInvulnerable", "blessed", "frontHitPointsAfter", "rearHitPointsAfter"],
+  "cases": [
+    ["two-greed", "greed", 0.3, false, false, 9, 10],
+    ["two-greed-perfect", "greed", 0.3, false, true, 8, 10],
+    ["immune-then-greed", "greed", 0.3, true, false, 10, 9],
+    ["friendly-then-greed", "archer", 0.4, false, false, 10, 9],
+    ["wall-then-greed", "wall", 1.1, false, false, 10, 10],
+    ["above-wall-then-greed", "wall", 1.8, false, false, 10, 9],
+    ["below-floater-then-greed", "floater", 0.35, false, false, 10, 9],
+    ["floater-body-then-greed", "floater", 0.95, false, false, 9, 10],
+    ["upper-greed-then-greed", "greed", 0.595, false, false, 9, 10]
+  ]
+}

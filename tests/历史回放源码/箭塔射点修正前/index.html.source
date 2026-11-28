@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111e26">
+<title>狮王边境 · 经典版玩法研习</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="pause.css">
+<main id="field">
+  <canvas id="land" aria-label="横版王国，使用左右方向键移动，向下投币"></canvas>
+  <section id="ending" aria-live="polite" hidden>
+    <div id="endingWords"><h2 id="endingTitle"></h2><span id="endingDays"></span></div>
+    <div id="creditWindow" hidden><div id="creditRoll"><h2>《王国：经典版》原作人员</h2><div id="creditNames" lang="en"></div></div></div>
+    <button id="endingContinue" hidden></button>
+  </section>
+  <div id="hud" hidden>
+    <canvas id="dawnDay" role="img" hidden></canvas>
+    <div class="watch"><span id="sun">黎明</span><strong id="day"></strong></div>
+    <div class="right"><span class="purse" title="钱袋"><i></i><b id="gold">0</b></span><button id="pause" aria-label="暂停游戏">Ⅱ</button></div>
+    <div class="bottom"><div id="event" role="status"></div><div id="action"></div></div>
+    <div class="touch"><button data-key="ArrowLeft" aria-label="向左">◀</button><button data-key="ArrowRight" aria-label="向右">▶</button><button data-key="ShiftLeft">奔跑</button><button data-key="ArrowDown">投币</button></div>
+  </div>
+  <section id="menu">
+    <div id="pauseWall" aria-hidden="true" hidden></div>
+    <canvas id="pauseShield" width="92" height="88" aria-hidden="true" hidden></canvas>
+    <canvas id="pauseDay" width="105" height="35" role="img" hidden></canvas>
+    <div class="panel">
+      <div class="crest" aria-hidden="true"><span>♛</span></div>
+      <p class="tag" id="eyebrow">经典版玩法研习</p>
+      <h1 id="title">狮王边境</h1>
+      <p id="description">骑马巡视两翼，把金币交给愿意追随你的人。守住王冠，摧毁林地深处的四座传送门。</p>
+      <div class="buttons"><button class="primary" id="play">开始游戏</button><button id="other" hidden></button><button id="help">操作手册</button><button id="pauseCredits" hidden>制作人员</button><button id="pauseReturn" hidden>保存并返回标题</button></div>
+      <div id="saveStatus" role="status"></div>
+    </div>
+    <div class="mark">非官方 · 本地学习作品</div>
+  </section>
+  <dialog id="pauseNames"><h2>原作制作人员</h2><p id="pauseNameList" lang="en"></p><form method="dialog"><button autofocus>返回暂停菜单</button></form></dialog>
+  <dialog id="guide"><form method="dialog"><button class="close" aria-label="关闭手册">×</button></form><h2>操作手册</h2>
+    <dl><dt>← → 或 A D</dt><dd>骑马移动。0.6 秒内连按同一方向两次可疾驰</dd><dt>左 Shift + 移动</dt><dd>疾驰。停在草地上让马吃草，吃饱后可持续奔跑一段时间</dd><dt>↓ 或 S</dt><dd>轻点抛出一枚金币。靠近工地或工具摊时长按，填满价钱才成交。中途松开可捡回掉落的钱</dd><dt>Esc</dt><dd>暂停或继续。离开前在暂停菜单选择“保存并返回标题”。选择传送落点时按 Esc 退出选点</dd><dt>标准手柄</dt><dd>左摇杆或方向键移动，左右扳机疾驰。A、X 或方向键下投币，菜单键暂停</dd></dl>
+    <p id="honours"></p>
+    <h3>第一天</h3><p>向右骑过林间的起点，沿路拾币，到营火旁长按投币。给两名流民各抛一枚金币，等他们亲手捡起。先买弓，等弓手出现，再买锤。等工匠建好第一道墙，按提示策马疾驰。</p>
+    <h3>远征</h3><p>发展营地，寻找石材神殿，建立骑士部队。在外墙集结处投币出征。两翼共四座传送门，摧毁最后一座后还要守住反扑。</p>
+    <p><a href="研习记录.html" target="_blank" rel="noopener">查看经典版数值与 REA 研习记录</a></p>
+    <div class="zoomSetting" role="group" aria-label="画面缩放"><span>画面缩放</span><button id="zoomOut" aria-label="缩小画面">−</button><output id="zoomValue" aria-live="polite"></output><button id="zoomIn" aria-label="放大画面">＋</button></div>
+    <button id="closeHelp" class="primary">返回</button> <button id="sound" aria-pressed="true">音效开启</button> <button id="studyHud" aria-pressed="false">研习读数关闭</button>
+  </dialog>
+  <noscript>请用启用了 JavaScript 的浏览器打开本页。</noscript>
+</main>
+<script src="assets/offline-atlases.js"></script>
+<script src="assets/fire-timing.js"></script><script src="fire-particles.js"></script>
+<script src="viewport.js"></script>
+<script src="camera-follow.js"></script>
+<script src="assets/classic-scenery-data.js"></script><script src="scenery.js"></script><script src="assets/forest-fall.js"></script><script src="assets/forest-leaves.js"></script><script src="forest.js"></script>
+<script src="assets/grass-data.js"></script><script src="grass.js"></script>
+<script src="assets/landscape-data.js"></script><script src="assets/environment.js"></script><script src="assets/price-layout.js"></script><script src="assets/water.js"></script><script src="water-gpu.js"></script><script src="water-surface.js"></script><script src="background-tree-depth.js"></script><script src="landscape.js"></script>
+<script src="assets/heaven-data.js"></script><script src="clouds.js"></script><script src="fog.js"></script><script src="torch-light.js"></script>
+<script src="assets/classic-credits.js"></script><script src="vendor/planck.js"></script><script src="purse.js"></script>
+<script src="world-coins.js"></script><script src="crown.js"></script>
+<script src="assets/opening-title-data.js"></script><script src="opening-title.js"></script>
+<script src="assets/pause/day-glyphs.js"></script><script src="pause-art.js"></script>
+<script src="dawn-display.js"></script>
+<script src="ending-art.js"></script>
+<script src="layout.js"></script><script src="scatter-settings.js"></script><script src="scatter.js"></script><script src="variant-settings.js"></script><script src="scene-variants.js"></script><script src="initial-colours.js"></script><script src="scene-transition.js"></script><script src="forest-regions.js"></script><script src="tree-appearance.js"></script><script src="background-trees.js"></script><script src="world.js"></script><script src="monarch.js"></script><script src="tutorial.js"></script><script src="waves.js"></script><script src="fauna.js"></script><script src="combat.js"></script><script src="game.js"></script><script src="assets/actor-frames.js"></script><script src="sprites.js"></script><script src="art.js"></script><script src="audio.js"></script><script src="ui.js"></script>
+</html>

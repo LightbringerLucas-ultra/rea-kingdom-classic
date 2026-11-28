@@ -1,0 +1,123 @@
+{
+  "seed": "border-map-198",
+  "observedOn": "ff8d43829364",
+  "inputSteps": 249509,
+  "checkpointStep": 240572,
+  "checkpointSHA256": "09fedf6c5bda003ed14ee7ce8d624f6a8723583e152596e51428c2dd4652abce",
+  "endSHA256": "e0b66430109019cde61fd001145cc4741054f3fb438f4d62100b275e5ee9f804",
+  "scope": "冻结新版从第一天输入开始，逐帧将两侧终袭队列的减少和对应出生点出现的敌人编号配对。",
+  "spawners": {
+    "1": {
+      "total": 64,
+      "lastSpawn": {
+        "day": 32,
+        "elapsed": 7547.833333374218,
+        "step": 241132
+      }
+    },
+    "-1": {
+      "total": 64,
+      "lastSpawn": {
+        "day": 32,
+        "elapsed": 7547.533333374214,
+        "step": 241123
+      }
+    }
+  },
+  "observedBySide": {
+    "1": {
+      "greed": 25,
+      "tough": 18,
+      "floater": 16,
+      "breeder": 5
+    },
+    "-1": {
+      "floater": 16,
+      "tough": 18,
+      "greed": 25,
+      "breeder": 5
+    }
+  },
+  "totalUniqueSpawns": 128,
+  "queuesAtWin": 0,
+  "enemiesAtWin": [
+    {
+      "kind": "floater",
+      "side": -1,
+      "alive": true,
+      "retreating": true,
+      "loot": ""
+    },
+    {
+      "kind": "floater",
+      "side": -1,
+      "alive": true,
+      "retreating": true,
+      "loot": ""
+    },
+    {
+      "kind": "floater",
+      "side": -1,
+      "alive": true,
+      "retreating": true,
+      "loot": ""
+    },
+    {
+      "kind": "floater",
+      "side": -1,
+      "alive": true,
+      "retreating": true,
+      "loot": ""
+    },
+    {
+      "kind": "floater",
+      "side": -1,
+      "alive": true,
+      "retreating": true,
+      "loot": ""
+    },
+    {
+      "kind": "greed",
+      "side": -1,
+      "alive": true,
+      "retreating": false,
+      "loot": "scythe"
+    },
+    {
+      "kind": "greed",
+      "side": -1,
+      "alive": true,
+      "retreating": false,
+      "loot": "scythe"
+    },
+    {
+      "kind": "greed",
+      "side": -1,
+      "alive": true,
+      "retreating": false,
+      "loot": "scythe"
+    },
+    {
+      "kind": "greed",
+      "side": -1,
+      "alive": true,
+      "retreating": false,
+      "loot": "coin"
+    },
+    {
+      "kind": "greed",
+      "side": -1,
+      "alive": true,
+      "retreating": false,
+      "loot": "coin"
+    },
+    {
+      "kind": "greed",
+      "side": -1,
+      "alive": true,
+      "retreating": false,
+      "loot": "coin"
+    }
+  ],
+  "attackersAtWin": false
+}

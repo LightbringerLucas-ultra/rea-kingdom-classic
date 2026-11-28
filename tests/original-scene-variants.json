@@ -1,0 +1,984 @@
+{
+ "build": "1062187",
+ "assemblySHA256": "f74f9e2266eb1d1b97557a15a249adc46cbe20ddc977d5754fe06e392ec14b8e",
+ "cases": [
+  {
+   "seed": 7412,
+   "blocks": [
+    [
+     "cliffWest",
+     -204,
+     20
+    ],
+    [
+     "portal",
+     -184,
+     12
+    ],
+    [
+     "village",
+     -172,
+     20
+    ],
+    [
+     "chest",
+     -152,
+     12
+    ],
+    [
+     "village",
+     -140,
+     20
+    ],
+    [
+     "clearing",
+     -120,
+     16
+    ],
+    [
+     "portal",
+     -104,
+     12
+    ],
+    [
+     "village",
+     -92,
+     20
+    ],
+    [
+     "player",
+     -72,
+     40
+    ],
+    [
+     "keep",
+     -32,
+     64
+    ],
+    [
+     "village",
+     32,
+     20
+    ],
+    [
+     "clearing",
+     52,
+     16
+    ],
+    [
+     "mason",
+     68,
+     12
+    ],
+    [
+     "builder",
+     80,
+     16
+    ],
+    [
+     "portal",
+     96,
+     12
+    ],
+    [
+     "merchant",
+     108,
+     4
+    ],
+    [
+     "village",
+     112,
+     20
+    ],
+    [
+     "meadow",
+     132,
+     20
+    ],
+    [
+     "archer",
+     152,
+     16
+    ],
+    [
+     "chest",
+     168,
+     12
+    ],
+    [
+     "portal",
+     180,
+     12
+    ],
+    [
+     "village",
+     192,
+     20
+    ],
+    [
+     "cliffEast",
+     212,
+     20
+    ]
+   ],
+   "beforeScatter": [
+    3626333644,
+    3046772270,
+    4112170663,
+    549114389
+   ],
+   "beforeScene": [
+    2451240638,
+    3757951693,
+    1822617425,
+    3685812383
+   ],
+   "afterScene": [
+    3602415271,
+    3150204481,
+    4226088934,
+    1807489816
+   ],
+   "components": 2058,
+   "objects": 1034,
+   "classes": {
+    "RandomizeSprite": 1954,
+    "RandomizeTree": 104
+   },
+   "digest": "f4941ae8d4a6f70fa7984997c569759b36c0bc41a24f8cdb316653fa48b7850f",
+   "examples": {
+    "Light Beam BG": [
+     "light_forest_beam_02",
+     false
+    ],
+    "TreeBG": [
+     "trees_bg_trunk_01",
+     false
+    ],
+    "Tree": [
+     "trees_stump_01",
+     true
+    ],
+    "WaterReed": [
+     "reed_01",
+     false
+    ]
+   }
+  },
+  {
+   "seed": -6321,
+   "blocks": [
+    [
+     "cliffWest",
+     -240,
+     20
+    ],
+    [
+     "village",
+     -220,
+     20
+    ],
+    [
+     "portal",
+     -200,
+     12
+    ],
+    [
+     "builder",
+     -188,
+     16
+    ],
+    [
+     "meadow",
+     -172,
+     20
+    ],
+    [
+     "clearing",
+     -152,
+     16
+    ],
+    [
+     "village",
+     -136,
+     20
+    ],
+    [
+     "portal",
+     -116,
+     12
+    ],
+    [
+     "mason",
+     -104,
+     12
+    ],
+    [
+     "village",
+     -92,
+     20
+    ],
+    [
+     "player",
+     -72,
+     40
+    ],
+    [
+     "keep",
+     -32,
+     64
+    ],
+    [
+     "chest",
+     32,
+     12
+    ],
+    [
+     "village",
+     44,
+     20
+    ],
+    [
+     "clearing",
+     64,
+     16
+    ],
+    [
+     "village",
+     80,
+     20
+    ],
+    [
+     "portal",
+     100,
+     12
+    ],
+    [
+     "merchant",
+     112,
+     4
+    ],
+    [
+     "chest",
+     116,
+     12
+    ],
+    [
+     "village",
+     128,
+     20
+    ],
+    [
+     "archer",
+     148,
+     16
+    ],
+    [
+     "portal",
+     164,
+     12
+    ],
+    [
+     "cliffEast",
+     176,
+     20
+    ]
+   ],
+   "beforeScatter": [
+    3032987451,
+    1293178949,
+    2628043556,
+    656663614
+   ],
+   "beforeScene": [
+    4107118284,
+    2456807569,
+    1426115833,
+    1046542976
+   ],
+   "afterScene": [
+    2548965014,
+    2509422858,
+    1327839657,
+    3135249114
+   ],
+   "components": 1986,
+   "objects": 1025,
+   "classes": {
+    "RandomizeSprite": 1889,
+    "RandomizeTree": 97
+   },
+   "digest": "4ca960a0258086283c87c042da801de154c342b49ddb55afa03c8f2608bee37d",
+   "examples": {
+    "Light Beam BG": [
+     "light_forest_beam_01",
+     false
+    ],
+    "TreeBG": [
+     "trees_bg_trunk_01",
+     false
+    ],
+    "Tree": [
+     "trees_stump_04",
+     false
+    ],
+    "WaterReed": [
+     "reed_01",
+     true
+    ]
+   }
+  },
+  {
+   "seed": 731615947,
+   "blocks": [
+    [
+     "cliffWest",
+     -256,
+     20
+    ],
+    [
+     "portal",
+     -236,
+     12
+    ],
+    [
+     "village",
+     -224,
+     20
+    ],
+    [
+     "archer",
+     -204,
+     16
+    ],
+    [
+     "clearing",
+     -188,
+     16
+    ],
+    [
+     "village",
+     -172,
+     20
+    ],
+    [
+     "builder",
+     -152,
+     16
+    ],
+    [
+     "meadow",
+     -136,
+     20
+    ],
+    [
+     "portal",
+     -116,
+     12
+    ],
+    [
+     "chest",
+     -104,
+     12
+    ],
+    [
+     "village",
+     -92,
+     20
+    ],
+    [
+     "player",
+     -72,
+     40
+    ],
+    [
+     "keep",
+     -32,
+     64
+    ],
+    [
+     "village",
+     32,
+     20
+    ],
+    [
+     "village",
+     52,
+     20
+    ],
+    [
+     "mason",
+     72,
+     12
+    ],
+    [
+     "clearing",
+     84,
+     16
+    ],
+    [
+     "portal",
+     100,
+     12
+    ],
+    [
+     "merchant",
+     112,
+     4
+    ],
+    [
+     "chest",
+     116,
+     12
+    ],
+    [
+     "village",
+     128,
+     20
+    ],
+    [
+     "portal",
+     148,
+     12
+    ],
+    [
+     "cliffEast",
+     160,
+     20
+    ]
+   ],
+   "beforeScatter": [
+    2946957588,
+    783625538,
+    1722917713,
+    2781636317
+   ],
+   "beforeScene": [
+    2238729144,
+    3914067790,
+    3305603907,
+    141150499
+   ],
+   "afterScene": [
+    3203806795,
+    1862096254,
+    3893413284,
+    2269787888
+   ],
+   "components": 2062,
+   "objects": 1052,
+   "classes": {
+    "RandomizeSprite": 1961,
+    "RandomizeTree": 101
+   },
+   "digest": "239e8e9978fa0d99dcfbb87e88c0047e5a44f8ea3f6d0072c7100118b03c5e42",
+   "examples": {
+    "Light Beam BG": [
+     "light_forest_beam_01",
+     false
+    ],
+    "TreeBG": [
+     "trees_bg_trunk_04",
+     false
+    ],
+    "Tree": [
+     "trees_stump_01",
+     false
+    ],
+    "WaterReed": [
+     "reed_02",
+     false
+    ]
+   }
+  },
+  {
+   "seed": 1,
+   "blocks": [
+    [
+     "cliffWest",
+     -244,
+     20
+    ],
+    [
+     "portal",
+     -224,
+     12
+    ],
+    [
+     "village",
+     -212,
+     20
+    ],
+    [
+     "archer",
+     -192,
+     16
+    ],
+    [
+     "clearing",
+     -176,
+     16
+    ],
+    [
+     "portal",
+     -160,
+     12
+    ],
+    [
+     "village",
+     -148,
+     20
+    ],
+    [
+     "meadow",
+     -128,
+     20
+    ],
+    [
+     "village",
+     -108,
+     20
+    ],
+    [
+     "builder",
+     -88,
+     16
+    ],
+    [
+     "player",
+     -72,
+     40
+    ],
+    [
+     "keep",
+     -32,
+     64
+    ],
+    [
+     "village",
+     32,
+     20
+    ],
+    [
+     "chest",
+     52,
+     12
+    ],
+    [
+     "mason",
+     64,
+     12
+    ],
+    [
+     "portal",
+     76,
+     12
+    ],
+    [
+     "merchant",
+     88,
+     4
+    ],
+    [
+     "clearing",
+     92,
+     16
+    ],
+    [
+     "village",
+     108,
+     20
+    ],
+    [
+     "chest",
+     128,
+     12
+    ],
+    [
+     "village",
+     140,
+     20
+    ],
+    [
+     "portal",
+     160,
+     12
+    ],
+    [
+     "cliffEast",
+     172,
+     20
+    ]
+   ],
+   "beforeScatter": [
+    384147501,
+    2599850767,
+    2809149704,
+    265918677
+   ],
+   "beforeScene": [
+    802295463,
+    1357580802,
+    3319709215,
+    1144829482
+   ],
+   "afterScene": [
+    436592212,
+    4030168477,
+    4180661505,
+    3636617903
+   ],
+   "components": 2018,
+   "objects": 1028,
+   "classes": {
+    "RandomizeSprite": 1917,
+    "RandomizeTree": 101
+   },
+   "digest": "6e064cfd49a6399fb24f9486f1a3adbce9e704d21753a1338fa1e72205de27ec",
+   "examples": {
+    "Light Beam BG": [
+     "light_forest_beam_02",
+     false
+    ],
+    "TreeBG": [
+     "trees_bg_trunk_03",
+     true
+    ],
+    "Tree": [
+     "trees_stump_02",
+     false
+    ],
+    "WaterReed": [
+     "reed_02",
+     true
+    ]
+   }
+  },
+  {
+   "seed": 183746821,
+   "blocks": [
+    [
+     "cliffWest",
+     -224,
+     20
+    ],
+    [
+     "portal",
+     -204,
+     12
+    ],
+    [
+     "village",
+     -192,
+     20
+    ],
+    [
+     "village",
+     -172,
+     20
+    ],
+    [
+     "merchant",
+     -152,
+     4
+    ],
+    [
+     "portal",
+     -148,
+     12
+    ],
+    [
+     "mason",
+     -136,
+     12
+    ],
+    [
+     "clearing",
+     -124,
+     16
+    ],
+    [
+     "village",
+     -108,
+     20
+    ],
+    [
+     "builder",
+     -88,
+     16
+    ],
+    [
+     "player",
+     -72,
+     40
+    ],
+    [
+     "keep",
+     -32,
+     64
+    ],
+    [
+     "village",
+     32,
+     20
+    ],
+    [
+     "meadow",
+     52,
+     20
+    ],
+    [
+     "archer",
+     72,
+     16
+    ],
+    [
+     "chest",
+     88,
+     12
+    ],
+    [
+     "village",
+     100,
+     20
+    ],
+    [
+     "portal",
+     120,
+     12
+    ],
+    [
+     "clearing",
+     132,
+     16
+    ],
+    [
+     "chest",
+     148,
+     12
+    ],
+    [
+     "village",
+     160,
+     20
+    ],
+    [
+     "portal",
+     180,
+     12
+    ],
+    [
+     "cliffEast",
+     192,
+     20
+    ]
+   ],
+   "beforeScatter": [
+    2447516033,
+    4097757308,
+    4191427481,
+    3076608401
+   ],
+   "beforeScene": [
+    2107040930,
+    1295921358,
+    2988426794,
+    1632754221
+   ],
+   "afterScene": [
+    515313943,
+    2612708031,
+    1961407012,
+    1685589233
+   ],
+   "components": 2085,
+   "objects": 1032,
+   "classes": {
+    "RandomizeSprite": 1976,
+    "RandomizeTree": 109
+   },
+   "digest": "89eb0a619a049a56b228df5db95c73d981b88ce48ce06201c8bc3d447c861ecd",
+   "examples": {
+    "Light Beam BG": [
+     "light_forest_beam_01",
+     false
+    ],
+    "TreeBG": [
+     "trees_bg_trunk_03",
+     false
+    ],
+    "Tree": [
+     "trees_stump_04",
+     true
+    ],
+    "WaterReed": [
+     "reed_01",
+     false
+    ]
+   }
+  },
+  {
+   "seed": -94728,
+   "blocks": [
+    [
+     "cliffWest",
+     -248,
+     20
+    ],
+    [
+     "chest",
+     -228,
+     12
+    ],
+    [
+     "village",
+     -216,
+     20
+    ],
+    [
+     "portal",
+     -196,
+     12
+    ],
+    [
+     "village",
+     -184,
+     20
+    ],
+    [
+     "mason",
+     -164,
+     12
+    ],
+    [
+     "portal",
+     -152,
+     12
+    ],
+    [
+     "chest",
+     -140,
+     12
+    ],
+    [
+     "clearing",
+     -128,
+     16
+    ],
+    [
+     "meadow",
+     -112,
+     20
+    ],
+    [
+     "village",
+     -92,
+     20
+    ],
+    [
+     "player",
+     -72,
+     40
+    ],
+    [
+     "keep",
+     -32,
+     64
+    ],
+    [
+     "village",
+     32,
+     20
+    ],
+    [
+     "village",
+     52,
+     20
+    ],
+    [
+     "clearing",
+     72,
+     16
+    ],
+    [
+     "merchant",
+     88,
+     4
+    ],
+    [
+     "portal",
+     92,
+     12
+    ],
+    [
+     "archer",
+     104,
+     16
+    ],
+    [
+     "builder",
+     120,
+     16
+    ],
+    [
+     "portal",
+     136,
+     12
+    ],
+    [
+     "village",
+     148,
+     20
+    ],
+    [
+     "cliffEast",
+     168,
+     20
+    ]
+   ],
+   "beforeScatter": [
+    750020117,
+    1089425775,
+    415378629,
+    1508022871
+   ],
+   "beforeScene": [
+    882782923,
+    4213970713,
+    1641657537,
+    2068198315
+   ],
+   "afterScene": [
+    127936305,
+    3612359636,
+    2625426978,
+    1667087742
+   ],
+   "components": 1990,
+   "objects": 1018,
+   "classes": {
+    "RandomizeSprite": 1891,
+    "RandomizeTree": 99
+   },
+   "digest": "eca928f67651cd6baca5ff46368af0aa841ebc012a21ddff852ea0827970713e",
+   "examples": {
+    "Light Beam BG": [
+     "light_forest_beam_03",
+     false
+    ],
+    "TreeBG": [
+     "trees_bg_trunk_02",
+     false
+    ],
+    "Tree": [
+     "trees_stump_04",
+     true
+    ],
+    "WaterReed": [
+     "reed_02",
+     true
+    ]
+   }
+  }
+ ]
+}

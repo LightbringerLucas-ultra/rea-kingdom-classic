@@ -1,0 +1,313 @@
+{
+  "build": 1062187,
+  "outsideOpening": [
+    {
+      "case": "deepMature",
+      "sourceSlotSHA256": "426becf772f615533190889ce33c13617a7e9da38ca2d7377fb3b515a17e1c80",
+      "sourceTraceSHA256": "89c5cc86d359a2fed606178995d9dbeb49fe1cd422a76b52e6bd13cd2778c1fa",
+      "workshopCreationIndex": 95,
+      "savedFringeCreationIndices": [
+        [
+          -18.5,
+          334
+        ],
+        [
+          -13.0,
+          335
+        ]
+      ],
+      "grassOnFirstRender": [
+        -18.5,
+        -13.0
+      ],
+      "firstWaitRollsBeforeRemoval": [],
+      "grassOnNextRender": []
+    },
+    {
+      "case": "ownOther",
+      "sourceSlotSHA256": "a179b7b3b086c0e6328ccb08723446f0b6504bf394b2a68584a7520251b2c8aa",
+      "sourceTraceSHA256": "2f3b8c9f518ec115e6b7eeaa60efdde4ae18c030629b2b09e82b894d0bdd4a4b",
+      "workshopCreationIndex": 558,
+      "savedFringeCreationIndices": [
+        [
+          -18.5,
+          346
+        ],
+        [
+          -13.0,
+          353
+        ]
+      ],
+      "grassOnFirstRender": [
+        -18.5,
+        -13.0
+      ],
+      "firstWaitRollsBeforeRemoval": [
+        [
+          -18.5,
+          0.625344336
+        ],
+        [
+          -13.0,
+          0.332484037
+        ]
+      ],
+      "grassOnNextRender": []
+    },
+    {
+      "case": "unseen",
+      "sourceSlotSHA256": "381d24e75305fa76a6e6c3726e5e736ab72b8316abad4f3b7b53a787cf3c6dbe",
+      "sourceTraceSHA256": "9de92a41b80a921c0823099ae44509d8371f5e9e533be3bae1c293612b2d32ec",
+      "workshopCreationIndex": 83,
+      "savedFringeCreationIndices": [
+        [
+          -13.0,
+          342
+        ]
+      ],
+      "grassOnFirstRender": [
+        -18.5,
+        -13.0
+      ],
+      "firstWaitRollsBeforeRemoval": [],
+      "grassOnNextRender": []
+    },
+    {
+      "case": "ownWest",
+      "sourceSlotSHA256": "1b9814c198dce20c68b2a328fba776b42ae489430283314a5943cc5a75df08e8",
+      "sourceTraceSHA256": "2e15f5b2f714e6de8883959a0e715903f4da3c093dd34ada94738f0f328ca138",
+      "workshopCreationIndex": 82,
+      "savedFringeCreationIndices": [],
+      "grassOnFirstRender": [
+        -18.5,
+        -13.0
+      ],
+      "firstWaitRollsBeforeRemoval": [],
+      "grassOnNextRender": []
+    }
+  ],
+  "newBuilding": {
+    "slot": "c4827595d6d0f625c104f26f5ad93907129f2a390119a7a5b657da63a44f4dc2",
+    "trace": "575e48dad635a8038e09612afa30e6877988ac05ea9c86d3a051d76c02d30c4a",
+    "day": 5,
+    "startPurse": 32,
+    "heldAt": 1220,
+    "buildingStart": 1296,
+    "center": -15.5,
+    "destructions": [
+      [
+        -18.5,
+        -45406,
+        1297
+      ],
+      [
+        -18.0,
+        -48394,
+        1297
+      ],
+      [
+        -17.5,
+        -45466,
+        1297
+      ],
+      [
+        -17.0,
+        -45436,
+        1297
+      ],
+      [
+        -16.5,
+        -48364,
+        1297
+      ],
+      [
+        -16.0,
+        -48758,
+        1297
+      ],
+      [
+        -15.5,
+        -49198,
+        1297
+      ],
+      [
+        -15.0,
+        -48334,
+        1297
+      ],
+      [
+        -14.5,
+        -48304,
+        1297
+      ],
+      [
+        -14.0,
+        -17634,
+        1297
+      ]
+    ],
+    "regrowth": [
+      -18.5
+    ],
+    "before": [
+      [
+        -19.0,
+        1
+      ],
+      [
+        -18.5,
+        2
+      ],
+      [
+        -18.0,
+        3
+      ],
+      [
+        -17.5,
+        4
+      ],
+      [
+        -17.0,
+        5
+      ],
+      [
+        -16.5,
+        6
+      ],
+      [
+        -16.0,
+        5
+      ],
+      [
+        -15.5,
+        4
+      ],
+      [
+        -15.0,
+        3
+      ],
+      [
+        -14.5,
+        2
+      ],
+      [
+        -14.0,
+        1
+      ],
+      [
+        -11.5,
+        1
+      ],
+      [
+        -11.0,
+        2
+      ],
+      [
+        -10.5,
+        1
+      ]
+    ],
+    "after": [
+      [
+        -19.0,
+        1
+      ],
+      [
+        -11.5,
+        1
+      ],
+      [
+        -11.0,
+        2
+      ],
+      [
+        -10.5,
+        1
+      ]
+    ],
+    "oldRabbits": [
+      [
+        -56366,
+        -79.32604,
+        1
+      ]
+    ],
+    "rabbitsAfter": [
+      [
+        -56366,
+        -79.3445053,
+        1
+      ]
+    ]
+  },
+  "buildingStillScaffolding": {
+    "case": "unseen",
+    "center": 4.5,
+    "paidWall": 3,
+    "buildPoints": 0,
+    "hp": 200,
+    "slotSHA256": "381d24e75305fa76a6e6c3726e5e736ab72b8316abad4f3b7b53a787cf3c6dbe",
+    "traceSHA256": "9de92a41b80a921c0823099ae44509d8371f5e9e533be3bae1c293612b2d32ec",
+    "positions": [
+      3.5,
+      4.0,
+      4.5,
+      5.0
+    ],
+    "frame1": [
+      [
+        3.5,
+        4
+      ],
+      [
+        4.0,
+        3
+      ],
+      [
+        4.5,
+        2
+      ],
+      [
+        5.0,
+        1
+      ]
+    ],
+    "firstWaits": [
+      [
+        3.5,
+        0.395507157
+      ],
+      [
+        4.0,
+        0.120395318
+      ],
+      [
+        4.5,
+        0.06710852
+      ],
+      [
+        5.0,
+        0.868386865
+      ]
+    ]
+  },
+  "rabbitOutsideRemovedNest": {
+    "trace": "786001ac30b701c5e85be817948ecda4b00d22eae25021b4908cf31f9d5fab72",
+    "birthFrame": 845,
+    "rabbitID": "Bunny(Clone)@-59722",
+    "nestID": "Grass Tall(Clone)@-57980",
+    "nestX": 1.0,
+    "afterFrame": 1500,
+    "afterX": -0.10703636,
+    "afterHP": 1,
+    "remainingGrass": [
+      -1.5,
+      -2.0,
+      2.0,
+      2.5,
+      3.0,
+      -7.0,
+      -6.5
+    ]
+  }
+}

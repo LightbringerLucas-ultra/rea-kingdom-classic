@@ -1,0 +1,90 @@
+{
+  "build": 1062187,
+  "说明": "来源与目标均为原版序列化存档。本次终点通过原版暂停按钮和 Save and Quit 确认产生。核对最后一笔门伤害、普通菜单存档调用和磁盘中的普通传送门。",
+  "input": {
+    "path": "fieldmenu25/progress-points/menu-after-wounded-eastern-inner.dat",
+    "sha256": "9d226bd5c3d576f2f4e6da5a75675c1969c53ac63d1fc904093819e575b64d35",
+    "ordinary": [
+      [
+        106,
+        19
+      ],
+      [
+        166,
+        100
+      ]
+    ]
+  },
+  "restored": "9d226bd5c3d576f2f4e6da5a75675c1969c53ac63d1fc904093819e575b64d35",
+  "output": {
+    "path": "eastfall19/progress-points/menu-after-eastern-inner.dat",
+    "sha256": "8ebc326ba5d261b72eec6800961513ea3e03da9d3f2791977b5bb963b7e646ec",
+    "ordinary": [
+      [
+        166,
+        100
+      ]
+    ]
+  },
+  "log": {
+    "path": "eastfall19/four-gates-eastfall19-observations.log",
+    "sha256": "1583bdbc6aff661a5dd24aafbb5808d67cde4ba5f1ee6f2fd8e2572325e43e31",
+    "lines": 39
+  },
+  "rows": [
+    [
+      3,
+      "natural|day=19|hour=17.60466|scaled=0.532|real=4.126|event=portal-health-on-load|portals=106.000:19:False,-240.781:100:True,189.000:100:True,166.000:100:False"
+    ],
+    [
+      16,
+      "natural|day=19|hour=17.64466|scaled=0.932|real=5.066|event=native-gate-damage-request|gate=106.000|before=19|amount=6|source=Knight(Clone)|category=Knight"
+    ],
+    [
+      17,
+      "natural|day=19|hour=17.64466|scaled=0.932|real=5.069|event=GateHit|type=Portal(Clone)|x=106.000|hp=13"
+    ],
+    [
+      18,
+      "natural|day=19|hour=17.78466|scaled=2.332|real=5.502|event=native-gate-damage-request|gate=106.000|before=13|amount=6|source=Knight(Clone)|category=Knight"
+    ],
+    [
+      19,
+      "natural|day=19|hour=17.78466|scaled=2.332|real=5.504|event=GateHit|type=Portal(Clone)|x=106.000|hp=7"
+    ],
+    [
+      20,
+      "natural|day=19|hour=17.92467|scaled=3.732|real=5.783|event=native-gate-damage-request|gate=106.000|before=7|amount=6|source=Knight(Clone)|category=Knight"
+    ],
+    [
+      21,
+      "natural|day=19|hour=17.92467|scaled=3.732|real=5.784|event=GateHit|type=Portal(Clone)|x=106.000|hp=1"
+    ],
+    [
+      22,
+      "natural|day=19|hour=18.06467|scaled=5.132|real=6.479|event=native-gate-damage-request|gate=106.000|before=1|amount=6|source=Knight(Clone)|category=Knight"
+    ],
+    [
+      23,
+      "natural|day=19|hour=18.06467|scaled=5.132|real=6.480|event=GateHit|type=Portal(Clone)|x=106.000|hp=-5"
+    ],
+    [
+      25,
+      "natural|day=19|hour=18.06467|scaled=5.132|real=6.483|event=GateFell|type=Portal(Clone)|x=106.000|hp=-5"
+    ],
+    [
+      28,
+      "natural|day=19|hour=18.10467|scaled=5.532|real=6.682|event=normal-pause-input|frame=411"
+    ],
+    [
+      38,
+      "submit|441|Save and Quit|save=True"
+    ],
+    [
+      39,
+      "native-save|441|AUTO|   at System.Environment.get_StackTrace() /    at StudyObserver.MenuSaving(System.String slot) /    at PersistentManager.Save(System.String slotName) /    at Menu.OnButtonSaveAndQuit() /    at UnityEngine.Events.InvokableCall.Invoke(System.Object[] args) /    at UnityEngine.Events.InvokableCallList.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEventBase.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEvent.Invoke() /    at UnityEngine.UI.Button.Press() /    at UnityEngine.UI.Button.OnSubmit(UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(ISubmitHandler handler, UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(UnityEngine.GameObject target, UnityEngine.EventSystems.BaseEventData eventData, UnityEngine.EventSystems.EventFunction`1 functor) /    at StudyObserver.MenuInput(UnityEngine.Component game) /    at StudyObserver.WestMenuFrame() /    at StudyObserver.NaturalFrame() /    at StudyObserver.Update()"
+    ]
+  ],
+  "noObserverSave": true,
+  "ended": true
+}

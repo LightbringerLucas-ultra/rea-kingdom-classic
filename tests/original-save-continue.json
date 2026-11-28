@@ -1,0 +1,116 @@
+{
+  "buildId": 1062187,
+  "engine": "Unity 5.3.4f1",
+  "formatVersion": 26,
+  "nativeSlot": "AUTO",
+  "method": "在单独新档以普通操作走到第二个白天。隔离实验调用原版暂停菜单“保存并退出”使用的 PersistentManager.Save(\"AUTO\")，随后退出。把相同字节拷入另一全新独立产品目录；原版 Loader 在启动时正常读取 AUTO。实例之间只传递存档，读取完成后只给向右的移动输入。",
+  "scope": "本次只为静态读取到的原生菜单序列化入口和启动加载路径作对照。观察中的营地、人物、钱袋、箱中金币、两面城墙、冠与游戏时钟均可核对。这个文件来自另外的新局，无法恢复早先飞怪战役的终局。",
+  "autoSaveSceneSetting": false,
+  "sourceSaveUnchangedAfterBothRuns": true,
+  "archiveBytes": 567351,
+  "archiveSha256": "ced8be8856866769403134a7b75f403b5b8f24c6b1233a17166dcb565f7ccc4d",
+  "privateArchivePath": "work/runtime-native-checkpoint-1062187/progress-points/day-1.dat",
+  "saved": {
+    "day": 1,
+    "hour": 5.00125,
+    "scaled": 281.077,
+    "real": 134.635,
+    "event": "survey",
+    "x": -4.179,
+    "wallet": 4,
+    "castle": "Castle1",
+    "archers": 2,
+    "workers": 1,
+    "knights": 0,
+    "peasants": 0,
+    "walls": [
+      "Wall1(Clone)@-12.500",
+      "Wall1(Clone)@4.500"
+    ],
+    "attackers": 0,
+    "retreatFlag": 0,
+    "enemies": 0,
+    "daytime": true,
+    "safe": true,
+    "chest": 5,
+    "crowned": true
+  },
+  "immediatelyLoaded": {
+    "day": 1,
+    "hour": 5.00125,
+    "scaled": 0.529,
+    "real": 1.804,
+    "event": "survey",
+    "x": -4.179,
+    "wallet": 4,
+    "castle": "Castle1",
+    "archers": 2,
+    "workers": 1,
+    "knights": 0,
+    "peasants": 0,
+    "walls": [
+      "Wall1(Clone)@-12.500",
+      "Wall1(Clone)@4.500"
+    ],
+    "attackers": 0,
+    "retreatFlag": 0,
+    "enemies": 0,
+    "daytime": true,
+    "safe": true,
+    "chest": 5,
+    "crowned": true
+  },
+  "afterRiding": {
+    "day": 1,
+    "hour": 5.232671,
+    "scaled": 2.843,
+    "real": 5.054,
+    "event": "survey",
+    "x": -0.166,
+    "wallet": 4,
+    "castle": "Castle1",
+    "archers": 2,
+    "workers": 1,
+    "knights": 0,
+    "peasants": 0,
+    "walls": [
+      "Wall1(Clone)@-12.500",
+      "Wall1(Clone)@4.500"
+    ],
+    "attackers": 0,
+    "retreatFlag": 0,
+    "enemies": 0,
+    "daytime": true,
+    "safe": true,
+    "chest": 0,
+    "crowned": true
+  },
+  "continuedMotion": {
+    "day": 1,
+    "hour": 5.232671,
+    "scaled": 2.843,
+    "real": 5.054,
+    "event": "continuation-stop",
+    "x": -0.166,
+    "displacement": 4.013,
+    "travelSeconds": 2.314
+  },
+  "nativeChestOpenedDuringRide": true,
+  "traces": {
+    "natural-expedition-observations.log": "e643d7b74e74ca1a9f10596666f1cb32dbb2ef8df9a198195cedd502f6b4bb0d",
+    "native-load-observations.log": "82b7d2d1d37abc09488cbee8bcafdf0b3e981a97b49fb059b864407982077f86"
+  },
+  "nativeRunner": "work/runtime-native-checkpoint-1062187/Reproduce.ps1",
+  "autoAfterContinue": {
+    "stillExists": true,
+    "bytes": 567351,
+    "sha256": "ced8be8856866769403134a7b75f403b5b8f24c6b1233a17166dcb565f7ccc4d",
+    "checkpoint": "第二个私有原版进程已加载、骑行并退出后，对其 AUTO 槽重新读取校验。"
+  },
+  "nativeCampWorldX": -4.0,
+  "startOfRide": {
+    "direction": 1,
+    "x": -4.179,
+    "hour": 5.00125
+  }
+}

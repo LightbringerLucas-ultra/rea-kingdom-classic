@@ -1,0 +1,74 @@
+{
+ "build": 1062187,
+ "rawSha256": "3d9d2486ca294c37815ca0f8fcd053c3195e2682433c556b0937a9b826a5fa39",
+ "method": "在真实场景预留一把弓给三单位外的居民，将另一名居民放到弓上，随后原版自然推进碰撞与职业变化。",
+ "rate": 60,
+ "item": "ToolBow(Clone)",
+ "worldX": 50.6508,
+ "frames": [
+  [
+   12,
+   47.5755119,
+   62.5755119,
+   50.6508,
+   "Peasant(Clone)",
+   0
+  ],
+  [
+   13,
+   47.5661,
+   62.5661,
+   50.6508,
+   "Peasant(Clone)",
+   0
+  ],
+  [
+   14,
+   47.55669,
+   50.6508,
+   50.6508,
+   "Peasant(Clone)",
+   0
+  ],
+  [
+   15,
+   47.54728,
+   50.6413879,
+   50.6508,
+   "Peasant(Clone)",
+   0
+  ],
+  [
+   16,
+   47.53787,
+   null,
+   null,
+   "-",
+   1
+  ],
+  [
+   17,
+   47.53787,
+   null,
+   null,
+   "-",
+   1
+  ],
+  [
+   18,
+   47.5284576,
+   null,
+   null,
+   "-",
+   1
+  ]
+ ],
+ "columns": [
+  "frame",
+  "firstPeasantX",
+  "secondPeasantX",
+  "bowX",
+  "originalClaim",
+  "archersAtBow"
+ ]
+}

@@ -1,0 +1,906 @@
+{
+ "meadow": {
+  "GameLayer": [
+   [
+    "Meadow",
+    "Meadow",
+    1.96875,
+    0.875
+   ],
+   [
+    "Tile Big (3)",
+    "Tile Big (3)",
+    -8.0,
+    0.0
+   ],
+   [
+    "Tile Big",
+    "Tile Big",
+    -4.0,
+    0.0
+   ],
+   [
+    "Tile Big 1",
+    "Tile Big 1",
+    0.0,
+    0.0
+   ],
+   [
+    "Tile Big (1)",
+    "Tile Big (1)",
+    4.0,
+    0.0
+   ],
+   [
+    "Tile Big (2)",
+    "Tile Big (2)",
+    8.0,
+    0.0
+   ],
+   [
+    "Grass",
+    "Grass",
+    2.0,
+    1.0
+   ],
+   [
+    "Horse Fast",
+    "Horse Fast",
+    0.453000009059906,
+    0.875
+   ]
+  ]
+ },
+ "chest": {
+  "GameLayer": [
+   [
+    "Chest",
+    "Chest",
+    -0.17000000178813934,
+    0.875
+   ],
+   [
+    "Tile Big",
+    "Tile Big",
+    -6.0,
+    0.0
+   ],
+   [
+    "Tile Big 1",
+    "Tile Big 1",
+    -2.0,
+    0.0
+   ],
+   [
+    "Tile Big 1 (1)",
+    "Tile Big 1 (1)",
+    2.0,
+    0.0
+   ]
+  ],
+  "BackgroundNearLayer": [
+   [
+    "Treasure BGN",
+    "Treasure BGN",
+    0.0,
+    0.875
+   ]
+  ]
+ },
+ "builder": {
+  "BackgroundNearLayer": [
+   [
+    "Statue BG",
+    "Statue BG",
+    0.0,
+    0.875
+   ]
+  ],
+  "GameLayer": [
+   [
+    "Statue Worker",
+    "Statue Worker",
+    0.0,
+    0.875
+   ],
+   [
+    "Tile Big 3",
+    "Tile Big 3",
+    -8.0,
+    0.0
+   ],
+   [
+    "Tile Big",
+    "Tile Big",
+    -4.0,
+    0.0
+   ],
+   [
+    "Tile Big 1",
+    "Tile Big 1",
+    0.0,
+    0.0
+   ],
+   [
+    "Tile Big 2",
+    "Tile Big 2",
+    4.0,
+    0.0
+   ]
+  ]
+ },
+ "archer": {
+  "BackgroundNearLayer": [
+   [
+    "Statue BG",
+    "Statue BG",
+    0.0,
+    0.875
+   ]
+  ],
+  "GameLayer": [
+   [
+    "Statue Archer",
+    "Statue Archer",
+    0.0,
+    0.875
+   ],
+   [
+    "Tile Big 3",
+    "Tile Big 3",
+    -8.0,
+    0.0
+   ],
+   [
+    "Tile Big",
+    "Tile Big",
+    -4.0,
+    0.0
+   ],
+   [
+    "Tile Big 1",
+    "Tile Big 1",
+    0.0,
+    0.0
+   ],
+   [
+    "Tile Big 2",
+    "Tile Big 2",
+    4.0,
+    0.0
+   ]
+  ]
+ },
+ "merchant": {
+  "GameLayer": [
+   [
+    "Tile Big",
+    "Tile Big",
+    -2.0,
+    0.0
+   ],
+   [
+    "Merchant Spawner",
+    "Merchant Spawner",
+    0.0,
+    0.875
+   ]
+  ]
+ },
+ "keep": {
+  "GameLayer": [
+   [
+    "Castle0",
+    "Castle0",
+    0.0,
+    0.0
+   ],
+   [
+    "Wall0",
+    "Wall0",
+    -8.5,
+    0.0
+   ],
+   [
+    "Wall0",
+    "Wall0",
+    8.5,
+    0.0
+   ],
+   [
+    "Wall0",
+    "Wall0",
+    15.5,
+    0.0
+   ],
+   [
+    "Wall0",
+    "Wall0",
+    -17.0,
+    0.0
+   ],
+   [
+    "Tower0",
+    "Tower0",
+    -7.0,
+    0.0
+   ],
+   [
+    "ShopHammer Placeholder",
+    "ShopHammer Placeholder",
+    -4.5,
+    0.875
+   ],
+   [
+    "Grass",
+    "Grass",
+    4.0,
+    1.0
+   ],
+   [
+    "Grass",
+    "Grass",
+    -6.0,
+    1.0
+   ],
+   [
+    "Farmhouse0",
+    "Farmhouse0",
+    26.0,
+    0.0
+   ],
+   [
+    "ShopBow Placeholder",
+    "ShopBow Placeholder",
+    4.5,
+    0.875
+   ],
+   [
+    "ShopScythe Placeholder",
+    "ShopScythe Placeholder",
+    11.0,
+    0.875
+   ],
+   [
+    "Workshop Placeholder",
+    "Workshop Placeholder",
+    -11.5,
+    0.0
+   ],
+   [
+    "Tower0B 1",
+    "Tower0B 1",
+    14.0,
+    0.0
+   ],
+   [
+    "Hint Light Fire",
+    null,
+    0.0,
+    3.880000114440918
+   ],
+   [
+    "Hint Buy Bow",
+    null,
+    4.5,
+    3.25
+   ],
+   [
+    "Hint Buy Hammer",
+    null,
+    -4.0,
+    3.25
+   ],
+   [
+    "Hint Run",
+    null,
+    -15.910003662109375,
+    3.5
+   ],
+   [
+    "Hint Build Wall",
+    null,
+    -8.5,
+    3.25
+   ],
+   [
+    "Hint Wait For Wall",
+    null,
+    -8.5,
+    2.7799997329711914
+   ],
+   [
+    "Hint Promote Beggar",
+    null,
+    2.4000015258789062,
+    2.739999771118164
+   ],
+   [
+    "Hint Final",
+    null,
+    16.540000915527344,
+    3.059999465942383
+   ],
+   [
+    "Grass 1",
+    "Grass 1",
+    -25.0,
+    1.0
+   ],
+   [
+    "Grass (1)",
+    "Grass (1)",
+    17.0,
+    1.0
+   ],
+   [
+    "Tower0B (1)",
+    "Tower0B (1)",
+    -15.5,
+    0.0
+   ],
+   [
+    "Tower0B 1 (1)",
+    "Tower0B 1 (1)",
+    7.0,
+    0.0
+   ],
+   [
+    "Tutorial Wall",
+    "Tutorial Wall",
+    31.5,
+    0.0
+   ],
+   [
+    "Beggar Camp",
+    "Beggar Camp",
+    26.0,
+    0.0
+   ],
+   [
+    "Beggar",
+    "Beggar",
+    2.6700000762939453,
+    0.9300000071525574
+   ],
+   [
+    "Beggar",
+    "Beggar",
+    2.0399999618530273,
+    0.9399999976158142
+   ],
+   [
+    "Tile Big 10",
+    "Tile Big 10",
+    -28.0,
+    0.0
+   ],
+   [
+    "Tile Big",
+    "Tile Big",
+    -24.0,
+    0.0
+   ],
+   [
+    "Tile Big 1",
+    "Tile Big 1",
+    -20.0,
+    0.0
+   ],
+   [
+    "Tile Big 3",
+    "Tile Big 3",
+    -16.0,
+    0.0
+   ],
+   [
+    "Tile Big 2",
+    "Tile Big 2",
+    -12.0,
+    0.0
+   ],
+   [
+    "Tile Big 7",
+    "Tile Big 7",
+    -8.0,
+    0.0
+   ],
+   [
+    "Tile Big 6",
+    "Tile Big 6",
+    -4.0,
+    0.0
+   ],
+   [
+    "Tile Big 4",
+    "Tile Big 4",
+    0.0,
+    0.0
+   ],
+   [
+    "Tile Big 5",
+    "Tile Big 5",
+    4.0,
+    0.0
+   ],
+   [
+    "Tile Big 8",
+    "Tile Big 8",
+    8.0,
+    0.0
+   ],
+   [
+    "Tile Big 9",
+    "Tile Big 9",
+    12.0,
+    0.0
+   ],
+   [
+    "Tile Big 9 (1)",
+    "Tile Big 9 (1)",
+    16.0,
+    0.0
+   ],
+   [
+    "Tile Big 10 (1)",
+    "Tile Big 10 (1)",
+    20.0,
+    0.0
+   ],
+   [
+    "Tile Big (1)",
+    "Tile Big (1)",
+    24.0,
+    0.0
+   ],
+   [
+    "Tile Big (2)",
+    "Tile Big (2)",
+    28.0,
+    0.0
+   ],
+   [
+    "Tile Big (3)",
+    "Tile Big (3)",
+    32.0,
+    0.0
+   ],
+   [
+    "Beggar (1)",
+    "Beggar (1)",
+    26.5,
+    0.9300000071525574
+   ],
+   [
+    "Beggar (2)",
+    "Beggar (2)",
+    25.8700008392334,
+    0.9399999976158142
+   ]
+  ]
+ },
+ "cliffEast": {
+  "ForegroundNearLayer": [
+   [
+    "Cliff FG",
+    "Cliff FG",
+    7.0,
+    -2.0
+   ]
+  ],
+  "GameLayer": [
+   [
+    "Portal",
+    "Portal",
+    13.0,
+    0.0
+   ],
+   [
+    "Invisible Wall",
+    "Invisible Wall",
+    15.8100004196167,
+    0.0
+   ],
+   [
+    "Cliff",
+    "Cliff",
+    6.0,
+    0.0
+   ],
+   [
+    "Player Wall",
+    "Player Wall",
+    8.8100004196167,
+    0.0
+   ],
+   [
+    "Tile Big",
+    "Tile Big",
+    -4.0,
+    0.0
+   ],
+   [
+    "Tile Big 1",
+    "Tile Big 1",
+    0.0,
+    0.0
+   ],
+   [
+    "Tile Big 1 (1)",
+    "Tile Big 1 (1)",
+    4.0,
+    0.0
+   ],
+   [
+    "Tile Big 1 (2)",
+    "Tile Big 1 (2)",
+    8.0,
+    0.0
+   ],
+   [
+    "Tile Big 1 (3)",
+    "Tile Big 1 (3)",
+    12.0,
+    0.0
+   ]
+  ],
+  "BackgroundNearLayer": [
+   [
+    "Cliff BGN",
+    "Cliff BGN",
+    10.0625,
+    0.78125
+   ]
+  ],
+  "BackgroundFarLayer": [
+   [
+    "Cliff BGF",
+    "Cliff BGF",
+    7.0,
+    0.8500000238418579
+   ]
+  ]
+ },
+ "village": {
+  "GameLayer": [
+   [
+    "Beggar (1)",
+    "Beggar (1)",
+    0.5900001525878906,
+    0.9700000286102295
+   ],
+   [
+    "Beggar",
+    "Beggar",
+    -0.7299995422363281,
+    0.9399999976158142
+   ],
+   [
+    "Tile Big",
+    "Tile Big",
+    -6.0,
+    0.0
+   ],
+   [
+    "Tile Big 1",
+    "Tile Big 1",
+    -2.0,
+    0.0
+   ],
+   [
+    "Tile Big 1 (1)",
+    "Tile Big 1 (1)",
+    2.0,
+    0.0
+   ],
+   [
+    "Beggar Camp",
+    "Beggar Camp",
+    0.0,
+    0.0
+   ],
+   [
+    "Tile Big (1)",
+    "Tile Big (1)",
+    -10.0,
+    0.0
+   ],
+   [
+    "Tile Big 1 (2)",
+    "Tile Big 1 (2)",
+    6.0,
+    0.0
+   ]
+  ]
+ },
+ "player": {
+  "GameLayer": [
+   [
+    "Title",
+    null,
+    6.0,
+    0.7099999785423279
+   ],
+   [
+    "CameraTargetIntro",
+    null,
+    -7.0,
+    0.0
+   ],
+   [
+    "Trigger Game Start",
+    null,
+    20.0,
+    0.875
+   ],
+   [
+    "Tutorial Wall",
+    "Tutorial Wall",
+    -20.0,
+    0.0
+   ],
+   [
+    "Player Placeholder",
+    "Player",
+    -16.0,
+    0.875
+   ],
+   [
+    "Hint Introduction",
+    null,
+    -7.0,
+    3.6000003814697266
+   ],
+   [
+    "Hint Move",
+    null,
+    -7.0,
+    2.0900001525878906
+   ],
+   [
+    "Hint Skip Intro",
+    null,
+    -7.0,
+    -1.0200004577636719
+   ],
+   [
+    "Shrub Birds (1)",
+    "Shrub Birds (1)",
+    -3.4375,
+    0.0
+   ],
+   [
+    "Tile Big",
+    "Tile Big",
+    -20.0,
+    0.0
+   ],
+   [
+    "Tile Big 1",
+    "Tile Big 1",
+    -16.0,
+    0.0
+   ],
+   [
+    "Tile Big 2",
+    "Tile Big 2",
+    -12.0,
+    0.0
+   ],
+   [
+    "Tile Big 3",
+    "Tile Big 3",
+    -8.0,
+    0.0
+   ],
+   [
+    "Tile Big 4",
+    "Tile Big 4",
+    -4.0,
+    0.0
+   ],
+   [
+    "Tile Big 5",
+    "Tile Big 5",
+    0.0,
+    0.0
+   ],
+   [
+    "Tile Big 6",
+    "Tile Big 6",
+    4.0,
+    0.0
+   ],
+   [
+    "Tile Big 7",
+    "Tile Big 7",
+    8.0,
+    0.0
+   ],
+   [
+    "Tile Big 8",
+    "Tile Big 8",
+    12.0,
+    0.0
+   ],
+   [
+    "Tile Big 9",
+    "Tile Big 9",
+    16.0,
+    0.0
+   ]
+  ]
+ },
+ "cliffWest": {
+  "ForegroundNearLayer": [
+   [
+    "Cliff FG",
+    "Cliff FG",
+    5.0,
+    -2.0
+   ]
+  ],
+  "GameLayer": [
+   [
+    "Portal",
+    "Portal",
+    -0.7699999809265137,
+    0.0
+   ],
+   [
+    "Invisible Wall",
+    "Invisible Wall",
+    -3.4200000762939453,
+    0.0
+   ],
+   [
+    "Cliff",
+    "Cliff",
+    6.0,
+    0.0
+   ],
+   [
+    "Tile Big",
+    "Tile Big",
+    -4.0,
+    0.0
+   ],
+   [
+    "Tile Big 1",
+    "Tile Big 1",
+    0.0,
+    0.0
+   ],
+   [
+    "Tile Big 1 (1)",
+    "Tile Big 1 (1)",
+    4.0,
+    0.0
+   ],
+   [
+    "Tile Big 1 (2)",
+    "Tile Big 1 (2)",
+    8.0,
+    0.0
+   ],
+   [
+    "Tile Big 1 (3)",
+    "Tile Big 1 (3)",
+    12.0,
+    0.0
+   ],
+   [
+    "Player Wall",
+    "Player Wall",
+    3.2200000286102295,
+    0.0
+   ]
+  ],
+  "BackgroundNearLayer": [
+   [
+    "Cliff BGN",
+    "Cliff BGN",
+    1.940000057220459,
+    0.78125
+   ]
+  ],
+  "BackgroundFarLayer": [
+   [
+    "Cliff BGF",
+    "Cliff BGF",
+    5.0,
+    0.8500000238418579
+   ]
+  ]
+ },
+ "mason": {
+  "GameLayer": [
+   [
+    "Mason Shrine Wood",
+    "Mason Shrine Wood",
+    0.0,
+    0.0
+   ],
+   [
+    "Tile Big",
+    "Tile Big",
+    -6.0,
+    0.0
+   ],
+   [
+    "Tile Big 1",
+    "Tile Big 1",
+    -2.0,
+    0.0
+   ],
+   [
+    "Tile Big 1 (1)",
+    "Tile Big 1 (1)",
+    2.0,
+    0.0
+   ]
+  ]
+ },
+ "portal": {
+  "GameLayer": [
+   [
+    "Portal",
+    "Portal",
+    0.0,
+    0.0
+   ],
+   [
+    "Tile Big 1",
+    "Tile Big 1",
+    2.0,
+    0.0
+   ],
+   [
+    "Tile Big",
+    "Tile Big",
+    -2.0,
+    0.0
+   ],
+   [
+    "Tile Big (1)",
+    "Tile Big (1)",
+    -6.0,
+    0.0
+   ]
+  ]
+ },
+ "clearing": {
+  "GameLayer": [
+   [
+    "Tile Big",
+    "Tile Big",
+    -4.0,
+    0.0
+   ],
+   [
+    "Tile Big 1",
+    "Tile Big 1",
+    4.0,
+    0.0
+   ],
+   [
+    "Tile Big (1)",
+    "Tile Big (1)",
+    -8.0,
+    0.0
+   ],
+   [
+    "Tile Big (2)",
+    "Tile Big (2)",
+    0.0,
+    0.0
+   ],
+   [
+    "Grass (1)",
+    "Grass (1)",
+    0.0,
+    1.0
+   ]
+  ]
+ }
+}

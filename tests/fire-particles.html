@@ -1,0 +1,59 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>火焰同场景像素对照</title>
+<style>
+body{background:#142027;color:#f0eee6;font:16px system-ui;margin:28px}
+h1{font-size:25px}canvas{width:720px;max-width:100%;image-rendering:pixelated}p{max-width:760px}
+</style>
+<h1>火焰同场景像素对照</h1>
+<p>从左到右为骑手火把、祭坛小火和流民营火。上排为原版画面，下排将学习版火焰绘在原版同帧底图上。两排采用相同的像素比例。</p>
+<canvas width="192" height="128" aria-label="三组火焰对照"></canvas>
+<p id="result">正在读取同帧样本…</p>
+<script src="../assets/offline-atlases.js"></script>
+<script src="../assets/classic-scenery-data.js"></script>
+<script src="../assets/fire-timing.js"></script>
+<script src="../fire-particles.js"></script>
+<script src="original-fire-sample.js"></script>
+<script>
+(async()=>{
+  const shot=new Image();shot.src=nativeFireSamples;
+  const sceneAtlas=new Image();sceneAtlas.src=location.protocol==='file:' ? classicAtlasURL('assets/classic-scenery.png') : '../assets/classic-scenery.png';
+  await Promise.all([shot.decode(),sceneAtlas.decode()]);
+  const canvas=document.querySelector('canvas'),g=canvas.getContext('2d',{willReadFrequently:true});
+  g.drawImage(shot,0,64,192,64,0,0,192,64);g.drawImage(shot,0,0,192,64,0,64,192,64);
+  const types=['tiny','small','camp'];
+  const probe=document.createElement('canvas').getContext('2d');
+  while(!classicFire.draw(probe,'tiny',0,0,0))await new Promise(r=>requestAnimationFrame(r));
+  const values=types.map((type,i)=>{
+    const anchor=i*64+32;
+    classicFire.begin(g,{});
+    classicFire.draw(g,type,anchor,112,classicFireTiming.variants[type].times[12]/1000);
+    if(type==='small'){
+      // The independent scenery prefab draws the worker statue in front of its braziers.
+      const surface=document.createElement('canvas');surface.width=64;surface.height=64;
+      const mask=surface.getContext('2d');
+      const [sx,sy,w,h,dx,dy]=ClassicSceneryData.frames.statues_worker_0;
+      mask.drawImage(sceneAtlas,sx,sy,w,h,32-42+dx,48+32+dy,w,h);
+      mask.globalCompositeOperation='source-in';mask.drawImage(shot,64,0,64,64,0,0,64,64);
+      g.drawImage(surface,64,64);
+      classicFire.cover(g,surface,64,64);
+    }
+    classicFire.finish(g);
+    const x=anchor-8,y=26,w=16,h=28;
+    const reference=g.getImageData(x,y,w,h).data,result=g.getImageData(x,y+64,w,h).data;
+    let maximum=0,changed=0;
+    for(let p=0;p<reference.length;p+=4){
+      let error=0;for(let c=0;c<3;c++)error=Math.max(error,Math.abs(reference[p+c]-result[p+c]));
+      maximum=Math.max(maximum,error);if(error>2)changed++;
+    }
+    return {type,maximum,changed};
+  });
+  window.fireComparison=values;
+  const ctx=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+  classicFire.begin(ctx,{});classicFire.draw(ctx,'camp',16,24,1);
+  ctx.fillStyle='black';ctx.fillRect(0,0,32,32);classicFire.finish(ctx);
+  const bright=Math.max(...ctx.getImageData(9,6,15,22).data.filter((_,i)=>i%4===0));
+  window.fireComparisonPassed=values.every(v=>v.changed===0) && bright>150;
+  document.querySelector('#result').textContent=(fireComparisonPassed?'通过。':'存在差异。')+'各组 RGB 单通道最大差值分别为 '+values.map(v=>v.maximum).join('、')+' / 255。';
+})();
+</script>

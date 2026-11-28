@@ -1,0 +1,746 @@
+{
+  "sample": "本机 Windows 版 Kingdom: Classic 的实际 Unity 运行记录",
+  "steamAppId": 368230,
+  "buildId": 1062187,
+  "unity": "5.3.4f1",
+  "officialFileSha256": {
+    "Kingdom.exe": "0be1a5fb776b4fae73502fc873f01234e01d87294ccb57b431f9574422e62c18",
+    "Kingdom_Data/Managed/Assembly-CSharp.dll": "f74f9e2266eb1d1b97557a15a249adc46cbe20ddc977d5754fe06e392ec14b8e",
+    "Kingdom_Data/globalgamemanagers": "c2660c518a8b4bf16da08af12e588fb432e298272f882df910fdcfc87a1ca556",
+    "Kingdom_Data/level0": "6d3a158ff19cb024c145e911dfddb6c51b188e1b48176455e637466cbfeb20d7",
+    "Kingdom_Data/level1": "55fb2a34daad4809cd594f334214cb15672d624de2b5e7f6eddd04d5c8aef275",
+    "Kingdom_Data/level2": "9afec74c78e29a36d77bcd262a62737fc42189dba8fb80f0b778a06c91e2df01",
+    "Kingdom_Data/resources.assets": "5a12caff539e156ee28a97040c0935e63f00e8d22b48f22a0910bce1934e0c31",
+    "Kingdom_Data/resources.assets.resS": "38b2f3edbab92a488bbb6f33821f92e6c19907ca7739c2ae8a518fb762c2010e",
+    "Kingdom_Data/sharedassets0.assets.resS": "bdda9a002d81e947d8f957008a2a2d5f19f8629e11818c17cdb5bc291099498e"
+  },
+  "method": "从本机安装建立工作副本，从已校验原版备份恢复三份图像资源。核验游戏程序集和三个场景文件。隔离 Unity 公司和产品名，封闭 Steam 统计写入，在独立 Windows 桌面运行。通过游戏原有的方向、疾驰、轻点及持续付款输入驱动。",
+  "recording": "图形样本使用 Direct3D 11，第二局使用 Unity 无图形模式。每约 0.1 实秒读取已激活对象。hour 为游戏世界 24 小时制，1 游戏小时=10 模拟秒。地图位置和玩家足点用 Unity 世界单位。",
+  "samples": {
+    "加载": {
+      "realSeconds": 12.95,
+      "scene": "loader",
+      "game": "Loading",
+      "menu": "None",
+      "clock": "False",
+      "hour": "4",
+      "tut": "False",
+      "x": "-68.00",
+      "wallet": "0",
+      "coins": "0",
+      "camp": "-"
+    },
+    "开场散币": {
+      "realSeconds": 14.5,
+      "scene": "main",
+      "game": "Intro",
+      "menu": "None",
+      "clock": "False",
+      "hour": "4",
+      "tut": "False",
+      "x": "-68.00",
+      "wallet": "0",
+      "coins": "10",
+      "camp": "-"
+    },
+    "开钟前": {
+      "realSeconds": 50.9,
+      "scene": "main",
+      "game": "Game",
+      "menu": "None",
+      "clock": "False",
+      "hour": "4",
+      "tut": "False",
+      "x": "-32.85",
+      "wallet": "0",
+      "coins": "10",
+      "camp": "-"
+    },
+    "开钟后": {
+      "realSeconds": 51.01,
+      "scene": "main",
+      "game": "Game",
+      "menu": "None",
+      "clock": "True",
+      "hour": "4.007549",
+      "tut": "False",
+      "x": "-32.76",
+      "wallet": "0",
+      "coins": "10",
+      "camp": "-"
+    },
+    "十枚已入钱包": {
+      "realSeconds": 65.91,
+      "scene": "main",
+      "game": "Game",
+      "menu": "None",
+      "clock": "True",
+      "hour": "5.500766",
+      "tut": "False",
+      "x": "-8.27",
+      "wallet": "10",
+      "coins": "0",
+      "camp": "-"
+    },
+    "付款前": {
+      "realSeconds": 76.11,
+      "scene": "main",
+      "game": "Game",
+      "menu": "None",
+      "clock": "True",
+      "hour": "6.52136",
+      "tut": "False",
+      "x": "-3.83",
+      "wallet": "10",
+      "coins": "0",
+      "camp": "-"
+    },
+    "营火已建": {
+      "realSeconds": 76.56,
+      "scene": "main",
+      "game": "Game",
+      "menu": "None",
+      "clock": "True",
+      "hour": "6.562597",
+      "tut": "False",
+      "x": "-4.21",
+      "wallet": "9",
+      "coins": "1",
+      "camp": "Castle1"
+    }
+  },
+  "payInput": "点火、买弓、买锤、建墙均通过长按原版付款键；两名流民通过轻点抛币招募。",
+  "tutorialEvents": [
+    "LightCampfire",
+    "Introduction",
+    "RecruitBeggars",
+    "BuyBow",
+    "PeasantBecameArcher",
+    "BuyHammer",
+    "PeasantBecameWorker",
+    "BuildWall",
+    "WaitForWall",
+    "Run",
+    "Final"
+  ],
+  "cameraAndMap": [
+    "camera|position=-59.500,1.875,-10.000|ortho=4|aspect=2|pixels=512x256|screen=1280x720|rect=(x:0.00, y:0.00, width:1.00, height:1.00)|player=-68.000,0.875,1.008|playerViewport=-0.031,0.375,11.008",
+    "camera|position=-60.750,1.875,-10.000|ortho=4|aspect=2|pixels=512x256|screen=1280x720|rect=(x:0.00, y:0.00, width:1.00, height:1.00)|player=-60.758,0.875,1.008|playerViewport=0.500,0.375,11.008"
+  ],
+  "finalFrame": {
+    "size": [
+      1280,
+      720
+    ],
+    "openingFrameSha256": "4448d64cce030f7637db1744a5cbedf0cb6bfd5b141ebdc8afcd788d0b956599",
+    "walkingFrameSha256": "4b4e0b4d0f9ab7f5a81aacee87f9f72ac91cc8bc2addc3443bc34c084198751a",
+    "hoovesYApproxPxFromTop": [
+      450,
+      456
+    ],
+    "bankAndShallowWaterApproxPxFromTop": [
+      505,
+      550
+    ],
+    "description": "原版备份图像资源核验后重拍，中心足点投影距画面顶 62.5%；水岸随地形凹凸。原图只留在本机观察目录。"
+  },
+  "originalSaveDirectoryContentUnchanged": true,
+  "limits": "覆盖本机构建的两次开场、教程、首夜、黎明与镜头。普通门出怪时刻以首次抽样见到角色计，不能作为内部排队时刻或逐帧等同性证明。复杂围攻、后期随机事件和所有地图尚未逐一实机配对。",
+  "openingEnvironment": [
+    {
+      "hour": "4",
+      "clock": "False",
+      "x": "-68.000",
+      "stack": "DefaultState:1,Dawn First:1,Forest:1,",
+      "ambientColor": "0.225,0.241,0.303,1.000",
+      "skyTopColor": "0.055,0.102,0.047,1.000",
+      "skyBottomColor": "0.035,0.031,0.031,1.000",
+      "waterColor": "0.091,0.091,0.091,0.953",
+      "hazeColor": "0.566,0.487,0.487,0.778",
+      "fillTop": "0.476,0.966,0.966,1.000",
+      "fillBottom": "0.794,0.982,1.000,1.000",
+      "renderAmbient": "0.225,0.241,0.303,1.000"
+    },
+    {
+      "hour": "4.007549",
+      "clock": "True",
+      "x": "-32.758",
+      "stack": "DefaultState:1,Dawn First:1,Forest:0,",
+      "ambientColor": "0.382,0.382,0.382,1.000",
+      "skyTopColor": "0.195,0.228,0.241,1.000",
+      "skyBottomColor": "0.597,0.601,0.676,1.000",
+      "waterColor": "0.254,0.265,0.237,1.000",
+      "hazeColor": "1.000,1.000,1.000,0.578",
+      "fillTop": "1.000,1.000,1.000,0.391",
+      "fillBottom": "1.000,1.000,1.000,0.053",
+      "renderAmbient": "0.382,0.382,0.382,1.000"
+    }
+  ],
+  "routes": [
+    {
+      "studySeed": "original-route-1020",
+      "landmarkOffsets": [
+        -64,
+        -190,
+        -106,
+        146,
+        194
+      ],
+      "campUnityX": -4,
+      "condition": "两名流民已收币，首夜前尚未购弓、建墙",
+      "officialFirstNight": [
+        {
+          "side": 1,
+          "campOffset": 146,
+          "firstSeenX": 142.0,
+          "firstSeenHour": 18.9569
+        },
+        {
+          "side": -1,
+          "campOffset": -106,
+          "firstSeenX": -110.0,
+          "firstSeenHour": 20.96194
+        }
+      ],
+      "nextDawnHour": 5.001211,
+      "officialTutorial": [
+        {
+          "step": "LightCampfire",
+          "hour": 4.0,
+          "x": -68.0,
+          "wallet": 0,
+          "peasants": 0,
+          "archers": 0,
+          "workers": 0
+        },
+        {
+          "step": "RecruitBeggars",
+          "hour": 6.59593,
+          "x": -3.884,
+          "wallet": 9,
+          "peasants": 0,
+          "archers": 0,
+          "workers": 0
+        },
+        {
+          "step": "BuyBow",
+          "hour": 6.910389,
+          "x": -2.163,
+          "wallet": 7,
+          "peasants": 2,
+          "archers": 0,
+          "workers": 0
+        }
+      ],
+      "studyFirstNight": [
+        {
+          "hour": 18.91667,
+          "kind": "greed",
+          "origin": 146,
+          "side": 1
+        },
+        {
+          "hour": 20.91667,
+          "kind": "greed",
+          "origin": -106,
+          "side": -1
+        }
+      ],
+      "studyMilestones": [
+        {
+          "type": "开钟",
+          "hour": 4.00333,
+          "wallet": 0,
+          "x": -28.753,
+          "peasants": 0,
+          "archers": 0,
+          "workers": 0
+        },
+        {
+          "type": "拾币后",
+          "hour": 5.59333,
+          "wallet": 10,
+          "x": -0.017,
+          "peasants": 0,
+          "archers": 0,
+          "workers": 0
+        },
+        {
+          "type": "教程1",
+          "hour": 5.65667,
+          "wallet": 9,
+          "x": -0.017,
+          "peasants": 0,
+          "archers": 0,
+          "workers": 0
+        },
+        {
+          "type": "教程2",
+          "hour": 5.95,
+          "wallet": 7,
+          "x": 2.583,
+          "peasants": 2,
+          "archers": 0,
+          "workers": 0
+        },
+        {
+          "type": "次日黎明",
+          "hour": 29,
+          "wallet": 2,
+          "x": 4.517,
+          "peasants": 0,
+          "archers": 0,
+          "workers": 0
+        }
+      ],
+      "recordedBlockOrder": {
+        "portals": [
+          -10,
+          -4,
+          7,
+          10
+        ],
+        "villages": [
+          -9,
+          -5,
+          -2,
+          2,
+          6,
+          9
+        ],
+        "clearings": [
+          -8,
+          1
+        ],
+        "chests": [
+          -7,
+          -3
+        ],
+        "merchant": -6,
+        "player": -1,
+        "builder": 3,
+        "mason": 4,
+        "meadow": 5,
+        "archer": 8
+      }
+    },
+    {
+      "studySeed": "original-route-8201",
+      "landmarkOffsets": [
+        -64,
+        -226,
+        -126,
+        98,
+        126
+      ],
+      "campUnityX": -4,
+      "condition": "首位弓手、首位工匠、营地东 8.5 单位第一道木墙均已完成",
+      "officialFirstNight": [
+        {
+          "side": -1,
+          "campOffset": -126,
+          "firstSeenX": -130.0,
+          "firstSeenHour": 19.93822
+        },
+        {
+          "side": 1,
+          "campOffset": 98,
+          "firstSeenX": 93.984,
+          "firstSeenHour": 21.32302
+        }
+      ],
+      "nextDawnHour": 5.006224,
+      "officialTutorial": [
+        {
+          "step": "LightCampfire",
+          "hour": 4.0,
+          "x": -68.0,
+          "wallet": 0,
+          "peasants": 0,
+          "archers": 0,
+          "workers": 0
+        },
+        {
+          "step": "RecruitBeggars",
+          "hour": 5.736184,
+          "x": -4.299,
+          "wallet": 9,
+          "peasants": 0,
+          "archers": 0,
+          "workers": 0
+        },
+        {
+          "step": "BuyBow",
+          "hour": 6.042858,
+          "x": -2.442,
+          "wallet": 7,
+          "peasants": 2,
+          "archers": 0,
+          "workers": 0
+        },
+        {
+          "step": "PeasantBecameArcher",
+          "hour": 6.318682,
+          "x": -0.229,
+          "wallet": 4,
+          "peasants": 2,
+          "archers": 0,
+          "workers": 0
+        },
+        {
+          "step": "BuyHammer",
+          "hour": 6.555555,
+          "x": -0.229,
+          "wallet": 4,
+          "peasants": 1,
+          "archers": 1,
+          "workers": 0
+        },
+        {
+          "step": "PeasantBecameWorker",
+          "hour": 7.16444,
+          "x": -7.836,
+          "wallet": 3,
+          "peasants": 1,
+          "archers": 1,
+          "workers": 0
+        },
+        {
+          "step": "BuildWall",
+          "hour": 7.663013,
+          "x": -7.836,
+          "wallet": 3,
+          "peasants": 0,
+          "archers": 1,
+          "workers": 1
+        },
+        {
+          "step": "WaitForWall",
+          "hour": 8.444057,
+          "x": 4.587,
+          "wallet": 2,
+          "peasants": 0,
+          "archers": 1,
+          "workers": 1
+        },
+        {
+          "step": "Run",
+          "hour": 10.34387,
+          "x": 4.587,
+          "wallet": 2,
+          "peasants": 0,
+          "archers": 1,
+          "workers": 1
+        },
+        {
+          "step": "Final",
+          "hour": 10.35419,
+          "x": 4.587,
+          "wallet": 2,
+          "peasants": 0,
+          "archers": 1,
+          "workers": 1
+        }
+      ],
+      "studyFirstNight": [
+        {
+          "hour": 19.91667,
+          "kind": "greed",
+          "origin": -126,
+          "side": -1
+        },
+        {
+          "hour": 21.31667,
+          "kind": "greed",
+          "origin": 98,
+          "side": 1
+        }
+      ],
+      "studyMilestones": [
+        {
+          "type": "开钟",
+          "hour": 4.00333,
+          "wallet": 0,
+          "x": -28.747,
+          "peasants": 0,
+          "archers": 0,
+          "workers": 0
+        },
+        {
+          "type": "拾币后",
+          "hour": 5.59,
+          "wallet": 10,
+          "x": -0.017,
+          "peasants": 0,
+          "archers": 0,
+          "workers": 0
+        },
+        {
+          "type": "教程1",
+          "hour": 5.65333,
+          "wallet": 9,
+          "x": -0.017,
+          "peasants": 0,
+          "archers": 0,
+          "workers": 0
+        },
+        {
+          "type": "教程2",
+          "hour": 6.01667,
+          "wallet": 7,
+          "x": 3.983,
+          "peasants": 2,
+          "archers": 0,
+          "workers": 0
+        },
+        {
+          "type": "教程4",
+          "hour": 6.81,
+          "wallet": 5,
+          "x": 4.517,
+          "peasants": 1,
+          "archers": 1,
+          "workers": 0
+        },
+        {
+          "type": "教程6",
+          "hour": 8.09333,
+          "wallet": 2,
+          "x": -4.483,
+          "peasants": 0,
+          "archers": 1,
+          "workers": 1
+        },
+        {
+          "type": "教程7",
+          "hour": 8.80667,
+          "wallet": 1,
+          "x": 8.517,
+          "peasants": 0,
+          "archers": 1,
+          "workers": 1
+        },
+        {
+          "type": "教程8",
+          "hour": 10.65333,
+          "wallet": 1,
+          "x": 8.517,
+          "peasants": 0,
+          "archers": 1,
+          "workers": 1
+        },
+        {
+          "type": "次日黎明",
+          "hour": 29,
+          "wallet": 1,
+          "x": 0.037,
+          "peasants": 1,
+          "archers": 1,
+          "workers": 0
+        }
+      ],
+      "recordedBlockOrder": {
+        "portals": [
+          -11,
+          -5,
+          5,
+          7
+        ],
+        "villages": [
+          -10,
+          -8,
+          -2,
+          1,
+          4,
+          9
+        ],
+        "archer": -9,
+        "chests": [
+          -7,
+          8
+        ],
+        "meadow": -6,
+        "clearings": [
+          -4,
+          6
+        ],
+        "builder": -3,
+        "player": -1,
+        "mason": 2,
+        "merchant": 3
+      }
+    }
+  ],
+  "layoutNote": "两组历史路线采用各自原版日志中的23个地块顺序，对齐出生点、营火和四门。之后的树木、动物和居民由学习版独立生成。",
+  "firstWall": {
+    "officialOrderedHour": 8.444057,
+    "officialCompletedHour": 10.34387,
+    "officialElapsedSimulationSeconds": 18.99813,
+    "studyElapsedSimulationSeconds": 18.4666,
+    "note": "从下单至教程收到建成事件，包含工人赶路。第三局原作的对应时长另测得18.832秒。两局都在首墙东侧地基施工。"
+  },
+  "portalTiming": {
+    "method": "另一张自然生成地图中，在原版队列入口、开始生成和 Troll.OnEnable 三处读取 Time.time 和 frameCount。实验设定限帧60，读取足以造成长帧，实际帧数见下。独立版固定30Hz；队列创建的首帧不扣减0.15秒等待。",
+    "events": [
+      {
+        "method": "SpawnEnemies",
+        "name": "Portal(Clone)",
+        "x": "-158.000",
+        "hour": "18.52701",
+        "time": "176.887",
+        "real": "287.488",
+        "frame": "6938"
+      },
+      {
+        "method": "SpawnEnemy",
+        "name": "Portal(Clone)",
+        "x": "-158.000",
+        "hour": "18.52701",
+        "time": "176.887",
+        "real": "287.709",
+        "frame": "6938"
+      },
+      {
+        "method": "OnEnable",
+        "name": "Troll P10",
+        "x": "-158.000",
+        "hour": "18.55919",
+        "time": "177.209",
+        "real": "287.991",
+        "frame": "6939"
+      },
+      {
+        "method": "SpawnEnemies",
+        "name": "Portal(Clone)",
+        "x": "114.000",
+        "hour": "20.30823",
+        "time": "194.699",
+        "real": "306.422",
+        "frame": "7015"
+      },
+      {
+        "method": "SpawnEnemy",
+        "name": "Portal(Clone)",
+        "x": "114.000",
+        "hour": "20.30823",
+        "time": "194.699",
+        "real": "306.740",
+        "frame": "7015"
+      },
+      {
+        "method": "OnEnable",
+        "name": "Troll P9",
+        "x": "114.000",
+        "hour": "20.34156",
+        "time": "195.033",
+        "real": "307.050",
+        "frame": "7016"
+      }
+    ],
+    "firstSeen": [
+      "18.58741",
+      "20.37222"
+    ]
+  },
+  "statueComponentTests": {
+    "method": "第四次隔离运行中给两种原版神像组件设置指定初始蓄能，并允许独立测试付款。直接调用原作 CanPay 和在允许时调用 Pay，不驱动角色前往建筑。实测后还原被调整字段并退出。",
+    "cases": [
+      {
+        "deity": "Worker",
+        "price": 6,
+        "daysPerCharge": 1.0,
+        "before": 0.0,
+        "canPay": true,
+        "after": 1.0
+      },
+      {
+        "deity": "Worker",
+        "price": 6,
+        "daysPerCharge": 1.0,
+        "before": 0.75,
+        "canPay": true,
+        "after": 2.0
+      },
+      {
+        "deity": "Worker",
+        "price": 6,
+        "daysPerCharge": 1.0,
+        "before": 1.0,
+        "canPay": true,
+        "after": 2.0
+      },
+      {
+        "deity": "Worker",
+        "price": 6,
+        "daysPerCharge": 1.0,
+        "before": 2.499,
+        "canPay": true,
+        "after": 3.0
+      },
+      {
+        "deity": "Worker",
+        "price": 6,
+        "daysPerCharge": 1.0,
+        "before": 2.5,
+        "canPay": false,
+        "after": 2.5
+      },
+      {
+        "deity": "Worker",
+        "price": 6,
+        "daysPerCharge": 1.0,
+        "before": 2.501,
+        "canPay": false,
+        "after": 2.501
+      },
+      {
+        "deity": "Archer",
+        "price": 5,
+        "daysPerCharge": 1.0,
+        "before": 0.0,
+        "canPay": true,
+        "after": 1.0
+      },
+      {
+        "deity": "Archer",
+        "price": 5,
+        "daysPerCharge": 1.0,
+        "before": 0.75,
+        "canPay": true,
+        "after": 2.0
+      },
+      {
+        "deity": "Archer",
+        "price": 5,
+        "daysPerCharge": 1.0,
+        "before": 1.0,
+        "canPay": true,
+        "after": 2.0
+      },
+      {
+        "deity": "Archer",
+        "price": 5,
+        "daysPerCharge": 1.0,
+        "before": 2.499,
+        "canPay": true,
+        "after": 3.0
+      },
+      {
+        "deity": "Archer",
+        "price": 5,
+        "daysPerCharge": 1.0,
+        "before": 2.5,
+        "canPay": false,
+        "after": 2.5
+      },
+      {
+        "deity": "Archer",
+        "price": 5,
+        "daysPerCharge": 1.0,
+        "before": 2.501,
+        "canPay": false,
+        "after": 2.501
+      }
+    ]
+  }
+}

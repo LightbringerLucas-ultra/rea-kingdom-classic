@@ -1,0 +1,121 @@
+{
+  "build": 1062187,
+  "source": "BY, CK and CL. Two saves from one native campaign were opened in separate fresh native processes.",
+  "beforeRift": {
+    "saveSha256": "6d74d2b54f685c9fffc653fefdb93b366ca8c513af28a5435a735d88220d6960",
+    "saveLine": 655,
+    "readLine": 4,
+    "registrationLine": 9,
+    "day": 19,
+    "hour": 12.6323,
+    "registered": 2,
+    "portals": [
+      [
+        -240.781,
+        100,
+        true
+      ],
+      [
+        -198.0,
+        100,
+        false
+      ],
+      [
+        -146.0,
+        100,
+        false
+      ],
+      [
+        189.0,
+        100,
+        true
+      ]
+    ],
+    "rifts": [
+      106.0
+    ],
+    "paidTeleporters": [],
+    "enemies": [
+      "Troll P10@164.400"
+    ]
+  },
+  "afterRift": {
+    "saveSha256": "1fbd7b4717ad7690222ffeec8d76de01f619b19e47ce39decf08643a0a7df203",
+    "saveLine": 720,
+    "readLine": 4,
+    "registrationLine": 9,
+    "day": 19,
+    "hour": 14.47239,
+    "registered": 2,
+    "portals": [
+      [
+        -240.781,
+        100,
+        true
+      ],
+      [
+        -198.0,
+        100,
+        false
+      ],
+      [
+        -146.0,
+        100,
+        false
+      ],
+      [
+        189.0,
+        100,
+        true
+      ]
+    ],
+    "rifts": [
+      106.0,
+      166.0
+    ],
+    "paidTeleporters": [],
+    "enemies": [
+      "Troll P17@155.769",
+      "Troll P19@157.241",
+      "Troll P18@156.237",
+      "Troll P6@144.368",
+      "Troll P14@154.194",
+      "Troll P13@153.357",
+      "Troll P16@154.783",
+      "Troll P15@154.213",
+      "Troll P20@156.844",
+      "Boss(Clone)@158.503",
+      "Troll P5@153.457",
+      "Squid(Clone)@158.246",
+      "Troll P23@159.443",
+      "Troll P22@157.880",
+      "Troll P21@157.009",
+      "Troll P4@158.694",
+      "Squid(Clone)@156.349",
+      "Troll P1@151.564",
+      "Troll P8@151.311",
+      "Troll P12@152.746",
+      "Troll P11@151.951",
+      "Troll P2@150.310",
+      "Troll P3@150.291",
+      "Squid(Clone)@146.841",
+      "Troll P29@163.483",
+      "Troll P7@157.362",
+      "Troll P31@163.690",
+      "Troll P30@163.701",
+      "Troll P28@162.792",
+      "Troll P25@161.334",
+      "Troll P24@160.514",
+      "Troll P27@161.751",
+      "Troll P26@162.074",
+      "Troll P32@162.202",
+      "Troll P9@165.746",
+      "Troll P10@166.000",
+      "Troll P37@165.775",
+      "Troll P34@164.886",
+      "Troll P33@164.360",
+      "Troll P36@165.722",
+      "Troll P35@165.768"
+    ]
+  }
+}

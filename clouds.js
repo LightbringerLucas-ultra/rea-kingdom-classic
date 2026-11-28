@@ -1,0 +1,103 @@
+/* Heavenly bodies and both native cloud layers in Classic's 40 px/unit view. */
+(() => {
+  'use strict';
+  const frames=globalThis.classicHeaven;
+  const atlas=new Image();atlas.src=(globalThis.classicAtlasURL?.('assets/heaven.png') ?? 'assets/heaven.png');
+  const tinted=new Map(),views=new WeakMap(),U=40;
+  function frame(name,color){
+    const [x,y,w,h]=frames[name];
+    const rgb=color.slice(0,3).map(n=>Math.round(255*n));
+    const key=name+':'+rgb.join(',');
+    if(tinted.has(key))return tinted.get(key);
+    const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+    const g=canvas.getContext('2d');
+    g.fillStyle='rgb('+rgb.join(',')+')';g.fillRect(0,0,w,h);
+    g.globalCompositeOperation='multiply';g.drawImage(atlas,x,y,w,h,0,0,w,h);
+    g.globalCompositeOperation='destination-in';g.drawImage(atlas,x,y,w,h,0,0,w,h);
+    if(tinted.size>=260)tinted.delete(tinted.keys().next().value);
+    tinted.set(key,canvas);return canvas;
+  }
+  function sprite(g,name,color,cx,cy,magnitude=1,dir=1,alpha=1){
+    if(!color || color[3]*alpha<1/255)return;
+    const source=frame(name,color),f=frames[name],k=1.25*magnitude;
+    g.save();g.globalAlpha=color[3]*alpha;g.translate(cx,cy);g.scale(dir,1);
+    g.drawImage(source,-f[4]*k,-f[5]*k,f[2]*k,f[3]*k);g.restore();
+  }
+  const modulo=(v,m)=>(v%m+m)%m;
+  function orbit(hour,rise,set){
+    const up=modulo(set-rise,24),since=modulo(hour-rise,24);
+    const angle=Math.PI*(since<up?since/up:1+(since-up)/(24-up));
+    return [-4*Math.cos(angle),.5+3.5*Math.sin(angle)];
+  }
+  function random(bank){
+    bank.rng=(Math.imul(bank.rng,1664525)+1013904223)>>>0;
+    return bank.rng/4294967296;
+  }
+  function addCloud(bank,layer,at){
+    const depth=random(bank),low=layer==='stratus';
+    const x=Math.round((-16+32*random(bank))*32)/32;
+    const y=low?3.5-1.5*depth:5.5+(depth<.5?-4.2472234*depth:-2.1236117-(depth-.5)*1.7527766);
+    const parallax=low?.05:depth<.77?.1667:depth<1?.1:0;
+    const suffix='0'+(1+Math.floor(random(bank)*(low?2:4)));
+    bank.list.push({layer,x,y:Math.round(y*32)/32,z:(low?50:42)+(low?2:10)*depth,parallax,
+      magnitude:low?1:2-1.5*depth,dir:random(bank)<.5?-1:1,suffix,born:at,ends:at+3600});
+  }
+  function update(bank,now,eye,light){
+    const dt=Math.max(0,now-bank.time),dx=(eye-bank.eye)/U;
+    for(const c of bank.list)c.x=modulo(c.x+((light.wind||0)*dt*.75-dx)*c.parallax+16,32)-16;
+    bank.list=bank.list.filter(c=>c.ends>now);
+    for(const layer of ['stratus','cumulus']){
+      const desired=Math.floor(layer==='stratus'?10*light.cloudStratusDensity:160*light.cloudDensity);
+      const active=bank.list.filter(c=>c.layer===layer && !c.retiring);
+      let count=active.length;
+      let at=Math.max(bank.time,bank.next[layer],now-100);
+      while(at<=now && count!==desired){
+        if(count<desired){addCloud(bank,layer,at);count++;}
+        else{const c=active.shift();c.retiring=true;c.ends=Math.min(c.ends,at+8);count--;}
+        at+=.5;
+      }
+      bank.next[layer]=at;
+    }
+    bank.time=now;bank.eye=eye;
+  }
+  function draw(g,w,ground,eye,fraction,elapsed,light,world){
+    if(!frames || !light || !atlas.complete || !atlas.naturalWidth)return false;
+    let bank=views.get(g);
+    if(!bank || bank.world!==world || elapsed<bank.time){
+      let seed=2166136261;
+      for(const c of String(world?.seed??0))seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;
+      bank={world,rng:seed,time:Math.max(0,elapsed-100),eye,next:{stratus:0,cumulus:0},list:[]};views.set(g,bank);
+    }
+    update(bank,elapsed,eye,light);
+    const hour=modulo(5+24*fraction,24);
+    const bodies=[];
+    for(const [name,rise,set] of [['sun',6.5,21.5],['moon',22.5,4.5]]){
+      const [u,v]=orbit(hour,rise,set);
+      const x=w/2+u*U,y=ground+(.875-v)*U;
+      sprite(g,name,light[name+'Tint'],x,y);
+      for(const z of [50.02,47.66])bodies.push({z,x,y,name});
+    }
+    const ordered=[...bank.list,...bodies].sort((a,b)=>b.z-a.z);
+    const shaded=tint=>tint.map((v,i)=>i<3?v*light.ambientColor[i]:v);
+    const stratusInk=shaded(light.cloudStratusColor),cumulusInk=shaded(light.cloudBaseColor);
+    const rimInk=cumulusInk.map((v,i)=>i<3?Math.min(1,v+light.cloudHighlightColor[i]*.5):light.cloudHighlightColor[3]);
+    for(const c of ordered){
+      if(!c.layer){
+        g.save();g.globalCompositeOperation='lighter';
+        sprite(g,'sun_glow',light[c.name+'GlowColor'],c.x,c.y);g.restore();
+        continue;
+      }
+      const low=c.layer==='stratus',alpha=Math.min(1,(elapsed-c.born)/8,(c.ends-elapsed)/8);
+      const x=w/2+c.x*U,y=ground+(.875-c.y)*U;
+      if(x < -165 || x>w+165)continue;
+      sprite(g,(low?'clouds_stratus_':'clouds_')+c.suffix,low?stratusInk:cumulusInk,x,y,c.magnitude,c.dir,alpha);
+      if(!low)sprite(g,'clouds_highlight_'+c.suffix,rimInk,x,y,c.magnitude,c.dir,alpha);
+    }
+    return true;
+  }
+  globalThis.drawClassicHeaven=draw;
+  globalThis.drawClassicAirSprite=function(g,name,color,x,y,magnitude,dir,alpha){
+    if(!frames?.[name] || !atlas.complete || !atlas.naturalWidth)return false;
+    sprite(g,name,color,x,y,magnitude,dir,alpha);return true;
+  };
+})();

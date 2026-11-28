@@ -1,0 +1,122 @@
+[
+  {
+    "seed": 7412,
+    "forestItems": 719,
+    "trees": 104,
+    "grass": 97,
+    "maxItemError": 0.000007242675792440423,
+    "maxGroveError": 0.00003709228515447194,
+    "maxCoinError": 6.341552740707357e-7,
+    "west": {
+      "coin": -19.390350341796875,
+      "play": {
+        "original": -19.3903522,
+        "study": -19.390350341796875
+      },
+      "later": {
+        "original": -19.3903522,
+        "study": -19.390350341796875
+      }
+    }
+  },
+  {
+    "seed": -6321,
+    "forestItems": 716,
+    "trees": 97,
+    "grass": 102,
+    "maxItemError": 0.000007505859372258783,
+    "maxGroveError": 0.000004133300777198201,
+    "maxCoinError": 3.25500488784769e-7,
+    "west": {
+      "coin": -18.037397384643555,
+      "play": {
+        "original": -18.0373974,
+        "study": -18.037397384643555
+      },
+      "later": {
+        "original": -18.0373974,
+        "study": -18.037397384643555
+      }
+    }
+  },
+  {
+    "seed": 731615947,
+    "forestItems": 741,
+    "trees": 101,
+    "grass": 96,
+    "maxItemError": 0.000007718261713307584,
+    "maxGroveError": 0.000007620019530918398,
+    "maxCoinError": 2.3284912131771307e-7,
+    "west": {
+      "coin": -20.380481719970703,
+      "play": {
+        "original": -20.5043049,
+        "study": -20.50430679321289
+      },
+      "later": {
+        "original": -20.5043049,
+        "study": -20.50430679321289
+      }
+    }
+  },
+  {
+    "seed": 1,
+    "forestItems": 728,
+    "trees": 101,
+    "grass": 97,
+    "maxItemError": 0.000008923339848365686,
+    "maxGroveError": 0.00002219238280076752,
+    "maxCoinError": 4.5196533271507633e-7,
+    "west": {
+      "coin": -18.343090057373047,
+      "play": {
+        "original": -18.34309,
+        "study": -18.343090057373047
+      },
+      "later": {
+        "original": -18.34309,
+        "study": -18.343090057373047
+      }
+    }
+  },
+  {
+    "seed": 183746821,
+    "forestItems": 721,
+    "trees": 109,
+    "grass": 96,
+    "maxItemError": 0.000007455566418457238,
+    "maxGroveError": 0.000008620605470355258,
+    "maxCoinError": 5.426025388999278e-7,
+    "west": {
+      "coin": -18.768613815307617,
+      "play": {
+        "original": -18.7686138,
+        "study": -18.768613815307617
+      },
+      "later": {
+        "original": -18.7686138,
+        "study": -18.768613815307617
+      }
+    }
+  },
+  {
+    "seed": -94728,
+    "forestItems": 717,
+    "trees": 99,
+    "grass": 111,
+    "maxItemError": 0.000007795410169819661,
+    "maxGroveError": 0.000004000244139490405,
+    "maxCoinError": 1.0162353447640271e-7,
+    "west": {
+      "coin": -18.570205688476562,
+      "play": {
+        "original": -18.5702057,
+        "study": -18.570205688476562
+      },
+      "later": {
+        "original": -18.5702057,
+        "study": -18.570205688476562
+      }
+    }
+  }
+]

@@ -1,0 +1,200 @@
+{
+  "case": "quiettimber",
+  "build": 1062187,
+  "source": {
+    "path": "runtime-four-gates-1062187\\progress-points\\day-18-L0984a3-8826.dat",
+    "sha256": "46486950df211b63501efe76bf46c502ead309e3966a304ef79707ddebbae143",
+    "sourceRift": 106.0
+  },
+  "fullRawSHA256": "d368b7d99f47cc4640e5407a46bec67e778c033f44e616eef2ff444631b65341",
+  "eventsSHA256": "0966a28158745422c9377c5755e945e6da0444f0769415e13a65a10dd7af3dcb",
+  "sourceSaveUnchanged": true,
+  "nativeExit": 0,
+  "load": [
+    "load",
+    "0",
+    "Player(Clone)@-34040",
+    "-4.061607",
+    "6",
+    "TeleporterRift(Clone)@-18872",
+    "106"
+  ],
+  "finished": [
+    "finished",
+    "2916",
+    "trips=0",
+    "links=0",
+    "landing=2466",
+    "x=96.63971",
+    "coins=0"
+  ],
+  "controlChanges": 61,
+  "nativeEvents": [
+    [
+      "native",
+      "251",
+      "Pay",
+      "Tree(Clone)@-21932",
+      "36.82322",
+      "king=37.0536423",
+      "coins=5"
+    ],
+    [
+      "native",
+      "758",
+      "Pay",
+      "TeleporterRift(Clone)@-18872",
+      "106",
+      "king=105.575325",
+      "coins=0"
+    ],
+    [
+      "native",
+      "2424",
+      "Pay",
+      "Teleporter(Clone)@-55948",
+      "106",
+      "king=106.339165",
+      "coins=2"
+    ],
+    [
+      "native",
+      "2424",
+      "Initialize",
+      "TeleporterExit(Clone)@-59022",
+      "106",
+      "king=106.339165",
+      "coins=2"
+    ],
+    [
+      "native",
+      "2466",
+      "CreatedByTeleporter",
+      "TeleporterRift(Clone)@-59118",
+      "96.63971",
+      "king=96.63971",
+      "coins=2"
+    ],
+    [
+      "native",
+      "2466",
+      "FadeOutAndDestroy",
+      "TeleporterExit(Clone)@-59022",
+      "96.63971",
+      "king=96.63971",
+      "coins=2"
+    ]
+  ],
+  "transactions": [
+    [
+      "wallet",
+      "733",
+      "5",
+      "4",
+      "TeleporterRift(Clone)@-18872",
+      "Transaction"
+    ],
+    [
+      "wallet",
+      "738",
+      "4",
+      "3",
+      "TeleporterRift(Clone)@-18872",
+      "Transaction"
+    ],
+    [
+      "wallet",
+      "743",
+      "3",
+      "2",
+      "TeleporterRift(Clone)@-18872",
+      "Transaction"
+    ],
+    [
+      "wallet",
+      "748",
+      "2",
+      "1",
+      "TeleporterRift(Clone)@-18872",
+      "Transaction"
+    ],
+    [
+      "wallet",
+      "753",
+      "1",
+      "0",
+      "TeleporterRift(Clone)@-18872",
+      "Completed"
+    ],
+    [
+      "wallet",
+      "2419",
+      "3",
+      "2",
+      "Teleporter(Clone)@-55948",
+      "Completed"
+    ],
+    [
+      "wallet",
+      "2482",
+      "2",
+      "1",
+      "TeleporterRift(Clone)@-59118",
+      "Transaction"
+    ],
+    [
+      "wallet",
+      "2487",
+      "1",
+      "0",
+      "TeleporterRift(Clone)@-59118",
+      "Transaction"
+    ],
+    [
+      "wallet",
+      "2501",
+      "0",
+      "1",
+      "TeleporterRift(Clone)@-59118",
+      "None"
+    ],
+    [
+      "wallet",
+      "2525",
+      "1",
+      "0",
+      "TeleporterRift(Clone)@-59118",
+      "Transaction"
+    ]
+  ],
+  "arrival": [
+    [
+      "world",
+      "2466",
+      "landed",
+      "TeleporterRift(Clone)@-59118",
+      "x=96.63971",
+      "money=2",
+      "time=14.16901",
+      "selected=Teleporter(Clone)@-55948",
+      "worker=Worker(Clone)@-18294:105.745865,Worker(Clone)@-28176:-16.2238369",
+      "troll=",
+      "boss=",
+      "game=Game"
+    ]
+  ],
+  "firstPermanentEntrance": [
+    "world",
+    "2148",
+    "entrance",
+    "Teleporter(Clone)@-55948",
+    "x=80.5486",
+    "money=3",
+    "time=12.04886",
+    "selected=-",
+    "worker=Worker(Clone)@-18294:105.979156,Worker(Clone)@-28176:-16.1494484",
+    "troll=",
+    "boss=",
+    "game=Game"
+  ]
+}

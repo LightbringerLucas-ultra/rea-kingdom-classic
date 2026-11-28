@@ -1,0 +1,192 @@
+{
+  "build": 1062187,
+  "unity": "5.3.4f1",
+  "fixedStep": 0.02,
+  "scene": "Independent original game copies, isolated save profile. Stations other than the monarch lane freeze the troll position. The two runs have different Unity random streams.",
+  "assemblySha256": "f74f9e2266eb1d1b97557a15a249adc46cbe20ddc977d5754fe06e392ec14b8e",
+  "scanner": {
+    "front": 3.0,
+    "behind": 3.0,
+    "height": 1.0,
+    "seconds": 1.0,
+    "offsets": [
+      [
+        3.1,
+        0.2
+      ],
+      [
+        3.19,
+        0.2
+      ],
+      [
+        -3.1,
+        0.2
+      ],
+      [
+        -3.19,
+        0.2
+      ],
+      [
+        1,
+        0.9
+      ],
+      [
+        1,
+        1.09
+      ],
+      [
+        1,
+        -0.5
+      ],
+      [
+        1,
+        -0.9
+      ]
+    ],
+    "nativeQueryOrder": [
+      4,
+      0,
+      2,
+      6
+    ]
+  },
+  "contact": [
+    {
+      "dx": 0.28,
+      "dy": 0.32,
+      "pickedUp": true
+    },
+    {
+      "dx": 0.29,
+      "dy": 0.32,
+      "pickedUp": true
+    },
+    {
+      "dx": 0.3,
+      "dy": 0.32,
+      "pickedUp": false
+    },
+    {
+      "dx": 0.0,
+      "dy": 0.61,
+      "pickedUp": true
+    },
+    {
+      "dx": 0.0,
+      "dy": 0.625,
+      "pickedUp": false
+    }
+  ],
+  "air": {
+    "step": 1,
+    "collector": "low-air",
+    "target": "fresh-air",
+    "offsetX": 0.0,
+    "offsetY": 0.572,
+    "policy": "Anybody",
+    "owner": "-"
+  },
+  "nobody": {
+    "step": 1,
+    "collector": "nobody",
+    "target": "policy-none",
+    "offsetX": 0.0,
+    "offsetY": 0.42,
+    "policy": "Nobody",
+    "owner": "-"
+  },
+  "above": {
+    "originalHeight": 0.85,
+    "lowerHeight": 0.55,
+    "lowerStep": 125,
+    "pickup": {
+      "step": 126,
+      "collector": "mid-air",
+      "target": "above",
+      "offsetX": 0.0,
+      "offsetY": 0.55,
+      "policy": "Anybody",
+      "owner": "mid-air"
+    }
+  },
+  "pursuit": {
+    "farX": 2.85,
+    "nearX": 0.7,
+    "farHeight": 0.325,
+    "nearHeight": 0.275,
+    "addNearStep": 22,
+    "placeAtFeetStep": 100,
+    "pickup": {
+      "step": 101,
+      "collector": "claim",
+      "target": "far",
+      "offsetX": 0.07,
+      "offsetY": 0.245,
+      "policy": "Anybody",
+      "owner": "claim"
+    }
+  },
+  "shared": {
+    "workersX": [
+      0,
+      0.22
+    ],
+    "coinX": 1.6,
+    "coinHeight": 0.325,
+    "movedStep": 111,
+    "pickup": {
+      "step": 112,
+      "collector": "other",
+      "target": "shared-coin",
+      "offsetX": 0.2,
+      "offsetY": 0.245,
+      "policy": "Anybody",
+      "owner": "shared"
+    }
+  },
+  "royal": {
+    "coins": {
+      "hits": [
+        {
+          "step": 23,
+          "time": 0.8062205,
+          "purseBefore": 8,
+          "state": "Charge/True/-/-/Player(Clone)"
+        },
+        {
+          "step": 76,
+          "time": 1.86622047,
+          "purseBefore": 7,
+          "state": "Charge/True/-/-/Player(Clone)"
+        },
+        {
+          "step": 135,
+          "time": 3.04622054,
+          "purseBefore": 6,
+          "state": "Charge/True/-/-/Player(Clone)"
+        }
+      ],
+      "firstLootStep": 228,
+      "firstLootTime": 4.9,
+      "firstRetreatStep": 229,
+      "finalWallet": 5,
+      "sha256": "36654d54433edf36e4e2e52c9c853e03a4e357e0bb9d0944dccf3e46b85a4917"
+    },
+    "edges": {
+      "hits": [
+        {
+          "step": 38,
+          "time": 1.47187722,
+          "purseBefore": 8,
+          "state": "Charge/True/-/-/Player(Clone)"
+        }
+      ],
+      "firstLootStep": 151,
+      "firstLootTime": 3.72,
+      "firstRetreatStep": 152,
+      "finalWallet": 7,
+      "sha256": "d1c46f7d55a8b9c472c4d92c849bc1f2f97f131a572bbcd2169075757621d19e"
+    }
+  },
+  "limits": "The controlled box geometry, pursuits and touch policy are paired with the independent-game regression test. The exact tie order of independent collision worlds and the random royal spills are not assumed equal."
+}

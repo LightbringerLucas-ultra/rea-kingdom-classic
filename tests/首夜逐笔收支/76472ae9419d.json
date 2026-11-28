@@ -1,0 +1,729 @@
+{
+  "royal": [
+    {
+      "f": 976,
+      "before": 0,
+      "after": 1,
+      "kind": "opening",
+      "coin": 215,
+      "payer": null
+    },
+    {
+      "f": 995,
+      "before": 1,
+      "after": 2,
+      "kind": "opening",
+      "coin": 223,
+      "payer": null
+    },
+    {
+      "f": 1029,
+      "before": 2,
+      "after": 3,
+      "kind": "opening",
+      "coin": 219,
+      "payer": null
+    },
+    {
+      "f": 1044,
+      "before": 3,
+      "after": 4,
+      "kind": "opening",
+      "coin": 221,
+      "payer": null
+    },
+    {
+      "f": 1053,
+      "before": 4,
+      "after": 5,
+      "kind": "opening",
+      "coin": 222,
+      "payer": null
+    },
+    {
+      "f": 1054,
+      "before": 5,
+      "after": 6,
+      "kind": "opening",
+      "coin": 218,
+      "payer": null
+    },
+    {
+      "f": 1066,
+      "before": 6,
+      "after": 7,
+      "kind": "opening",
+      "coin": 217,
+      "payer": null
+    },
+    {
+      "f": 1097,
+      "before": 7,
+      "after": 8,
+      "kind": "opening",
+      "coin": 220,
+      "payer": null
+    },
+    {
+      "f": 1100,
+      "before": 8,
+      "after": 9,
+      "kind": "opening",
+      "coin": 214,
+      "payer": null
+    },
+    {
+      "f": 1106,
+      "before": 9,
+      "after": 10,
+      "kind": "opening",
+      "coin": 216,
+      "payer": null
+    },
+    {
+      "f": 1228,
+      "before": 10,
+      "after": 9,
+      "kind": "payment",
+      "target": "camp",
+      "phase": "complete"
+    },
+    {
+      "f": 1288,
+      "before": 9,
+      "after": 8,
+      "kind": "toss"
+    },
+    {
+      "f": 1339,
+      "before": 8,
+      "after": 7,
+      "kind": "toss"
+    },
+    {
+      "f": 1387,
+      "before": 7,
+      "after": 6,
+      "kind": "payment",
+      "target": "bow",
+      "phase": "cancelling"
+    },
+    {
+      "f": 1404,
+      "before": 6,
+      "after": 7,
+      "kind": "refund",
+      "coin": 245,
+      "payer": null
+    },
+    {
+      "f": 1408,
+      "before": 7,
+      "after": 6,
+      "kind": "payment",
+      "target": "bow",
+      "phase": "paying"
+    },
+    {
+      "f": 1418,
+      "before": 6,
+      "after": 5,
+      "kind": "payment",
+      "target": "bow",
+      "phase": "complete"
+    },
+    {
+      "f": 1669,
+      "before": 5,
+      "after": 4,
+      "kind": "payment",
+      "target": "hammer",
+      "phase": "cancelling"
+    },
+    {
+      "f": 1693,
+      "before": 4,
+      "after": 3,
+      "kind": "payment",
+      "target": "hammer",
+      "phase": "cancelling"
+    },
+    {
+      "f": 1717,
+      "before": 3,
+      "after": 2,
+      "kind": "payment",
+      "target": "hammer",
+      "phase": "cancelling"
+    },
+    {
+      "f": 1741,
+      "before": 2,
+      "after": 1,
+      "kind": "payment",
+      "target": "hammer",
+      "phase": "cancelling"
+    },
+    {
+      "f": 1765,
+      "before": 1,
+      "after": 0,
+      "kind": "payment",
+      "target": "hammer",
+      "phase": "cancelling"
+    },
+    {
+      "f": 2718,
+      "before": 0,
+      "after": 1,
+      "kind": "tax",
+      "coin": 268,
+      "payer": 33
+    },
+    {
+      "f": 2722,
+      "before": 1,
+      "after": 2,
+      "kind": "tax",
+      "coin": 269,
+      "payer": 33
+    },
+    {
+      "f": 2725,
+      "before": 2,
+      "after": 1,
+      "kind": "payment",
+      "target": "hammer",
+      "phase": "cancelling"
+    },
+    {
+      "f": 2749,
+      "before": 1,
+      "after": 0,
+      "kind": "payment",
+      "target": "hammer",
+      "phase": "cancelling"
+    },
+    {
+      "f": 6193,
+      "before": 0,
+      "after": 1,
+      "kind": "tax",
+      "coin": 305,
+      "payer": 33
+    },
+    {
+      "f": 6197,
+      "before": 1,
+      "after": 2,
+      "kind": "tax",
+      "coin": 306,
+      "payer": 33
+    },
+    {
+      "f": 6201,
+      "before": 2,
+      "after": 3,
+      "kind": "tax",
+      "coin": 307,
+      "payer": 33
+    },
+    {
+      "f": 6205,
+      "before": 3,
+      "after": 4,
+      "kind": "tax",
+      "coin": 308,
+      "payer": 33
+    },
+    {
+      "f": 7303,
+      "before": 4,
+      "after": 5,
+      "kind": "tax",
+      "coin": 316,
+      "payer": 32
+    },
+    {
+      "f": 7307,
+      "before": 5,
+      "after": 6,
+      "kind": "tax",
+      "coin": 317,
+      "payer": 32
+    }
+  ],
+  "offers": [
+    {
+      "f": 2686,
+      "who": 33,
+      "role": "archer",
+      "held": 3
+    },
+    {
+      "f": 6153,
+      "who": 33,
+      "role": "archer",
+      "held": 12
+    },
+    {
+      "f": 7271,
+      "who": 32,
+      "role": "citizen",
+      "held": 3
+    }
+  ],
+  "receipts": [
+    {
+      "f": 1301,
+      "who": 32,
+      "role": "vagrant",
+      "id": 243,
+      "opening": false,
+      "hunt": false,
+      "refund": false,
+      "payer": null,
+      "droppedByPlayer": true
+    },
+    {
+      "f": 1351,
+      "who": 33,
+      "role": "vagrant",
+      "id": 244,
+      "opening": false,
+      "hunt": false,
+      "refund": false,
+      "payer": null,
+      "droppedByPlayer": true
+    },
+    {
+      "f": 1656,
+      "who": 33,
+      "role": "archer",
+      "id": 249,
+      "opening": false,
+      "hunt": true,
+      "refund": false,
+      "payer": null,
+      "droppedByPlayer": false
+    },
+    {
+      "f": 1918,
+      "who": 33,
+      "role": "archer",
+      "id": 262,
+      "opening": false,
+      "hunt": true,
+      "refund": false,
+      "payer": null,
+      "droppedByPlayer": false
+    },
+    {
+      "f": 2724,
+      "who": 33,
+      "role": "archer",
+      "id": 253,
+      "opening": false,
+      "hunt": false,
+      "refund": true,
+      "payer": null,
+      "droppedByPlayer": false
+    },
+    {
+      "f": 2724,
+      "who": 33,
+      "role": "archer",
+      "id": 255,
+      "opening": false,
+      "hunt": false,
+      "refund": true,
+      "payer": null,
+      "droppedByPlayer": false
+    },
+    {
+      "f": 2724,
+      "who": 33,
+      "role": "archer",
+      "id": 256,
+      "opening": false,
+      "hunt": false,
+      "refund": true,
+      "payer": null,
+      "droppedByPlayer": false
+    },
+    {
+      "f": 2724,
+      "who": 33,
+      "role": "archer",
+      "id": 258,
+      "opening": false,
+      "hunt": false,
+      "refund": true,
+      "payer": null,
+      "droppedByPlayer": false
+    },
+    {
+      "f": 2724,
+      "who": 33,
+      "role": "archer",
+      "id": 259,
+      "opening": false,
+      "hunt": false,
+      "refund": true,
+      "payer": null,
+      "droppedByPlayer": false
+    },
+    {
+      "f": 2758,
+      "who": 33,
+      "role": "archer",
+      "id": 267,
+      "opening": false,
+      "hunt": true,
+      "refund": false,
+      "payer": null,
+      "droppedByPlayer": false
+    },
+    {
+      "f": 3030,
+      "who": 33,
+      "role": "archer",
+      "id": 278,
+      "opening": false,
+      "hunt": true,
+      "refund": false,
+      "payer": null,
+      "droppedByPlayer": false
+    },
+    {
+      "f": 3054,
+      "who": 33,
+      "role": "archer",
+      "id": 273,
+      "opening": false,
+      "hunt": true,
+      "refund": false,
+      "payer": null,
+      "droppedByPlayer": false
+    },
+    {
+      "f": 3294,
+      "who": 33,
+      "role": "archer",
+      "id": 281,
+      "opening": false,
+      "hunt": true,
+      "refund": false,
+      "payer": null,
+      "droppedByPlayer": false
+    },
+    {
+      "f": 4297,
+      "who": 33,
+      "role": "archer",
+      "id": 294,
+      "opening": false,
+      "hunt": true,
+      "refund": false,
+      "payer": null,
+      "droppedByPlayer": false
+    },
+    {
+      "f": 4807,
+      "who": 33,
+      "role": "archer",
+      "id": 297,
+      "opening": false,
+      "hunt": true,
+      "refund": false,
+      "payer": null,
+      "droppedByPlayer": false
+    },
+    {
+      "f": 6036,
+      "who": 33,
+      "role": "archer",
+      "id": 300,
+      "opening": false,
+      "hunt": true,
+      "refund": false,
+      "payer": null,
+      "droppedByPlayer": false
+    },
+    {
+      "f": 6137,
+      "who": 33,
+      "role": "archer",
+      "id": 270,
+      "opening": false,
+      "hunt": false,
+      "refund": true,
+      "payer": null,
+      "droppedByPlayer": false
+    },
+    {
+      "f": 6137,
+      "who": 33,
+      "role": "archer",
+      "id": 271,
+      "opening": false,
+      "hunt": false,
+      "refund": true,
+      "payer": null,
+      "droppedByPlayer": false
+    },
+    {
+      "f": 7226,
+      "who": 32,
+      "role": "citizen",
+      "id": 314,
+      "opening": false,
+      "hunt": false,
+      "refund": false,
+      "payer": 33,
+      "droppedByPlayer": false
+    },
+    {
+      "f": 7234,
+      "who": 32,
+      "role": "citizen",
+      "id": 313,
+      "opening": false,
+      "hunt": false,
+      "refund": false,
+      "payer": 33,
+      "droppedByPlayer": false
+    },
+    {
+      "f": 7242,
+      "who": 32,
+      "role": "citizen",
+      "id": 311,
+      "opening": false,
+      "hunt": false,
+      "refund": false,
+      "payer": 33,
+      "droppedByPlayer": false
+    },
+    {
+      "f": 7266,
+      "who": 32,
+      "role": "citizen",
+      "id": 310,
+      "opening": false,
+      "hunt": false,
+      "refund": false,
+      "payer": 33,
+      "droppedByPlayer": false
+    },
+    {
+      "f": 7274,
+      "who": 32,
+      "role": "citizen",
+      "id": 303,
+      "opening": false,
+      "hunt": false,
+      "refund": false,
+      "payer": 33,
+      "droppedByPlayer": false
+    },
+    {
+      "f": 7274,
+      "who": 32,
+      "role": "citizen",
+      "id": 309,
+      "opening": false,
+      "hunt": false,
+      "refund": false,
+      "payer": 33,
+      "droppedByPlayer": false
+    }
+  ],
+  "taxFates": [
+    {
+      "f": 2699,
+      "coin": 268,
+      "who": 33,
+      "role": "archer",
+      "after": 2,
+      "disposition": [
+        2718,
+        "king",
+        "king"
+      ]
+    },
+    {
+      "f": 2703,
+      "coin": 269,
+      "who": 33,
+      "role": "archer",
+      "after": 1,
+      "disposition": [
+        2722,
+        "king",
+        "king"
+      ]
+    },
+    {
+      "f": 6166,
+      "coin": 303,
+      "who": 33,
+      "role": "archer",
+      "after": 11,
+      "disposition": [
+        7274,
+        32,
+        "citizen"
+      ]
+    },
+    {
+      "f": 6170,
+      "coin": 304,
+      "who": 33,
+      "role": "archer",
+      "after": 10,
+      "disposition": [
+        7423,
+        302,
+        "greed"
+      ]
+    },
+    {
+      "f": 6174,
+      "coin": 305,
+      "who": 33,
+      "role": "archer",
+      "after": 9,
+      "disposition": [
+        6193,
+        "king",
+        "king"
+      ]
+    },
+    {
+      "f": 6178,
+      "coin": 306,
+      "who": 33,
+      "role": "archer",
+      "after": 8,
+      "disposition": [
+        6197,
+        "king",
+        "king"
+      ]
+    },
+    {
+      "f": 6182,
+      "coin": 307,
+      "who": 33,
+      "role": "archer",
+      "after": 7,
+      "disposition": [
+        6201,
+        "king",
+        "king"
+      ]
+    },
+    {
+      "f": 6186,
+      "coin": 308,
+      "who": 33,
+      "role": "archer",
+      "after": 6,
+      "disposition": [
+        6205,
+        "king",
+        "king"
+      ]
+    },
+    {
+      "f": 6190,
+      "coin": 309,
+      "who": 33,
+      "role": "archer",
+      "after": 5,
+      "disposition": [
+        7274,
+        32,
+        "citizen"
+      ]
+    },
+    {
+      "f": 6194,
+      "coin": 310,
+      "who": 33,
+      "role": "archer",
+      "after": 4,
+      "disposition": [
+        7266,
+        32,
+        "citizen"
+      ]
+    },
+    {
+      "f": 6198,
+      "coin": 311,
+      "who": 33,
+      "role": "archer",
+      "after": 3,
+      "disposition": [
+        7242,
+        32,
+        "citizen"
+      ]
+    },
+    {
+      "f": 6202,
+      "coin": 313,
+      "who": 33,
+      "role": "archer",
+      "after": 2,
+      "disposition": [
+        7234,
+        32,
+        "citizen"
+      ]
+    },
+    {
+      "f": 6206,
+      "coin": 314,
+      "who": 33,
+      "role": "archer",
+      "after": 1,
+      "disposition": [
+        7226,
+        32,
+        "citizen"
+      ]
+    },
+    {
+      "f": 7284,
+      "coin": 316,
+      "who": 32,
+      "role": "citizen",
+      "after": 2,
+      "disposition": [
+        7303,
+        "king",
+        "king"
+      ]
+    },
+    {
+      "f": 7288,
+      "coin": 317,
+      "who": 32,
+      "role": "citizen",
+      "after": 1,
+      "disposition": [
+        7307,
+        "king",
+        "king"
+      ]
+    }
+  ],
+  "dawn": [
+    8202,
+    6
+  ],
+  "saveSHA256": "e1b41978b6743dccb6c16f710e4464e278d3af6fefd354d422bd341d1e70c294"
+}

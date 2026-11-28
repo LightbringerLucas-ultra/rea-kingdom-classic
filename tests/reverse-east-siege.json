@@ -1,0 +1,247 @@
+{
+  "build": 1062187,
+  "sourceRoute": [
+    "lastthirtyseven",
+    "outersavequarter",
+    "menuafterfall",
+    "dawnescort",
+    "easttip75"
+  ],
+  "links": [
+    {
+      "before": "lastthirtyseven",
+      "after": "outersavequarter",
+      "path": "west-early/lastthirtyseven/progress-points/portal--198-hp-1-four-gates-lastthirtyseven.dat",
+      "sha256": "84632fc4e0a62f17e74b4e81f24e8daf679efe873baf9e634099c78ccddaf907",
+      "ordinary": [
+        [
+          -198,
+          1
+        ],
+        [
+          106,
+          76
+        ],
+        [
+          166,
+          100
+        ]
+      ],
+      "restoredSHA256": "84632fc4e0a62f17e74b4e81f24e8daf679efe873baf9e634099c78ccddaf907"
+    },
+    {
+      "before": "outersavequarter",
+      "after": "menuafterfall",
+      "path": "west-early/outersavequarter/progress-points/menu-after-western-gate.dat",
+      "sha256": "81e2c753b957dcacb470cd27cb47869ee2ab79470d476c124eed00e6ad46aa49",
+      "ordinary": [
+        [
+          106,
+          76
+        ],
+        [
+          166,
+          100
+        ]
+      ],
+      "restoredSHA256": "81e2c753b957dcacb470cd27cb47869ee2ab79470d476c124eed00e6ad46aa49"
+    },
+    {
+      "before": "menuafterfall",
+      "after": "dawnescort",
+      "path": "west-early/menuafterfall/progress-points/day-19.dat",
+      "sha256": "b547af5999a60d8d39bc486cf1155a3c0fcef8601ac7834410bc19fbd84be4ca",
+      "ordinary": [
+        [
+          106,
+          76
+        ],
+        [
+          166,
+          100
+        ]
+      ],
+      "restoredSHA256": "b547af5999a60d8d39bc486cf1155a3c0fcef8601ac7834410bc19fbd84be4ca"
+    },
+    {
+      "before": "dawnescort",
+      "after": "easttip75",
+      "path": "west-early/dawnescort/progress-points/portal-106-hp-75-four-gates-dawnescort.dat",
+      "sha256": "dd9ff26711a47f8e0ffabd51b77b1890cb71adcf10c7a018c2a40ae3a9ac8846",
+      "ordinary": [
+        [
+          106,
+          75
+        ],
+        [
+          166,
+          100
+        ]
+      ],
+      "restoredSHA256": "dd9ff26711a47f8e0ffabd51b77b1890cb71adcf10c7a018c2a40ae3a9ac8846"
+    }
+  ],
+  "traces": {
+    "collapse": [
+      27,
+      "natural|day=17|hour=17.7482|scaled=2.200|real=104.176|event=GateFell|type=Portal(Clone)|x=-198.000|hp=0"
+    ],
+    "menu": [
+      42,
+      "native-save|1103|AUTO|   at System.Environment.get_StackTrace() /    at StudyObserver.MenuSaving(System.String slot) /    at PersistentManager.Save(System.String slotName) /    at Menu.OnButtonSaveAndQuit() /    at UnityEngine.Events.InvokableCall.Invoke(System.Object[] args) /    at UnityEngine.Events.InvokableCallList.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEventBase.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEvent.Invoke() /    at UnityEngine.UI.Button.Press() /    at UnityEngine.UI.Button.OnSubmit(UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(ISubmitHandler handler, UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(UnityEngine.GameObject target, UnityEngine.EventSystems.BaseEventData eventData, UnityEngine.EventSystems.EventFunction`1 functor) /    at StudyObserver.MenuInput(UnityEngine.Component game) /    at StudyObserver.WestMenuFrame() /    at StudyObserver.NaturalFrame() /    at StudyObserver.Update()"
+    ],
+    "easternOrder": [
+      559,
+      "natural|day=19|hour=3.85536|scaled=341.617|real=425.531|event=AttackOrder|type=Border(Clone)|x=12.250|hp=-"
+    ],
+    "firstArrow": [
+      236,
+      "natural|day=19|hour=11.54218|scaled=66.360|real=90.018|event=GateHit|type=Portal(Clone)|x=106.000|hp=75"
+    ],
+    "restored": [
+      3,
+      "natural|day=19|hour=11.55218|scaled=0.530|real=3.425|event=portal-health-on-load|portals=-240.781:100:True,189.000:100:True,166.000:100:False,106.000:75:False"
+    ],
+    "company": [
+      16,
+      "natural|day=19|hour=11.55218|scaled=0.530|real=3.713|event=army-detail|borders=|knights=-101.057:Assemble:4:Left,102.308:Charge:1:Right"
+    ],
+    "offeredCoin": [
+      27,
+      "natural|day=19|hour=11.95218|scaled=4.530|real=6.096|event=decision|action=offer-coin-to-eastern-defender|target=105.179|wallet=1"
+    ],
+    "returnForIncome": [
+      99,
+      "natural|day=19|hour=16.12463|scaled=46.253|real=87.758|event=manual-intent|order=walk road -79 ride-to-uncollected-hunting-income-before-evening"
+    ],
+    "latestSurvey": [
+      437,
+      "natural|day=20|hour=5.138536|scaled=176.457|real=337.589|event=survey|x=-17.736|wallet=0|castle=Castle6|archers=6|workers=1|knights=1|regularGates=2|farmers=0|fields=2|peasants=0|walls=Wall1(Clone)@-99.995|attackers=1|retreatFlag=41|enemies=41|daytime=True|safe=False|chest=0|crowned=False"
+    ]
+  },
+  "说明": "西外门剩1点、使用普通暂停菜单存档、向东旗投币、东队抵达以及继续围攻属于同一份原版存档的连续后继。中途用观察器调用原生保存入口的节点标于 links，只有第二个节点由游戏暂停菜单保存。每次续局使用普通移动和投币。记录覆盖至下方行数；每行时钟为游戏内时刻。",
+  "bestNumberedSnapshot": {
+    "path": "two-front-classic/easttip75/progress-points/portal-106-hp-55-four-gates-easttip75.dat",
+    "sha256": "eab6e4c988722a421a086bc23c470a44f689ab354529c634eb82718fe0df2f98",
+    "ordinary": [
+      [
+        106,
+        55
+      ],
+      [
+        166,
+        100
+      ]
+    ]
+  },
+  "latestHits": [
+    [
+      21,
+      "natural|day=19|hour=11.70218|scaled=2.100|real=4.510|event=GateHit|type=Portal(Clone)|x=106.000|hp=74"
+    ],
+    [
+      25,
+      "natural|day=19|hour=11.89218|scaled=3.940|real=5.740|event=GateHit|type=Portal(Clone)|x=106.000|hp=73"
+    ],
+    [
+      36,
+      "natural|day=19|hour=12.16786|scaled=6.700|real=14.444|event=GateHit|type=Portal(Clone)|x=106.000|hp=72"
+    ],
+    [
+      37,
+      "natural|day=19|hour=12.3412|scaled=8.480|real=15.763|event=GateHit|type=Portal(Clone)|x=106.000|hp=71"
+    ],
+    [
+      41,
+      "natural|day=19|hour=12.65455|scaled=11.560|real=20.800|event=GateHit|type=Portal(Clone)|x=106.000|hp=70"
+    ],
+    [
+      46,
+      "natural|day=19|hour=12.83455|scaled=13.400|real=23.653|event=GateHit|type=Portal(Clone)|x=106.000|hp=69"
+    ],
+    [
+      50,
+      "natural|day=19|hour=13.14456|scaled=16.460|real=28.038|event=GateHit|type=Portal(Clone)|x=106.000|hp=68"
+    ],
+    [
+      52,
+      "natural|day=19|hour=13.32456|scaled=18.320|real=31.997|event=GateHit|type=Portal(Clone)|x=106.000|hp=67"
+    ],
+    [
+      60,
+      "natural|day=19|hour=13.81457|scaled=23.200|real=41.464|event=GateHit|type=Portal(Clone)|x=106.000|hp=66"
+    ],
+    [
+      66,
+      "natural|day=19|hour=14.12458|scaled=26.300|real=46.260|event=GateHit|type=Portal(Clone)|x=106.000|hp=65"
+    ],
+    [
+      70,
+      "natural|day=19|hour=14.30458|scaled=28.060|real=50.485|event=GateHit|type=Portal(Clone)|x=106.000|hp=64"
+    ],
+    [
+      75,
+      "natural|day=19|hour=14.61459|scaled=31.240|real=55.373|event=GateHit|type=Portal(Clone)|x=106.000|hp=63"
+    ],
+    [
+      77,
+      "natural|day=19|hour=14.7946|scaled=33.040|real=58.942|event=GateHit|type=Portal(Clone)|x=106.000|hp=62"
+    ],
+    [
+      78,
+      "natural|day=19|hour=15.0946|scaled=36.040|real=63.260|event=GateHit|type=Portal(Clone)|x=106.000|hp=61"
+    ],
+    [
+      87,
+      "natural|day=19|hour=15.59461|scaled=40.960|real=74.415|event=GateHit|type=Portal(Clone)|x=106.000|hp=60"
+    ],
+    [
+      90,
+      "natural|day=19|hour=15.77462|scaled=42.800|real=78.797|event=GateHit|type=Portal(Clone)|x=106.000|hp=59"
+    ],
+    [
+      98,
+      "natural|day=19|hour=16.08463|scaled=45.920|real=83.807|event=GateHit|type=Portal(Clone)|x=106.000|hp=58"
+    ],
+    [
+      102,
+      "natural|day=19|hour=16.26463|scaled=47.780|real=89.650|event=GateHit|type=Portal(Clone)|x=106.000|hp=57"
+    ],
+    [
+      104,
+      "natural|day=19|hour=16.60464|scaled=51.160|real=93.288|event=GateHit|type=Portal(Clone)|x=106.000|hp=56"
+    ],
+    [
+      106,
+      "natural|day=19|hour=16.80464|scaled=53.140|real=95.567|event=GateHit|type=Portal(Clone)|x=106.000|hp=55"
+    ],
+    [
+      110,
+      "natural|day=19|hour=17.14465|scaled=56.620|real=103.904|event=GateHit|type=Portal(Clone)|x=106.000|hp=54"
+    ],
+    [
+      112,
+      "natural|day=19|hour=17.88467|scaled=63.960|real=113.843|event=GateHit|type=Portal(Clone)|x=106.000|hp=53"
+    ]
+  ],
+  "originalFiles": [
+    {
+      "path": "west-early/outersavequarter/four-gates-outersavequarter-observations.log",
+      "sha256": "beb694dcdc29fe09ed7fea66ce29b5da005c404748b972a83692c1409cf3e845"
+    },
+    {
+      "path": "west-early/menuafterfall/four-gates-menuafterfall-observations.log",
+      "sha256": "a5f42c2b8522cb4347bc9d0608340257588e2632ec8807196aaa36586fd474f0"
+    },
+    {
+      "path": "west-early/dawnescort/four-gates-dawnescort-observations.log",
+      "sha256": "7c9d1cbdb5a674ecccc922e5157b48d18a4705d84ed4455ea7ceed636d9065b3"
+    }
+  ],
+  "sourceCount": 438,
+  "sourcePrefixSHA256": "b40f9661390641f829cea63c5a447086a8b144d2f4bfd69dbd6d56d4e1aed887",
+  "outcome": [
+    438,
+    "natural|day=20|hour=5.138536|scaled=176.457|real=337.590|event=finished|reason=game-over|won=False"
+  ]
+}

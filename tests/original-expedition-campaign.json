@@ -1,0 +1,1512 @@
+{
+  "buildId": 1062187,
+  "engine": "Unity 5.3.4f1",
+  "method": "全新原版隔离世界。教程完成前由原版收到移动、奔跑和付款输入，教程后按可支付的石工、城墙、盾摊及出兵旗等场景对象决定普通输入。未直接设置地图、人物、资金、波次或伤害。",
+  "campWorldX": -4.0,
+  "clockUnits": "day 从 0 起算并在午夜递增。hour 为原版 24 小时制。scaled 指原版累计模拟秒，real 是本次独立进程启动后的实际秒。",
+  "rawObservation": "work/runtime-natural-expedition-1062187/natural-expedition-observations.log",
+  "privateRunner": "work/runtime-natural-expedition-1062187/Reproduce.ps1",
+  "series": "natural-expedition",
+  "frameSchedule": "取到开局钱后用20帧/模拟秒，教程结束后改为12帧/模拟秒，物理固定步保持0.02秒。现场墙体、命中及付款回调均来自原版组件。",
+  "originalSaveUnchanged": true,
+  "outcome": {
+    "day": 16,
+    "hour": 7.004979,
+    "scaled": 3901.454,
+    "real": 1007.14,
+    "event": "finished",
+    "reason": "post-blood-dawn",
+    "waveDate": 15
+  },
+  "initial": {
+    "day": 0,
+    "hour": 4,
+    "scaled": 7.938,
+    "real": 55.488,
+    "event": "survey",
+    "x": -68.0,
+    "wallet": 0,
+    "castle": "-",
+    "archers": 0,
+    "workers": 0,
+    "knights": 0,
+    "regularGates": "?",
+    "peasants": 0,
+    "walls": "",
+    "attackers": 0,
+    "retreatFlag": 0,
+    "enemies": 0,
+    "daytime": false,
+    "safe": false,
+    "chest": "-",
+    "crowned": true
+  },
+  "end": {
+    "day": 16,
+    "hour": 7.004979,
+    "scaled": 3901.454,
+    "real": 1007.139,
+    "event": "survey",
+    "x": -7.216,
+    "wallet": 4,
+    "castle": "Castle6",
+    "archers": 8,
+    "workers": 2,
+    "knights": 0,
+    "regularGates": "?",
+    "peasants": 8,
+    "walls": "Wall3(Clone)@4.500",
+    "attackers": 0,
+    "retreatFlag": 5,
+    "enemies": 5,
+    "daytime": true,
+    "safe": true,
+    "chest": 0,
+    "crowned": true
+  },
+  "surveys": 401,
+  "inputEdges": 587,
+  "decisions": {
+    "collect-income": 14,
+    "collect-coin": 96,
+    "Wall0": 1,
+    "recruit": 19,
+    "buy-bow": 12,
+    "patrol": 13,
+    "shelter": 22,
+    "collect-chest": 16,
+    "Castle1": 1,
+    "Wall1": 2,
+    "masonry": 1,
+    "Castle2": 1,
+    "Wall2": 2,
+    "hammer": 1,
+    "Castle3": 1,
+    "Castle4": 1,
+    "Castle5": 1,
+    "bait": 4,
+    "evade": 5,
+    "repair-stone": 1
+  },
+  "dailyPeaks": [
+    {
+      "day": 0,
+      "wallet": 10,
+      "workers": 1,
+      "archers": 2,
+      "knights": 0,
+      "attackers": 2,
+      "retreatFlag": 0
+    },
+    {
+      "day": 1,
+      "wallet": 9,
+      "workers": 1,
+      "archers": 5,
+      "knights": 0,
+      "attackers": 2,
+      "retreatFlag": 0
+    },
+    {
+      "day": 2,
+      "wallet": 12,
+      "workers": 1,
+      "archers": 5,
+      "knights": 0,
+      "attackers": 2,
+      "retreatFlag": 0
+    },
+    {
+      "day": 3,
+      "wallet": 22,
+      "workers": 1,
+      "archers": 5,
+      "knights": 0,
+      "attackers": 6,
+      "retreatFlag": 0
+    },
+    {
+      "day": 4,
+      "wallet": 9,
+      "workers": 2,
+      "archers": 6,
+      "knights": 0,
+      "attackers": 4,
+      "retreatFlag": 0
+    },
+    {
+      "day": 5,
+      "wallet": 8,
+      "workers": 2,
+      "archers": 7,
+      "knights": 0,
+      "attackers": 16,
+      "retreatFlag": 0
+    },
+    {
+      "day": 6,
+      "wallet": 12,
+      "workers": 2,
+      "archers": 7,
+      "knights": 0,
+      "attackers": 11,
+      "retreatFlag": 0
+    },
+    {
+      "day": 7,
+      "wallet": 11,
+      "workers": 2,
+      "archers": 8,
+      "knights": 0,
+      "attackers": 16,
+      "retreatFlag": 0
+    },
+    {
+      "day": 8,
+      "wallet": 16,
+      "workers": 2,
+      "archers": 9,
+      "knights": 0,
+      "attackers": 13,
+      "retreatFlag": 0
+    },
+    {
+      "day": 9,
+      "wallet": 10,
+      "workers": 2,
+      "archers": 12,
+      "knights": 0,
+      "attackers": 20,
+      "retreatFlag": 0
+    },
+    {
+      "day": 10,
+      "wallet": 10,
+      "workers": 2,
+      "archers": 13,
+      "knights": 0,
+      "attackers": 26,
+      "retreatFlag": 0
+    },
+    {
+      "day": 11,
+      "wallet": 12,
+      "workers": 2,
+      "archers": 13,
+      "knights": 0,
+      "attackers": 19,
+      "retreatFlag": 0
+    },
+    {
+      "day": 12,
+      "wallet": 3,
+      "workers": 2,
+      "archers": 13,
+      "knights": 0,
+      "attackers": 30,
+      "retreatFlag": 0
+    },
+    {
+      "day": 13,
+      "wallet": 3,
+      "workers": 2,
+      "archers": 13,
+      "knights": 0,
+      "attackers": 34,
+      "retreatFlag": 0
+    },
+    {
+      "day": 14,
+      "wallet": 4,
+      "workers": 2,
+      "archers": 13,
+      "knights": 0,
+      "attackers": 36,
+      "retreatFlag": 0
+    },
+    {
+      "day": 15,
+      "wallet": 5,
+      "workers": 2,
+      "archers": 13,
+      "knights": 0,
+      "attackers": 35,
+      "retreatFlag": 0
+    },
+    {
+      "day": 16,
+      "wallet": 6,
+      "workers": 2,
+      "archers": 13,
+      "knights": 0,
+      "attackers": 25,
+      "retreatFlag": 5
+    }
+  ],
+  "cadence": [
+    {
+      "day": 0,
+      "scaled": 166.204,
+      "real": 137.901,
+      "minDt": 0.05,
+      "maxDt": 0.083,
+      "frames": 1906,
+      "fixedSteps": 6001,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.068,
+      "actualRatio": 3.096
+    },
+    {
+      "day": 1,
+      "scaled": 286.204,
+      "real": 161.805,
+      "minDt": 0.083,
+      "maxDt": 0.083,
+      "frames": 1440,
+      "fixedSteps": 6000,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.001,
+      "actualRatio": 3.83
+    },
+    {
+      "day": 1,
+      "scaled": 406.204,
+      "real": 178.309,
+      "minDt": 0.083,
+      "maxDt": 0.083,
+      "frames": 1440,
+      "fixedSteps": 6000,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.001,
+      "actualRatio": 4.547
+    },
+    {
+      "day": 2,
+      "scaled": 526.204,
+      "real": 196.353,
+      "minDt": 0.083,
+      "maxDt": 0.083,
+      "frames": 1440,
+      "fixedSteps": 6000,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.001,
+      "actualRatio": 4.938
+    },
+    {
+      "day": 2,
+      "scaled": 646.204,
+      "real": 244.517,
+      "minDt": 0.083,
+      "maxDt": 0.083,
+      "frames": 1440,
+      "fixedSteps": 6000,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.001,
+      "actualRatio": 4.127
+    },
+    {
+      "day": 3,
+      "scaled": 766.204,
+      "real": 264.984,
+      "minDt": 0.083,
+      "maxDt": 0.083,
+      "frames": 1440,
+      "fixedSteps": 6000,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.001,
+      "actualRatio": 4.341
+    },
+    {
+      "day": 3,
+      "scaled": 886.204,
+      "real": 304.705,
+      "minDt": 0.083,
+      "maxDt": 0.083,
+      "frames": 1440,
+      "fixedSteps": 6000,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.001,
+      "actualRatio": 4.086
+    },
+    {
+      "day": 4,
+      "scaled": 1006.204,
+      "real": 337.025,
+      "minDt": 0.083,
+      "maxDt": 0.083,
+      "frames": 1440,
+      "fixedSteps": 6000,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.001,
+      "actualRatio": 4.036
+    },
+    {
+      "day": 4,
+      "scaled": 1126.204,
+      "real": 361.263,
+      "minDt": 0.083,
+      "maxDt": 0.083,
+      "frames": 1440,
+      "fixedSteps": 6000,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.001,
+      "actualRatio": 4.12
+    },
+    {
+      "day": 5,
+      "scaled": 1246.204,
+      "real": 380.801,
+      "minDt": 0.083,
+      "maxDt": 0.083,
+      "frames": 1440,
+      "fixedSteps": 6000,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.001,
+      "actualRatio": 4.26
+    },
+    {
+      "day": 5,
+      "scaled": 1366.204,
+      "real": 407.209,
+      "minDt": 0.083,
+      "maxDt": 0.083,
+      "frames": 1440,
+      "fixedSteps": 6000,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.001,
+      "actualRatio": 4.285
+    },
+    {
+      "day": 6,
+      "scaled": 1486.204,
+      "real": 449.517,
+      "minDt": 0.083,
+      "maxDt": 0.083,
+      "frames": 1440,
+      "fixedSteps": 6000,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.001,
+      "actualRatio": 4.11
+    },
+    {
+      "day": 6,
+      "scaled": 1606.204,
+      "real": 484.032,
+      "minDt": 0.083,
+      "maxDt": 0.083,
+      "frames": 1440,
+      "fixedSteps": 6000,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.001,
+      "actualRatio": 4.053
+    },
+    {
+      "day": 7,
+      "scaled": 1726.204,
+      "real": 503.837,
+      "minDt": 0.083,
+      "maxDt": 0.083,
+      "frames": 1440,
+      "fixedSteps": 6000,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.001,
+      "actualRatio": 4.151
+    },
+    {
+      "day": 7,
+      "scaled": 1846.204,
+      "real": 537.664,
+      "minDt": 0.083,
+      "maxDt": 0.083,
+      "frames": 1440,
+      "fixedSteps": 6000,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.001,
+      "actualRatio": 4.105
+    },
+    {
+      "day": 8,
+      "scaled": 1966.204,
+      "real": 561.425,
+      "minDt": 0.083,
+      "maxDt": 0.083,
+      "frames": 1440,
+      "fixedSteps": 6000,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.001,
+      "actualRatio": 4.153
+    },
+    {
+      "day": 8,
+      "scaled": 2086.204,
+      "real": 585.04,
+      "minDt": 0.083,
+      "maxDt": 0.083,
+      "frames": 1440,
+      "fixedSteps": 6000,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.001,
+      "actualRatio": 4.198
+    },
+    {
+      "day": 9,
+      "scaled": 2206.204,
+      "real": 603.072,
+      "minDt": 0.083,
+      "maxDt": 0.083,
+      "frames": 1440,
+      "fixedSteps": 6000,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.001,
+      "actualRatio": 4.286
+    },
+    {
+      "day": 9,
+      "scaled": 2326.204,
+      "real": 619.904,
+      "minDt": 0.083,
+      "maxDt": 0.083,
+      "frames": 1440,
+      "fixedSteps": 6000,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.001,
+      "actualRatio": 4.378
+    },
+    {
+      "day": 10,
+      "scaled": 2446.204,
+      "real": 634.0,
+      "minDt": 0.083,
+      "maxDt": 0.083,
+      "frames": 1440,
+      "fixedSteps": 6000,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.001,
+      "actualRatio": 4.487
+    },
+    {
+      "day": 10,
+      "scaled": 2566.204,
+      "real": 661.779,
+      "minDt": 0.083,
+      "maxDt": 0.083,
+      "frames": 1440,
+      "fixedSteps": 6000,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.001,
+      "actualRatio": 4.479
+    },
+    {
+      "day": 11,
+      "scaled": 2686.204,
+      "real": 684.867,
+      "minDt": 0.083,
+      "maxDt": 0.083,
+      "frames": 1440,
+      "fixedSteps": 6000,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.001,
+      "actualRatio": 4.507
+    },
+    {
+      "day": 11,
+      "scaled": 2806.204,
+      "real": 739.093,
+      "minDt": 0.083,
+      "maxDt": 0.083,
+      "frames": 1440,
+      "fixedSteps": 6000,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.001,
+      "actualRatio": 4.313
+    },
+    {
+      "day": 12,
+      "scaled": 2926.204,
+      "real": 760.624,
+      "minDt": 0.083,
+      "maxDt": 0.083,
+      "frames": 1440,
+      "fixedSteps": 6000,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.001,
+      "actualRatio": 4.354
+    },
+    {
+      "day": 12,
+      "scaled": 3046.204,
+      "real": 792.968,
+      "minDt": 0.083,
+      "maxDt": 0.083,
+      "frames": 1440,
+      "fixedSteps": 6000,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.001,
+      "actualRatio": 4.324
+    },
+    {
+      "day": 13,
+      "scaled": 3166.204,
+      "real": 812.693,
+      "minDt": 0.083,
+      "maxDt": 0.083,
+      "frames": 1440,
+      "fixedSteps": 6000,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.001,
+      "actualRatio": 4.372
+    },
+    {
+      "day": 13,
+      "scaled": 3286.204,
+      "real": 849.47,
+      "minDt": 0.083,
+      "maxDt": 0.083,
+      "frames": 1440,
+      "fixedSteps": 6000,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.001,
+      "actualRatio": 4.318
+    },
+    {
+      "day": 14,
+      "scaled": 3406.204,
+      "real": 872.148,
+      "minDt": 0.083,
+      "maxDt": 0.083,
+      "frames": 1440,
+      "fixedSteps": 6000,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.001,
+      "actualRatio": 4.347
+    },
+    {
+      "day": 14,
+      "scaled": 3526.204,
+      "real": 916.011,
+      "minDt": 0.083,
+      "maxDt": 0.083,
+      "frames": 1440,
+      "fixedSteps": 6000,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.001,
+      "actualRatio": 4.26
+    },
+    {
+      "day": 15,
+      "scaled": 3646.204,
+      "real": 938.149,
+      "minDt": 0.083,
+      "maxDt": 0.083,
+      "frames": 1440,
+      "fixedSteps": 6000,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.001,
+      "actualRatio": 4.291
+    },
+    {
+      "day": 15,
+      "scaled": 3766.204,
+      "real": 978.492,
+      "minDt": 0.083,
+      "maxDt": 0.083,
+      "frames": 1440,
+      "fixedSteps": 6000,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.001,
+      "actualRatio": 4.23
+    },
+    {
+      "day": 16,
+      "scaled": 3886.204,
+      "real": 1000.855,
+      "minDt": 0.083,
+      "maxDt": 0.083,
+      "frames": 1440,
+      "fixedSteps": 6000,
+      "nominalCapture": 12,
+      "fixedStep": 0.02,
+      "sumDt": 120.001,
+      "actualRatio": 4.259
+    }
+  ],
+  "events": [
+    {
+      "day": 0,
+      "hour": 5.002759,
+      "scaled": 41.389,
+      "real": 93.61,
+      "event": "BecomeSafe",
+      "name": "Kingdom"
+    },
+    {
+      "day": 0,
+      "hour": 9.762669,
+      "scaled": 88.987,
+      "real": 115.99,
+      "event": "WallStarted",
+      "type": "Wall1(Clone)",
+      "x": 4.5,
+      "hp": 25,
+      "level": 1
+    },
+    {
+      "day": 0,
+      "hour": 14.67599,
+      "scaled": 138.121,
+      "real": 134.101,
+      "event": "WallStarted",
+      "type": "Wall1(Clone)",
+      "x": -12.5,
+      "hp": 25,
+      "level": 1
+    },
+    {
+      "day": 1,
+      "hour": 3.59253,
+      "scaled": 267.288,
+      "real": 159.534,
+      "event": "OnWavesDefeated",
+      "name": "Kingdom"
+    },
+    {
+      "day": 1,
+      "hour": 5.000853,
+      "scaled": 281.371,
+      "real": 161.145,
+      "event": "BecomeSafe",
+      "name": "Kingdom"
+    },
+    {
+      "day": 1,
+      "hour": 5.000853,
+      "scaled": 281.371,
+      "real": 161.147,
+      "event": "fill-chest",
+      "x": -2.5,
+      "amount": 5,
+      "name": "Chest(Clone)"
+    },
+    {
+      "day": 1,
+      "hour": 9.625783,
+      "scaled": 327.621,
+      "real": 166.503,
+      "event": "WallStarted",
+      "type": "Wall2(Clone)",
+      "x": 4.5,
+      "hp": 50,
+      "level": 2
+    },
+    {
+      "day": 2,
+      "hour": 2.058897,
+      "scaled": 491.954,
+      "real": 190.971,
+      "event": "OnWavesDefeated",
+      "name": "Kingdom"
+    },
+    {
+      "day": 2,
+      "hour": 5.000575,
+      "scaled": 521.371,
+      "real": 195.484,
+      "event": "BecomeSafe",
+      "name": "Kingdom"
+    },
+    {
+      "day": 2,
+      "hour": 5.000575,
+      "scaled": 521.371,
+      "real": 195.485,
+      "event": "fill-chest",
+      "x": -2.5,
+      "amount": 6,
+      "name": "Chest(Clone)"
+    },
+    {
+      "day": 2,
+      "hour": 12.53379,
+      "scaled": 596.704,
+      "real": 206.287,
+      "event": "MasonryReady",
+      "type": "Mason Shrine Stone(Clone)",
+      "x": -130.0,
+      "hp": "-"
+    },
+    {
+      "day": 2,
+      "hour": 22.52531,
+      "scaled": 696.621,
+      "real": 252.011,
+      "event": "WallStarted",
+      "type": "Wall2(Clone)",
+      "x": -12.5,
+      "hp": 50,
+      "level": 2
+    },
+    {
+      "day": 3,
+      "hour": 2.100286,
+      "scaled": 732.371,
+      "real": 258.213,
+      "event": "OnWavesDefeated",
+      "name": "Kingdom"
+    },
+    {
+      "day": 3,
+      "hour": 5.000296,
+      "scaled": 761.371,
+      "real": 262.461,
+      "event": "BecomeSafe",
+      "name": "Kingdom"
+    },
+    {
+      "day": 3,
+      "hour": 5.000296,
+      "scaled": 761.371,
+      "real": 262.463,
+      "event": "fill-chest",
+      "x": -2.5,
+      "amount": 6,
+      "name": "Chest(Clone)"
+    },
+    {
+      "day": 3,
+      "hour": 11.23353,
+      "scaled": 823.704,
+      "real": 282.139,
+      "event": "WallStarted",
+      "type": "Wall3(Clone)",
+      "x": 4.5,
+      "hp": 200,
+      "level": 3
+    },
+    {
+      "day": 3,
+      "hour": 16.36679,
+      "scaled": 875.038,
+      "real": 299.978,
+      "event": "WallStarted",
+      "type": "Wall3(Clone)",
+      "x": -12.5,
+      "hp": 200,
+      "level": 3
+    },
+    {
+      "day": 4,
+      "hour": 2.30001,
+      "scaled": 974.371,
+      "real": 329.398,
+      "event": "OnWavesDefeated",
+      "name": "Kingdom"
+    },
+    {
+      "day": 4,
+      "hour": 5.000018,
+      "scaled": 1001.371,
+      "real": 335.52,
+      "event": "BecomeSafe",
+      "name": "Kingdom"
+    },
+    {
+      "day": 4,
+      "hour": 5.000018,
+      "scaled": 1001.371,
+      "real": 335.521,
+      "event": "fill-chest",
+      "x": -2.5,
+      "amount": 6,
+      "name": "Chest(Clone)"
+    },
+    {
+      "day": 5,
+      "hour": 2.216397,
+      "scaled": 1213.537,
+      "real": 376.668,
+      "event": "OnWavesDefeated",
+      "name": "Kingdom"
+    },
+    {
+      "day": 5,
+      "hour": 5.008072,
+      "scaled": 1241.454,
+      "real": 380.185,
+      "event": "BecomeSafe",
+      "name": "Kingdom"
+    },
+    {
+      "day": 5,
+      "hour": 5.008072,
+      "scaled": 1241.454,
+      "real": 380.186,
+      "event": "fill-chest",
+      "x": -2.5,
+      "amount": 6,
+      "name": "Chest(Clone)"
+    },
+    {
+      "day": 6,
+      "hour": 3.191132,
+      "scaled": 1463.287,
+      "real": 446.285,
+      "event": "OnWavesDefeated",
+      "name": "Kingdom"
+    },
+    {
+      "day": 6,
+      "hour": 5.007794,
+      "scaled": 1481.454,
+      "real": 448.777,
+      "event": "BecomeSafe",
+      "name": "Kingdom"
+    },
+    {
+      "day": 6,
+      "hour": 5.007794,
+      "scaled": 1481.454,
+      "real": 448.778,
+      "event": "fill-chest",
+      "x": -2.5,
+      "amount": 6,
+      "name": "Chest(Clone)"
+    },
+    {
+      "day": 7,
+      "hour": 5.007515,
+      "scaled": 1721.454,
+      "real": 503.16,
+      "event": "BecomeSafe",
+      "name": "Kingdom"
+    },
+    {
+      "day": 7,
+      "hour": 5.007515,
+      "scaled": 1721.454,
+      "real": 503.161,
+      "event": "fill-chest",
+      "x": -2.5,
+      "amount": 7,
+      "name": "Chest(Clone)"
+    },
+    {
+      "day": 8,
+      "hour": 2.957238,
+      "scaled": 1940.954,
+      "real": 557.183,
+      "event": "OnWavesDefeated",
+      "name": "Kingdom"
+    },
+    {
+      "day": 8,
+      "hour": 5.007237,
+      "scaled": 1961.454,
+      "real": 560.49,
+      "event": "BecomeSafe",
+      "name": "Kingdom"
+    },
+    {
+      "day": 8,
+      "hour": 5.007237,
+      "scaled": 1961.454,
+      "real": 560.491,
+      "event": "fill-chest",
+      "x": -2.5,
+      "amount": 7,
+      "name": "Chest(Clone)"
+    },
+    {
+      "day": 9,
+      "hour": 3.990307,
+      "scaled": 2191.288,
+      "real": 601.424,
+      "event": "OnWavesDefeated",
+      "name": "Kingdom"
+    },
+    {
+      "day": 9,
+      "hour": 5.006958,
+      "scaled": 2201.454,
+      "real": 602.522,
+      "event": "BecomeSafe",
+      "name": "Kingdom"
+    },
+    {
+      "day": 9,
+      "hour": 5.006958,
+      "scaled": 2201.454,
+      "real": 602.522,
+      "event": "fill-chest",
+      "x": -2.5,
+      "amount": 4,
+      "name": "Chest(Clone)"
+    },
+    {
+      "day": 10,
+      "hour": 3.115017,
+      "scaled": 2422.538,
+      "real": 631.219,
+      "event": "OnWavesDefeated",
+      "name": "Kingdom"
+    },
+    {
+      "day": 10,
+      "hour": 5.00668,
+      "scaled": 2441.454,
+      "real": 633.195,
+      "event": "BecomeSafe",
+      "name": "Kingdom"
+    },
+    {
+      "day": 10,
+      "hour": 5.00668,
+      "scaled": 2441.454,
+      "real": 633.196,
+      "event": "fill-chest",
+      "x": -2.5,
+      "amount": 4,
+      "name": "Chest(Clone)"
+    },
+    {
+      "day": 11,
+      "hour": 3.673079,
+      "scaled": 2668.121,
+      "real": 682.616,
+      "event": "OnWavesDefeated",
+      "name": "Kingdom"
+    },
+    {
+      "day": 11,
+      "hour": 5.006402,
+      "scaled": 2681.454,
+      "real": 684.128,
+      "event": "BecomeSafe",
+      "name": "Kingdom"
+    },
+    {
+      "day": 11,
+      "hour": 5.006402,
+      "scaled": 2681.454,
+      "real": 684.129,
+      "event": "fill-chest",
+      "x": -2.5,
+      "amount": 4,
+      "name": "Chest(Clone)"
+    },
+    {
+      "day": 12,
+      "hour": 5.006123,
+      "scaled": 2921.454,
+      "real": 758.635,
+      "event": "BecomeSafe",
+      "name": "Kingdom"
+    },
+    {
+      "day": 12,
+      "hour": 5.006123,
+      "scaled": 2921.454,
+      "real": 758.636,
+      "event": "fill-chest",
+      "x": -2.5,
+      "amount": 1,
+      "name": "Chest(Clone)"
+    },
+    {
+      "day": 13,
+      "hour": 3.222516,
+      "scaled": 3143.621,
+      "real": 808.723,
+      "event": "OnWavesDefeated",
+      "name": "Kingdom"
+    },
+    {
+      "day": 13,
+      "hour": 5.005845,
+      "scaled": 3161.454,
+      "real": 811.42,
+      "event": "BecomeSafe",
+      "name": "Kingdom"
+    },
+    {
+      "day": 13,
+      "hour": 5.005845,
+      "scaled": 3161.454,
+      "real": 811.42,
+      "event": "fill-chest",
+      "x": -2.5,
+      "amount": 1,
+      "name": "Chest(Clone)"
+    },
+    {
+      "day": 14,
+      "hour": 3.88058,
+      "scaled": 3390.204,
+      "real": 869.018,
+      "event": "OnWavesDefeated",
+      "name": "Kingdom"
+    },
+    {
+      "day": 14,
+      "hour": 5.005566,
+      "scaled": 3401.454,
+      "real": 870.566,
+      "event": "BecomeSafe",
+      "name": "Kingdom"
+    },
+    {
+      "day": 14,
+      "hour": 5.005566,
+      "scaled": 3401.454,
+      "real": 870.567,
+      "event": "fill-chest",
+      "x": -2.5,
+      "amount": 1,
+      "name": "Chest(Clone)"
+    },
+    {
+      "day": 15,
+      "hour": 3.405295,
+      "scaled": 3625.454,
+      "real": 935.582,
+      "event": "OnWavesDefeated",
+      "name": "Kingdom"
+    },
+    {
+      "day": 15,
+      "hour": 5.005288,
+      "scaled": 3641.454,
+      "real": 937.255,
+      "event": "BecomeSafe",
+      "name": "Kingdom"
+    },
+    {
+      "day": 15,
+      "hour": 5.005288,
+      "scaled": 3641.454,
+      "real": 937.256,
+      "event": "fill-chest",
+      "x": -2.5,
+      "amount": 1,
+      "name": "Chest(Clone)"
+    },
+    {
+      "day": 15,
+      "hour": 13.12183,
+      "scaled": 3722.621,
+      "real": 963.059,
+      "event": "FlyingEnabled",
+      "type": "Squid(Clone)",
+      "x": -158.0,
+      "hp": 0,
+      "level": "?"
+    },
+    {
+      "day": 16,
+      "hour": 2.655006,
+      "scaled": 3857.954,
+      "real": 997.335,
+      "event": "WallFell",
+      "type": "Wall3(Clone)",
+      "x": -12.5,
+      "hp": 0,
+      "level": 3
+    },
+    {
+      "day": 16,
+      "hour": 3.163347,
+      "scaled": 3863.038,
+      "real": 998.027,
+      "event": "OnWavesDefeated",
+      "name": "Kingdom"
+    },
+    {
+      "day": 16,
+      "hour": 5.005009,
+      "scaled": 3881.454,
+      "real": 1000.419,
+      "event": "BecomeSafe",
+      "name": "Kingdom"
+    },
+    {
+      "day": 16,
+      "hour": 5.005009,
+      "scaled": 3881.454,
+      "real": 1000.42,
+      "event": "fill-chest",
+      "x": -2.5,
+      "amount": 1,
+      "name": "Chest(Clone)"
+    }
+  ],
+  "waves": [
+    {
+      "day": 0,
+      "hour": 18.50093,
+      "scaled": 176.371,
+      "wave": "Regular",
+      "side": -1,
+      "targetDay": 0,
+      "roster": {
+        "TrollWeak": 1
+      },
+      "x": -158.0
+    },
+    {
+      "day": 0,
+      "hour": 23.10086,
+      "scaled": 222.371,
+      "wave": "Regular",
+      "side": 1,
+      "targetDay": 0,
+      "roster": {
+        "TrollWeak": 1
+      },
+      "x": 58.0
+    },
+    {
+      "day": 1,
+      "hour": 17.72566,
+      "scaled": 408.621,
+      "wave": "Regular",
+      "side": -1,
+      "targetDay": 1,
+      "roster": {
+        "TrollWeak": 1
+      },
+      "x": -158.0
+    },
+    {
+      "day": 1,
+      "hour": 22.32559,
+      "scaled": 454.621,
+      "wave": "Regular",
+      "side": 1,
+      "targetDay": 1,
+      "roster": {
+        "TrollWeak": 1
+      },
+      "x": 58.0
+    },
+    {
+      "day": 2,
+      "hour": 17.72538,
+      "scaled": 648.621,
+      "wave": "Regular",
+      "side": -1,
+      "targetDay": 2,
+      "roster": {
+        "TrollWeak": 2
+      },
+      "x": -158.0
+    },
+    {
+      "day": 2,
+      "hour": 22.32531,
+      "scaled": 694.621,
+      "wave": "Regular",
+      "side": 1,
+      "targetDay": 2,
+      "roster": {
+        "TrollWeak": 2
+      },
+      "x": 58.0
+    },
+    {
+      "day": 3,
+      "hour": 17.7251,
+      "scaled": 888.621,
+      "wave": "Regular",
+      "side": -1,
+      "targetDay": 3,
+      "roster": {
+        "TrollWeak": 3
+      },
+      "x": -158.0
+    },
+    {
+      "day": 3,
+      "hour": 22.32503,
+      "scaled": 934.621,
+      "wave": "Regular",
+      "side": 1,
+      "targetDay": 3,
+      "roster": {
+        "TrollWeak": 3
+      },
+      "x": 58.0
+    },
+    {
+      "day": 4,
+      "hour": 17.73316,
+      "scaled": 1128.704,
+      "wave": "Regular",
+      "side": -1,
+      "targetDay": 4,
+      "roster": {
+        "TrollWeak": 4
+      },
+      "x": -158.0
+    },
+    {
+      "day": 4,
+      "hour": 22.33309,
+      "scaled": 1174.704,
+      "wave": "Regular",
+      "side": 1,
+      "targetDay": 4,
+      "roster": {
+        "TrollWeak": 4
+      },
+      "x": 58.0
+    },
+    {
+      "day": 5,
+      "hour": 22.33281,
+      "scaled": 1414.704,
+      "wave": "Boss",
+      "side": 1,
+      "targetDay": 5,
+      "roster": {
+        "TrollWeak": 16
+      },
+      "x": 58.0
+    },
+    {
+      "day": 6,
+      "hour": 23.93251,
+      "scaled": 1670.704,
+      "wave": "Recovery",
+      "side": 1,
+      "targetDay": 6,
+      "roster": {},
+      "x": 58.0
+    },
+    {
+      "day": 7,
+      "hour": 17.73232,
+      "scaled": 1848.704,
+      "wave": "Regular",
+      "side": -1,
+      "targetDay": 7,
+      "roster": {
+        "ToughTroll": 1,
+        "TrollWeak": 7
+      },
+      "x": -158.0
+    },
+    {
+      "day": 7,
+      "hour": 22.33225,
+      "scaled": 1894.704,
+      "wave": "Regular",
+      "side": 1,
+      "targetDay": 7,
+      "roster": {
+        "ToughTroll": 1,
+        "TrollWeak": 7
+      },
+      "x": 58.0
+    },
+    {
+      "day": 8,
+      "hour": 17.73204,
+      "scaled": 2088.704,
+      "wave": "Regular",
+      "side": -1,
+      "targetDay": 8,
+      "roster": {
+        "ToughTroll": 2,
+        "TrollWeak": 8
+      },
+      "x": -158.0
+    },
+    {
+      "day": 8,
+      "hour": 22.33197,
+      "scaled": 2134.704,
+      "wave": "Regular",
+      "side": 1,
+      "targetDay": 8,
+      "roster": {
+        "ToughTroll": 2,
+        "TrollWeak": 8
+      },
+      "x": 58.0
+    },
+    {
+      "day": 9,
+      "hour": 17.73177,
+      "scaled": 2328.704,
+      "wave": "Regular",
+      "side": -1,
+      "targetDay": 9,
+      "roster": {
+        "ToughTroll": 2,
+        "TrollWeak": 9
+      },
+      "x": -158.0
+    },
+    {
+      "day": 9,
+      "hour": 22.3317,
+      "scaled": 2374.704,
+      "wave": "Regular",
+      "side": 1,
+      "targetDay": 9,
+      "roster": {
+        "ToughTroll": 2,
+        "TrollWeak": 9
+      },
+      "x": 58.0
+    },
+    {
+      "day": 10,
+      "hour": 22.33142,
+      "scaled": 2614.704,
+      "wave": "Boss",
+      "side": 1,
+      "targetDay": 10,
+      "roster": {
+        "ToughTroll": 5,
+        "TrollWeak": 21
+      },
+      "x": 58.0
+    },
+    {
+      "day": 11,
+      "hour": 22.09781,
+      "scaled": 2852.371,
+      "wave": "Recovery",
+      "side": -1,
+      "targetDay": 11,
+      "roster": {},
+      "x": -158.0
+    },
+    {
+      "day": 12,
+      "hour": 17.73093,
+      "scaled": 3048.704,
+      "wave": "Regular",
+      "side": -1,
+      "targetDay": 12,
+      "roster": {
+        "ToughTroll": 3,
+        "TrollWeak": 12
+      },
+      "x": -158.0
+    },
+    {
+      "day": 12,
+      "hour": 22.33086,
+      "scaled": 3094.704,
+      "wave": "Regular",
+      "side": 1,
+      "targetDay": 12,
+      "roster": {
+        "ToughTroll": 3,
+        "TrollWeak": 12
+      },
+      "x": 58.0
+    },
+    {
+      "day": 13,
+      "hour": 17.73065,
+      "scaled": 3288.704,
+      "wave": "Regular",
+      "side": -1,
+      "targetDay": 13,
+      "roster": {
+        "ToughTroll": 4,
+        "TrollWeak": 13
+      },
+      "x": -158.0
+    },
+    {
+      "day": 13,
+      "hour": 22.33058,
+      "scaled": 3334.704,
+      "wave": "Regular",
+      "side": 1,
+      "targetDay": 13,
+      "roster": {
+        "ToughTroll": 4,
+        "TrollWeak": 13
+      },
+      "x": 58.0
+    },
+    {
+      "day": 14,
+      "hour": 17.73037,
+      "scaled": 3528.704,
+      "wave": "Regular",
+      "side": -1,
+      "targetDay": 14,
+      "roster": {
+        "ToughTroll": 4,
+        "TrollWeak": 14
+      },
+      "x": -158.0
+    },
+    {
+      "day": 14,
+      "hour": 22.3303,
+      "scaled": 3574.704,
+      "wave": "Regular",
+      "side": 1,
+      "targetDay": 14,
+      "roster": {
+        "ToughTroll": 4,
+        "TrollWeak": 14
+      },
+      "x": 58.0
+    },
+    {
+      "day": 15,
+      "hour": 12.88017,
+      "scaled": 3720.204,
+      "wave": "Boss",
+      "side": -1,
+      "targetDay": 15,
+      "roster": {
+        "Squid": 1,
+        "ToughTroll": 7,
+        "TrollWeak": 23
+      },
+      "x": -158.0
+    }
+  ],
+  "rawObservationSha256": "c20b085923b4e14eeffed55513b726c97b1dda0538ddc6b2b94db84840d31b44",
+  "engineLogSha256": "2952ce33e8d1e8a7a9912168e4bc8e97da38e0965ee59d9f30aa830dd0c63f4b",
+  "inputPolicySha256": "eb297444753fa8fd99060bca6ff2a6cc6e3020475c6c1fdbb03a38668921fdb3"
+}

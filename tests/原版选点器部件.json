@@ -1,0 +1,242 @@
+[
+  {
+    "name": "Player Wall",
+    "file": "level1",
+    "components": {
+      "BoxCollider2D": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 304
+        },
+        "m_Enabled": 1,
+        "m_Density": 1.0,
+        "m_Material": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_IsTrigger": false,
+        "m_UsedByEffector": false,
+        "m_Offset": {
+          "x": 0.0,
+          "y": 3.0
+        },
+        "m_Size": {
+          "x": 1.0,
+          "y": 6.0
+        }
+      }
+    }
+  },
+  {
+    "name": "Player Wall",
+    "file": "level1",
+    "components": {
+      "BoxCollider2D": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 569
+        },
+        "m_Enabled": 1,
+        "m_Density": 1.0,
+        "m_Material": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_IsTrigger": false,
+        "m_UsedByEffector": false,
+        "m_Offset": {
+          "x": 0.0,
+          "y": 3.0
+        },
+        "m_Size": {
+          "x": 1.0,
+          "y": 6.0
+        }
+      }
+    }
+  },
+  {
+    "name": "Ground",
+    "file": "level2",
+    "components": {
+      "BoxCollider2D": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 1259
+        },
+        "m_Enabled": 1,
+        "m_Density": 1.0,
+        "m_Material": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_IsTrigger": false,
+        "m_UsedByEffector": false,
+        "m_Offset": {
+          "x": 0.0,
+          "y": 0.4300000071525574
+        },
+        "m_Size": {
+          "x": 436.0,
+          "y": 0.875
+        }
+      }
+    }
+  },
+  {
+    "name": "Player Wall",
+    "file": "level2",
+    "components": {
+      "BoxCollider2D": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 2299
+        },
+        "m_Enabled": 1,
+        "m_Density": 1.0,
+        "m_Material": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_IsTrigger": false,
+        "m_UsedByEffector": false,
+        "m_Offset": {
+          "x": 0.0,
+          "y": 3.0
+        },
+        "m_Size": {
+          "x": 1.0,
+          "y": 6.0
+        }
+      }
+    }
+  },
+  {
+    "name": "Player Wall",
+    "file": "level2",
+    "components": {
+      "BoxCollider2D": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 2797
+        },
+        "m_Enabled": 1,
+        "m_Density": 1.0,
+        "m_Material": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_IsTrigger": false,
+        "m_UsedByEffector": false,
+        "m_Offset": {
+          "x": 0.0,
+          "y": 3.0
+        },
+        "m_Size": {
+          "x": 1.0,
+          "y": 6.0
+        }
+      }
+    }
+  },
+  {
+    "name": "Player Wall",
+    "file": "resources.assets",
+    "components": {
+      "BoxCollider2D": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 1722
+        },
+        "m_Enabled": 1,
+        "m_Density": 1.0,
+        "m_Material": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_IsTrigger": false,
+        "m_UsedByEffector": false,
+        "m_Offset": {
+          "x": 0.0,
+          "y": 3.0
+        },
+        "m_Size": {
+          "x": 1.0,
+          "y": 6.0
+        }
+      }
+    }
+  },
+  {
+    "name": "TeleporterExit",
+    "file": "resources.assets",
+    "components": {
+      "Rigidbody2D": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 1744
+        },
+        "m_UseAutoMass": false,
+        "m_Mass": 1.0,
+        "m_LinearDrag": 0.0,
+        "m_AngularDrag": 0.05000000074505806,
+        "m_GravityScale": 1.0,
+        "m_IsKinematic": false,
+        "m_Interpolate": 0,
+        "m_SleepingMode": 1,
+        "m_CollisionDetection": 0,
+        "m_Constraints": 0
+      },
+      "BoxCollider2D": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 1744
+        },
+        "m_Enabled": 1,
+        "m_Density": 1.0,
+        "m_Material": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_IsTrigger": false,
+        "m_UsedByEffector": false,
+        "m_Offset": {
+          "x": 0.0,
+          "y": 1.0
+        },
+        "m_Size": {
+          "x": 2.0,
+          "y": 2.0
+        }
+      }
+    }
+  },
+  {
+    "name": "Ground",
+    "file": "resources.assets",
+    "components": {
+      "BoxCollider2D": {
+        "m_GameObject": {
+          "m_FileID": 0,
+          "m_PathID": 1804
+        },
+        "m_Enabled": 1,
+        "m_Density": 1.0,
+        "m_Material": {
+          "m_FileID": 0,
+          "m_PathID": 0
+        },
+        "m_IsTrigger": false,
+        "m_UsedByEffector": false,
+        "m_Offset": {
+          "x": 0.0,
+          "y": 0.4300000071525574
+        },
+        "m_Size": {
+          "x": 432.0,
+          "y": 0.875
+        }
+      }
+    }
+  }
+]

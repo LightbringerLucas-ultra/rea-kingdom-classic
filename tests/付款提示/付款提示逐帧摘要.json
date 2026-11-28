@@ -1,0 +1,474 @@
+{
+  "build": "1062187",
+  "width": 160,
+  "height": 120,
+  "capturesPerSite": 23,
+  "rateHz": 60,
+  "identicalPriceLayers": 44,
+  "maxChannelDeviation": 1,
+  "preFixTotalRGBError": 974130,
+  "postFixTotalRGBError": 174,
+  "nativeLogSHA256": "48b8d59e1e1b0b6223fd8726c671c51bdfe346f624ed8760d2f64680277c0125",
+  "samples": [
+    {
+      "site": "bow",
+      "frame": "0",
+      "baselineMax": 77,
+      "baselineRGBError": 8424,
+      "baselinePixelsOver1": 66,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "bow",
+      "frame": "105",
+      "baselineMax": 255,
+      "baselineRGBError": 30902,
+      "baselinePixelsOver1": 99,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "bow",
+      "frame": "115",
+      "baselineMax": 255,
+      "baselineRGBError": 29364,
+      "baselinePixelsOver1": 94,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "bow",
+      "frame": "122",
+      "baselineMax": 255,
+      "baselineRGBError": 48226,
+      "baselinePixelsOver1": 150,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "bow",
+      "frame": "126",
+      "baselineMax": 255,
+      "baselineRGBError": 37373,
+      "baselinePixelsOver1": 125,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "bow",
+      "frame": "133",
+      "baselineMax": 255,
+      "baselineRGBError": 19998,
+      "baselinePixelsOver1": 78,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "bow",
+      "frame": "14",
+      "baselineMax": 77,
+      "baselineRGBError": 8496,
+      "baselinePixelsOver1": 66,
+      "fixedMax": 1,
+      "fixedRGBError": 144,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "bow",
+      "frame": "141",
+      "baselineMax": 127,
+      "baselineRGBError": 24682,
+      "baselinePixelsOver1": 162,
+      "fixedMax": 1,
+      "fixedRGBError": 30,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "bow",
+      "frame": "15",
+      "baselineMax": 255,
+      "baselineRGBError": 28100,
+      "baselinePixelsOver1": 94,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "bow",
+      "frame": "151",
+      "baselineMax": 77,
+      "baselineRGBError": 8388,
+      "baselinePixelsOver1": 66,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "bow",
+      "frame": "17",
+      "baselineMax": 255,
+      "baselineRGBError": 29270,
+      "baselinePixelsOver1": 96,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "bow",
+      "frame": "20",
+      "baselineMax": 255,
+      "baselineRGBError": 38598,
+      "baselinePixelsOver1": 106,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "bow",
+      "frame": "24",
+      "baselineMax": 255,
+      "baselineRGBError": 15226,
+      "baselinePixelsOver1": 65,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "bow",
+      "frame": "27",
+      "baselineMax": 255,
+      "baselineRGBError": 11467,
+      "baselinePixelsOver1": 40,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "bow",
+      "frame": "31",
+      "baselineMax": 255,
+      "baselineRGBError": 12900,
+      "baselinePixelsOver1": 47,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "bow",
+      "frame": "38",
+      "baselineMax": 255,
+      "baselineRGBError": 12900,
+      "baselinePixelsOver1": 47,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "bow",
+      "frame": "44",
+      "baselineMax": 0,
+      "baselineRGBError": 0,
+      "baselinePixelsOver1": 0,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "bow",
+      "frame": "53",
+      "baselineMax": 0,
+      "baselineRGBError": 0,
+      "baselinePixelsOver1": 0,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "bow",
+      "frame": "68",
+      "baselineMax": 0,
+      "baselineRGBError": 0,
+      "baselinePixelsOver1": 0,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "bow",
+      "frame": "72",
+      "baselineMax": 77,
+      "baselineRGBError": 8316,
+      "baselinePixelsOver1": 36,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "bow",
+      "frame": "80",
+      "baselineMax": 77,
+      "baselineRGBError": 8352,
+      "baselinePixelsOver1": 36,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "bow",
+      "frame": "98",
+      "baselineMax": 77,
+      "baselineRGBError": 8460,
+      "baselinePixelsOver1": 66,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "bow",
+      "frame": "faint",
+      "baselineMax": 77,
+      "baselineRGBError": 8388,
+      "baselinePixelsOver1": 66,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "farm",
+      "frame": "0",
+      "baselineMax": 77,
+      "baselineRGBError": 17280,
+      "baselinePixelsOver1": 180,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "farm",
+      "frame": "105",
+      "baselineMax": 255,
+      "baselineRGBError": 34420,
+      "baselinePixelsOver1": 122,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "farm",
+      "frame": "115",
+      "baselineMax": 180,
+      "baselineRGBError": 39213,
+      "baselinePixelsOver1": 232,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "farm",
+      "frame": "122",
+      "baselineMax": 255,
+      "baselineRGBError": 35512,
+      "baselinePixelsOver1": 214,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "farm",
+      "frame": "126",
+      "baselineMax": 255,
+      "baselineRGBError": 25595,
+      "baselinePixelsOver1": 194,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "farm",
+      "frame": "133",
+      "baselineMax": 255,
+      "baselineRGBError": 25739,
+      "baselinePixelsOver1": 194,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "farm",
+      "frame": "14",
+      "baselineMax": 77,
+      "baselineRGBError": 17712,
+      "baselinePixelsOver1": 180,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "farm",
+      "frame": "141",
+      "baselineMax": 77,
+      "baselineRGBError": 17712,
+      "baselinePixelsOver1": 180,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "farm",
+      "frame": "15",
+      "baselineMax": 255,
+      "baselineRGBError": 36416,
+      "baselinePixelsOver1": 130,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "farm",
+      "frame": "151",
+      "baselineMax": 77,
+      "baselineRGBError": 18144,
+      "baselinePixelsOver1": 180,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "farm",
+      "frame": "17",
+      "baselineMax": 255,
+      "baselineRGBError": 44687,
+      "baselinePixelsOver1": 152,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "farm",
+      "frame": "20",
+      "baselineMax": 255,
+      "baselineRGBError": 84271,
+      "baselinePixelsOver1": 210,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "farm",
+      "frame": "24",
+      "baselineMax": 255,
+      "baselineRGBError": 62080,
+      "baselinePixelsOver1": 185,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "farm",
+      "frame": "27",
+      "baselineMax": 255,
+      "baselineRGBError": 28360,
+      "baselinePixelsOver1": 83,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "farm",
+      "frame": "31",
+      "baselineMax": 0,
+      "baselineRGBError": 0,
+      "baselinePixelsOver1": 0,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "farm",
+      "frame": "38",
+      "baselineMax": 255,
+      "baselineRGBError": 8159,
+      "baselinePixelsOver1": 34,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "farm",
+      "frame": "44",
+      "baselineMax": 0,
+      "baselineRGBError": 0,
+      "baselinePixelsOver1": 0,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "farm",
+      "frame": "53",
+      "baselineMax": 0,
+      "baselineRGBError": 0,
+      "baselinePixelsOver1": 0,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "farm",
+      "frame": "68",
+      "baselineMax": 0,
+      "baselineRGBError": 0,
+      "baselinePixelsOver1": 0,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "farm",
+      "frame": "72",
+      "baselineMax": 77,
+      "baselineRGBError": 16632,
+      "baselinePixelsOver1": 72,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "farm",
+      "frame": "80",
+      "baselineMax": 77,
+      "baselineRGBError": 16848,
+      "baselinePixelsOver1": 72,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "farm",
+      "frame": "98",
+      "baselineMax": 77,
+      "baselineRGBError": 17496,
+      "baselinePixelsOver1": 180,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    },
+    {
+      "site": "farm",
+      "frame": "faint",
+      "baselineMax": 77,
+      "baselineRGBError": 30024,
+      "baselinePixelsOver1": 180,
+      "fixedMax": 0,
+      "fixedRGBError": 0,
+      "fixedPixelsOver1": 0
+    }
+  ]
+}

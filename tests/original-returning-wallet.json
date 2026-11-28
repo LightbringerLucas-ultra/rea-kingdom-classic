@@ -1,0 +1,56 @@
+{
+  "description": "第21日买西盾事件内留存的原版进度。读档后保持静止且不付款。余额变化与场景里六枚实体币的碰撞有关。另建学习版场景，只核对恢复后拾取；普通菜单能否存下这种瞬间需另测。",
+  "build": 1062187,
+  "saveSHA256": "bb7e4fb76477fb291c93dfaf0f0b46702216bfc35aa0d1073593586e2f0a0e78",
+  "runSHA256": "cd616950340c6a769a375f07b0439e9bdec4975e34ebc6b40d0f66ac685ecf6c",
+  "rider": {
+    "x": -6.177,
+    "scaleX": -1,
+    "coins": 4,
+    "y": 0.875
+  },
+  "coins": [
+    [
+      3,
+      -6.906,
+      2.662
+    ],
+    [
+      4,
+      -6.506,
+      2.748
+    ],
+    [
+      5,
+      -6.106,
+      2.794
+    ],
+    [
+      6,
+      -5.706,
+      2.794
+    ],
+    [
+      7,
+      -5.306,
+      2.748
+    ],
+    [
+      8,
+      -4.974,
+      2.614
+    ]
+  ],
+  "receipts": [
+    4,
+    5,
+    6
+  ],
+  "sameNativeFrame": true,
+  "walletAfter": 7,
+  "sources": [
+    "Wallet.IPersistent.ApplyData",
+    "Wallet.TryToGrabCoin",
+    "Wallet.OnTriggerEnter2D"
+  ]
+}

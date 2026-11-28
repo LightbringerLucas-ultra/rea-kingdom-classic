@@ -1,0 +1,114 @@
+{
+  "setup": "逐局使用原机记录的地图地块顺序、十枚开场金币的横坐标和全部按键。学习版三局共用固定随机种子，林木、居民、猎物和钱袋随后独立模拟。",
+  "seed": "full-opening-3807",
+  "runs": [
+    {
+      "run": "field",
+      "edges": 44,
+      "nativeDawn": {
+        "frame": 8202,
+        "hour": 5.001,
+        "kingX": -8.472,
+        "kingCoins": 0,
+        "archers": "Archer(Clone)@-1.676",
+        "workers": "",
+        "raiders": "Troll P10@-77.129",
+        "fieldCoins": "Coin P10@-9.400,Coin P8@-77.317,Coin P7@-9.400,Coin P4@-9.400,Coin P3@-9.400"
+      },
+      "studyDawn": {
+        "f": 8203,
+        "x": -8.933,
+        "hour": 5,
+        "wallet": 4,
+        "day": 2,
+        "camp": 1,
+        "status": "playing",
+        "crowned": true,
+        "stage": "买锤",
+        "citizens": 1,
+        "archers": 1,
+        "workers": 0,
+        "raiders": 1,
+        "coinsOnGround": 0
+      },
+      "firstSampledWalletDifference": {
+        "frame": 1015,
+        "native": 1,
+        "study": 0
+      },
+      "daysStartOnSameFrame": false
+    },
+    {
+      "run": "field-three",
+      "edges": 422,
+      "nativeDawn": {
+        "frame": 8202,
+        "hour": 5.001,
+        "kingX": -8.474,
+        "kingCoins": 12,
+        "archers": "Archer(Clone)@-1.131",
+        "workers": "",
+        "raiders": "Troll P10@-71.031",
+        "fieldCoins": "Coin P6@-71.219"
+      },
+      "studyDawn": {
+        "f": 8203,
+        "x": -8.6356,
+        "hour": 5,
+        "wallet": 11,
+        "day": 2,
+        "camp": 1,
+        "status": "playing",
+        "crowned": true,
+        "stage": "买锤",
+        "citizens": 1,
+        "archers": 1,
+        "workers": 0,
+        "raiders": 1,
+        "coinsOnGround": 1
+      },
+      "firstSampledWalletDifference": {
+        "frame": 1000,
+        "native": 1,
+        "study": 0
+      },
+      "daysStartOnSameFrame": false
+    },
+    {
+      "run": "field-two",
+      "edges": 36,
+      "nativeDawn": {
+        "frame": 8202,
+        "hour": 5.001,
+        "kingX": -8.506,
+        "kingCoins": 12,
+        "archers": "Archer(Clone)@-1.066",
+        "workers": "",
+        "raiders": "Troll P10@-71.260",
+        "fieldCoins": "Coin P3@-71.448"
+      },
+      "studyDawn": {
+        "f": 8203,
+        "x": -8.6669,
+        "hour": 5,
+        "wallet": 14,
+        "day": 2,
+        "camp": 1,
+        "status": "playing",
+        "crowned": true,
+        "stage": "买锤",
+        "citizens": 1,
+        "archers": 1,
+        "workers": 0,
+        "raiders": 1,
+        "coinsOnGround": 0
+      },
+      "firstSampledWalletDifference": {
+        "frame": 1000,
+        "native": 1,
+        "study": 0
+      },
+      "daysStartOnSameFrame": false
+    }
+  ]
+}

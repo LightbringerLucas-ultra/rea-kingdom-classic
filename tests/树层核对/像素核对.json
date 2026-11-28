@@ -1,0 +1,23 @@
+[
+  {
+    "sample": "a",
+    "pixels": 131072,
+    "nativeNonblack": 9498,
+    "nativePixelDifferences": 0,
+    "legacyPixelDifferences": 0
+  },
+  {
+    "sample": "b",
+    "pixels": 131072,
+    "nativeNonblack": 8659,
+    "nativePixelDifferences": 0,
+    "legacyPixelDifferences": 0
+  },
+  {
+    "sample": "c",
+    "pixels": 131072,
+    "nativeNonblack": 23240,
+    "nativePixelDifferences": 0,
+    "legacyPixelDifferences": 0
+  }
+]

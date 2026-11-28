@@ -1,0 +1,30 @@
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const fs=require('node:fs');
+const {createHash}=require('node:crypto');
+const menu=require('./reverse-east-menu.json');
+const knight=require('./reverse-east-knight.json');
+assert.equal(menu.build,1062187);
+assert.equal(menu.input.sha256,knight.reached.sha256);
+assert.equal(menu.restored,menu.input.sha256);
+assert.deepEqual(menu.input.ordinary,[[106,25],[166,100]]);
+assert.deepEqual(menu.output.ordinary,[[106,19],[166,100]]);
+assert.equal(menu.output.sha256,'9d226bd5c3d576f2f4e6da5a75675c1969c53ac63d1fc904093819e575b64d35');
+assert.ok(menu.noObserverSave && menu.ended);
+const [load,src,hit,pause,submit,save]=menu.rows.map(([,s])=>s);
+assert.match(load,/106\.000:25:False/u);
+assert.match(src,/before=25\|amount=6\|source=Knight\(Clone\)\|category=Knight/u);
+assert.match(hit,/day=19\|hour=17\.56466.*x=106\.000\|hp=19/u);
+const pauseFrame=Number(pause.match(/normal-pause-input\|frame=(\d+)/u)[1]);
+const submitted=Number(submit.match(/^submit\|(\d+)\|Save and Quit\|save=True$/u)[1]);
+assert.equal(submitted-pauseFrame,30);
+assert.ok(save.startsWith(`native-save|${submitted}|AUTO|`) && save.includes('Menu.OnButtonSaveAndQuit'));
+const root=process.argv[2] || path.resolve(__dirname,'..');
+if(process.argv[2] || fs.existsSync(path.join(root,menu.log.path))){
+  for(const s of [menu.input,menu.output,menu.log])assert.equal(createHash('sha256').update(fs.readFileSync(path.join(root,s.path))).digest('hex'),s.sha256);
+  const lines=fs.readFileSync(path.join(root,menu.log.path),'utf8').trimEnd().split(/\r?\n/u);
+  assert.equal(lines.length,menu.log.lines);
+  for(const [n,s] of menu.rows)assert.equal(lines[n-1],s);
+  assert.ok(lines.every(s=>!s.includes('event=private-native-save')));
+}
+console.log('东内门25→19与玩家菜单存档已核对，两个西门均已注销，东外门100。');

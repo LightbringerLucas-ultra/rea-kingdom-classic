@@ -1,0 +1,54 @@
+{
+  "build": 1062187,
+  "sourceSHA256": "d0c605212c99b0d9cee2626415a45ec4dd3374962be14aa2c3ca534acaca086e",
+  "cases": [
+    {
+      "rate": 30,
+      "wallet": 4,
+      "fixedDelta": 0.02,
+      "startTime": 1.81632054,
+      "startFixedTime": 1.8,
+      "birth": 3,
+      "birthTime": 1.91632056,
+      "seconds": 5.0,
+      "unlock": 154,
+      "credited": 155
+    },
+    {
+      "rate": 50,
+      "wallet": 4,
+      "fixedDelta": 0.02,
+      "startTime": 8.256321,
+      "startFixedTime": 8.24,
+      "birth": 3,
+      "birthTime": 8.31632,
+      "seconds": 5.0,
+      "unlock": 254,
+      "credited": 255
+    },
+    {
+      "rate": 60,
+      "wallet": 4,
+      "fixedDelta": 0.02,
+      "startTime": 14.6229868,
+      "startFixedTime": 14.62,
+      "birth": 3,
+      "birthTime": 14.672987,
+      "seconds": 5.0,
+      "unlock": 304,
+      "credited": 305
+    },
+    {
+      "rate": 30,
+      "wallet": 4,
+      "fixedDelta": 0.02,
+      "startTime": 21.3563213,
+      "startFixedTime": 21.34,
+      "birth": 3,
+      "birthTime": 21.45632,
+      "seconds": 5.0,
+      "unlock": 153,
+      "credited": 154
+    }
+  ]
+}

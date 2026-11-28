@@ -1,0 +1,70 @@
+{
+  "build": 1062187,
+  "method": "两个独立原版进程。控制末门倒下，让空袋君主受到原版受击并掉冠，再把君主移开。分别在王冠向上飞行及停止物理运动后，向当时进攻者发出原版 AttackDone 回调，记录同帧胜负。此处控制了最终波次和回调时刻。",
+  "cases": {
+    "flying": {
+      "observationSHA256": "f99fd0d5e25c710b6d0f8ef978d5246032eb22050abd43aa46859e7ff74bfca9",
+      "physics": {
+        "kinematic": "False",
+        "vy": "1.424",
+        "y": "3.230"
+      },
+      "before": {
+        "frame": "1818",
+        "scaled": "9.526",
+        "regular": "0",
+        "final": "True",
+        "activeAttackers": "2",
+        "outstanding": "132",
+        "game": "Game",
+        "won": "False",
+        "crowned": "False",
+        "worldCrown": "True"
+      },
+      "after": {
+        "frame": "1818",
+        "scaled": "9.526",
+        "regular": "0",
+        "final": "True",
+        "activeAttackers": "0",
+        "outstanding": "132",
+        "game": "GameOver",
+        "won": "True",
+        "crowned": "False",
+        "worldCrown": "True"
+      }
+    },
+    "resting": {
+      "observationSHA256": "c6493b35e1e1ffa38ba37226f3464cb991bf90ee345769808234abca00082774",
+      "physics": {
+        "kinematic": "True",
+        "vy": "0.000",
+        "y": "1.178"
+      },
+      "before": {
+        "frame": "7979",
+        "scaled": "11.039",
+        "regular": "0",
+        "final": "True",
+        "activeAttackers": "13",
+        "outstanding": "123",
+        "game": "Game",
+        "won": "False",
+        "crowned": "False",
+        "worldCrown": "True"
+      },
+      "after": {
+        "frame": "7979",
+        "scaled": "11.039",
+        "regular": "0",
+        "final": "True",
+        "activeAttackers": "0",
+        "outstanding": "123",
+        "game": "GameOver",
+        "won": "True",
+        "crowned": "False",
+        "worldCrown": "True"
+      }
+    }
+  }
+}

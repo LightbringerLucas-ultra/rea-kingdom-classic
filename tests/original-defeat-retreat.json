@@ -1,0 +1,146 @@
+{
+  "build": 1062187,
+  "unity": "5.3.4f1",
+  "provenance": "单独隔离的原版终局试验。借原生组件拆最后一道门后让敌人在国王空袋时击落皇冠，落地后让一名实际出门的怪走到皇冠位置；在失冠后只观察10秒。常规自然输入长局的独立证据见 original-later-campaign.json。",
+  "scope": "t=0与GameOver开始同一帧。记录当时存活的实体收到shouldRetreat，逐帧状态机再结束攻击并撤退；队列中后续诞生的单位未收到旧命令。重复使用的池对象可在以后同名出现，因此单兵位移仅采用全程保持标志的同一冠携带者。",
+  "sourceLog": "work/runtime-loss-retreat-1062187/end-loss-observations.log",
+  "sha256": "66990b2181ddd2bb15f0af4313b12865ad334d4f11c0be6b15eea7c32caba1c4",
+  "carrierName": "Troll P10",
+  "hours": [
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0,
+    4.0
+  ],
+  "states": [
+    "GameOver",
+    "GameOver",
+    "GameOver",
+    "GameOver",
+    "GameOver",
+    "GameOver",
+    "GameOver",
+    "GameOver",
+    "GameOver"
+  ],
+  "frames": [
+    {
+      "seconds": 0.0,
+      "live": 30,
+      "flagged": 30,
+      "attacking": 30,
+      "carrierX": -73.943,
+      "carrierFlag": true,
+      "carrierAttacking": true
+    },
+    {
+      "seconds": 0.36,
+      "live": 30,
+      "flagged": 27,
+      "attacking": 5,
+      "carrierX": -74.907,
+      "carrierFlag": true,
+      "carrierAttacking": false
+    },
+    {
+      "seconds": 0.61,
+      "live": 24,
+      "flagged": 20,
+      "attacking": 6,
+      "carrierX": -75.55,
+      "carrierFlag": true,
+      "carrierAttacking": false
+    },
+    {
+      "seconds": 1.062,
+      "live": 22,
+      "flagged": 14,
+      "attacking": 10,
+      "carrierX": -76.783,
+      "carrierFlag": true,
+      "carrierAttacking": false
+    },
+    {
+      "seconds": 2.091,
+      "live": 23,
+      "flagged": 8,
+      "attacking": 17,
+      "carrierX": -79.517,
+      "carrierFlag": true,
+      "carrierAttacking": false
+    },
+    {
+      "seconds": 3.085,
+      "live": 28,
+      "flagged": 7,
+      "attacking": 23,
+      "carrierX": -82.196,
+      "carrierFlag": true,
+      "carrierAttacking": false
+    },
+    {
+      "seconds": 5.033,
+      "live": 37,
+      "flagged": 3,
+      "attacking": 36,
+      "carrierX": -87.395,
+      "carrierFlag": true,
+      "carrierAttacking": false
+    },
+    {
+      "seconds": 7.05,
+      "live": 47,
+      "flagged": 3,
+      "attacking": 46,
+      "carrierX": -92.809,
+      "carrierFlag": true,
+      "carrierAttacking": false
+    },
+    {
+      "seconds": 10.074,
+      "live": 64,
+      "flagged": 1,
+      "attacking": 63,
+      "carrierX": -100.902,
+      "carrierFlag": true,
+      "carrierAttacking": false
+    }
+  ],
+  "observedFlyingRetreat": [
+    {
+      "seconds": 0.0,
+      "worldX": 217.056,
+      "worldY": 2.686
+    },
+    {
+      "seconds": 0.36,
+      "worldX": 217.484,
+      "worldY": 2.081
+    },
+    {
+      "seconds": 0.61,
+      "worldX": 217.769,
+      "worldY": 1.636
+    },
+    {
+      "seconds": 1.062,
+      "worldX": 218.315,
+      "worldY": 1.408
+    },
+    {
+      "seconds": 2.091,
+      "worldX": 219.527,
+      "worldY": 1.041
+    },
+    {
+      "seconds": 3.085,
+      "worldX": 220.707,
+      "worldY": 1.181
+    }
+  ]
+}

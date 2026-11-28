@@ -1,0 +1,145 @@
+{
+  "build": 1062187,
+  "nativeContactSha256": "907c2080c9a50f9bd4d6c5a77e111b773f068a333e57e6361d60c6c6bdcea4ea",
+  "nativeOpeningSha256": "ce702b510656a8dbb04b575245ddb579deda9820459fb66daf9f9eccd4059820",
+  "contact": [
+    [
+      "archer",
+      11,
+      12
+    ],
+    [
+      "archer",
+      12,
+      12
+    ],
+    [
+      "citizen",
+      3,
+      3
+    ],
+    [
+      "builder",
+      3,
+      3
+    ],
+    [
+      "farmer",
+      15,
+      15
+    ],
+    [
+      "knight",
+      8,
+      8
+    ]
+  ],
+  "afterRecruit": 1,
+  "beforeFirstHunt": 1,
+  "refundBatch": 5,
+  "archerIncome": [
+    [
+      3995,
+      "Coin P8",
+      3899,
+      "Bunny"
+    ],
+    [
+      4576,
+      "Coin P2",
+      4534,
+      "Bunny"
+    ],
+    [
+      4711,
+      "Coin P9",
+      4169,
+      "Bunny"
+    ],
+    [
+      4837,
+      "Coin P2",
+      4651,
+      "Bunny"
+    ],
+    [
+      5752,
+      "Coin P8",
+      4047,
+      "hammer-refund"
+    ],
+    [
+      5752,
+      "Coin P3",
+      4011,
+      "hammer-refund"
+    ],
+    [
+      5752,
+      "Coin P7",
+      3939,
+      "hammer-refund"
+    ],
+    [
+      5752,
+      "Coin P10",
+      4083,
+      "hammer-refund"
+    ],
+    [
+      5752,
+      "Coin P1",
+      3975,
+      "hammer-refund"
+    ],
+    [
+      5830,
+      "Coin P10",
+      5786,
+      "Bunny"
+    ],
+    [
+      5834,
+      "Coin P2",
+      5651,
+      "Bunny"
+    ],
+    [
+      5863,
+      "Coin P2",
+      5862,
+      "Bunny"
+    ]
+  ],
+  "taxDrops": [
+    5714,
+    5718,
+    5722,
+    5726,
+    6075,
+    6079,
+    6083,
+    6087,
+    6091,
+    6095,
+    6099,
+    6103
+  ],
+  "kingReceipts": [
+    5736,
+    5740,
+    5744,
+    5748,
+    6097,
+    6101,
+    6105,
+    6109,
+    6113,
+    6117,
+    6125
+  ],
+  "dawn": {
+    "frame": 8202,
+    "kingCoins": 11
+  }
+}

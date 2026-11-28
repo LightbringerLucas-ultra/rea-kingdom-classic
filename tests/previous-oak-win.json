@@ -1,0 +1,37 @@
+{
+  "snapshot": "certified-30gzmyf5",
+  "seed": "oak",
+  "driver": "certified-30gzmyf5/tests/playthrough.cjs",
+  "seriesLogSha256": "6138582a32ef5fd7dfde544448542332aad170a73f0b8041ee151cb75a309331",
+  "observationSha256": "88c9f033b27e884328bd3f074d76bf0c63325d0d7d9116c51cc9c91e35578892",
+  "winSaveSha256": "1fd71aed7bac7ece728277566f423b0c038f61a846ba8985da03a97d0e8b2000",
+  "day": 63,
+  "elapsedBefore": 14949.666666617415,
+  "elapsedAfter": 14949.766666617414,
+  "previousStatus": "playing",
+  "status": "won",
+  "gates": 4,
+  "purse": 56,
+  "input": {},
+  "attackersBefore": [
+    54434,
+    54454,
+    54455
+  ],
+  "attackersAfter": [],
+  "livingEnemyObjects": 25,
+  "emptyHandedFleeing": {
+    "tough": 9,
+    "greed": 14
+  },
+  "carryingBows": {
+    "greed": 2
+  },
+  "pendingWaves": [],
+  "engineFiles": {
+    "game.js": "5bbc689c6f4d9fb9f2f69e4fe53f35f514e9ad90ccef50053262111b0c055a30",
+    "waves.js": "cd8575f1a438c0f0828e8a68f470f76765284ac9baaa8d4cfe7c97aa32d61493",
+    "monarch.js": "ca6931a1d892b41f5fc2421953a32673f6681c26fb6ebb1ed04b90fc816f2fc7",
+    "combat.js": "f0dbdf3f4aa09e44292d8385ee0b3865b12b176231845a729aed2cd7533977a1"
+  }
+}

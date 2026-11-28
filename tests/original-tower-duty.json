@@ -1,0 +1,279 @@
+{
+  "build": 1062187,
+  "reaEvidence": "ev_bca8be14328baeea019a37ffe2e67b97e5fae01d05d39faed6e59c54a27d5925",
+  "slotSHA256": "6b8cfe864c9403ea04c1ee6bad6487013e452abbe9c8b3483ec9a3923135185a",
+  "traceSHA256": "1bf945d36bb9ef3294ce90a85a66d89c0e715c7517e9e7e14a8ea3b0d1c66e19",
+  "transitions": [
+    {
+      "event": "BecomeSafe",
+      "frame": 272
+    }
+  ],
+  "samples": [
+    {
+      "frame": 0,
+      "safe": false,
+      "guards": [
+        {
+          "id": "Archer(Clone)@-24068",
+          "post": "Guard Position 1@-21216",
+          "postX": -11.03125,
+          "actorX": -11.03125,
+          "actorY": 1.96875,
+          "onPost": true
+        },
+        {
+          "id": "Archer(Clone)@-25490",
+          "post": "Guard Position 1@-21008",
+          "postX": 3.03125,
+          "actorX": 3.03125,
+          "actorY": 1.96875,
+          "onPost": true
+        }
+      ]
+    },
+    {
+      "frame": 150,
+      "safe": false,
+      "guards": [
+        {
+          "id": "Archer(Clone)@-24068",
+          "post": "Guard Position 1@-21216",
+          "postX": -11.03125,
+          "actorX": -11.03125,
+          "actorY": 1.96875,
+          "onPost": true
+        },
+        {
+          "id": "Archer(Clone)@-25490",
+          "post": "Guard Position 1@-21008",
+          "postX": 3.03125,
+          "actorX": 3.03125,
+          "actorY": 1.96875,
+          "onPost": true
+        }
+      ]
+    },
+    {
+      "frame": 300,
+      "safe": true,
+      "guards": [
+        {
+          "id": "Archer(Clone)@-24068",
+          "post": "Guard Position 1@-21216",
+          "postX": -11.03125,
+          "actorX": -11.03125,
+          "actorY": 1.96875,
+          "onPost": true
+        },
+        {
+          "id": "Archer(Clone)@-25490",
+          "post": "Guard Position 1@-21008",
+          "postX": 3.03125,
+          "actorX": 3.03125,
+          "actorY": 1.96875,
+          "onPost": true
+        }
+      ]
+    },
+    {
+      "frame": 450,
+      "safe": true,
+      "guards": [
+        {
+          "id": "Archer(Clone)@-24068",
+          "post": "Guard Position 1@-21216",
+          "postX": -11.03125,
+          "actorX": -11.03125,
+          "actorY": 1.96875,
+          "onPost": true
+        },
+        {
+          "id": "Archer(Clone)@-25490",
+          "post": "Guard Position 1@-21008",
+          "postX": 3.03125,
+          "actorX": 3.03125,
+          "actorY": 1.96875,
+          "onPost": true
+        }
+      ]
+    },
+    {
+      "frame": 600,
+      "safe": true,
+      "guards": [
+        {
+          "id": "Archer(Clone)@-24068",
+          "post": "Guard Position 1@-21216",
+          "postX": -11.03125,
+          "actorX": -11.03125,
+          "actorY": 1.96875,
+          "onPost": true
+        },
+        {
+          "id": "Archer(Clone)@-25490",
+          "post": "Guard Position 1@-21008",
+          "postX": 3.03125,
+          "actorX": 3.03125,
+          "actorY": 1.96875,
+          "onPost": true
+        }
+      ]
+    },
+    {
+      "frame": 750,
+      "safe": true,
+      "guards": [
+        {
+          "id": "Archer(Clone)@-24068",
+          "post": "Guard Position 1@-21216",
+          "postX": -11.03125,
+          "actorX": -11.03125,
+          "actorY": 1.96875,
+          "onPost": true
+        },
+        {
+          "id": "Archer(Clone)@-25490",
+          "post": "Guard Position 1@-21008",
+          "postX": 3.03125,
+          "actorX": 3.03125,
+          "actorY": 1.96875,
+          "onPost": true
+        }
+      ]
+    },
+    {
+      "frame": 900,
+      "safe": true,
+      "guards": [
+        {
+          "id": "Archer(Clone)@-24068",
+          "post": "Guard Position 1@-21216",
+          "postX": -11.03125,
+          "actorX": -11.03125,
+          "actorY": 1.96875,
+          "onPost": true
+        },
+        {
+          "id": "Archer(Clone)@-25490",
+          "post": "Guard Position 1@-21008",
+          "postX": 3.03125,
+          "actorX": 3.03125,
+          "actorY": 1.96875,
+          "onPost": true
+        }
+      ]
+    },
+    {
+      "frame": 1050,
+      "safe": true,
+      "guards": [
+        {
+          "id": "Archer(Clone)@-24068",
+          "post": "Guard Position 1@-21216",
+          "postX": -11.03125,
+          "actorX": -11.03125,
+          "actorY": 1.96875,
+          "onPost": true
+        },
+        {
+          "id": "Archer(Clone)@-25490",
+          "post": "Guard Position 1@-21008",
+          "postX": 3.03125,
+          "actorX": 3.03125,
+          "actorY": 1.96875,
+          "onPost": true
+        }
+      ]
+    },
+    {
+      "frame": 1200,
+      "safe": true,
+      "guards": [
+        {
+          "id": "Archer(Clone)@-24068",
+          "post": "Guard Position 1@-21216",
+          "postX": -11.03125,
+          "actorX": -11.03125,
+          "actorY": 1.96875,
+          "onPost": true
+        },
+        {
+          "id": "Archer(Clone)@-25490",
+          "post": "Guard Position 1@-21008",
+          "postX": 3.03125,
+          "actorX": 3.03125,
+          "actorY": 1.96875,
+          "onPost": true
+        }
+      ]
+    },
+    {
+      "frame": 1350,
+      "safe": true,
+      "guards": [
+        {
+          "id": "Archer(Clone)@-24068",
+          "post": "Guard Position 1@-21216",
+          "postX": -11.03125,
+          "actorX": -11.03125,
+          "actorY": 1.96875,
+          "onPost": true
+        },
+        {
+          "id": "Archer(Clone)@-25490",
+          "post": "Guard Position 1@-21008",
+          "postX": 3.03125,
+          "actorX": 3.03125,
+          "actorY": 1.96875,
+          "onPost": true
+        }
+      ]
+    },
+    {
+      "frame": 1500,
+      "safe": true,
+      "guards": [
+        {
+          "id": "Archer(Clone)@-24068",
+          "post": "Guard Position 1@-21216",
+          "postX": -11.03125,
+          "actorX": -11.03125,
+          "actorY": 1.96875,
+          "onPost": true
+        },
+        {
+          "id": "Archer(Clone)@-25490",
+          "post": "Guard Position 1@-21008",
+          "postX": 3.03125,
+          "actorX": 3.03125,
+          "actorY": 1.96875,
+          "onPost": true
+        }
+      ]
+    },
+    {
+      "frame": 1650,
+      "safe": true,
+      "guards": [
+        {
+          "id": "Archer(Clone)@-24068",
+          "post": "Guard Position 1@-21216",
+          "postX": -11.03125,
+          "actorX": -11.03125,
+          "actorY": 1.96875,
+          "onPost": true
+        },
+        {
+          "id": "Archer(Clone)@-25490",
+          "post": "Guard Position 1@-21008",
+          "postX": 3.03125,
+          "actorX": 3.03125,
+          "actorY": 1.96875,
+          "onPost": true
+        }
+      ]
+    }
+  ],
+  "input": "读入第16天原版实战存档，保持普通游戏时钟，不发出移动、投币或战斗指令。"
+}

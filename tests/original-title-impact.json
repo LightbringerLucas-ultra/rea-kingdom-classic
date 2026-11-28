@@ -1,0 +1,54 @@
+{
+  "source": "Kingdom Classic, Steam build 1062187, Unity 5.3.4f1",
+  "scope": "单次正常骑行开场。原版以第一次记录到的石片碰撞作为相对时间零点。随机物理状态因局而异。",
+  "originalLogSHA256": "cc7865cdf09a1adc4d266ef761390c154ee0d8cc6378d59bcc122cddadb85403",
+  "firstContact": {
+    "frame": 2564,
+    "age": 0.0,
+    "stone": "title_front_s064_008",
+    "other": "title_front_s068_016",
+    "distance": 4.92,
+    "shakeOnGround": true,
+    "ground": false
+  },
+  "firstShakingContact": {
+    "frame": 2591,
+    "age": 0.78,
+    "stone": "title_front_s064_008",
+    "other": "Ground",
+    "distance": 3.017,
+    "shakeOnGround": true,
+    "ground": true
+  },
+  "inscription": {
+    "stones": 47,
+    "dustEmitters": 19,
+    "shakeOnGround": 8,
+    "dustTexturePixels": [
+      32,
+      8
+    ],
+    "dustFrames": 4
+  },
+  "studyRoute": {
+    "sameState": true,
+    "dustyFrames": 376,
+    "frames": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "shakeFrames": 242,
+    "farFrames": 0,
+    "firstDust": {
+      "elapsed": 17.066666666666674,
+      "count": 4
+    },
+    "firstShake": {
+      "elapsed": 17.76666666666671,
+      "x": -0.0077438896069120106,
+      "y": -0.1422288154785099
+    }
+  }
+}

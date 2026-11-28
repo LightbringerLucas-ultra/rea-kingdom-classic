@@ -1,0 +1,286 @@
+{
+  "source": "Windows Steam Kingdom: Classic build 1062187, Unity 5.3.4f1. Private save branches after both eastern portals fell.",
+  "controls": "Ordinary movement, run and pay. No gameplay field was set to choose a recruit, spawn a unit, fill a purse or damage a portal. Multiple branches, not one continuous victory.",
+  "nativeCampX": -4,
+  "modelUnitsPerNativeUnit": 40,
+  "conditions": [
+    {
+      "trace": "captain",
+      "hour": "19.56659",
+      "eligible": 1,
+      "want": 0,
+      "detail": "One hunter near the west knight. Two archers occupy towers."
+    },
+    {
+      "trace": "rally",
+      "hour": "21.04586",
+      "eligible": 2,
+      "want": 0,
+      "detail": "Two hunters are east of both the west knight and its recruitment radius."
+    },
+    {
+      "trace": "garrison",
+      "hour": "12.78204",
+      "outcomeHour": "12.81537",
+      "eligible": 2,
+      "want": 1,
+      "detail": "Two mobile hunters, only the nearer one inside the recruitment radius. Count first becomes one in the muster at 12.80204. Later snapshots distinguish FollowKnight from Hunt."
+    }
+  ],
+  "archivedSaves": [
+    {
+      "trace": "garrison",
+      "file": "western-escorted-party-four-gates-garrison.dat",
+      "day": 21,
+      "hour": 12.82537,
+      "sha256": "461e7256458659036fab02ff01a500e2d9a87d0e3f9561bfb69ace1afd182bef"
+    },
+    {
+      "trace": "garrison",
+      "file": "western-four-archers-one-builder-four-gates-garrison.dat",
+      "day": 21,
+      "hour": 15.80544,
+      "sha256": "420e95852baf1143187af3baa2f71f43c6f3608ce880a9e49e0ff9fbde1dea44"
+    },
+    {
+      "trace": "garrison",
+      "file": "western-stone-party-ready-four-gates-garrison.dat",
+      "day": 21,
+      "hour": 19.62553,
+      "sha256": "d733613580fdd71fd29a024366d5987882d778220696c0741a13b27947683f86"
+    },
+    {
+      "trace": "rally",
+      "file": "western-escorted-party-four-gates-rally.dat",
+      "day": 21,
+      "hour": 23.90593,
+      "sha256": "5ce996384d76a9a640fb3f081c7a7142d1586aa13d2f2fe5c80cb8c00162faf9"
+    }
+  ],
+  "completedWallEconomy": [
+    {
+      "name": "Knight(Clone)",
+      "x": -16.366392,
+      "kind": "Wallet",
+      "fields": {
+        "coins": 1
+      }
+    },
+    {
+      "name": "Archer(Clone)",
+      "x": -14.846767,
+      "kind": "Wallet",
+      "fields": {
+        "coins": 1
+      }
+    },
+    {
+      "name": "Worker(Clone)",
+      "x": -12.708646,
+      "kind": "Wallet",
+      "fields": {
+        "coins": 1
+      }
+    },
+    {
+      "name": "Archer(Clone)",
+      "x": -11.03125,
+      "kind": "Wallet",
+      "fields": {
+        "coins": 1
+      }
+    },
+    {
+      "name": "Chest(Clone)",
+      "x": -2.5,
+      "kind": "Chest",
+      "fields": {
+        "coins": 0
+      }
+    },
+    {
+      "name": "Archer(Clone)",
+      "x": 3.03125,
+      "kind": "Wallet",
+      "fields": {
+        "coins": 1
+      }
+    },
+    {
+      "name": "Player(Clone)",
+      "x": 3.2134051,
+      "kind": "Wallet",
+      "fields": {
+        "coins": 0
+      }
+    },
+    {
+      "name": "Archer(Clone)",
+      "x": 20.05847,
+      "kind": "Wallet",
+      "fields": {
+        "coins": 1
+      }
+    }
+  ],
+  "traces": {
+    "captain": {
+      "file": "four-gates-captain-observations.log",
+      "prefixThroughLine": 98,
+      "prefixBytes": 16829,
+      "sourcePrefixSha256": "953a391e17557bc4dd167d11053f87d0f333a6501877033132d07950220fe0a7",
+      "completeFileSha256": "4972e026e846bb73d0bf0993e427440f3abbfeeaa511f555fd5ce42ee15df175",
+      "selectionSha256": "c0b1ad06630f76fa28f861b570a87631bf3ddc72f9dd4710acbdcf95f7ccc975",
+      "rows": [
+        [
+          95,
+          "natural|day=21|hour=19.56659|scaled=61.917|real=67.539|event=western-front|playerX=-4.125|wallet=1|shields=-5.906:6:False,-5.375:6:True|flags=|knights=Left:-12.200:Assemble:0|site=Wall0(Clone)@-99.995:1:True|gates=-146.000:100:False,189.000:100:True,-198.000:100:False,-240.781:100:True"
+        ],
+        [
+          96,
+          "natural|day=21|hour=19.56659|scaled=61.917|real=67.540|event=army-detail|borders=12.250:False|knights=-12.200:Assemble:0:Left"
+        ],
+        [
+          97,
+          "natural|day=21|hour=19.56659|scaled=61.917|real=67.546|event=escort-detail|archers=-12.064:Hunt,-11.031:GoToTower,3.031:GoToTower|villagers=Peasant(Clone)@2.420,Peasant(Clone)@-8.441"
+        ],
+        [
+          98,
+          "natural|day=21|hour=19.56659|scaled=61.917|real=67.661|event=survey|x=-4.125|wallet=1|castle=Castle6|archers=3|workers=0|knights=1|regularGates=2|farmers=0|fields=3|peasants=2|walls=Wall3(Clone)@11.500|attackers=42|retreatFlag=0|enemies=42|daytime=True|safe=True|chest=0|crowned=True"
+        ]
+      ]
+    },
+    "rally": {
+      "file": "four-gates-rally-observations.log",
+      "prefixThroughLine": 378,
+      "prefixBytes": 58610,
+      "sourcePrefixSha256": "32f30e920ab497101db22657492186ca2642c8b6892eaa483a3967a48f884d86",
+      "completeFileSha256": "add6eca7327b02fc4a12c4dae0f0a354ac77e43a17e06db5375eb7373a93cf76",
+      "selectionSha256": "59cd6faa5fd62056fce81ee90eaee88b683bb4b80fc7b2da786a6978c43543c1",
+      "rows": [
+        [
+          33,
+          "natural|day=21|hour=11.27561|scaled=5.126|real=81.139|event=PurchaseCompleted|item=ShopBow(Clone)|action=manual-buy|x=0.500"
+        ],
+        [
+          67,
+          "natural|day=21|hour=12.01898|scaled=12.559|real=111.774|event=PurchaseCompleted|item=Wall3 Wreck(Clone)|action=repair-original-west-stone|x=-12.500"
+        ],
+        [
+          152,
+          "natural|day=21|hour=21.04586|scaled=102.826|real=210.309|event=western-front|playerX=27.022|wallet=0|shields=-5.906:6:False,-5.375:6:True|flags=|knights=Left:-17.183:Assemble:0|site=Wall0(Clone)@-99.995:1:True|gates=-198.000:100:False,-240.781:100:True,189.000:100:True,-146.000:100:False"
+        ],
+        [
+          153,
+          "natural|day=21|hour=21.04586|scaled=102.826|real=210.310|event=army-detail|borders=12.250:False|knights=-17.183:Assemble:0:Left"
+        ],
+        [
+          154,
+          "natural|day=21|hour=21.04586|scaled=102.826|real=210.311|event=escort-detail|archers=19.125:Hunt,-11.031:GoToTower,23.408:Hunt,3.031:GoToTower|villagers="
+        ],
+        [
+          155,
+          "natural|day=21|hour=21.04586|scaled=102.826|real=210.330|event=survey|x=27.022|wallet=0|castle=Castle6|archers=4|workers=1|knights=1|regularGates=2|farmers=0|fields=2|peasants=0|walls=Wall3(Clone)@-12.500,Wall3(Clone)@11.500|attackers=54|retreatFlag=0|enemies=54|daytime=True|safe=True|chest=0|crowned=True"
+        ],
+        [
+          210,
+          "natural|day=21|hour=23.04591|scaled=122.826|real=225.475|event=army-detail|borders=12.250:False|knights=-10.931:GoToWall:0:Left"
+        ],
+        [
+          211,
+          "natural|day=21|hour=23.04591|scaled=122.826|real=225.476|event=escort-detail|archers=-0.802:GoToWall,-11.031:GoToTower,10.235:GoToWall,3.031:GoToTower|villagers="
+        ],
+        [
+          250,
+          "natural|day=21|hour=23.88593|scaled=131.226|real=230.931|event=western-muster|knights=-25146:GoToWall:1|shops=-5.375:True:Empty,-5.906:False:Taken|shields="
+        ],
+        [
+          251,
+          "natural|day=21|hour=23.89593|scaled=131.326|real=230.952|event=west-ordinary-party|party=Stand,1,-,100|playerX=67.932|wallet=0"
+        ],
+        [
+          307,
+          "natural|day=22|hour=1.045929|scaled=142.826|real=238.845|event=western-front|playerX=67.932|wallet=0|shields=-5.906:6:False,-5.375:6:True|flags=|knights=Left:-10.931:GoToWall:1|site=Wall0(Clone)@-99.995:1:True|gates=-198.000:100:False,-240.781:100:True,189.000:100:True,-146.000:100:False"
+        ],
+        [
+          309,
+          "natural|day=22|hour=1.045929|scaled=142.826|real=238.847|event=escort-detail|archers=-10.528:FollowKnight,-11.031:GoToTower,9.907:GoToWall,3.031:GoToTower|villagers="
+        ],
+        [
+          378,
+          "natural|day=22|hour=2.685928|scaled=159.226|real=251.281|event=western-muster|knights=|shops=-5.375:True:Empty,-5.906:True:Broken|shields="
+        ]
+      ]
+    },
+    "garrison": {
+      "file": "four-gates-garrison-observations.log",
+      "prefixThroughLine": 338,
+      "prefixBytes": 53760,
+      "sourcePrefixSha256": "79db737fee1a80c93e4bf178446454f29fdc2302b94104f4c1316f84afc04997",
+      "completeFileSha256": "b29605ff552a2ef753a007c2bca8ff7e343d48f4d1323c3ec37a46c23916a5f5",
+      "selectionSha256": "aed410b9d8bd6c29f9881755b60b3dd48c46e70f58f7d244e2460b627949b974",
+      "rows": [
+        [
+          30,
+          "natural|day=21|hour=12.00868|scaled=2.162|real=50.089|event=PurchaseCompleted|item=Wall3 Wreck(Clone)|action=repair-original-west-stone|x=-12.500"
+        ],
+        [
+          37,
+          "natural|day=21|hour=12.78204|scaled=9.895|real=62.528|event=western-front|playerX=11.820|wallet=0|shields=-5.906:6:False,-5.375:6:True|flags=|knights=Left:-11.798:Assemble:0|site=Wall0(Clone)@-99.995:1:True|gates=-146.000:100:False,-198.000:100:False,-240.781:100:True,189.000:100:True"
+        ],
+        [
+          38,
+          "natural|day=21|hour=12.78204|scaled=9.895|real=62.529|event=army-detail|borders=12.250:False|knights=-11.798:Assemble:0:Left"
+        ],
+        [
+          39,
+          "natural|day=21|hour=12.78204|scaled=9.895|real=62.537|event=escort-detail|archers=-2.691:Hunt,3.031:GoToTower,-11.031:GoToTower,14.385:Hunt|villagers="
+        ],
+        [
+          40,
+          "natural|day=21|hour=12.78204|scaled=9.895|real=62.696|event=survey|x=11.820|wallet=0|castle=Castle6|archers=4|workers=0|knights=1|regularGates=2|farmers=0|fields=3|peasants=0|walls=Wall3(Clone)@11.500|attackers=0|retreatFlag=0|enemies=0|daytime=True|safe=True|chest=0|crowned=True"
+        ],
+        [
+          41,
+          "natural|day=21|hour=12.80204|scaled=10.095|real=62.912|event=western-muster|knights=-16690:Assemble:1|shops=-5.375:True:Empty,-5.906:False:Taken|shields="
+        ],
+        [
+          42,
+          "natural|day=21|hour=12.81537|scaled=10.229|real=63.159|event=west-ordinary-party|party=Assemble,1,-,100|playerX=12.217|wallet=0"
+        ],
+        [
+          65,
+          "natural|day=21|hour=14.78542|scaled=29.929|real=86.551|event=western-front|playerX=-11.782|wallet=0|shields=-5.906:6:False,-5.375:6:True|flags=|knights=Left:-16.790:Assemble:1|site=Wall0(Clone)@-99.995:1:True|gates=-146.000:100:False,-198.000:100:False,-240.781:100:True,189.000:100:True"
+        ],
+        [
+          67,
+          "natural|day=21|hour=14.78542|scaled=29.929|real=86.576|event=escort-detail|archers=-15.246:FollowKnight,3.031:GoToTower,-11.031:GoToTower,20.568:Hunt|villagers=Peasant(Clone)@2.589"
+        ],
+        [
+          114,
+          "natural|day=21|hour=20.80556|scaled=90.129|real=132.402|event=western-front|playerX=23.709|wallet=0|shields=-5.906:6:False,-5.375:6:True|flags=|knights=Left:-16.089:Assemble:1|site=Wall0(Clone)@-99.995:1:True|gates=-146.000:100:False,-198.000:100:False,-240.781:100:True,189.000:100:True"
+        ],
+        [
+          116,
+          "natural|day=21|hour=20.80556|scaled=90.129|real=132.488|event=escort-detail|archers=-17.575:FollowKnight,3.031:GoToTower,-11.031:GoToTower,22.978:Hunt|villagers="
+        ],
+        [
+          117,
+          "natural|day=21|hour=20.80556|scaled=90.129|real=132.502|event=survey|x=23.709|wallet=0|castle=Castle6|archers=4|workers=1|knights=1|regularGates=2|farmers=0|fields=2|peasants=0|walls=Wall3(Clone)@-12.500,Wall3(Clone)@11.500|attackers=54|retreatFlag=0|enemies=54|daytime=True|safe=True|chest=0|crowned=True"
+        ],
+        [
+          335,
+          "natural|day=22|hour=2.605627|scaled=148.129|real=194.011|event=western-muster|knights=|shops=-5.375:True:Empty,-5.906:True:Broken|shields="
+        ],
+        [
+          337,
+          "natural|day=22|hour=2.805626|scaled=150.129|real=195.925|event=western-front|playerX=67.921|wallet=0|shields=-5.906:6:True,-5.375:6:True|flags=|knights=|site=Wall0(Clone)@-99.995:1:True|gates=-146.000:100:False,-198.000:100:False,-240.781:100:True,189.000:100:True"
+        ],
+        [
+          338,
+          "natural|day=22|hour=2.805626|scaled=150.129|real=195.999|event=survey|x=67.921|wallet=0|castle=Castle6|archers=4|workers=1|knights=0|regularGates=2|farmers=0|fields=2|peasants=1|walls=Wall3(Clone)@-12.500,Wall3(Clone)@11.500|attackers=49|retreatFlag=0|enemies=49|daytime=False|safe=False|chest=0|crowned=True"
+        ]
+      ]
+    }
+  }
+}

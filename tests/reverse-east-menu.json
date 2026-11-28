@@ -1,0 +1,66 @@
+{
+  "build": 1062187,
+  "说明": "来源与目标均为原版序列化存档。本次终点通过原版暂停按钮和 Save and Quit 确认产生。核对最后一笔门伤害、普通菜单存档调用和磁盘中的普通传送门。",
+  "input": {
+    "path": "strike49/progress-points/portal-106-hp-25-four-gates-strike49.dat",
+    "sha256": "2922368a3409c0ad9b2d94a58f9cd7e88ed1b5ad889c6f3bd3239d5df5ebc23b",
+    "ordinary": [
+      [
+        106,
+        25
+      ],
+      [
+        166,
+        100
+      ]
+    ]
+  },
+  "restored": "2922368a3409c0ad9b2d94a58f9cd7e88ed1b5ad889c6f3bd3239d5df5ebc23b",
+  "output": {
+    "path": "fieldmenu25/progress-points/menu-after-wounded-eastern-inner.dat",
+    "sha256": "9d226bd5c3d576f2f4e6da5a75675c1969c53ac63d1fc904093819e575b64d35",
+    "ordinary": [
+      [
+        106,
+        19
+      ],
+      [
+        166,
+        100
+      ]
+    ]
+  },
+  "log": {
+    "path": "fieldmenu25/four-gates-fieldmenu25-observations.log",
+    "sha256": "77a4e35a0de386b7cc312bb24be4949a846a1259a4da04dc1bc7e096227f85bc",
+    "lines": 30
+  },
+  "rows": [
+    [
+      3,
+      "natural|day=19|hour=17.52466|scaled=1.364|real=177.563|event=portal-health-on-load|portals=-240.781:100:True,189.000:100:True,166.000:100:False,106.000:25:False"
+    ],
+    [
+      16,
+      "natural|day=19|hour=17.56466|scaled=1.764|real=180.611|event=native-gate-damage-request|gate=106.000|before=25|amount=6|source=Knight(Clone)|category=Knight"
+    ],
+    [
+      18,
+      "natural|day=19|hour=17.56466|scaled=1.764|real=180.615|event=GateHit|type=Portal(Clone)|x=106.000|hp=19"
+    ],
+    [
+      20,
+      "natural|day=19|hour=17.60466|scaled=2.164|real=181.706|event=normal-pause-input|frame=1214"
+    ],
+    [
+      29,
+      "submit|1244|Save and Quit|save=True"
+    ],
+    [
+      30,
+      "native-save|1244|AUTO|   at System.Environment.get_StackTrace() /    at StudyObserver.MenuSaving(System.String slot) /    at PersistentManager.Save(System.String slotName) /    at Menu.OnButtonSaveAndQuit() /    at UnityEngine.Events.InvokableCall.Invoke(System.Object[] args) /    at UnityEngine.Events.InvokableCallList.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEventBase.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEvent.Invoke() /    at UnityEngine.UI.Button.Press() /    at UnityEngine.UI.Button.OnSubmit(UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(ISubmitHandler handler, UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(UnityEngine.GameObject target, UnityEngine.EventSystems.BaseEventData eventData, UnityEngine.EventSystems.EventFunction`1 functor) /    at StudyObserver.MenuInput(UnityEngine.Component game) /    at StudyObserver.WestMenuFrame() /    at StudyObserver.NaturalFrame() /    at StudyObserver.Update()"
+    ]
+  ],
+  "noObserverSave": true,
+  "ended": true
+}

@@ -1,0 +1,49 @@
+{
+  "build": 1062187,
+  "sourceSHA256": "93e72d419950d746479b9a11255d555d025d929c142efd42858027cd984521ad",
+  "units": "原版连续世界时钟，午夜后加24。sceneCoins 为场景 Coin 对象总数，可能包括飞行或已被认领的钱币。",
+  "checkpoints": [
+    {
+      "label": "到弓铺前",
+      "hour": 6.910389,
+      "x": -2.16,
+      "wallet": 7,
+      "sceneCoins": 1
+    },
+    {
+      "label": "首次按住投币",
+      "hour": 7.077823,
+      "x": 0.47,
+      "wallet": 7,
+      "sceneCoins": 0
+    },
+    {
+      "label": "午后收回零钱",
+      "hour": 16.20122,
+      "x": 0.43,
+      "wallet": 7,
+      "sceneCoins": 0
+    },
+    {
+      "label": "首次发现敌人",
+      "hour": 18.9569,
+      "x": 0.43,
+      "wallet": 7,
+      "sceneCoins": 0
+    },
+    {
+      "label": "钱包首次从七枚降为六枚",
+      "hour": 26.597301,
+      "x": 0.43,
+      "wallet": 6,
+      "sceneCoins": 1
+    },
+    {
+      "label": "次晨",
+      "hour": 29.001211,
+      "x": 0.43,
+      "wallet": 6,
+      "sceneCoins": 2
+    }
+  ]
+}

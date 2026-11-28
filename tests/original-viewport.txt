@@ -1,0 +1,19 @@
+《王国：经典版》Steam 构建 1062187，Unity 5.3.4f1。
+隔离副本按表内顺序调整为窗口模式，分别调用原生菜单的缩小和放大操作。每次尺寸调整后等20帧，每次菜单操作后等4帧，读取 ScreenManager。
+每行依次为操作、实际窗口宽度、高度、最小倍率、最大倍率、实际倍率。
+resize|1280|720|3|3|3
+OnButtonZoomDown|1280|720|3|3|3
+OnButtonZoomUp|1280|720|3|3|3
+OnButtonZoomUp|1280|720|3|3|3
+resize|1920|1080|4|5|4
+OnButtonZoomDown|1920|1080|4|5|4
+OnButtonZoomUp|1920|1080|4|5|5
+OnButtonZoomUp|1920|1080|4|5|5
+resize|960|540|2|2|2
+OnButtonZoomDown|960|540|2|2|2
+OnButtonZoomUp|960|540|2|2|2
+OnButtonZoomUp|960|540|2|2|2
+resize|1920|1080|4|5|4
+OnButtonZoomDown|1920|1080|4|5|4
+OnButtonZoomUp|1920|1080|4|5|5
+OnButtonZoomUp|1920|1080|4|5|5

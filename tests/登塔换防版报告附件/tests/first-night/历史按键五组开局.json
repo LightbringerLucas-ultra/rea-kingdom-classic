@@ -1,0 +1,172 @@
+{
+  "natural": {
+    "firstStudyDawn": {
+      "f": 8203,
+      "x": -8.5075,
+      "hour": 5,
+      "wallet": 1,
+      "day": 2,
+      "camp": 1,
+      "status": "playing",
+      "crowned": true,
+      "stage": "买锤",
+      "citizens": 1,
+      "archers": 1,
+      "workers": 0,
+      "raiders": 1,
+      "coinsOnGround": 4
+    },
+    "nativeDawnState": {
+      "x": -8.5075,
+      "hour": 4.9967,
+      "wallet": 1,
+      "day": 1,
+      "camp": 1,
+      "status": "playing",
+      "crowned": true,
+      "stage": "买锤",
+      "citizens": 1,
+      "archers": 1,
+      "workers": 0,
+      "raiders": 1,
+      "coinsOnGround": 4
+    },
+    "firstClock": 704
+  },
+  "recorded-coins": {
+    "firstStudyDawn": {
+      "f": 8203,
+      "x": -8.5075,
+      "hour": 5,
+      "wallet": 9,
+      "day": 2,
+      "camp": 1,
+      "status": "playing",
+      "crowned": true,
+      "stage": "买锤",
+      "citizens": 1,
+      "archers": 1,
+      "workers": 0,
+      "raiders": 1,
+      "coinsOnGround": 0
+    },
+    "nativeDawnState": {
+      "x": -8.5075,
+      "hour": 4.9967,
+      "wallet": 9,
+      "day": 1,
+      "camp": 1,
+      "status": "playing",
+      "crowned": true,
+      "stage": "买锤",
+      "citizens": 1,
+      "archers": 1,
+      "workers": 0,
+      "raiders": 1,
+      "coinsOnGround": 0
+    },
+    "firstClock": 704
+  },
+  "recorded-blocks": {
+    "firstStudyDawn": {
+      "f": 8203,
+      "x": -8.4295,
+      "hour": 5,
+      "wallet": 1,
+      "day": 2,
+      "camp": 1,
+      "status": "playing",
+      "crowned": true,
+      "stage": "买锤",
+      "citizens": 1,
+      "archers": 1,
+      "workers": 0,
+      "raiders": 1,
+      "coinsOnGround": 9
+    },
+    "nativeDawnState": {
+      "x": -8.4295,
+      "hour": 4.9967,
+      "wallet": 1,
+      "day": 1,
+      "camp": 1,
+      "status": "playing",
+      "crowned": true,
+      "stage": "买锤",
+      "citizens": 1,
+      "archers": 1,
+      "workers": 0,
+      "raiders": 1,
+      "coinsOnGround": 9
+    },
+    "firstClock": 704
+  },
+  "recorded-start": {
+    "firstStudyDawn": {
+      "f": 8203,
+      "x": -8.4295,
+      "hour": 5,
+      "wallet": 11,
+      "day": 2,
+      "camp": 1,
+      "status": "playing",
+      "crowned": true,
+      "stage": "买锤",
+      "citizens": 1,
+      "archers": 1,
+      "workers": 0,
+      "raiders": 1,
+      "coinsOnGround": 0
+    },
+    "nativeDawnState": {
+      "x": -8.4295,
+      "hour": 4.9967,
+      "wallet": 11,
+      "day": 1,
+      "camp": 1,
+      "status": "playing",
+      "crowned": true,
+      "stage": "买锤",
+      "citizens": 1,
+      "archers": 1,
+      "workers": 0,
+      "raiders": 1,
+      "coinsOnGround": 0
+    },
+    "firstClock": 704
+  },
+  "before-intro": {
+    "firstStudyDawn": {
+      "f": 8420,
+      "x": -20.9601,
+      "hour": 5,
+      "wallet": 2,
+      "day": 2,
+      "camp": 0,
+      "status": "playing",
+      "crowned": true,
+      "stage": "点火",
+      "citizens": 0,
+      "archers": 0,
+      "workers": 0,
+      "raiders": 2,
+      "coinsOnGround": 2
+    },
+    "nativeDawnState": {
+      "x": -20.9601,
+      "hour": 4.2733,
+      "wallet": 2,
+      "day": 1,
+      "camp": 0,
+      "status": "playing",
+      "crowned": true,
+      "stage": "点火",
+      "citizens": 0,
+      "archers": 0,
+      "workers": 0,
+      "raiders": 2,
+      "coinsOnGround": 2
+    },
+    "firstClock": 921
+  }
+}

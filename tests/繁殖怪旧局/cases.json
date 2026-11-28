@@ -1,0 +1,26 @@
+[
+  {
+    "file": "captain334.json.gz",
+    "uncompressedSHA256": "a9cbaa383752502dc0b63e3d2fb7722cad4613a6b548e50f07efcec8f7da6beb",
+    "originDay": 48,
+    "oldFrame": 21600,
+    "oldStatus": "playing",
+    "defeatFrame": 5882,
+    "newDay": 49,
+    "trollPursuitDefeatFrame": 5437,
+    "buildingGrassDefeatFrame": 5447,
+    "forestGrassDefeatFrame": 5435
+  },
+  {
+    "file": "fresh177.json.gz",
+    "uncompressedSHA256": "cb8983c35e354ee262855439a2b458632425512acc0002ea5c6dd0b2a0076970",
+    "originDay": 41,
+    "oldFrame": 21600,
+    "oldStatus": "playing",
+    "defeatFrame": 6904,
+    "newDay": 42,
+    "trollPursuitDefeatFrame": 6525,
+    "buildingGrassDefeatFrame": 6530,
+    "forestGrassDefeatFrame": 6530
+  }
+]

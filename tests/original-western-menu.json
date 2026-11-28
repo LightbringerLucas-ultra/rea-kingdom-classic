@@ -1,0 +1,1021 @@
+{
+  "build": 1062187,
+  "method": "独立原机，普通暂停输入和激活的“保存并退出”按钮，调用 Unity UI Submit。自动选中按钮并按预定时点确认，未直接调用保存接口；确认速度由实验控制。",
+  "timelines": "menuwest08/5 从第14日凌晨四门健在的原生存档续玩，正常投4币，两支西队摧毁西近门。其余从同一谱系西近门余10点的实测观察快照开始，当场由原版队伍打完最后10点，再按指定帧操作菜单。",
+  "reload": "读回菜单档后只移动君主，未付令旗，记录到次日清晨或此前失冠为止。",
+  "cases": {
+    "clickmenu0": {
+      "sourceSave": "portal--146-hp-10-four-gates-firstlight.dat",
+      "sourceSHA256": "1f95f9fd2edd62642a3712a1c54fd1b217eb9fa6db28d729aa6b2612c08c7048",
+      "traceName": "four-gates-clickmenu0-observations.log",
+      "traceSHA256": "d5ba1963078a9be207234499b3e1baecb0e2e6491f73a7dfac604b0337d0bce9",
+      "saveSHA256": "3eec1033ec5e2bfa8db84efa3916a4ae512c60f613ace70b170d347108fd43ad",
+      "fall": "natural|day=14|hour=16.77711|scaled=3.160|real=6.248|event=visible-west-gate-fall|frame=330",
+      "pause": "natural|day=14|hour=16.78044|scaled=3.163|real=6.256|event=normal-pause-input|frame=330",
+      "submit": "submit|330|Save and Quit|save=True",
+      "nativeSaveStack": "native-save|330|AUTO|   at System.Environment.get_StackTrace() /    at StudyObserver.MenuSaving(System.String slot) /    at PersistentManager.Save(System.String slotName) /    at Menu.OnButtonSaveAndQuit() /    at UnityEngine.Events.InvokableCall.Invoke(System.Object[] args) /    at UnityEngine.Events.InvokableCallList.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEventBase.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEvent.Invoke() /    at UnityEngine.UI.Button.Press() /    at UnityEngine.UI.Button.OnSubmit(UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(ISubmitHandler handler, UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(UnityEngine.GameObject target, UnityEngine.EventSystems.BaseEventData eventData, UnityEngine.EventSystems.EventFunction`1 functor) /    at StudyObserver.MenuInput(UnityEngine.Component game) /    at StudyObserver.WestMenuFrame() /    at StudyObserver.NaturalFrame() /    at StudyObserver.Update()",
+      "freeze": [
+        [
+          330,
+          3.163,
+          0.0,
+          [
+            "Charge",
+            "Charge"
+          ]
+        ]
+      ],
+      "captains": [
+        {
+          "x": -143.20813,
+          "state": 3,
+          "side": -1,
+          "rank": 0,
+          "savedFields": [
+            "side",
+            "rank",
+            "state",
+            "shieldShop"
+          ],
+          "wallet": 2
+        },
+        {
+          "x": -143.13147,
+          "state": 3,
+          "side": -1,
+          "rank": 1,
+          "savedFields": [
+            "side",
+            "rank",
+            "state",
+            "shieldShop"
+          ],
+          "wallet": 2
+        }
+      ],
+      "remaining": [
+        [
+          -198.0,
+          100
+        ],
+        [
+          106.0,
+          76
+        ],
+        [
+          166.0,
+          100
+        ]
+      ],
+      "noObserverSaves": true,
+      "reload": {
+        "traceName": "four-gates-readclick0-observations.log",
+        "traceSHA256": "52c8ce29f50919e0f71d6f84bf8e6132696a4010ad30069c40a2ffd5984704aa",
+        "firstMuster": "natural|day=14|hour=16.78044|scaled=0.532|real=3.542|event=western-muster|knights=-47980:Charge:3,-47944:Charge:4|shops=-5.375:False:Taken,-5.906:False:Taken|shields=",
+        "initial": "natural|day=14|hour=16.78044|scaled=0.532|real=3.975|event=western-front|playerX=-140.991|wallet=2|shields=-5.375:6:False,-5.906:6:False|flags=|knights=Left:-143.132:Charge:3,Left:-143.208:Charge:4|site=-|gates=-198.000:100:False,-240.781:100:True,106.000:76:False,166.000:100:False,189.000:100:True",
+        "finished": "natural|day=15|hour=1.512301|scaled=87.880|real=55.501|event=finished|reason=game-over|won=False",
+        "hits": [
+          [
+            42,
+            20.92054,
+            99
+          ],
+          [
+            46,
+            20.94054,
+            98
+          ],
+          [
+            47,
+            20.94054,
+            97
+          ],
+          [
+            48,
+            20.94054,
+            96
+          ],
+          [
+            49,
+            20.94054,
+            95
+          ],
+          [
+            52,
+            21.02054,
+            94
+          ],
+          [
+            53,
+            21.14054,
+            93
+          ],
+          [
+            54,
+            21.16054,
+            92
+          ],
+          [
+            55,
+            21.22054,
+            91
+          ],
+          [
+            57,
+            21.44055,
+            90
+          ],
+          [
+            60,
+            21.46055,
+            89
+          ],
+          [
+            61,
+            21.46055,
+            88
+          ],
+          [
+            62,
+            21.50055,
+            87
+          ],
+          [
+            63,
+            21.56055,
+            86
+          ],
+          [
+            67,
+            21.66055,
+            85
+          ],
+          [
+            68,
+            21.66055,
+            84
+          ],
+          [
+            69,
+            21.66055,
+            83
+          ],
+          [
+            72,
+            21.68056,
+            82
+          ],
+          [
+            73,
+            21.76056,
+            81
+          ],
+          [
+            74,
+            21.98056,
+            80
+          ],
+          [
+            75,
+            21.98056,
+            79
+          ],
+          [
+            78,
+            22.00056,
+            78
+          ],
+          [
+            79,
+            22.00056,
+            77
+          ],
+          [
+            80,
+            22.04056,
+            76
+          ],
+          [
+            82,
+            22.18057,
+            75
+          ],
+          [
+            83,
+            22.18057,
+            74
+          ],
+          [
+            86,
+            22.20057,
+            73
+          ],
+          [
+            87,
+            22.20057,
+            72
+          ],
+          [
+            88,
+            22.52057,
+            71
+          ],
+          [
+            89,
+            22.54058,
+            70
+          ],
+          [
+            90,
+            22.54058,
+            69
+          ],
+          [
+            97,
+            22.58058,
+            68
+          ],
+          [
+            98,
+            22.68058,
+            67
+          ],
+          [
+            102,
+            22.72058,
+            66
+          ],
+          [
+            103,
+            22.76058,
+            65
+          ],
+          [
+            104,
+            22.76058,
+            64
+          ],
+          [
+            107,
+            22.88058,
+            63
+          ],
+          [
+            109,
+            23.06059,
+            62
+          ],
+          [
+            110,
+            23.08059,
+            61
+          ],
+          [
+            111,
+            23.08059,
+            60
+          ],
+          [
+            118,
+            23.12059,
+            59
+          ],
+          [
+            126,
+            23.30059,
+            58
+          ]
+        ],
+        "orders": 0
+      }
+    },
+    "clickmenu1": {
+      "sourceSave": "portal--146-hp-10-four-gates-firstlight.dat",
+      "sourceSHA256": "1f95f9fd2edd62642a3712a1c54fd1b217eb9fa6db28d729aa6b2612c08c7048",
+      "traceName": "four-gates-clickmenu1-observations.log",
+      "traceSHA256": "73f73db74337af87b9a74fc5fa8257a423504b4230b2b46838baad148ee7af06",
+      "saveSHA256": "aed7308f7bf8fb2a24fe9536b769b98826eb11306b3ed6797d13938d66eec925",
+      "fall": "natural|day=14|hour=16.77711|scaled=3.160|real=5.879|event=visible-west-gate-fall|frame=394",
+      "pause": "natural|day=14|hour=16.78044|scaled=3.163|real=5.891|event=normal-pause-input|frame=394",
+      "submit": "submit|395|Save and Quit|save=True",
+      "nativeSaveStack": "native-save|395|AUTO|   at System.Environment.get_StackTrace() /    at StudyObserver.MenuSaving(System.String slot) /    at PersistentManager.Save(System.String slotName) /    at Menu.OnButtonSaveAndQuit() /    at UnityEngine.Events.InvokableCall.Invoke(System.Object[] args) /    at UnityEngine.Events.InvokableCallList.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEventBase.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEvent.Invoke() /    at UnityEngine.UI.Button.Press() /    at UnityEngine.UI.Button.OnSubmit(UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(ISubmitHandler handler, UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(UnityEngine.GameObject target, UnityEngine.EventSystems.BaseEventData eventData, UnityEngine.EventSystems.EventFunction`1 functor) /    at StudyObserver.MenuInput(UnityEngine.Component game) /    at StudyObserver.WestMenuFrame() /    at StudyObserver.NaturalFrame() /    at StudyObserver.Update()",
+      "freeze": [
+        [
+          394,
+          3.163,
+          0.0,
+          [
+            "Charge",
+            "Charge"
+          ]
+        ],
+        [
+          395,
+          3.163,
+          0.0,
+          [
+            "Charge",
+            "Charge"
+          ]
+        ]
+      ],
+      "captains": [
+        {
+          "x": -143.20813,
+          "state": 3,
+          "side": -1,
+          "rank": 0,
+          "savedFields": [
+            "side",
+            "rank",
+            "state",
+            "shieldShop"
+          ],
+          "wallet": 2
+        },
+        {
+          "x": -143.13147,
+          "state": 3,
+          "side": -1,
+          "rank": 1,
+          "savedFields": [
+            "side",
+            "rank",
+            "state",
+            "shieldShop"
+          ],
+          "wallet": 2
+        }
+      ],
+      "remaining": [
+        [
+          -198.0,
+          100
+        ],
+        [
+          106.0,
+          76
+        ],
+        [
+          166.0,
+          100
+        ]
+      ],
+      "noObserverSaves": true,
+      "reload": {
+        "traceName": "four-gates-readclick1-observations.log",
+        "traceSHA256": "a4ebdeadfef02653aa987f44c5573edebfa95a88cd19e9b44c316d8760630846",
+        "firstMuster": "natural|day=14|hour=16.78044|scaled=0.532|real=4.112|event=western-muster|knights=-48010:Charge:3,-47974:Charge:4|shops=-5.375:False:Taken,-5.906:False:Taken|shields=",
+        "initial": "natural|day=14|hour=16.78044|scaled=0.532|real=5.074|event=western-front|playerX=-140.991|wallet=2|shields=-5.906:6:False,-5.375:6:False|flags=|knights=Left:-143.132:Charge:3,Left:-143.208:Charge:4|site=-|gates=-198.000:100:False,-240.781:100:True,106.000:76:False,166.000:100:False,189.000:100:True",
+        "finished": "natural|day=15|hour=2.990806|scaled=102.701|real=62.165|event=finished|reason=game-over|won=False",
+        "hits": [
+          [
+            42,
+            20.94054,
+            99
+          ],
+          [
+            43,
+            20.94054,
+            98
+          ],
+          [
+            44,
+            20.94054,
+            97
+          ],
+          [
+            47,
+            20.96054,
+            96
+          ],
+          [
+            49,
+            21.14054,
+            95
+          ],
+          [
+            50,
+            21.14054,
+            94
+          ],
+          [
+            53,
+            21.44055,
+            93
+          ],
+          [
+            54,
+            21.44055,
+            92
+          ],
+          [
+            55,
+            21.46055,
+            91
+          ],
+          [
+            56,
+            21.48055,
+            90
+          ],
+          [
+            57,
+            21.48055,
+            89
+          ],
+          [
+            61,
+            21.64055,
+            88
+          ],
+          [
+            62,
+            21.64055,
+            87
+          ],
+          [
+            63,
+            21.66055,
+            86
+          ],
+          [
+            64,
+            21.68056,
+            85
+          ],
+          [
+            65,
+            21.68056,
+            84
+          ],
+          [
+            66,
+            21.68056,
+            83
+          ],
+          [
+            69,
+            21.76056,
+            82
+          ],
+          [
+            70,
+            21.98056,
+            81
+          ],
+          [
+            71,
+            21.98056,
+            80
+          ],
+          [
+            74,
+            22.00056,
+            79
+          ],
+          [
+            75,
+            22.02056,
+            78
+          ],
+          [
+            76,
+            22.04056,
+            77
+          ],
+          [
+            77,
+            22.10056,
+            76
+          ],
+          [
+            78,
+            22.18057,
+            75
+          ],
+          [
+            81,
+            22.20057,
+            74
+          ],
+          [
+            82,
+            22.20057,
+            73
+          ],
+          [
+            83,
+            22.22057,
+            72
+          ],
+          [
+            84,
+            22.22057,
+            71
+          ],
+          [
+            85,
+            22.30057,
+            70
+          ],
+          [
+            89,
+            22.52057,
+            69
+          ],
+          [
+            90,
+            22.54058,
+            68
+          ],
+          [
+            95,
+            22.56058,
+            67
+          ],
+          [
+            96,
+            22.56058,
+            66
+          ],
+          [
+            97,
+            22.56058,
+            65
+          ],
+          [
+            102,
+            22.72058,
+            64
+          ],
+          [
+            103,
+            22.72058,
+            63
+          ],
+          [
+            104,
+            22.74058,
+            62
+          ],
+          [
+            105,
+            22.74058,
+            61
+          ],
+          [
+            107,
+            22.76058,
+            60
+          ],
+          [
+            108,
+            22.76058,
+            59
+          ],
+          [
+            111,
+            22.84058,
+            58
+          ],
+          [
+            116,
+            23.10059,
+            57
+          ],
+          [
+            117,
+            23.10059,
+            56
+          ],
+          [
+            118,
+            23.10059,
+            55
+          ],
+          [
+            131,
+            23.26059,
+            54
+          ],
+          [
+            133,
+            23.30059,
+            53
+          ],
+          [
+            135,
+            23.98061,
+            52
+          ],
+          [
+            138,
+            0.1606085,
+            51
+          ],
+          [
+            139,
+            0.6806084,
+            50
+          ]
+        ],
+        "orders": 0
+      }
+    },
+    "clickmenu2": {
+      "sourceSave": "portal--146-hp-10-four-gates-firstlight.dat",
+      "sourceSHA256": "1f95f9fd2edd62642a3712a1c54fd1b217eb9fa6db28d729aa6b2612c08c7048",
+      "traceName": "four-gates-clickmenu2-observations.log",
+      "traceSHA256": "34b3f2b810381f68d2a7e0ad1315459c0ae8b0ace722372042346ef543e03543",
+      "saveSHA256": "6e404c14982fb7d38facd604703dd134581f186b0273a0fd13e467b4ab6e397d",
+      "fall": "natural|day=14|hour=16.77711|scaled=3.160|real=5.812|event=visible-west-gate-fall|frame=339",
+      "pause": "natural|day=14|hour=16.78044|scaled=3.163|real=5.822|event=normal-pause-input|frame=339",
+      "submit": "submit|341|Save and Quit|save=True",
+      "nativeSaveStack": "native-save|341|AUTO|   at System.Environment.get_StackTrace() /    at StudyObserver.MenuSaving(System.String slot) /    at PersistentManager.Save(System.String slotName) /    at Menu.OnButtonSaveAndQuit() /    at UnityEngine.Events.InvokableCall.Invoke(System.Object[] args) /    at UnityEngine.Events.InvokableCallList.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEventBase.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEvent.Invoke() /    at UnityEngine.UI.Button.Press() /    at UnityEngine.UI.Button.OnSubmit(UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(ISubmitHandler handler, UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(UnityEngine.GameObject target, UnityEngine.EventSystems.BaseEventData eventData, UnityEngine.EventSystems.EventFunction`1 functor) /    at StudyObserver.MenuInput(UnityEngine.Component game) /    at StudyObserver.WestMenuFrame() /    at StudyObserver.NaturalFrame() /    at StudyObserver.Update()",
+      "freeze": [
+        [
+          339,
+          3.163,
+          0.0,
+          [
+            "Charge",
+            "Charge"
+          ]
+        ],
+        [
+          340,
+          3.163,
+          0.0,
+          [
+            "Charge",
+            "Charge"
+          ]
+        ],
+        [
+          341,
+          3.163,
+          0.0,
+          [
+            "Stand",
+            "Stand"
+          ]
+        ]
+      ],
+      "captains": [
+        {
+          "x": -143.20813,
+          "state": 0,
+          "side": -1,
+          "rank": 0,
+          "savedFields": [
+            "side",
+            "rank",
+            "state",
+            "shieldShop"
+          ],
+          "wallet": 2
+        },
+        {
+          "x": -143.13147,
+          "state": 0,
+          "side": -1,
+          "rank": 1,
+          "savedFields": [
+            "side",
+            "rank",
+            "state",
+            "shieldShop"
+          ],
+          "wallet": 2
+        }
+      ],
+      "remaining": [
+        [
+          -198.0,
+          100
+        ],
+        [
+          106.0,
+          76
+        ],
+        [
+          166.0,
+          100
+        ]
+      ],
+      "noObserverSaves": true,
+      "reload": {
+        "traceName": "four-gates-readclick2-observations.log",
+        "traceSHA256": "91f8ec8a6ac2eaa186acb8c2da994a611d3908023140ff7bad2c34045b11a689",
+        "firstMuster": "natural|day=14|hour=16.78044|scaled=0.529|real=3.566|event=western-muster|knights=-48010:Assemble:3,-47974:Assemble:4|shops=-5.375:False:Taken,-5.906:False:Taken|shields=",
+        "initial": "natural|day=14|hour=16.78044|scaled=0.529|real=3.913|event=western-front|playerX=-140.991|wallet=2|shields=-5.906:6:False,-5.375:6:False|flags=|knights=Left:-143.132:Assemble:3,Left:-143.208:Assemble:4|site=-|gates=-198.000:100:False,-240.781:100:True,106.000:76:False,166.000:100:False,189.000:100:True",
+        "finished": "natural|day=15|hour=3.055276|scaled=103.302|real=60.146|event=finished|reason=game-over|won=False",
+        "hits": [],
+        "orders": 0
+      }
+    },
+    "exactmenuframe": {
+      "sourceSave": "portal--146-hp-10-four-gates-firstlight.dat",
+      "sourceSHA256": "1f95f9fd2edd62642a3712a1c54fd1b217eb9fa6db28d729aa6b2612c08c7048",
+      "traceName": "four-gates-exactmenuframe-observations.log",
+      "traceSHA256": "8110f965fdd92eceda03e6756129924ff5b05e6d8f150466213fc822d15edfdf",
+      "saveSHA256": "166bbdf66c83488c60e14f6c6ce013b255fe1b8b88e627f38b23301b6ee5a993",
+      "fall": "natural|day=14|hour=16.81712|scaled=3.560|real=5.405|event=visible-west-gate-fall|frame=472",
+      "pause": "natural|day=14|hour=16.82045|scaled=3.564|real=5.417|event=normal-pause-input|frame=472",
+      "submit": "submit|502|Save and Quit|save=True",
+      "nativeSaveStack": "native-save|502|AUTO|   at System.Environment.get_StackTrace() /    at StudyObserver.MenuSaving(System.String slot) /    at PersistentManager.Save(System.String slotName) /    at Menu.OnButtonSaveAndQuit() /    at UnityEngine.Events.InvokableCall.Invoke(System.Object[] args) /    at UnityEngine.Events.InvokableCallList.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEventBase.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEvent.Invoke() /    at UnityEngine.UI.Button.Press() /    at UnityEngine.UI.Button.OnSubmit(UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(ISubmitHandler handler, UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(UnityEngine.GameObject target, UnityEngine.EventSystems.BaseEventData eventData, UnityEngine.EventSystems.EventFunction`1 functor) /    at StudyObserver.MenuInput(UnityEngine.Component game) /    at StudyObserver.WestMenuFrame() /    at StudyObserver.NaturalFrame() /    at StudyObserver.Update()",
+      "freeze": [
+        [
+          472,
+          3.564,
+          0.0,
+          [
+            "Charge",
+            "Charge"
+          ]
+        ],
+        [
+          473,
+          3.564,
+          0.0,
+          [
+            "Charge",
+            "Charge"
+          ]
+        ],
+        [
+          474,
+          3.564,
+          0.0,
+          [
+            "Stand",
+            "Stand"
+          ]
+        ],
+        [
+          475,
+          3.564,
+          0.0,
+          [
+            "GoToWall",
+            "GoToWall"
+          ]
+        ],
+        [
+          476,
+          3.564,
+          0.0,
+          [
+            "GoToWall",
+            "GoToWall"
+          ]
+        ],
+        [
+          501,
+          3.564,
+          0.0,
+          [
+            "GoToWall",
+            "GoToWall"
+          ]
+        ]
+      ],
+      "captains": [
+        {
+          "x": -143.7647,
+          "state": 1,
+          "side": -1,
+          "rank": 0,
+          "savedFields": [
+            "side",
+            "rank",
+            "state",
+            "shieldShop"
+          ],
+          "wallet": 2
+        },
+        {
+          "x": -143.5561,
+          "state": 1,
+          "side": -1,
+          "rank": 1,
+          "savedFields": [
+            "side",
+            "rank",
+            "state",
+            "shieldShop"
+          ],
+          "wallet": 2
+        }
+      ],
+      "remaining": [
+        [
+          -198.0,
+          100
+        ],
+        [
+          106.0,
+          76
+        ],
+        [
+          166.0,
+          100
+        ]
+      ],
+      "noObserverSaves": true
+    },
+    "menuwestnext": {
+      "sourceSave": "portal--146-hp-10-four-gates-firstlight.dat",
+      "sourceSHA256": "1f95f9fd2edd62642a3712a1c54fd1b217eb9fa6db28d729aa6b2612c08c7048",
+      "traceName": "four-gates-menuwestnext-observations.log",
+      "traceSHA256": "ba8d8e4f37a5094012df7bfa663819c5acc5862217e5b843ec14ff024ecde311",
+      "saveSHA256": "a11881a9fcdf98a7726a4bdb9f11d5f8b92068bdc371b76639cf3131416b6bee",
+      "fall": "natural|day=14|hour=16.80706|scaled=4.160|real=63.749|event=visible-west-gate-fall|frame=1334",
+      "pause": "natural|day=14|hour=16.82706|scaled=4.275|real=63.843|event=normal-pause-input|frame=1335",
+      "submit": "submit|1365|Save and Quit|save=True",
+      "nativeSaveStack": "native-save|1365|AUTO|   at System.Environment.get_StackTrace() /    at StudyObserver.MenuSaving(System.String slot) /    at PersistentManager.Save(System.String slotName) /    at Menu.OnButtonSaveAndQuit() /    at UnityEngine.Events.InvokableCall.Invoke(System.Object[] args) /    at UnityEngine.Events.InvokableCallList.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEventBase.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEvent.Invoke() /    at UnityEngine.UI.Button.Press() /    at UnityEngine.UI.Button.OnSubmit(UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(ISubmitHandler handler, UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(UnityEngine.GameObject target, UnityEngine.EventSystems.BaseEventData eventData, UnityEngine.EventSystems.EventFunction`1 functor) /    at StudyObserver.MenuInput(UnityEngine.Component game) /    at StudyObserver.WestMenuFrame() /    at StudyObserver.NaturalFrame() /    at StudyObserver.Update()",
+      "freeze": [],
+      "captains": [
+        {
+          "x": -143.91144,
+          "state": 1,
+          "side": -1,
+          "rank": 0,
+          "savedFields": [
+            "side",
+            "rank",
+            "state",
+            "shieldShop"
+          ],
+          "wallet": 2
+        },
+        {
+          "x": -143.46313,
+          "state": 1,
+          "side": -1,
+          "rank": 1,
+          "savedFields": [
+            "side",
+            "rank",
+            "state",
+            "shieldShop"
+          ],
+          "wallet": 2
+        }
+      ],
+      "remaining": [
+        [
+          -198.0,
+          100
+        ],
+        [
+          106.0,
+          76
+        ],
+        [
+          166.0,
+          100
+        ]
+      ],
+      "noObserverSaves": true,
+      "reload": {
+        "traceName": "four-gates-readmenunext-observations.log",
+        "traceSHA256": "db636b5c6c5ac711858196821d96503d10c266447f6c66465d4f5fb7074b7c94",
+        "firstMuster": "natural|day=14|hour=16.82706|scaled=0.539|real=6.275|event=western-muster|knights=-48010:GoToWall:3,-47974:GoToWall:4|shops=-5.375:False:Taken,-5.906:False:Taken|shields=",
+        "initial": "natural|day=14|hour=16.82706|scaled=0.539|real=6.595|event=western-front|playerX=-141.629|wallet=2|shields=-5.906:6:False,-5.375:6:False|flags=|knights=Left:-143.463:GoToWall:3,Left:-143.911:GoToWall:4|site=-|gates=-198.000:100:False,-240.781:100:True,106.000:76:False,166.000:100:False,189.000:100:True",
+        "finished": "natural|day=15|hour=2.754203|scaled=99.875|real=40.255|event=finished|reason=game-over|won=False",
+        "hits": [],
+        "orders": 0
+      }
+    },
+    "menuwest08": {
+      "sourceSave": "day-14.dat",
+      "sourceSHA256": "1eb86b22e3050a3cf1850d68d70bf90e87f5304579e62fd68bad327aa77edac7",
+      "traceName": "four-gates-menuwest08-observations.log",
+      "traceSHA256": "7f17462bed5b0ff5967222f004bd9f31d1ae5bdb5f712711e64446941fe22f21",
+      "saveSHA256": "6537319d5419e05792fd94944491a3465016937dfac482400edba34028ee1d6b",
+      "fall": "natural|day=14|hour=17.46041|scaled=156.960|real=156.660|event=visible-west-gate-fall|frame=1707",
+      "pause": "natural|day=14|hour=17.57041|scaled=158.060|real=157.250|event=normal-pause-input|frame=1714",
+      "submit": "submit|1744|Save and Quit|save=True",
+      "nativeSaveStack": "native-save|1744|AUTO|   at System.Environment.get_StackTrace() /    at StudyObserver.MenuSaving(System.String slot) /    at PersistentManager.Save(System.String slotName) /    at Menu.OnButtonSaveAndQuit() /    at UnityEngine.Events.InvokableCall.Invoke(System.Object[] args) /    at UnityEngine.Events.InvokableCallList.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEventBase.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEvent.Invoke() /    at UnityEngine.UI.Button.Press() /    at UnityEngine.UI.Button.OnSubmit(UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(ISubmitHandler handler, UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(UnityEngine.GameObject target, UnityEngine.EventSystems.BaseEventData eventData, UnityEngine.EventSystems.EventFunction`1 functor) /    at StudyObserver.MenuInput(UnityEngine.Component game) /    at StudyObserver.WestMenuFrame() /    at StudyObserver.NaturalFrame() /    at StudyObserver.Update()",
+      "freeze": [],
+      "captains": [
+        {
+          "x": -141.5089,
+          "state": 1,
+          "side": -1,
+          "rank": 0,
+          "savedFields": [
+            "side",
+            "rank",
+            "state",
+            "shieldShop"
+          ],
+          "wallet": 4
+        },
+        {
+          "x": -142.69727,
+          "state": 1,
+          "side": -1,
+          "rank": 1,
+          "savedFields": [
+            "side",
+            "rank",
+            "state",
+            "shieldShop"
+          ],
+          "wallet": 1
+        }
+      ],
+      "remaining": [
+        [
+          -198.0,
+          100
+        ],
+        [
+          106.0,
+          76
+        ],
+        [
+          166.0,
+          100
+        ]
+      ],
+      "noObserverSaves": true,
+      "reload": {
+        "traceName": "four-gates-readmenu08-observations.log",
+        "traceSHA256": "7c8009e5b207392c2bc342105721ae2dd0267f1355129aa9031b86fe551909b5",
+        "firstMuster": "natural|day=14|hour=17.57041|scaled=0.540|real=6.518|event=western-muster|knights=-15434:GoToWall:4,-15326:GoToWall:1|shops=-5.375:False:Taken,-5.906:False:Taken|shields=",
+        "initial": "natural|day=14|hour=17.57041|scaled=0.540|real=7.219|event=western-front|playerX=-139.914|wallet=2|shields=-5.906:6:False,-5.375:6:False|flags=|knights=Left:-141.509:GoToWall:4,Left:-142.697:GoToWall:1|site=-|gates=166.000:100:False,106.000:76:False,189.000:100:True,-198.000:100:False,-240.781:100:True",
+        "finished": "natural|day=15|hour=1.440366|scaled=79.258|real=31.374|event=finished|reason=game-over|won=False",
+        "hits": [],
+        "orders": 0
+      }
+    },
+    "menuwest5": {
+      "sourceSave": "day-14.dat",
+      "sourceSHA256": "1eb86b22e3050a3cf1850d68d70bf90e87f5304579e62fd68bad327aa77edac7",
+      "traceName": "four-gates-menuwest5-observations.log",
+      "traceSHA256": "85c2c649b854c5f5c487a58460a2ee0f6f459ff256aae61e96e27e3926138bd6",
+      "saveSHA256": "f1166e9d8f8e7ae46505cb5e8397349bdd23c804b26125db168247eb57849445",
+      "fall": "natural|day=14|hour=16.98039|scaled=152.120|real=147.686|event=visible-west-gate-fall|frame=1624",
+      "pause": "natural|day=14|hour=17.52041|scaled=157.511|real=152.198|event=normal-pause-input|frame=1650",
+      "submit": "submit|1680|Save and Quit|save=True",
+      "nativeSaveStack": "native-save|1680|AUTO|   at System.Environment.get_StackTrace() /    at StudyObserver.MenuSaving(System.String slot) /    at PersistentManager.Save(System.String slotName) /    at Menu.OnButtonSaveAndQuit() /    at UnityEngine.Events.InvokableCall.Invoke(System.Object[] args) /    at UnityEngine.Events.InvokableCallList.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEventBase.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEvent.Invoke() /    at UnityEngine.UI.Button.Press() /    at UnityEngine.UI.Button.OnSubmit(UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(ISubmitHandler handler, UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(UnityEngine.GameObject target, UnityEngine.EventSystems.BaseEventData eventData, UnityEngine.EventSystems.EventFunction`1 functor) /    at StudyObserver.MenuInput(UnityEngine.Component game) /    at StudyObserver.WestMenuFrame() /    at StudyObserver.NaturalFrame() /    at StudyObserver.Update()",
+      "freeze": [],
+      "captains": [
+        {
+          "x": -138.30386,
+          "state": 1,
+          "side": -1,
+          "rank": 0,
+          "savedFields": [
+            "side",
+            "rank",
+            "state",
+            "shieldShop"
+          ],
+          "wallet": 4
+        },
+        {
+          "x": -138.87926,
+          "state": 1,
+          "side": -1,
+          "rank": 1,
+          "savedFields": [
+            "side",
+            "rank",
+            "state",
+            "shieldShop"
+          ],
+          "wallet": 2
+        }
+      ],
+      "remaining": [
+        [
+          -198.0,
+          100
+        ],
+        [
+          106.0,
+          76
+        ],
+        [
+          166.0,
+          100
+        ]
+      ],
+      "noObserverSaves": true,
+      "reload": {
+        "traceName": "four-gates-readmenu5-observations.log",
+        "traceSHA256": "33fdceba2e849e1f0e03d6327527a9bfb2b6e91a2590ec485678a0dfcb66951a",
+        "firstMuster": "natural|day=14|hour=17.52041|scaled=0.534|real=7.381|event=western-muster|knights=-15472:GoToWall:2,-15436:GoToWall:2|shops=-5.375:False:Taken,-5.906:False:Taken|shields=",
+        "initial": "natural|day=14|hour=17.52041|scaled=0.534|real=8.057|event=western-front|playerX=-131.532|wallet=2|shields=-5.906:6:False,-5.375:6:False|flags=|knights=Left:-138.879:GoToWall:2,Left:-138.304:GoToWall:2|site=-|gates=166.000:100:False,106.000:76:False,189.000:100:True,-198.000:100:False,-240.781:100:True",
+        "finished": "natural|day=15|hour=5.128538|scaled=116.614|real=44.823|event=finished|reason=observe-through-following-dawn",
+        "hits": [],
+        "orders": 0
+      }
+    }
+  }
+}

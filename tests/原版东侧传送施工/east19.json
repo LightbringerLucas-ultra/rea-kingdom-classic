@@ -1,0 +1,24 @@
+{
+  "source": {
+    "path": "runtime-four-gates-1062187\\progress-points\\approach-166-day-19-four-gates-al.dat",
+    "sha256": "1d28a6d048d41b5c419f43a00198487b29d8c86da263dc6f2f5605e533a2b8e1",
+    "sourceRift": 106.0
+  },
+  "nativeBuild": 1062187,
+  "sourceSaveUnchanged": true,
+  "nativeExit": 0,
+  "eventSHA256": "628a1dd1edff47c0377539fcdff4c2776d0800bd9f24b40e80ddcf7e41ee2e13",
+  "fullLogSHA256": "ab612127a22477cc211b19fb645b183a7caa7cdd56209baf079a1e01e743faa5",
+  "continuedFrom": "ordinary native campaign checkpoint",
+  "constructionPayments": [
+    1132,
+    1142,
+    1152,
+    1162,
+    1172
+  ],
+  "constructionAccepted": 1182,
+  "permanentEntranceFirstObserved": 3804,
+  "cursorOpened": false,
+  "confirmedLanding": false
+}

@@ -1,0 +1,107 @@
+{
+  "files": {
+    "game.js": "5bbc689c6f4d9fb9f2f69e4fe53f35f514e9ad90ccef50053262111b0c055a30",
+    "world.js": "0b655ace966902333bdb335541aa6c3d382da4911c7bad4422f812097da55fda",
+    "monarch.js": "ca6931a1d892b41f5fc2421953a32673f6681c26fb6ebb1ed04b90fc816f2fc7",
+    "tutorial.js": "37d96c762a39371bc20c29cd3066a335f58e048f169a12d7c4ad69f099b68a72",
+    "waves.js": "cd8575f1a438c0f0828e8a68f470f76765284ac9baaa8d4cfe7c97aa32d61493",
+    "fauna.js": "fb5849a58584e3e5f8c6a080971a171e6ff1d607e74bbe16d871086914c124b5",
+    "combat.js": "f0dbdf3f4aa09e44292d8385ee0b3865b12b176231845a729aed2cd7533977a1",
+    "purse.js": "7b3d7175396c3559a6b0357b675a1e52e23c6cad7a186590206118fabd76ace7",
+    "world-coins.js": "62c11b9d691d5236e9c0858b37087673a6c2d9b5b70e9781bbe9aaf59934d4e8",
+    "vendor/planck.js": "a658235961119ed6849ff97392642d1e0e9b038241aa1dbc01c6ad08b0280ce9",
+    "tests/playthrough.cjs": "4a15c4c235fab774bcc29a822e2705d503d08ed10da24caef526bf6ecf17e33e",
+    "crown.js": "274d8b83299808af1df2f495bfd95d9a3944c52cc5050f3da92320c11a19d5d0"
+  },
+  "runs": [
+    {
+      "seed": "castle",
+      "observationLimit": 365,
+      "day": 39,
+      "seconds": 9222,
+      "purse": 0,
+      "status": "lost",
+      "gates": 3,
+      "enemies": 19,
+      "outputSha256": "591004167913074a4135f1c1c25aae0843f115c0bcf60136ba8e167468cce61c"
+    },
+    {
+      "seed": "villa",
+      "observationLimit": 110,
+      "day": 69,
+      "seconds": 16528,
+      "purse": 0,
+      "status": "lost",
+      "gates": 2,
+      "enemies": 123,
+      "outputSha256": "890f2f13e7c33af03f3b4f0385776614ec931832586bb94174f20d52c2eef597"
+    },
+    {
+      "seed": "amber",
+      "observationLimit": 90,
+      "day": 91,
+      "seconds": 21629,
+      "purse": 53,
+      "status": "playing",
+      "gates": 3,
+      "enemies": 39,
+      "outputSha256": "981a06242ff48b5b3a5a1d59f3de2375a8b551ef3b0a82c8168d4b4f4b905138"
+    },
+    {
+      "seed": "cedar",
+      "observationLimit": 90,
+      "day": 74,
+      "seconds": 17729,
+      "purse": 0,
+      "status": "lost",
+      "gates": 2,
+      "enemies": 66,
+      "outputSha256": "06562802fb4cd72c37f3732025568ea1a77a1b13e4db2a0fe107720c12172162"
+    },
+    {
+      "seed": "maple",
+      "observationLimit": 90,
+      "day": 67,
+      "seconds": 16081,
+      "purse": 0,
+      "status": "lost",
+      "gates": 1,
+      "enemies": 32,
+      "outputSha256": "7b79e3e31c2b18a62365b51433e917e8834f54d3bc32e868625112d7da7bce08"
+    },
+    {
+      "seed": "brass",
+      "observationLimit": 110,
+      "day": 11,
+      "seconds": 2649,
+      "purse": 0,
+      "status": "lost",
+      "gates": 0,
+      "enemies": 16,
+      "outputSha256": "92cd693ec46f3804995fec3f0a4660773eba1816bf5bc01c92b86d68ba19b392"
+    },
+    {
+      "seed": "oak",
+      "observationLimit": 110,
+      "day": 63,
+      "seconds": 14950,
+      "purse": 56,
+      "status": "won",
+      "gates": 4,
+      "enemies": 25,
+      "outputSha256": "6138582a32ef5fd7dfde544448542332aad170a73f0b8041ee151cb75a309331"
+    },
+    {
+      "seed": "morning",
+      "observationLimit": 110,
+      "day": 21,
+      "seconds": 5065,
+      "purse": 0,
+      "status": "lost",
+      "gates": 0,
+      "enemies": 34,
+      "outputSha256": "d8ba99f0f343d4796b2da9d5f7f0a18d7389b0cb4dcbf91891be4a5a38d7b69e"
+    }
+  ],
+  "versionNote": "此前已发布的王冠与水岸修订。下列回放是在本次骑行、付款修正之前完成。"
+}

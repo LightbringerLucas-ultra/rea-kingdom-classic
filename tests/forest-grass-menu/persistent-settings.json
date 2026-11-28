@@ -1,0 +1,450 @@
+{
+ "Castle0": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Buildings/Castle0",
+  "serializeComponents": 0,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Wall0": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Buildings/Wall0",
+  "serializeComponents": 0,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Tower0": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Buildings/Tower0",
+  "serializeComponents": 0,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "ShopHammer Placeholder": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Buildings/ShopHammer Placeholder",
+  "serializeComponents": 0,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Grass": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Vegetation/Grass",
+  "serializeComponents": 0,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Farmhouse0": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Buildings/Farmhouse0",
+  "serializeComponents": 0,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "ShopBow Placeholder": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Buildings/ShopBow Placeholder",
+  "serializeComponents": 0,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "ShopScythe Placeholder": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Buildings/ShopScythe Placeholder",
+  "serializeComponents": 0,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Workshop Placeholder": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Buildings/Workshop Placeholder",
+  "serializeComponents": 0,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Tower0B 1": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Buildings/Tower0",
+  "serializeComponents": 0,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Grass 1": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Vegetation/Grass",
+  "serializeComponents": 0,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Grass (1)": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Vegetation/Grass",
+  "serializeComponents": 0,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Tower0B (1)": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Buildings/Tower0",
+  "serializeComponents": 0,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Tower0B 1 (1)": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Buildings/Tower0",
+  "serializeComponents": 0,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Tutorial Wall": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Triggers/Tutorial Wall",
+  "serializeComponents": 0,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Beggar Camp": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Structures/Beggar Camp",
+  "serializeComponents": 0,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Beggar": {
+  "persistObject": 1,
+  "persistInactive": 1,
+  "path": "Prefabs/Characters/Beggar",
+  "serializeComponents": 1,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Tile Big 10": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Ground/Tile Big",
+  "serializeComponents": 1,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Tile Big": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Ground/Tile Big",
+  "serializeComponents": 1,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Tile Big 1": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Ground/Tile Big",
+  "serializeComponents": 1,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Tile Big 3": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Ground/Tile Big",
+  "serializeComponents": 1,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Tile Big 2": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Ground/Tile Big",
+  "serializeComponents": 1,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Tile Big 7": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Ground/Tile Big",
+  "serializeComponents": 1,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Tile Big 6": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Ground/Tile Big",
+  "serializeComponents": 1,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Tile Big 4": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Ground/Tile Big",
+  "serializeComponents": 1,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Tile Big 5": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Ground/Tile Big",
+  "serializeComponents": 1,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Tile Big 8": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Ground/Tile Big",
+  "serializeComponents": 1,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Tile Big 9": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Ground/Tile Big",
+  "serializeComponents": 1,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Tile Big 9 (1)": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Ground/Tile Big",
+  "serializeComponents": 1,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Tile Big 10 (1)": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Ground/Tile Big",
+  "serializeComponents": 1,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Tile Big (1)": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Ground/Tile Big",
+  "serializeComponents": 1,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Tile Big (2)": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Ground/Tile Big",
+  "serializeComponents": 1,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Tile Big (3)": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Ground/Tile Big",
+  "serializeComponents": 1,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Beggar (1)": {
+  "persistObject": 1,
+  "persistInactive": 1,
+  "path": "Prefabs/Characters/Beggar",
+  "serializeComponents": 1,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Beggar (2)": {
+  "persistObject": 1,
+  "persistInactive": 1,
+  "path": "Prefabs/Characters/Beggar",
+  "serializeComponents": 1,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Chest": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Objects/Chest",
+  "serializeComponents": 0,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Tile Big 1 (1)": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Ground/Tile Big",
+  "serializeComponents": 1,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Treasure BGN": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Environment/Treasure BGN",
+  "serializeComponents": 0,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Cliff FG": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Environment/Cliff FG",
+  "serializeComponents": 0,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Portal": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Structures/Portal",
+  "serializeComponents": 1,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Invisible Wall": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Ground/Invisible Wall",
+  "serializeComponents": 0,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Cliff": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Environment/Cliff",
+  "serializeComponents": 0,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Player Wall": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Ground/Player Wall",
+  "serializeComponents": 0,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Tile Big 1 (2)": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Ground/Tile Big",
+  "serializeComponents": 1,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Tile Big 1 (3)": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Ground/Tile Big",
+  "serializeComponents": 1,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Cliff BGN": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Environment/Cliff BGN",
+  "serializeComponents": 0,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Cliff BGF": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Environment/Cliff BGF",
+  "serializeComponents": 0,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Statue BG": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Environment/Statue BG",
+  "serializeComponents": 0,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Statue Worker": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Buildings/Statue Worker",
+  "serializeComponents": 1,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Player": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Characters/Player",
+  "serializeComponents": 1,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Shrub Birds (1)": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Vegetation/Shrub Birds",
+  "serializeComponents": 0,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Statue Archer": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Buildings/Statue Archer",
+  "serializeComponents": 1,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Merchant Spawner": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Ground/Merchant Spawner",
+  "serializeComponents": 0,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Mason Shrine Wood": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Buildings/Mason Shrine Wood",
+  "serializeComponents": 0,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Meadow": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Environment/Meadow",
+  "serializeComponents": 0,
+  "mode": 0,
+  "linkOrder": 0
+ },
+ "Horse Fast": {
+  "persistObject": 1,
+  "persistInactive": 0,
+  "path": "Prefabs/Steeds/Horse Fast",
+  "serializeComponents": 0,
+  "mode": 0,
+  "linkOrder": 0
+ }
+}

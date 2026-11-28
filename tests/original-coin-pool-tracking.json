@@ -1,0 +1,31 @@
+{
+  "build": 1062187,
+  "rate": 60,
+  "traceSha256": "27da3d4a5f5c1146cc102b82f5876167aee19d17131b8c56bfb294344dc57e52",
+  "cases": {
+    "true": {
+      "slot": -54038,
+      "startX": 14.37958,
+      "startBalance": 0,
+      "afterFirstPickup": 1,
+      "followingWhileInactive": true,
+      "fakeAt": 15,
+      "refundAt": 33,
+      "refundX": 0.859999955,
+      "lastX": 1.07390928,
+      "finalBalance": 2
+    },
+    "false": {
+      "slot": -54038,
+      "startX": 14.37958,
+      "startBalance": 0,
+      "afterFirstPickup": 1,
+      "followingWhileInactive": false,
+      "fakeAt": 15,
+      "refundAt": 33,
+      "refundX": 0.859999955,
+      "lastX": 14.37958,
+      "finalBalance": 1
+    }
+  }
+}

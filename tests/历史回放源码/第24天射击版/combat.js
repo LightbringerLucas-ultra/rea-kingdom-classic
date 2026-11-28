@@ -1,0 +1,1095 @@
+/* Independent combat simulation. Speeds in the classic prefabs are world units/s;
+   scene coordinates here use 40 px per world unit. No Unity runtime is required. */
+(() => {
+  'use strict';
+  const U = 40, GRAVITY = 15 * U;
+  const box2d=typeof module!=='undefined' && module.exports?require('./vendor/planck.js'):globalThis.planck;
+  const crownPhysics=typeof module!=='undefined' && module.exports?require('./crown.js'):globalThis.classicCrown;
+  const fieldCoins=typeof module!=='undefined' && module.exports?require('./world-coins.js'):globalThis.classicFieldCoins;
+  const kit = {builder:'hammer', archer:'bow', farmer:'scythe', knight:'shield'};
+  const reach = (x, y, r) => Math.abs(x - y) <= r;
+  function closest(items, x, valid, limit = Infinity) {
+    let best = null;
+    for (const item of items) {
+      const d = Math.abs(item.x - x);
+      if (d <= limit && valid(item)) { best = item; limit = d; }
+    }
+    return best;
+  }
+  function move(unit, goal, speed, dt) {
+    const delta = goal - unit.x;
+    if (Math.abs(delta) > 1) unit.dir = Math.sign(delta);
+    unit.vx = Math.sign(delta) * Math.min(Math.abs(delta) / dt, Math.max(0,speed));
+    unit.x += unit.vx * dt;
+    return Math.abs(goal - unit.x);
+  }
+  const big = e => e.kind === 'ogre' || e.kind === 'breeder' || e.kind === 'killer';
+  const boss = e => e.kind === 'breeder' || e.kind === 'killer';
+  const airborne = e => e.kind === 'floater';
+  function marchBoss(game,e,dt,stopping=false){
+    const s=game.state,b=e.bossState??={};
+    if(!stopping && !b.goal)b.goal=b.reachedCamp && s.player.crowned?'rider':'camp';
+    const goal=b.goal==='rider'?s.player.x:game.center;
+    b.phase=(b.phase||0)+dt;
+    while(b.phase>=.02-1e-8){
+      b.phase-=.02;
+      const dx=(goal-e.x)/U;
+      if(!stopping && Math.abs(dx)<=1/16){
+        if(b.goal==='camp')b.reachedCamp=true;
+        delete b.goal;stopping=true;
+      }
+      const direction=stopping?0:Math.sign(dx);
+      const desired=direction*(e.kind==='killer'?1:1.2)*(.5+.5*Math.min(1,Math.abs(dx)*2));
+      let speed=(e.vx||0)/U;
+      if(direction&&(desired-speed)*direction>0)speed=desired;
+      e.vx=Math.sign(speed)*Math.max(0,Math.abs(speed)-.12)*U;e.x+=e.vx*.02;
+      if(direction)e.dir=direction;
+    }
+  }
+  function brood(game,e){
+    const s=game.state,b=e.bossState??={},now=s.elapsed;
+    if(b.spawnAt!==undefined){
+      if(now+1e-8>=b.spawnAt){
+        for(let i=0;i<3;i++){
+          const x=e.x+(e.dir||-e.side)*(.8+.4*game.random())*U;
+          const child={id:game.id(),kind:'greed',hp:1,maxHp:1,x,y:0,side:e.side,dir:-e.side,
+            home:e.home,cooldown:1,retaliation:e.retaliation,action:'walk',loot:'',flee:false};
+          startRaiderMarch(game,child);s.enemies.push(child);
+        }
+        delete b.spawnAt;b.resumeAt=now+1;
+      }
+      e.action='puke';return true;
+    }
+    if(now<(b.resumeAt??0)){e.action='puke';return true;}
+    delete b.resumeAt;
+    // The old edition stored a single cooldown on each boss.
+    if(e.nextBrood!==undefined){b.lastBrood??=e.nextBrood-10;delete e.nextBrood;}
+    if(now-(b.lastBrood??0)<=10)return false;
+    if(now>=(b.scanAt??0)){
+      b.scanAt=now+1/3;
+      const center=s.player.x-.05*U*(s.player.dir||1);
+      const ahead=(center-e.x)*(e.dir||-e.side)/U;
+      b.seesRider=ahead>=-.38 && ahead<=8.38;
+    }
+    if(!b.seesRider && !b.wounded)return false;
+    b.lastBrood=now;b.spawnAt=now+.5;delete b.goal;
+    e.action='puke';return true;
+  }
+  function startRaiderMarch(game,e){
+    if(big(e)||airborne(e))return;
+    const variation=(Math.imul(e.id ^ game.state.rng,2654435761)>>>0)/4294967296;
+    e.march={time:0,multiplier:.2+.5*variation};
+  }
+  // Each ordinary raider holds one march direction until its chase interval ends.
+  // Exact simulation snapshots retain the interval. A menu load restarts the coroutine.
+  function trollMarchGoal(game, enemy, dt) {
+    const now = enemy.march.time;
+    let chase = enemy.march.chase;
+    if (!chase || now >= chase.until) {
+      const s = game.state;
+      const target = s.player.crowned ? s.player : s.crown;
+      const direction = target ? (target.x > enemy.x ? 1 : -1) : (game.random() > .5 ? 1 : -1);
+      const wait = 3 + 2 * game.random();
+      // The wait completes, the state starts again, and its initial yield ends.
+      chase = {direction, until:now + wait + 2 * dt};
+      enemy.march.chase = chase;
+    }
+    return enemy.x + chase.direction * U;
+  }
+  function walkRaider(e,goal,speed,dt){
+    const physicsStep=.02;
+    const end=Math.floor((e.march.time+1e-8)/physicsStep);
+    const start=Math.floor((e.march.time-dt+1e-8)/physicsStep);
+    for(let frame=start+1;frame<=end;frame++){
+      const factor=frame<=2?0:frame<=102?e.march.multiplier:1;
+      // Ground friction removes 0.12 units/s in each native physics step.
+      move(e,goal,Math.max(0,speed*factor-.12)*U,physicsStep);
+    }
+    return Math.abs(goal-e.x);
+  }
+  const atTower = p => p.station && Math.abs(p.goal-p.x) < 8;
+  function captured(e) { return e.captives ?? (e.carryingPerson ? [e.carryingPerson] : []); }
+  function spill(game, person, count, direction) {
+    const field = person === game.state.player ? 'coins' : 'held';
+    const n = Math.min(count, person[field] || 0);
+    person[field] -= n;
+    for (let j = 0; j < n; j++) {
+      const royal=person===game.state.player;
+      const speed=royal?(3+game.random()*2)*U:(35+35*game.random());
+      const origin=person.x+(royal?person.dir*.125*U:0);
+      const c=game.coin(origin,direction*speed,.7,royal,(royal?.79:.2)*U,speed);
+      c.nobodyUntil=.7;
+      c.waterBound = game.random() < .5;
+    }
+    return n;
+  }
+  const shovePaths=new WeakMap(),shoveStep=.02;
+  const droppedBowPaths=new WeakMap();
+  function bowPath(launch) {
+    let poses=droppedBowPaths.get(launch);
+    if(poses)return poses;
+    const v=box2d.Vec2,world=new box2d.World(v(0,-15));
+    world.setContinuousPhysics(false);
+    world.createBody({position:v(0,.43-.875)}).createFixture(box2d.Box(218,.4375),{friction:.4});
+    const body=world.createDynamicBody({position:v(0,launch.y/U),angularDamping:.05});
+    body.createFixture(box2d.Box(.06,.205,v(.06,0)),{density:1,friction:.8});
+    body.setMassData({mass:1,center:v(.06,0),I:.0152083347+.06*.06});
+    body.setLinearVelocity(v(launch.vx,launch.vy));
+    body.applyTorque(-.25*launch.vx);
+    poses=[{x:0,y:launch.y,angle:0}];
+    do{
+      world.step(.02,8,3);
+      const pos=body.getPosition();
+      poses.push({x:pos.x*U,y:pos.y*U,angle:body.getAngle()});
+    }while(body.isAwake());
+    droppedBowPaths.set(launch,poses);
+    return poses;
+  }
+  let bowSensor;
+  function bowTouches(tool,x,y,halfWidth,halfHeight) {
+    // Broad phase avoids asking Box2D about unrelated actors on a long island.
+    if(Math.abs(x-tool.x)>(halfWidth+.27)*U || Math.abs(y-tool.y/U)>halfHeight+.27)return false;
+    const v=box2d.Vec2;
+    bowSensor??=box2d.Box(.045,.205,v(.03,0));
+    const target=box2d.Box(halfWidth,halfHeight);
+    return box2d.testOverlap(bowSensor,0,target,0,
+      new box2d.Transform(v(0,tool.y/U),tool.angle||0),new box2d.Transform(v((x-tool.x)/U,y),0));
+  }
+  function shovePath(initialX,initialY) {
+    const v=box2d.Vec2,world=new box2d.World(v(0,-15));
+    world.setContinuousPhysics(false);
+    world.createBody({position:v(0,.43)}).createFixture(box2d.Box(218,.4375),{friction:.4});
+    const body=world.createDynamicBody({position:v(0,.8825),linearVelocity:v(initialX,initialY),linearDamping:1,fixedRotation:true});
+    body.createFixture(box2d.Box(.165,.32,v(0,.32)),{density:1/(.33*.64),friction:.4});
+    const positions=[{x:0,y:0}];
+    let descending=false;
+    do {
+      world.step(shoveStep,8,3);
+      const pos=body.getPosition();
+      positions.push({x:pos.x*U,y:pos.y-.8825});
+      const vertical=body.getLinearVelocity().y;
+      if(descending && positions.groundedAt===undefined && Math.abs(vertical)<1e-6)
+        positions.groundedAt=(positions.length-1)*shoveStep;
+      if(vertical<0)descending=true;
+    }while(body.isAwake());
+    return positions;
+  }
+  function stunPeasant(game,p,damage,direction,minForce=4.5) {
+    p.invulnerable=damage+.5+1.5*game.random();
+    p.stunDuration=p.invulnerable;
+    const speed=(minForce+game.impactRandom())*Math.SQRT1_2;
+    p.shove={start:p.x,vx:direction*speed,vy:speed,lift:0};
+    p.stunned=true;p.action='stunned';p.vx=0;p.goal=p.x;p.task=null;
+    if(direction)p.dir=-direction;
+  }
+  function hitPerson(game, p, damage, direction) {
+    if (p === game.state.player) {
+      if (!p.crowned || p.grace > 0) return;
+      p.grace = 1.2;
+      if (spill(game, p, damage, direction)) return;
+      p.crowned = false;
+      const impulse=(3+3*game.random())*U;
+      game.state.crown = crownPhysics.create(p,direction*impulse,impulse);
+      game.say('皇冠掉落，赶在贪婪怪之前拾回！');
+      return;
+    }
+    if (p.invulnerable > 0 || p.captured || p.role === 'vagrant' || p.role === 'merchant') return;
+    p.invulnerable = 1.5;
+    if (p.role==='knight') {
+      p.blockUntil=game.state.elapsed+1;p.dir=-direction||p.dir;p.action='block';p.vx=0;
+      for(let i=0;i<damage && p.held>0;i++) if(game.random()<.4) spill(game,p,1,direction);
+      if(p.held>1) return;
+      for(const follower of game.state.people){
+        if(follower.knightId!==p.id)continue;
+        follower.knightId=null;follower.party=null;delete follower.followGap;
+      }
+      delete p.shieldId;delete p.rank;delete p.slash;delete p.blockUntil;
+    } else if (p.role==='citizen') {
+      spill(game,p,damage,direction);
+      if(p.held>0){stunPeasant(game,p,damage,direction);return;}
+    }
+    const minForce=p.role==='knight'?2:4.5;
+    const tool = p.role==='knight' ? null : kit[p.role];
+    if (tool) {
+      const dropped={id:game.id(),x:p.x+direction*9,kind:tool,stock:1,side:p.side};
+      if(tool==='bow'){
+        const speed=(2+2*game.impactRandom())*Math.SQRT1_2;
+        dropped.x=p.x-.1*(p.dir||1)*U;dropped.y=(.3+.0075)*U;dropped.angle=0;
+        dropped.flight={x:dropped.x,y:dropped.y,vx:direction*speed,vy:speed,age:0};
+        p.ownDroppedBow=dropped.id;
+      }
+      game.state.tools.push(dropped);
+    }
+    game.replaceResidentRole(p,p.role==='citizen'?'vagrant':'citizen');
+    p.party=null; p.station=null; p.task=null; p.aim=null; p.volley=null; p.readyToShoot=false; p.home=p.x; p.goal=p.x;
+    if(p.role==='citizen')stunPeasant(game,p,damage,direction,minForce);
+  }
+  function release(game,e) {
+    if (e.loot === 'coin') {
+      game.coin(e.x,0,.18,false,9,30,e.carriedCoinSlot);
+      delete e.carriedCoinSlot;
+    }
+    if (Object.values(kit).includes(e.loot))
+      game.state.tools.push({id:game.id(),kind:e.loot,x:e.x,stock:1,side:e.side});
+    for (const id of captured(e)) {
+      const p=game.state.people.find(c=>c.id===id);
+      if (p) {p.captured=false; p.x=e.x; p.invulnerable=1.5;}
+    }
+  }
+  function hit(game,target,damage,sourceX) {
+    if (!target || target.hp <= 0) return;
+    target.hp = Math.max(0,target.hp-damage);
+    if (target.hp > 0) {
+      if(boss(target))(target.bossState??={}).wounded=true;
+      if(target.kind==='deer' && Number.isFinite(sourceX))target.startleX=sourceX;
+      return;
+    }
+    if (target.kind === 'portal') {game.destroyPortal(target);return;}
+    if (target.kind === 'deer' || target.kind === 'rabbit') {
+      for (let j=0;j<(target.kind === 'deer'?2:1);j++) {
+        const force=target.kind==='deer'?.7:.5;
+        game.coin(target.x,(game.random()-.5)*2*force*U,0,false,(target.kind==='deer'?.4:.1)*U,force*U).hunt=true;
+      }
+      game.recordEvent?.(target.kind === 'deer'?'deerKilled':'rabbitKilled');
+    } else {
+      release(game,target);
+      // The classic kill counter subscribes to troll, squid and ogre deaths.
+      if (!boss(target)) game.recordEvent?.('enemyKilled');
+    }
+  }
+  function freeHunter(p) {
+    return p.role==='archer' && p.party===null && !p.knightId && !atTower(p);
+  }
+  function groundWalkerStep(p,dt,speed,paused) {
+    p.fieldStep=(p.fieldStep||0)+dt;
+    while(p.fieldStep>=.02-1e-8){
+      p.fieldStep-=.02;
+      const gap=(p.goal-p.x)/U;
+      if(!paused && Math.abs(gap)<=1/16){
+        if(p.role==='vagrant' && p.wandering){p.wandering=false;p.finishedWander=true;}
+        else if(p.coinFollow!=null)p.coinReached=true;
+        else if(p.fieldOrder)p.fieldOrder.arrived=true;
+      }
+      const desired=paused || p.coinReached || (p.role==='vagrant' && !p.wandering) || (p.fieldOrder?.arrived && !p.coinId)?0:
+        Math.sign(gap)*speed*(.5+.5*Math.min(1,Math.abs(gap)*2));
+      let v=(p.vx||0)/U;
+      if(desired>0 && desired>v || desired<0 && desired<v)v=desired;
+      v=Math.sign(v)*Math.max(0,Math.abs(v)-.12)/1.02;
+      p.vx=v*U;p.x+=p.vx*.02;
+      if(desired)p.dir=Math.sign(desired);
+    }
+    return Math.abs(p.x-p.goal);
+  }
+  function canTakeCoin(p,c,seeking=true) {
+    if (c.taken || c.waterBound || c.age<(c.nobodyUntil||0) || c.age<c.royalClaimUntil || (c.claim && c.claim!==p.id)) return false;
+    if (p.role==='vagrant') return c.droppedByPlayer;
+    return p.role==='knight' ? !seeking || p.held<8 :
+      p.role==='archer' && (!seeking || p.held<12) && (c.hunt || c.friendlyClaimedByRider);
+  }
+  function targetBox(o) {
+    if (o.kind==='portal') return [14,0,55];
+    if (o.kind==='wall') return [5,0,13+o.level*4];
+    if (airborne(o)) return [12,(o.y??75)-10,(o.y??75)+11];
+    if (boss(o)) return [18,0,60];
+    if (big(o)) return [14,0,40];
+    if (o.kind==='deer') return [10,0,23];
+    if (o.kind==='rabbit') return [5,0,9];
+    return [7,0,22];
+  }
+  // Arrow fixtures are given in native world units relative to each object's
+  // pivot. Structures stand at world y=0, and the road surface is at y=.875.
+  function arrowHull(points) {
+    const xs=points.map(v=>v[0]),ys=points.map(v=>v[1]);
+    return {points,left:Math.min(...xs),right:Math.max(...xs),bottom:Math.min(...ys),top:Math.max(...ys)};
+  }
+  const box=(l,b,r,t)=>arrowHull([[l,b],[r,b],[r,t],[l,t]]);
+  const wallHulls=[null,
+    arrowHull([[.22410,1.61255],[.06465,1.20452],[-.22460,1.01354],[-.23475,.82419],[.27395,.82506],[.23334,1.13662],[.33508,1.54994]]),
+    arrowHull([[.28692,1.31010],[.14042,1.42708],[.14505,1.91978],[-.16756,1.91255],[-.18034,1.39625],[-.36048,1.23393],[-.37366,.91737],[.35270,.91410]]),
+    arrowHull([[.25328,1.27166],[.36181,1.70894],[.23635,1.86693],[-.12912,1.86931],[-.31730,1.65944],[-.36048,1.23393],[-.37366,.91737],[.35270,.91410]]),
+    arrowHull([[.29829,1.21164],[.14536,2.04638],[-.05839,2.01438],[-.30796,1.21142],[-.31365,.91737],[.29269,.92160]])];
+  const arrowHulls={
+    greed:box(-.15,0,.15,.6),ogre:box(-.65,0,.05,1),breeder:box(-.45,0,.45,1.5),
+    rabbit:box(-.13,.03,.13,.17),
+    floater:arrowHull([[-.52940,.74238],[-.20662,.73891],[.52423,.77541],[.72164,1.09100],[.56824,1.35951],[-.07679,1.33812],[-.57116,.95179]]),
+    deer:arrowHull([[.28125,.84375],[.27069,.64865],[-.25615,.54818],[-.36654,.37616],[-.40625,0],[.21875,0],[.32722,.30419],[.57740,.55519],[.59317,.66385],[.44481,.84259]]),
+    portal:arrowHull([[-.38474,2.85956],[.32632,2.79319],[.53529,1.66582],[.91153,.92396],[-1.07940,.93299],[-1.01518,1.82659]])};
+  function arrowFixture(unit) {
+    return unit.kind==='wall'?wallHulls[unit.level]:unit.kind==='killer'?arrowHulls.breeder:arrowHulls[unit.kind]||arrowHulls.greed;
+  }
+  const fixtureFacing=o=>(o.kind==='wall' || o.kind==='portal'?o.side:o.dir)<0?-1:1;
+  const fixtureY=o=>(o.y||0)-(o.kind==='wall' || o.kind==='portal'?.875*U:0);
+  const ARROW_STEP=.02, HALF_LENGTH=.075, HALF_HEIGHT=.03125, CONTACT_RADIUS=.02;
+  // The road's collider ends at .8675; character and wildlife pivots stand at .875.
+  const ROAD_TOP=.8675-.875, INTACT_WALL=[0,.7,.5,.5,.4], ARROW_WALL_HP=[0,25,50,200,300];
+  const spentBodies=new WeakMap();
+  function hardBody(game,shot,x,y,vx,vy,angle){
+    const world=new box2d.World(box2d.Vec2(0,-GRAVITY/U*(shot.gravityScale??1)));
+    world.setContinuousPhysics(false);
+    const halfWidth=game.state.width/(2*U)+1;
+    world.createBody({position:box2d.Vec2(halfWidth-1,ROAD_TOP-.4375)}).createFixture(box2d.Box(halfWidth,.4375),{friction:.4});
+    for(const wall of game.state.sites){
+      if(wall.kind!=='wall' || !wall.level)continue;
+      const points=arrowFixture(wall).points.map(([dx,dy])=>box2d.Vec2(dx*fixtureFacing(wall),dy));
+      world.createBody({position:box2d.Vec2(wall.x/U,fixtureY(wall)/U)}).createFixture(box2d.Chain(points,true),{friction:0});
+    }
+    const body=world.createDynamicBody({position:box2d.Vec2(x/U,y/U),angle,angularDamping:.05});
+    body.createFixture(box2d.Box(HALF_LENGTH,HALF_HEIGHT),{density:1,friction:.8,restitution:.2});
+    body.setLinearVelocity(box2d.Vec2(vx/U,vy/U));body.setAngularVelocity(shot.spin||0);
+    return body;
+  }
+  function advanceSpentBody(shot,body){
+    body.getWorld().step(ARROW_STEP,8,3);
+    const p=body.getPosition(),v=body.getLinearVelocity();
+    shot.x=p.x*U;shot.y=p.y*U;shot.vx=v.x*U;shot.vy=v.y*U;
+    shot.impactAngle=body.getAngle();shot.spin=body.getAngularVelocity();
+  }
+  // Unity's arrow collider is discrete. At each physics boundary the oriented
+  // arrow box and a target polygon touch if their separation is at most the
+  // combined collision radius. Test actual edges to preserve concave outlines.
+  function arrowContact(shot,unit,originX,originY,cos,sin) {
+    const hull=arrowFixture(unit),facing=fixtureFacing(unit);
+    const x=(shot.x-originX)/U*facing,y=(shot.y-originY)/U;
+    const hx=HALF_LENGTH*Math.abs(cos)+HALF_HEIGHT*Math.abs(sin)+CONTACT_RADIUS;
+    const hy=HALF_LENGTH*Math.abs(sin)+HALF_HEIGHT*Math.abs(cos)+CONTACT_RADIUS;
+    if(x<hull.left-hx || x>hull.right+hx || y<hull.bottom-hy || y>hull.top+hy)return false;
+    let inside=false,prev=hull.points.at(-1);
+    for(const next of hull.points){
+      const [ax,ay]=prev,[bx,by]=next;prev=next;
+      if((ay>y)!==(by>y) && x<(bx-ax)*(y-ay)/(by-ay)+ax)inside=!inside;
+      const px=(ax-x)*facing,py=ay-y,qx=(bx-x)*facing,qy=by-y;
+      const a=px*cos+py*sin,b=py*cos-px*sin,c=qx*cos+qy*sin,d=qy*cos-qx*sin;
+      const dx=c-a,dy=d-b;
+      if(Math.min(a,c)<=HALF_LENGTH && Math.max(a,c)>=-HALF_LENGTH &&
+         Math.min(b,d)<=HALF_HEIGHT && Math.max(b,d)>=-HALF_HEIGHT &&
+         Math.abs(a*dy-b*dx)<=HALF_LENGTH*Math.abs(dy)+HALF_HEIGHT*Math.abs(dx))return true;
+      const ex=Math.max(0,Math.abs(a)-HALF_LENGTH),ey=Math.max(0,Math.abs(b)-HALF_HEIGHT);
+      if(ex*ex+ey*ey<=CONTACT_RADIUS**2)return true;
+      const len=dx*dx+dy*dy;
+      if(!len)continue;
+      for(const cx of [-HALF_LENGTH,HALF_LENGTH])for(const cy of [-HALF_HEIGHT,HALF_HEIGHT]){
+        const along=Math.max(0,Math.min(1,((cx-a)*dx+(cy-b)*dy)/len));
+        if((a+along*dx-cx)**2+(b+along*dy-cy)**2<=CONTACT_RADIUS**2)return true;
+      }
+    }
+    return inside;
+  }
+  function advanceArrow(g,shot,dt,candidates,origins) {
+    const carry=shot.physicsRemainder||0,total=carry+dt;
+    const count=Math.floor((total+1e-9)/ARROW_STEP);
+    shot.physicsRemainder=Math.max(0,total-count*ARROW_STEP);
+    for(let i=1;i<=count;i++){
+      if(shot.spent){
+        if(shot.hardFlight){
+          let body=spentBodies.get(shot);
+          if(!body){body=hardBody(g,shot,shot.x,shot.y,shot.vx,shot.vy,shot.impactAngle);spentBodies.set(shot,body);}
+          advanceSpentBody(shot,body);
+        }
+        shot.linger=Math.max(0,(shot.linger||0)-ARROW_STEP);
+        continue;
+      }
+      const angle=shot.angle??Math.atan2(shot.vy,shot.vx),cos=Math.cos(angle),sin=Math.sin(angle);
+      const ox=shot.x,oy=shot.y,ovx=shot.vx,ovy=shot.vy;
+      shot.vy-=GRAVITY*(shot.gravityScale??1)*ARROW_STEP;
+      shot.x+=shot.vx*ARROW_STEP;shot.y+=shot.vy*ARROW_STEP;shot.age+=ARROW_STEP;
+      const ground=!shot.fallsInWater && shot.y/U<=ROAD_TOP+HALF_LENGTH*Math.abs(sin)+HALF_HEIGHT*Math.abs(cos)+CONTACT_RADIUS;
+      const at=Math.min(1,(i*ARROW_STEP-carry)/dt);
+      let target=null,first=Infinity;
+      for(const unit of candidates){
+        if(shot.fallsInWater)break;
+        if(unit.hp<=0 || unit.invulnerable || unit.id===shot.owner)continue;
+        const prior=origins?.get(unit.id);
+        const x=prior?prior[0]+(unit.x-prior[0])*at:unit.x;
+        const y=prior?prior[1]+(fixtureY(unit)-prior[1])*at:fixtureY(unit);
+        // An exposed hurtbox can receive the last near-ground step. A fixture
+        // buried beneath the road's contact skin loses the contact to Ground.
+        if(ground && y/U+arrowFixture(unit).top<=ROAD_TOP+CONTACT_RADIUS)continue;
+        if(!arrowContact(shot,unit,x,y,cos,sin))continue;
+        const along=(x-shot.x)*cos+(y-shot.y)*sin;
+        if(along<first){first=along;target=unit;}
+      }
+      if(target || ground){
+        const wall=target?.kind==='wall',portal=target?.kind==='portal';
+        const solid=wall || !target;
+        // Wall.isIntact uses the unblessed prefab HP, even if repairs have
+        // raised its current cap. Only intact walls draw a random value.
+        const bounce=wall && target.hp>=(target.initialHitPoints??ARROW_WALL_HP[target.level])*INTACT_WALL[target.level] && g.random()<.5;
+        shot.spent=true;shot.impactAngle=angle;shot.linger=solid||portal?2:.2;
+        if(target){
+          if(!wall)hit(g,target,shot.damage,shot.sourceX??ox);
+          shot.hitIds.push(target.id);
+        }
+        let body;
+        if(solid){
+          body=hardBody(g,shot,ox,oy,ovx,ovy,angle);
+          advanceSpentBody(shot,body);
+        }else if(portal){
+          body=hardBody(g,shot,shot.x,shot.y,shot.vx*.3,shot.vy*.3,angle);
+          shot.vx*=.3;shot.vy*=.3;
+          shot.spin=(g.random()-.5)*.1*body.getMass()/body.getInertia();
+          body.setAngularVelocity(shot.spin);
+        }
+        if(bounce||portal){shot.hardFlight=true;spentBodies.set(shot,body);}
+        else{shot.vx=0;shot.vy=0;shot.spin=0;}
+      }else if((shot.fallsInWater && shot.y<=0) || shot.x<0 || shot.x>g.state.width)shot.spent=true;
+      shot.angle=Math.atan2(shot.vy,shot.vx);
+    }
+  }
+  // Earliest intersection of the swept missile segment with the target's box.
+  function impact(oldX, oldY, x, y, unit, pad) {
+    const [w,low,high]=targetBox(unit);
+    let first=0, last=1;
+    for (const [origin,end,min,max] of [[oldX,x,unit.x-w-pad,unit.x+w+pad],[oldY,y,low-pad,high+pad]]) {
+      const speed=end-origin;
+      if (Math.abs(speed)<1e-8) {if (origin<min || origin>max) return null;continue;}
+      const a=(min-origin)/speed, b=(max-origin)/speed;
+      first=Math.max(first,Math.min(a,b));last=Math.min(last,Math.max(a,b));
+      if (first>last) return null;
+    }
+    return first;
+  }
+  function arrowVelocity(game,x,y,target) {
+    const hull=arrowFixture(target);
+    let dx=target.x+.5*(hull.left+hull.right)*U*fixtureFacing(target)-x;
+    if (Math.abs(dx)>4*U) dx+=Math.min(.75*U,(target.vx||0)*.5);
+    const dy=fixtureY(target)+.5*(hull.top+hull.bottom)*U-y, force=8.5*U, speed2=force*force;
+    const discriminant=speed2*speed2-GRAVITY*(GRAVITY*dx*dx+2*dy*speed2);
+    if (Math.abs(dx)<.01) return {vx:0,vy:Math.sign(dy||1)*force};
+    if (discriminant<0) return {vx:Math.sign(dx)*force*Math.SQRT1_2,vy:force*Math.SQRT1_2};
+    const root=Math.sqrt(discriminant);
+    const arc=rise=>{
+      const slope=(speed2+rise*root)/(GRAVITY*Math.abs(dx));
+      const forward=force/Math.hypot(1,slope);
+      return {vx:Math.sign(dx)*forward,vy:forward*slope};
+    };
+    const lower=arc(-1);
+    const blocked=game.state.sites.some(wall=>{
+      if (wall.kind!=='wall' || !wall.level) return false;
+      const t=(wall.x-x)/lower.vx;
+      if (t<=0 || t>=dx/lower.vx) return false;
+      return y+lower.vy*t-.5*GRAVITY*t*t<=fixtureY(wall)+arrowFixture(wall).top*U;
+    });
+    return blocked?arc(1):lower;
+  }
+  function inBowRange(p,unit,height) {
+    const speed2=(8.5*U)**2,dx=unit.x-p.x;
+    if (Math.abs(dx)>5.5*U) return false;
+    return speed2*speed2>=GRAVITY*(GRAVITY*dx*dx+2*((unit.y||0)-height)*speed2);
+  }
+  const gateLists=new WeakMap();
+  function combatGates(s){
+    let cache=gateLists.get(s.sites);
+    if(!cache || cache.length!==s.sites.length){
+      cache={length:s.sites.length,gates:s.sites.filter(b=>b.kind==='portal' && !b.outerSpawner)};
+      gateLists.set(s.sites,cache);
+    }
+    return cache.gates;
+  }
+  function knightSword(game,p,dt) {
+    const s=game.state;
+    if(!p.slash){
+      if(p.timer>0)return;
+      const dir=p.dir||p.side||1;
+      const viable=t=>{
+        if(t.hp<=0 || (t.kind==='portal' && (!t.level || t.outerSpawner)))return false;
+        const [half,low,high]=targetBox(t),ahead=(t.x-p.x)*dir;
+        return ahead+half>=0 && ahead-half<=.4*U && low<=U && high>=0;
+      };
+      let nearest=null,distance=Infinity;
+      for(const t of s.enemies.concat(combatGates(s))){
+        const d=Math.abs(t.x-p.x);if(d<distance && viable(t)){nearest=t;distance=d;}
+      }
+      if(!nearest)return;
+      p.dir=Math.sign(nearest.x-p.x)||dir;p.timer=1.2;
+      p.slash={age:0,dir:p.dir,x:null,hit:[]};
+    }
+    const swing=p.slash;
+    swing.age+=dt;p.action='attack';
+    if(swing.age<1/15)return;
+    if(swing.age<=1/3+1e-8){
+      swing.x??=p.x;
+      for(const t of s.enemies.concat(combatGates(s))){
+        if(t.hp<=0 || (t.kind==='portal' && (!t.level || t.outerSpawner)) || swing.hit.includes(t.id))continue;
+        const [half,low,high]=targetBox(t),ahead=(t.x-swing.x)*swing.dir;
+        if(ahead+half<-.1*U || ahead-half>.5*U || low>.9*U || high<0)continue;
+        swing.hit.push(t.id);hit(game,t,6,swing.x);
+      }
+    }else if(swing.age>=1/3+.4)delete p.slash;
+  }
+  function attachClassicCombat(ClassicGame) {
+    const proto=ClassicGame.prototype;
+    if (proto.classicCombat) return;
+    proto.classicCombat=true;
+    proto.restartTrollChasesAfterMenuLoad=function() {
+      for(const enemy of this.state.enemies) {
+        if (big(enemy) || airborne(enemy) || enemy.hp <= 0 || enemy.loot || enemy.flee || enemy.charging) continue;
+        if (enemy.action && enemy.action !== 'walk') continue;
+        startRaiderMarch(this,enemy);
+        enemy.vx = 0;
+        delete enemy.speedLimit;
+      }
+    };
+    proto.startRaiderMarch=function(enemy){startRaiderMarch(this,enemy);};
+    proto.advanceStunShove=function(p){
+      const shove=p.shove;
+      let path=shovePaths.get(shove);
+      if(!path){path=shovePath(shove.vx,shove.vy);shovePaths.set(shove,path);}
+      const frame=Math.floor((p.stunDuration-p.invulnerable+1e-9)/shoveStep);
+      const pose=path[Math.min(frame,path.length-1)];
+      p.x=shove.start+pose.x;
+      shove.lift=pose.y;
+      shove.groundedAt=path.groundedAt;
+      p.goal=p.x;
+      if(frame>=path.length-1)delete p.shove;
+    };
+    proto.advanceLooseBows=function(dt){
+      for(const tool of this.state.tools){
+        const shot=tool.flight;
+        if(!shot || shot.settled)continue;
+        const poses=bowPath(shot);
+        shot.age+=dt;
+        const tick=Math.min(poses.length-1,Math.floor((shot.age+1e-9)/.02)),pose=poses[tick];
+        tool.x=shot.x+pose.x;tool.y=pose.y;tool.angle=pose.angle;
+        if(tick===poses.length-1)shot.settled=true;
+      }
+    };
+    proto.touchesLooseBow=function(person,tool){
+      return bowTouches(tool,person.x,.0075+.32,.165,.32);
+    };
+    proto.chaseLooseBow=function(p,tool,dt){
+      // Mover reaches GrabTool after the first movement following recovery.
+      p.bowStep=(p.bowStep||0)+dt;p.goal=tool.x;
+      while(p.bowStep+1e-9>=.02){
+        p.bowStep=Math.max(0,p.bowStep-.02);
+        const goal=p.leaveStun?this.center:tool.x,delta=(goal-p.x)/U;
+        const speed=p.leaveStun?.6:1.4;
+        delete p.leaveStun;
+        const desired=Math.abs(delta)<=1/16?0:speed*(.5+.5*Math.min(1,2*Math.abs(delta)));
+        p.vx=Math.sign(delta)*Math.max(0,desired-.12)/1.02*U;
+        if(p.vx)p.dir=Math.sign(p.vx);
+        p.x+=p.vx*.02;
+      }
+      return Math.abs(p.x-tool.x);
+    };
+    const tick=proto.tick;
+    proto.tick=function(dt,input,tenderFrame=dt,rideFrame=dt) {
+      const s=this.state;
+      if (s.crown?.landed===false) {
+        s.crownTimeScale=Math.max(.3,(s.crownTimeScale??1)-1.4*dt);
+      } else if (s.crownTimeScale<1) {
+        s.crownTimeScale=Math.min(1,s.crownTimeScale+3.5*dt);
+      }
+      const scale=s.crownTimeScale??1;
+      tick.call(this,dt*scale,input,tenderFrame*scale,rideFrame*scale);
+    };
+    proto.marchPerson=function(p,dt) {
+      if ((p.aim || p.volley) && p.role==='archer') {
+        if(!p.station && freeHunter(p))return groundWalkerStep(p,dt,0,true);
+        p.vx=0;return Math.abs(p.goal-p.x);
+      }
+      const s=this.state;
+      const beggar=p.role==='vagrant', knight=p.role==='knight';
+      if(p.role==='citizen')return groundWalkerStep(p,dt,p.task || p.peasantOrder?.fleeUntil?1.4:.6,Boolean(p.peasantOrder?.restUntil));
+      if(knight && (p.blockUntil>s.elapsed || p.slash?.age<.5)){p.vx=0;return Math.abs(p.goal-p.x);}
+      if(p.role==='archer' && p.knightId){
+        const leader=s.people.find(r=>r.id===p.knightId && r.role==='knight' && !r.captured);
+        if(leader)p.goal=leader.x-(leader.dir||leader.side)*(p.followGap??U);
+      }
+      if(p.coinFollow!=null){
+        if(!p.station && freeHunter(p) && (p.fieldStep||0)+dt<.02-1e-8)
+          return groundWalkerStep(p,dt,0,true);
+        const x=this.coinSlotX(p.coinFollow);
+        if(!p.station && freeHunter(p) && !p.coinReached && x!=null){
+          p.goal=x;
+          return groundWalkerStep(p,dt,1.6,false);
+        }
+        const previous=s.coins.find(c=>c.id===p.coinId);
+        if(previous?.claim===p.id)delete previous.claim;
+        p.coinId=null;delete p.coinFollow;delete p.coinReached;
+      }
+      const seek=beggar || (knight && s.phase!=='night' && p.party===null) || (freeHunter(p) && this.safeForHunting());
+      const loot=seek && closest(s.coins,p.x,c=>!c.friendlyClaimedByRider && canTakeCoin(p,c),(beggar?4:knight?7:6)*U);
+      if (p.coinId && p.coinId!==loot?.id) {
+        const old=s.coins.find(c=>c.id===p.coinId);
+        if (old?.claim===p.id) delete old.claim;
+        p.coinId=null;
+        if (beggar) p.goal=p.home;
+      }
+      if (loot) {
+        p.goal=loot.x;p.coinId=loot.id;loot.claim=p.id;
+        if(beggar){p.wandering=false;delete p.finishedWander;delete p.wanderRestUntil;p.wanderAt=s.elapsed+.3;}
+        if(p.role==='archer'){
+          delete p.fieldOrder;
+          p.coinFollow=loot.poolSlot??=this.borrowCoinSlot();
+        }
+      }
+      if(beggar && !loot){
+        this.planVagrant(p);
+        const distance=groundWalkerStep(p,dt,.4,false);
+        return p.wandering?distance:0;
+      }
+      const threatened=!p.station && !p.knightId && p.party===null && !['knight','citizen','vagrant'].includes(p.role) &&
+        closest(s.enemies,p.x,e=>e.hp>0 && !e.flee && !e.loot,4*U);
+      const fieldSide=p.x<this.center?-1:1;
+      const border=threatened?this.ensureWallBorders().outer[fieldSide]:null;
+      if (threatened && (p.x-border)*fieldSide>0)p.goal=border-fieldSide*35;
+      if(!p.station && freeHunter(p)){
+        const fleeing=threatened && (p.x-border)*fieldSide>0;
+        if(fleeing)delete p.fieldOrder;
+        else if(!loot)this.planFieldArcher(p);
+        return groundWalkerStep(p,dt,fleeing || loot?1.6:p.fieldOrder.speed,false);
+      }
+      const walkSpeed=beggar?.4:knight?.6:.65;
+      const runSpeed=beggar?.95:p.role==='archer'?1.6:p.role==='farmer'?1:1.4;
+      const headingToStation=p.party!=null || !!p.knightId || (knight && p.knightState==='guard');
+      const toWork=p.role==='builder' && p.task;
+      const rushHome=p.role==='farmer' && p.rushHome;
+      if(p.role==='builder'){
+        const distance=Math.abs(p.goal-p.x)/U;
+        if(p.builderPhysicsGoal!==p.goal){p.builderPhysicsGoal=p.goal;p.builderAtGoal=false;}
+        if(distance<=1/16)p.builderAtGoal=true;
+        const dir=Math.sign(p.goal-p.x);
+        const desired=p.builderAtGoal?0:dir*(p.workStage==='walking' || threatened?runSpeed:walkSpeed)*(.5+.5*Math.min(1,2*distance));
+        let velocity=(p.vx||0)/U;
+        if(desired>0 && velocity<desired || desired<0 && velocity>desired)velocity=desired;
+        // Box2D applies contact friction (gravity 15, coefficient .4) and drag
+        // (1/s) at 50 Hz, including the residual roll after Mover lets go.
+        velocity=Math.sign(velocity)*Math.max(0,Math.abs(velocity)-6*dt)/(1+dt);
+        p.vx=velocity*U;p.x+=p.vx*dt;
+        if(desired)p.dir=dir;
+        return p.builderAtGoal?0:distance*U;
+      }
+      let speed=threatened || headingToStation || toWork || rushHome || (beggar && loot) ? runSpeed:walkSpeed;
+      const formation=knight || p.role==='archer' && p.knightId;
+      if(formation){
+        const gap=Math.abs(p.goal-p.x)/U;
+        speed=gap<=1/16?0:speed*(.5+.5*Math.min(1,2*gap));
+      }
+      const distance=speed?move(p,p.goal,speed*U,dt):Math.abs(p.goal-p.x);
+      if(!speed)p.vx=0;
+      if(knight && p.knightState==='guard' && distance<=U/16)p.dir=p.side;
+      return distance;
+    };
+    proto.collectForPerson=function(p) {
+      if (p.role!=='knight' && p.role!=='archer' && p.role!=='vagrant') return;
+      for(const c of this.state.coins) {
+        if(!canTakeCoin(p,c,false) || !fieldCoins.reachesPerson(c,p))continue;
+        this.receiveResidentCoin(c,p);
+        if(p.role==='vagrant') {
+          this.replaceResidentRole(p,'citizen');p.goal=this.center;p.task=null;p.coinId=null;
+          this.noteTutorial?.('recruits');
+          this.say('游民收下了金币，正前往王国的营地。');
+          return;
+        }
+      }
+    };
+    proto.soldierTick=function(p,distance,dt) {
+      const s=this.state;
+      if (p.role!=='archer' && p.role!=='knight') return;
+      if(p.role==='knight'){
+        knightSword(this,p,dt);
+        if(p.blockUntil>s.elapsed)p.action='block';
+        return;
+      }
+      const readyTarget=type=>type && type.hp>0 && !type.captured;
+      if (p.aim) {
+        p.action='attack'; p.aim.remaining-=dt;
+        if (p.aim.remaining>0) return;
+        const a=p.aim; p.aim=null;
+        const target=s.enemies.find(i=>i.id===a.target) || s.animals.find(i=>i.id===a.target) || s.sites.find(i=>i.id===a.target);
+        if (readyTarget(target)) {
+          this.launch(p.x,a.height,target,'arrow',a.perfect?2:1,p.id,a.perfect);
+          p.timer=1.3;
+          p.volley={target:target.id,left:a.left-1};
+        } else {p.volley=null;p.timer=p.knightId?1.3:.3;}
+        return;
+      }
+      if (p.timer>0) return;
+      const range=5.5*U;
+      const height=p.station && distance<8?39:17;
+      let target;
+      if (p.volley) {
+        if(p.volley.left>0)target=[...s.enemies,...s.animals,...s.sites].find(o=>o.id===p.volley.target && o.hp>0);
+        // A spent volley and a volley whose target died both release the mover
+        // and finish the shoot cooldown before the next target can be chosen.
+        if(!target){p.volley=null;p.timer=p.knightId?1.3:.3;return;}
+      }
+      if (!target) {
+        // The enemy scanner chooses the greatest current HP among reachable targets.
+        for (const e of s.enemies) if (e.hp>0 && inBowRange(p,e,height) && (!target || e.hp>target.hp)) target=e;
+        for(const b of combatGates(s))if(b.level && b.hp>0 && (!target || b.hp>target.hp) && inBowRange(p,b,height))target=b;
+      }
+      if (!target && freeHunter(p) && s.time>=0 && s.time<16.5/24){
+        const seen=closest(s.animals,p.x,a=>a.hp>0,range);
+        if(seen){p.huntTarget=seen.id;if(inBowRange(p,seen,height))target=seen;}
+      }
+      if (!target) return;
+      p.dir=target.x>=p.x?1:-1; p.action='attack';
+      const perfect=s.blessing.archerStatue>0 && this.random()<.99;
+      p.aim={target:target.id,height,perfect,remaining:perfect ? .4 / 3 : .4,left:p.volley?.left??2};
+    };
+    proto.launch=function(x,y,target,kind,damage,owner,perfect=false) {
+      const stone=kind==='stone', enemyRock=kind==='hostileStone';
+      const boulder=stone || enemyRock;
+      if (kind==='blade') {hit(this,target,damage);return;}
+      let vx,vy;
+      if (stone) {
+        const dir=Math.sign(target.x-x)||1, speed=(7+2*this.random())*U/Math.hypot(1,1.5);
+        vx=dir*speed;vy=1.5*speed;
+      } else if (enemyRock) {
+        const thrower=this.state.enemies.find(e=>e.id===owner);
+        const force=thrower?.kind==='ogre'?7+this.random():4+3*this.random();
+        vx=(thrower?.dir||Math.sign(target.x-x)||1)*force*U;vy=force*U;
+      } else {
+        const v=arrowVelocity(this,x,y,target), drift=perfect?1:.8+.4*this.random();
+        vx=v.vx*drift;vy=v.vy*drift;
+      }
+      this.state.shots.push({id:this.id(),kind,owner,target:target.id,x,y,vx,vy,sourceX:x,
+        age:0,damage:boulder?15:damage,perfect,fallsInWater:!boulder && !perfect && this.random()<.1,hitIds:[]});
+    };
+    proto.shotTick=function(dt) {
+      const s=this.state;
+      const arrows=s.shots.some(p=>p.kind==='arrow' && !p.spent);
+      const targets=arrows?[...s.enemies,...s.animals,...s.sites.filter(b=>b.level && (b.kind==='wall' || (b.kind==='portal' && !b.outerSpawner)))]:[];
+      for (const shot of s.shots) {
+        // Resume an in-flight projectile from an earlier learning-edition save.
+        if (!Number.isFinite(shot.vx)) {
+          const remaining=Math.max(.05,(shot.duration??.3)-(shot.age??0));
+          shot.vx=((shot.endX??shot.x)-shot.x)/remaining;
+          shot.vy=((shot.endY??0)-shot.y)/remaining+GRAVITY*remaining/2;
+          shot.hitIds=[];shot.age=0;
+        }
+        if(shot.kind==='arrow'){
+          advanceArrow(this,shot,dt,targets,this.arrowOrigins);
+          continue;
+        }
+        const ox=shot.x,oy=shot.y;
+        shot.x+=shot.vx*dt;shot.y+=shot.vy*dt-.5*GRAVITY*dt*dt;shot.vy-=GRAVITY*dt;shot.age+=dt;
+        const rock=shot.kind==='stone' || shot.kind==='hostileStone';
+        const hostile=shot.kind==='hostileStone';
+        let candidates=[];
+        if (rock && shot.age>=.3 && !(hostile && shot.hitIds.length>=5)) {
+          const residents=s.people.filter(p=>!p.captured && p.role!=='merchant' && p.role!=='vagrant');
+          candidates=[...s.enemies,...s.animals,...residents];
+          if (hostile) candidates.push(s.player,...s.sites.filter(b=>b.kind==='wall' && b.level));
+        }
+        const contacts=[];
+        for (const candidate of candidates) {
+          if (candidate.hp<=0 || shot.hitIds.includes(candidate.id??'monarch')) continue;
+          if (candidate.id===shot.owner) continue;
+          const at=impact(ox,oy,shot.x,shot.y,candidate,.15625*U);
+          if (at!==null) contacts.push({at,candidate});
+        }
+        contacts.sort((a,b)=>a.at-b.at);
+        for (const {candidate} of contacts) {
+          if (shot.spent) break;
+          if (candidate.role || candidate===s.player) hitPerson(this,candidate,shot.damage,Math.sign(shot.vx));
+          else if (candidate.kind==='wall') {
+            if(hostile){
+              candidate.hp-=shot.damage;
+              this.wallsChanged();
+              if(candidate.hp<=0)breakWall(this,candidate);
+            }
+          } else if (!(hostile && (candidate.kind==='floater' || candidate.kind==='breeder'))) {
+            hit(this,candidate,shot.damage,shot.sourceX??ox);
+          }
+          shot.hitIds.push(candidate.id??'monarch');
+          if (!rock || candidate.kind==='breeder') shot.spent=true;
+          if (hostile && shot.hitIds.length>=5) break;
+        }
+        if (shot.y<=0 && rock && !shot.spent && !hostile) {
+          if (!shot.bounced) {
+            const damping=.7+.3*this.random();
+            shot.y=1;shot.vx*=damping;shot.vy=Math.abs(shot.vy)*.5*damping;shot.bounced=true;
+          } else if (this.random()<.5) (s.looseStones??=[]).push({x:shot.x,age:0,variant:shot.id%2});
+        }
+        if (shot.y<=0 || shot.age>5 || shot.x<0 || shot.x>s.width) shot.spent=true;
+      }
+      this.arrowOrigins=null;
+      s.shots=s.shots.filter(p=>!p.spent || p.linger>1e-8);
+      s.animals=s.animals.filter(a=>a.hp>0);
+      for(const e of s.enemies)if(e.hp<=0)this.recycleCoinSlot(e,'carriedCoinSlot');
+      s.enemies=s.enemies.filter(e=>e.hp>0);
+      if (s.looseStones) s.looseStones=s.looseStones.filter(r=>!r.taken);
+    };
+    const originalCoinTick=proto.coinTick;
+    proto.coinTick=function(dt) {
+      const crown=this.state.crown;
+      crownPhysics.returnToHead(this,dt);
+      if(crown)crownPhysics.advance(crown,dt);
+      this.state.coins=this.state.coins.filter(c=>{
+        if(c.waterBound && c.age>.25 && c.vy<0){
+          this.recycleCoinSlot(c);return false;
+        }
+        return !c.taken;
+      });
+      // Falling coins bound for the water have no collectible part of their trajectory.
+      for (const c of this.state.coins) {
+        if (c.waterBound) c.lock=2;
+        if (c.claim && !this.state.people.some(p=>p.id===c.claim && !p.captured && canTakeCoin(p,c))) delete c.claim;
+      }
+      originalCoinTick.call(this,dt);
+    };
+    const basePlan=proto.plan;
+    proto.plan=function() {
+      basePlan.call(this);
+      const s=this.state;
+      const assigned=new Set();
+      for(const engine of s.sites.filter(b=>b.kind==='catapult' && b.level)){
+        const threat=closest(s.enemies,engine.unitX,e=>e.hp>0 && !e.flee && !e.loot && !airborne(e),12*U);
+        const working=(engine.wind||0)<1 || !reach(engine.unitX,this.front(engine.side)-engine.side*2.5*U,3);
+        const retained=working || threat ? new Set(engine.crew) : new Set();
+        const available=s.people.filter(p=>{
+          if (p.role!=='builder' || p.captured || assigned.has(p.id)) return false;
+          if (!p.task || retained.has(p.id)) return true;
+          const job=s.sites.find(b=>b.id===p.task);
+          return threat && job?.kind==='wall' && !job.build && reach(engine.unitX,p.x,6*U);
+        });
+        available.sort((a,b)=>Number(retained.has(b.id))-Number(retained.has(a.id)) ||
+          Math.abs(a.x-engine.unitX)-Math.abs(b.x-engine.unitX));
+        engine.crew=available.slice(0,2).map(p=>p.id);
+        engine.crew.forEach((id,i)=>{
+          const p=available[i];assigned.add(id);p.task=null;p.goal=engine.unitX+(i?-7:7);
+        });
+      }
+    };
+    proto.siegeTick=function(dt) {
+      for(const b of this.state.sites){
+        if(b.kind!=='catapult' || !b.level)continue;
+        const crew=this.state.people.filter(p=>b.crew?.includes(p.id) && p.role==='builder' && !p.captured && reach(p.x,b.unitX,30));
+        if(!crew.length)continue;
+        const front=this.front(b.side)-b.side*2.5*U;
+        if(!reach(b.unitX,front,3)){
+          b.unitX+=Math.sign(front-b.unitX)*Math.min(Math.abs(front-b.unitX),crew.length*8*dt);
+          continue;
+        }
+        b.wind=Math.min(1,(b.wind||0)+crew.length*.1*dt/.7);
+        if(b.wind<1)continue;
+        const enemy=closest(this.state.enemies,b.unitX,e=>e.hp>0 && !airborne(e) && (e.x-b.unitX)*b.side>=2.5*U,7.5*U);
+        if(enemy){this.launch(b.unitX,22,enemy,'stone',15,b.id);b.wind=0;}
+      }
+    };
+    proto.enemyTick=function(dt){
+      if(this.state.shots.some(p=>p.kind==='arrow' && !p.spent)){
+        this.arrowOrigins=new Map(this.state.enemies.map(unit=>[unit.id,[unit.x,fixtureY(unit)]]));
+      }
+      enemyTick.call(this,dt);
+    };
+    proto.orderDefeatRetreat=function() {
+      const s=this.state;
+      for(const enemy of s.enemies)if(enemy.hp>0)enemy.shouldRetreat=true;
+      s.defeatRetreatOrdered=true;
+    };
+  }
+  function breakWall(game,wall) {
+    wall.wreckLevel=wall.level;wall.hp=0;wall.level=0;wall.build=0;wall.paid=0;
+    game.wallsChanged();
+  }
+  function fly(game,e,dt) {
+    const s=game.state;
+    e.captives=captured(e);
+    e.y??=2.2*U;
+    for (const id of e.captives) {const p=s.people.find(p=>p.id===id);if(p)p.x=e.x;}
+    if(e.captives.length>=2 || reach(e.x,game.center,2*U)) e.flee=true;
+    if(e.flee){
+      const altitude=e.retreatX!=null && reach(e.x,e.retreatX,5*U)?U:2.2*U;
+      e.y+=Math.sign(altitude-e.y)*Math.min(Math.abs(altitude-e.y),dt*90);
+      return;
+    }
+    const target=closest(s.people,e.x,p=>p.role!=='merchant' && p.role!=='vagrant' && p.role!=='knight' && !p.captured && !p.invulnerable,5*U);
+    const goal=target?.x ?? game.center;
+    move(e,goal,1.2*U,dt);
+    const nearTarget=target && reach(e.x,target.x,35) && e.cooldown<=0;
+    const height=nearTarget?(atTower(target)?40:17):2.2*U;
+    e.y+=Math.sign(height-e.y)*Math.min(Math.abs(height-e.y),dt*100);
+    if(nearTarget && reach(e.y,height,3)){
+      target.captured=true; target.aim=null;target.volley=null;
+      if(target.role==='archer' && target.knightId)target.knightRoster=false;
+      e.captives.push(target.id);
+      e.carryingPerson=e.captives[0];e.cooldown=4;e.action='grab';
+    }
+  }
+  function availableRaidLoot(loot,s){
+    if(loot===s.crown)return loot.landed!==false;
+    return loot.kind?loot.stock>0:!loot.taken && !loot.waterBound;
+  }
+  function tokenOf(loot,s){return loot===s.crown?'crown':loot.id;}
+  function findRaidLoot(s,id){
+    if(id==='crown')return s.crown;
+    return s.coins.find(c=>c.id===id) || s.tools.find(t=>t.id===id);
+  }
+  function overlapsLoot(loot,e,s,scan){
+    const groundY=e.y||0;
+    // Tool entities in legacy saves have only a standing x coordinate.
+    if(loot===s.crown)return crownPhysics.reachesRaider(loot,e,scan);
+    if(loot.flight)return scan?bowTouches(loot,e.x,.125,3,.5):bowTouches(loot,e.x,(e.y||0)/U+.3,.15,.3);
+    if(loot.kind)return reach(loot.x,e.x,scan?3*U:10);
+    const dx=(loot.x-e.x)/U,y=loot.y/U;
+    // Scanner.ComputeCorners fixes the bottom of its area at native world y=.5.
+    // Both the loot trigger (.25 x .3125) and Troll (.30 x .60) have feet pivots.
+    if(scan)return Math.abs(dx)<=3+.125+.01 && y<=groundY/U+1+.01 && y+.3125>=.5-.875-.01;
+    const gapX=Math.max(0,Math.abs(dx)-.15-.125);
+    const gapY=Math.max(0,groundY/U-y-.3125,y-(groundY/U+.6));
+    return gapX*gapX+gapY*gapY<=.02*.02;
+  }
+  function takeRaidLoot(game,e,loot){
+    const s=game.state;
+    if (loot===s.crown) {
+      e.loot='crown';s.crown=null;
+      if(s.status==='playing'){
+        s.status='lost';game.orderDefeatRetreat();
+        game.say('贪婪怪拾走了皇冠。');
+      }
+    }
+    else if(loot.kind) {e.loot=loot.kind;loot.stock=0;}
+    else {
+      e.loot='coin';loot.taken=true;
+      e.carriedCoinSlot=loot.poolSlot??game.borrowCoinSlot();delete loot.poolSlot;
+    }
+    return true;
+  }
+  function seize(game,e,wall,dt,sceneLoot) {
+    const s=game.state;
+    // TriggerStay can win a physical overlap even when somebody else claimed
+    // the coin, or friendly wallets are under a temporary Nobody policy.
+    for(const item of sceneLoot){
+      if(availableRaidLoot(item,s) && overlapsLoot(item,e,s,false))return takeRaidLoot(game,e,item);
+    }
+    let target=e.lootTarget==null?null:findRaidLoot(s,e.lootTarget);
+    if(target && !availableRaidLoot(target,s))target=null;
+    if(!target)e.lootTarget=null;
+    if(!target){
+      if(e.lootScanIn<=0){
+        e.lootScanIn=1;
+        // Unity enumerates its broad-phase results without a distance sort.
+        // Persistent ids give independent layouts a stable order of their own.
+        e.lootSight=sceneLoot.filter(c=>availableRaidLoot(c,s) && overlapsLoot(c,e,s,true))
+          .sort((a,b)=>(a.id??Infinity)-(b.id??Infinity)).slice(0,12).map(c=>tokenOf(c,s));
+      }
+      for(const id of e.lootSight||[]){
+        const candidate=findRaidLoot(s,id);
+        if(!candidate || !availableRaidLoot(candidate,s))continue;
+        if(candidate.enemyClaimer!=null && candidate.enemyClaimer!==e.id &&
+           s.enemies.some(other=>other.id===candidate.enemyClaimer && other.hp>0))continue;
+        if(wall && (candidate.x-wall.x)*e.side<0)continue;
+        target=candidate;e.lootTarget=id;candidate.enemyClaimer=e.id;break;
+      }
+    }
+    if(!target)return false;
+    if(wall && (target.x-wall.x)*e.side<0)return false;
+    e.action='grab';walkRaider(e,target.x,2.8,dt);
+    return true;
+  }
+  function combatStructure(game,e,structure,dt) {
+    const tower=structure.kind==='catapult';
+    const at=tower?structure.unitX:structure.x;
+    const range=big(e)?32:20;
+    if(!reach(e.x,at,range)) return false;
+    e.action='attack';e.vx=0;
+    if(e.cooldown<=0){
+      const damage=boss(e)?20:e.kind==='ogre'?5:1;
+      structure.hp-=damage;
+      if(!tower)game.wallsChanged();
+      e.cooldown=big(e)?1.5:1;
+      if (structure.hp<=0) {
+        if(tower){structure.hp=0;structure.level=0;structure.build=0;structure.unitX=structure.x;}
+        else breakWall(game,structure);
+      }
+    }
+    return true;
+  }
+  function enemyTick(dt) {
+    const s=this.state;
+    const statusAtStart=s.status;
+    let sceneLoot;
+    for (const e of s.enemies.slice()) {
+      if(s.status!==statusAtStart)break;
+      if(e.hp<=0)continue;
+      e.cooldown=(e.cooldown??0)-dt;
+      const canCarry=!big(e) && !airborne(e);
+      if(canCarry){
+        // Raiders in older saves have already left their portal.
+        e.march??={time:2.04,multiplier:1};
+        e.march.time+=dt;
+        if (e.action !== 'walk' || e.charging || e.loot || e.flee) delete e.march.chase;
+      }
+      // Stagger the native one-second scanners per actor. Keep their phase
+      // independent of the portal director's draw queue and save it on the actor.
+      if(canCarry)e.lootScanIn=(e.lootScanIn??((Math.imul(e.id,0x9e3779b1)>>>0)/4294967296))-dt;
+      // The Charge coroutine leaves its touch pickup disabled for the entire
+      // one-second recovery, including the interval after the damage callback.
+      if(e.recoveringLoot && e.cooldown>0){e.action='recover';e.vx=0;continue;}
+      if(e.recoveringLoot)delete e.recoveringLoot;
+      if(e.charging && (e.chargeLeft=(e.chargeLeft??.6)-dt)<=0) {e.charging=false;e.cooldown=1;}
+      if((e.retreatAtDawn || e.shouldRetreat) && !e.charging) e.flee=true;
+      e.action='walk';
+      if(airborne(e)) fly(this,e,dt);
+      if(e.loot || e.flee){
+        e.action='flee';
+        if(e.shouldRetreat && e.retreatX==null){
+          const side=e.x<this.center?-1:1;
+          const portal=closest(s.sites,e.x,site=>site.kind==='portal' &&
+            (site.level || site.collapsePending || site.outerSpawner) && site.side===side);
+          e.retreatX=portal?.x ?? (side<0?-U:s.width+U);
+        }
+        const destination=e.retreatX ?? (e.home+e.side*36);
+        const distance=canCarry?walkRaider(e,destination,2.8,dt):move(e,destination,(e.kind==='killer'?1:1.2)*U,dt);
+        if(distance<4){
+          e.hp=0;
+          const ids=captured(e);
+          if(ids.length)s.people=s.people.filter(p=>!ids.includes(p.id));
+        }
+        continue;
+      }
+      if(airborne(e)) continue;
+      const wall=closest(s.sites,e.x,b=>b.kind==='wall' && b.level && b.hp>0 && (b.x-e.x)*e.side<16,3*U);
+      if(canCarry && !e.charging && (s.coins.length || s.tools.length || s.crown)){
+        if(!sceneLoot){
+          sceneLoot=[...s.coins,...s.tools];
+          if(s.crown)sceneLoot.push(s.crown);
+        }
+        if(seize(this,e,wall,dt,sceneLoot))continue;
+      }
+      if(boss(e) && brood(this,e)){marchBoss(this,e,dt,true);continue;}
+      if(big(e) && e.cooldown<=0){
+        const stone=closest(s.looseStones||[],e.x,b=>!b.taken,12);
+        if(stone){
+          stone.taken=true;this.launch(e.x,25,{x:e.x+(e.dir||-e.side)},'hostileStone',15,e.id);
+          e.cooldown=1.5;continue;
+        }
+      }
+      if(wall && combatStructure(this,e,wall,dt)) continue;
+      const engine=s.sites.find(b=>b.kind==='catapult' && b.level && b.hp>0 && reach(e.x,b.unitX,22));
+      if(engine && combatStructure(this,e,engine,dt)) continue;
+      const royal=s.player;
+      const vulnerable=p=>!p.captured && !p.invulnerable && p.role!=='merchant' && p.role!=='vagrant' && !atTower(p);
+      const victim=closest(s.people,e.x,vulnerable,2*U);
+      const target=royal.crowned && royal.grace<=0 && reach(e.x,royal.x,2*U) &&
+        (!victim || Math.abs(royal.x-e.x)<Math.abs(victim.x-e.x)) ? royal : victim;
+      if(target && reach(target.x,e.x,big(e)?32:15) && e.cooldown<=0){
+        const spilledRoyalCoin=target===royal && royal.coins>0;
+        const direction=target!==royal&&Math.abs(e.vx)>.2*U?Math.sign(e.vx):e.dir||-e.side;
+        hitPerson(this,target,boss(e)?20:e.kind==='ogre'?5:1,direction);
+        e.charging=false;
+        if(!big(e) && spilledRoyalCoin)e.recoveringLoot=true;
+        e.cooldown=big(e)?1.5:1;e.action='attack';e.vx=0;
+        continue;
+      }
+      if(!big(e) && target && !wall && !e.charging && e.cooldown<=0){e.charging=true;e.chargeLeft=.6;}
+      const speed=e.kind==='killer'?1:big(e)?1.2:e.charging?3:2;
+      const limit=e.speedLimit>0 && !target ? e.speedLimit : Infinity;
+      if(boss(e)){marchBoss(this,e,dt);continue;}
+      const goal=wall ? wall.x : target ? target.x : canCarry ? trollMarchGoal(this,e,dt) : gameGoal(this,e);
+      const approach=Math.min(speed*U,limit);
+      if(canCarry && !e.charging)walkRaider(e,goal,approach/U,dt);
+      else move(e,goal,approach,dt);
+    }
+  }
+  function gameGoal(game,e) {
+    const s=game.state;
+    if (!s.player.crowned && s.crown) return s.crown.x;
+    return reach(e.x,game.center,3*U) ? s.player.x : game.center;
+  }
+  globalThis.attachClassicCombat=attachClassicCombat;
+  if(typeof module!=='undefined' && module.exports) module.exports=attachClassicCombat;
+})();

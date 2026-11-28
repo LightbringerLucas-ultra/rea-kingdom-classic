@@ -1,0 +1,37 @@
+{
+  "seed": "oak",
+  "observationDays": 100,
+  "firstRecordedDayAtGateCount": {
+    "0": 1,
+    "1": 22
+  },
+  "lastState": {
+    "day": 57,
+    "seconds": 13701,
+    "purse": 0,
+    "status": "lost",
+    "camp": 6,
+    "population": "0/1/3/0",
+    "walls": "0/4",
+    "portals": 1,
+    "enemies": 102,
+    "treasury": 0
+  },
+  "witness": {
+    "crowned": false,
+    "finalBattle": false,
+    "raidActive": true,
+    "playerX": 9592,
+    "gates": [
+      100,
+      100,
+      0,
+      10
+    ],
+    "day": 57,
+    "status": "lost"
+  },
+  "logSha256": "bd8474f2845b3a74b320a7139ef8830b056a6db4fab89327b23275c587cfd548",
+  "driverSha256": "06afe9e8f2a33210a24748499e23c30d0c4ed2750ceac6c36f9a801493fdecfb",
+  "inputManifestSha256": "270222b8ca364a796660e47a53974bf14f65baa4e9de838f1275b1b9ea526fc0"
+}

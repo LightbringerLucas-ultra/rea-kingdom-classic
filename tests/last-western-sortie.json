@@ -1,0 +1,120 @@
+{
+  "build": 1062187,
+  "说明": "从真实三门战役第19日晨档分支。四弓西骑士沿新修的较近旗址出征。两侧永久边界生成器单独排除。最西坐标是采样所及，终点耐久来自结束前的原机记录。",
+  "source": {
+    "path": "homecompany18/progress-points/day-19.dat",
+    "sha256": "0fc652ebc80529528ce9ff4850074989f72d9b36e4ed3127f8afc3f910ac0e4f",
+    "regular": [
+      [
+        -198,
+        100
+      ]
+    ]
+  },
+  "restoredCopySha256": "0fc652ebc80529528ce9ff4850074989f72d9b36e4ed3127f8afc3f910ac0e4f",
+  "wallFundsSave": {
+    "path": "nearrally19/progress-points/western-wall-funded-four-gates-nearrally19.dat",
+    "sha256": "5ec5bf20e9bc63230ce69d387a5636e8ef524646f1a7d07216b390dc2f444433",
+    "regular": [
+      [
+        -198,
+        100
+      ]
+    ]
+  },
+  "preorderDisk": {
+    "path": "nearrally19/progress-points/gate-count-1-four-gates-nearrally19.dat",
+    "sha256": "d0e3724c9f2e19449b3d7116bbef9a2ed4cb76a25ec94b689de8635f7d7d8752",
+    "regular": [
+      [
+        -198,
+        100
+      ]
+    ]
+  },
+  "observation": {
+    "file": "four-gates-nearrally19-observations.log",
+    "sha256": "0ec324910c46174fbab4287ea7dca5e94dedd5da2f495b6d994b17e1337efc20",
+    "lines": 434
+  },
+  "rows": {
+    "load": [
+      3,
+      "natural|day=19|hour=4.869504|scaled=0.667|real=45.989|event=portal-health-on-load|portals=-240.781:100:True,-198.000:100:False,189.000:100:True"
+    ],
+    "start": [
+      15,
+      "natural|day=19|hour=4.869504|scaled=0.667|real=49.107|event=western-front|playerX=-13.400|wallet=6|shields=-5.375:6:True,-5.906:6:False|flags=|knights=Left:-12.471:GoToWall:4,Right:117.001:GoToWall:2|site=Wall1 Wreck(Clone)@-99.995:1:True|gates=-240.781:100:True,-198.000:100:False,189.000:100:True"
+    ],
+    "wall": [
+      38,
+      "natural|day=19|hour=5.652838|scaled=8.500|real=57.705|event=two-front-receipt|object=Wall0(Clone)|x=-37.644|purse=5"
+    ],
+    "waiting": [
+      48,
+      "natural|day=19|hour=7.622882|scaled=28.200|real=78.273|event=western-front|playerX=-38.578|wallet=5|shields=-5.375:6:True,-5.906:6:False|flags=-38.394:4:False|knights=Left:-19.618:Assemble:4,Right:120.358:Assemble:2|site=Wall1 Wreck(Clone)@-99.995:1:True|gates=-240.781:100:True,-198.000:100:False,189.000:100:True"
+    ],
+    "fund": [
+      56,
+      "natural|day=19|hour=9.922935|scaled=51.200|real=99.204|event=decision|action=fund-west-field-column|target=-38.394|wallet=5"
+    ],
+    "receipt": [
+      74,
+      "natural|day=19|hour=10.08961|scaled=52.867|real=101.213|event=two-front-receipt|object=Border(Clone)|x=-38.394|purse=1"
+    ],
+    "order": [
+      76,
+      "natural|day=19|hour=10.08961|scaled=52.867|real=101.214|event=AttackOrder|type=Border(Clone)|x=-38.394|hp=-"
+    ],
+    "firstCharge": [
+      149,
+      "natural|day=19|hour=12.05633|scaled=72.533|real=111.171|event=army-detail|borders=-38.394:False,119.325:False|knights=-55.901:Charge:4:Left,119.350:Assemble:2:Right"
+    ],
+    "westmostFour": [
+      380,
+      "natural|day=19|hour=18.05646|scaled=132.533|real=156.395|event=army-detail|borders=-38.394:False,119.325:False|knights=-131.202:Charge:4:Left,118.945:Assemble:2:Right"
+    ],
+    "westmostKing": [
+      423,
+      "natural|day=19|hour=19.00648|scaled=142.033|real=163.290|event=western-front|playerX=-141.301|wallet=0|shields=-5.375:6:True,-5.906:6:True|flags=-38.394:4:False|knights=Right:119.171:Assemble:2|site=Wall1 Wreck(Clone)@-99.995:1:True|gates=-240.781:100:True,-198.000:100:False,189.000:100:True"
+    ],
+    "endGate": [
+      430,
+      "natural|day=19|hour=19.55657|scaled=147.601|real=168.623|event=western-front|playerX=-133.585|wallet=0|shields=-5.375:6:True,-5.906:6:True|flags=-38.394:4:False|knights=Right:119.171:Assemble:2|site=Wall1 Wreck(Clone)@-99.995:1:True|gates=-240.781:100:True,-198.000:100:False,189.000:100:True"
+    ],
+    "endSurvey": [
+      433,
+      "natural|day=19|hour=19.55657|scaled=147.601|real=168.677|event=survey|x=-133.585|wallet=0|castle=Castle6|archers=6|workers=2|knights=1|regularGates=1|farmers=2|fields=4|peasants=4|walls=Wall1(Clone)@118.575,Wall3(Clone)@-12.500,Wall3(Clone)@4.500,Wall2(Clone)@11.500|attackers=44|retreatFlag=48|enemies=48|daytime=True|safe=True|chest=1|crowned=False"
+    ],
+    "end": [
+      434,
+      "natural|day=19|hour=19.55657|scaled=147.601|real=168.677|event=finished|reason=game-over|won=False"
+    ]
+  },
+  "payments": [
+    [
+      58,
+      "natural|day=19|hour=9.95627|scaled=51.533|real=99.840|event=western-front|playerX=-38.578|wallet=4|shields=-5.375:6:True,-5.906:6:False|flags=-38.394:4:True|knights=Left:-30.600:Assemble:4,Right:119.804:Assemble:2|site=Wall1 Wreck(Clone)@-99.995:1:True|gates=-240.781:100:True,-198.000:100:False,189.000:100:True"
+    ],
+    [
+      62,
+      "natural|day=19|hour=9.989606|scaled=51.867|real=100.253|event=western-front|playerX=-38.578|wallet=3|shields=-5.375:6:True,-5.906:6:False|flags=-38.394:4:True|knights=Left:-30.760:Assemble:4,Right:119.804:Assemble:2|site=Wall1 Wreck(Clone)@-99.995:1:True|gates=-240.781:100:True,-198.000:100:False,189.000:100:True"
+    ],
+    [
+      66,
+      "natural|day=19|hour=10.02294|scaled=52.200|real=100.568|event=western-front|playerX=-38.578|wallet=2|shields=-5.375:6:True,-5.906:6:False|flags=-38.394:4:True|knights=Left:-30.911:Assemble:4,Right:119.804:Assemble:2|site=Wall1 Wreck(Clone)@-99.995:1:True|gates=-240.781:100:True,-198.000:100:False,189.000:100:True"
+    ],
+    [
+      70,
+      "natural|day=19|hour=10.05628|scaled=52.533|real=100.809|event=western-front|playerX=-38.578|wallet=1|shields=-5.375:6:True,-5.906:6:False|flags=-38.394:4:True|knights=Left:-31.071:Assemble:4,Right:119.804:Assemble:2|site=Wall1 Wreck(Clone)@-99.995:1:True|gates=-240.781:100:True,-198.000:100:False,189.000:100:True"
+    ]
+  ],
+  "allGateHits": [],
+  "allAttackOrders": [
+    [
+      76,
+      "natural|day=19|hour=10.08961|scaled=52.867|real=101.214|event=AttackOrder|type=Border(Clone)|x=-38.394|hp=-"
+    ]
+  ],
+  "unchangedOriginalSave": true
+}

@@ -1,0 +1,556 @@
+{
+  "build": 1062187,
+  "unity": "5.3.4f1",
+  "fixedStep": 0.02,
+  "gravityY": -15,
+  "assemblySha256": "f74f9e2266eb1d1b97557a15a249adc46cbe20ddc977d5754fe06e392ec14b8e",
+  "logSha256": "512fa91d25f200984e03548ab5370fc33db31727e2e40ebdc032978b526ce176",
+  "target": "Original Troll damageable and collider, 10 HP. Controlled rigidbody velocities, AI disabled.",
+  "positions": "Local to each launch. front and rear store [x, y, vx, vy]. Each arrow was obtained with LeanPool.Spawn<Arrow>, as in Archer.Shoot.",
+  "timing": "The first physics integration is step 1. Unity labels the collision callback with that step’s start time. firstInactiveStep is sampled before that numbered boundary; its FixedUpdate sees the preceding physics step completed.",
+  "sampleColumns": [
+    "completedSteps",
+    "x",
+    "y",
+    "vx",
+    "vy",
+    "rotationDegrees"
+  ],
+  "cases": {
+    "toward": {
+      "front": [
+        1.75,
+        -0.3,
+        -1.4,
+        0.0
+      ],
+      "rear": [
+        3.3,
+        -0.3,
+        0.0,
+        0.0
+      ],
+      "velocity": [
+        8.5,
+        0.0
+      ],
+      "gravityScale": 0.0,
+      "blessed": false,
+      "detection": "None",
+      "firstHit": {
+        "step": 8,
+        "fixedTimeSinceLaunch": 0.139999986,
+        "actor": "front",
+        "frontHp": 9,
+        "rearHp": 10,
+        "arrowCenter": [
+          1.3599999,
+          0.0
+        ]
+      },
+      "firstInactiveStep": 18,
+      "samples": [],
+      "finalHp": [
+        9,
+        10
+      ]
+    },
+    "away": {
+      "front": [
+        1.35,
+        -0.3,
+        2.2,
+        0.0
+      ],
+      "rear": [
+        3.3,
+        -0.3,
+        0.0,
+        0.0
+      ],
+      "velocity": [
+        8.5,
+        0.0
+      ],
+      "gravityScale": 0.0,
+      "blessed": false,
+      "detection": "None",
+      "firstHit": {
+        "step": 9,
+        "fixedTimeSinceLaunch": 0.16,
+        "actor": "front",
+        "frontHp": 9,
+        "rearHp": 10,
+        "arrowCenter": [
+          1.53000069,
+          0.0
+        ]
+      },
+      "firstInactiveStep": 19,
+      "samples": [],
+      "finalHp": [
+        9,
+        10
+      ]
+    },
+    "rising-in": {
+      "front": [
+        1.7,
+        -0.92,
+        0.0,
+        3.0
+      ],
+      "rear": [
+        3.1,
+        -0.3,
+        0.0,
+        0.0
+      ],
+      "velocity": [
+        8.5,
+        0.0
+      ],
+      "gravityScale": 0.0,
+      "blessed": false,
+      "detection": "None",
+      "firstHit": {
+        "step": 9,
+        "fixedTimeSinceLaunch": 0.16,
+        "actor": "front",
+        "frontHp": 9,
+        "rearHp": 10,
+        "arrowCenter": [
+          1.52998352,
+          0.0
+        ]
+      },
+      "firstInactiveStep": 19,
+      "samples": [],
+      "finalHp": [
+        9,
+        10
+      ]
+    },
+    "rising-out": {
+      "front": [
+        1.7,
+        -0.3,
+        0.0,
+        5.0
+      ],
+      "rear": [
+        3.1,
+        -0.3,
+        0.0,
+        0.0
+      ],
+      "velocity": [
+        8.5,
+        0.0
+      ],
+      "gravityScale": 0.0,
+      "blessed": false,
+      "detection": "None",
+      "firstHit": {
+        "step": 17,
+        "fixedTimeSinceLaunch": 0.319999963,
+        "actor": "rear",
+        "frontHp": 10,
+        "rearHp": 9,
+        "arrowCenter": [
+          2.88996887,
+          0.0
+        ]
+      },
+      "firstInactiveStep": 27,
+      "samples": [],
+      "finalHp": [
+        10,
+        9
+      ]
+    },
+    "passing": {
+      "front": [
+        2.15,
+        -0.3,
+        1.5,
+        0.0
+      ],
+      "rear": [
+        3.3,
+        -0.3,
+        -7.0,
+        0.0
+      ],
+      "velocity": [
+        8.5,
+        0.0
+      ],
+      "gravityScale": 0.0,
+      "blessed": false,
+      "detection": "None",
+      "firstHit": {
+        "step": 10,
+        "fixedTimeSinceLaunch": 0.179999977,
+        "actor": "rear",
+        "frontHp": 10,
+        "rearHp": 9,
+        "arrowCenter": [
+          1.69998169,
+          0.0
+        ]
+      },
+      "firstInactiveStep": 20,
+      "samples": [],
+      "finalHp": [
+        10,
+        9
+      ]
+    },
+    "arc-rising-target": {
+      "front": [
+        2.2,
+        -0.25,
+        0.0,
+        1.5
+      ],
+      "rear": [
+        3.3,
+        -0.3,
+        0.0,
+        0.0
+      ],
+      "velocity": [
+        8.5,
+        3.3
+      ],
+      "gravityScale": 1.0,
+      "blessed": true,
+      "detection": "None",
+      "firstHit": {
+        "step": 12,
+        "fixedTimeSinceLaunch": 0.22,
+        "actor": "front",
+        "frontHp": 8,
+        "rearHp": 10,
+        "arrowCenter": [
+          2.039978,
+          0.3240013
+        ]
+      },
+      "firstInactiveStep": 22,
+      "samples": [],
+      "finalHp": [
+        8,
+        10
+      ]
+    },
+    "arc-down-rear": {
+      "front": [
+        2.0,
+        -1.2,
+        0.0,
+        0.0
+      ],
+      "rear": [
+        3.05,
+        -0.75,
+        0.0,
+        0.0
+      ],
+      "velocity": [
+        8.5,
+        1.7
+      ],
+      "gravityScale": 1.0,
+      "blessed": false,
+      "detection": "None",
+      "firstHit": {
+        "step": 17,
+        "fixedTimeSinceLaunch": 0.319999963,
+        "actor": "rear",
+        "frontHp": 10,
+        "rearHp": 9,
+        "arrowCenter": [
+          2.88996887,
+          -0.340000153
+        ]
+      },
+      "firstInactiveStep": 27,
+      "samples": [],
+      "finalHp": [
+        10,
+        9
+      ]
+    },
+    "arc-low-edge": {
+      "front": [
+        2.45,
+        0.34,
+        0.0,
+        0.0
+      ],
+      "rear": [
+        3.3,
+        -0.3,
+        0.0,
+        0.0
+      ],
+      "velocity": [
+        8.5,
+        3.3
+      ],
+      "gravityScale": 1.0,
+      "blessed": false,
+      "detection": "None",
+      "firstHit": {
+        "step": 13,
+        "fixedTimeSinceLaunch": 0.23999998,
+        "actor": "front",
+        "frontHp": 9,
+        "rearHp": 10,
+        "arrowCenter": [
+          2.2099762,
+          0.312000275
+        ]
+      },
+      "firstInactiveStep": 23,
+      "samples": [],
+      "finalHp": [
+        9,
+        10
+      ]
+    },
+    "free-flight": {
+      "front": [
+        12.0,
+        -3.0,
+        0.0,
+        0.0
+      ],
+      "rear": [
+        14.0,
+        -3.0,
+        0.0,
+        0.0
+      ],
+      "velocity": [
+        8.5,
+        3.3
+      ],
+      "gravityScale": 1.0,
+      "blessed": false,
+      "detection": "None",
+      "firstHit": null,
+      "firstInactiveStep": null,
+      "samples": [
+        [
+          1,
+          0.169998169,
+          0.0600013733,
+          8.5,
+          3.0,
+          19.4400368
+        ],
+        [
+          2,
+          0.339996338,
+          0.114002228,
+          8.5,
+          2.7,
+          17.6222973
+        ],
+        [
+          5,
+          0.849990845,
+          0.240001678,
+          8.5,
+          1.80000019,
+          11.9565849
+        ],
+        [
+          10,
+          1.69998169,
+          0.330001831,
+          8.5,
+          0.3000004,
+          2.02136755
+        ],
+        [
+          15,
+          2.54997253,
+          0.270000458,
+          8.5,
+          -1.19999945,
+          -8.035707
+        ],
+        [
+          20,
+          3.39996338,
+          0.0600013733,
+          8.5,
+          -2.69999933,
+          -17.6222935
+        ],
+        [
+          25,
+          4.249954,
+          -0.299999237,
+          8.5,
+          -4.19999933,
+          -26.29479
+        ],
+        [
+          30,
+          5.099945,
+          -0.8100014,
+          8.5,
+          -5.70000029,
+          -33.8453445
+        ],
+        [
+          40,
+          6.79992676,
+          -2.27999878,
+          8.5,
+          -8.700002,
+          -45.6662064
+        ],
+        [
+          50,
+          8.499908,
+          -4.35000229,
+          8.5,
+          -11.7000036,
+          -54.0017662
+        ],
+        [
+          65,
+          11.049881,
+          -8.580006,
+          8.5,
+          -16.2000065,
+          -62.3144035
+        ]
+      ],
+      "finalHp": [
+        10,
+        10
+      ]
+    },
+    "skin-inside": {
+      "front": [
+        1.7,
+        0.0507500023,
+        0.0,
+        0.0
+      ],
+      "rear": [
+        3.1,
+        -0.3,
+        0.0,
+        0.0
+      ],
+      "velocity": [
+        8.5,
+        0.0
+      ],
+      "gravityScale": 0.0,
+      "blessed": false,
+      "detection": "None",
+      "firstHit": {
+        "step": 9,
+        "fixedTimeSinceLaunch": 0.16,
+        "actor": "front",
+        "frontHp": 9,
+        "rearHp": 10,
+        "arrowCenter": [
+          1.52998352,
+          0.0
+        ]
+      },
+      "firstInactiveStep": 19,
+      "samples": [],
+      "finalHp": [
+        9,
+        10
+      ]
+    },
+    "skin-outside": {
+      "front": [
+        1.7,
+        0.05175,
+        0.0,
+        0.0
+      ],
+      "rear": [
+        3.1,
+        -0.3,
+        0.0,
+        0.0
+      ],
+      "velocity": [
+        8.5,
+        0.0
+      ],
+      "gravityScale": 0.0,
+      "blessed": false,
+      "detection": "None",
+      "firstHit": {
+        "step": 17,
+        "fixedTimeSinceLaunch": 0.319999963,
+        "actor": "rear",
+        "frontHp": 10,
+        "rearHp": 9,
+        "arrowCenter": [
+          2.88996887,
+          0.0
+        ]
+      },
+      "firstInactiveStep": 27,
+      "samples": [],
+      "finalHp": [
+        10,
+        9
+      ]
+    },
+    "corner-between-steps": {
+      "front": [
+        1.625,
+        -0.484,
+        0.0,
+        3.0
+      ],
+      "rear": [
+        3.1,
+        -0.3,
+        0.0,
+        0.0
+      ],
+      "velocity": [
+        8.5,
+        0.0
+      ],
+      "gravityScale": 0.0,
+      "blessed": false,
+      "detection": "None",
+      "firstHit": {
+        "step": 17,
+        "fixedTimeSinceLaunch": 0.319999963,
+        "actor": "rear",
+        "frontHp": 10,
+        "rearHp": 9,
+        "arrowCenter": [
+          2.88996887,
+          0.0
+        ]
+      },
+      "firstInactiveStep": 27,
+      "samples": [],
+      "finalHp": [
+        10,
+        9
+      ]
+    }
+  }
+}

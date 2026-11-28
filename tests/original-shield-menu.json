@@ -1,0 +1,274 @@
+{
+  "build": "1062187",
+  "hz": 30,
+  "feetY": 0.875,
+  "cases": {
+    "partial": {
+      "nativeSaveSHA256": "044dbfc2f02c05eadc3f68886b90cb88384ffdca02abcc2eb2206a99c6a75356",
+      "menuTraceSHA256": "09766264e7f4b99b4202abdfbecd5ac30770ce11cc27d8688c4bc77a73c923c9",
+      "reloadTraceSHA256": "e972b21794c42c414e61276773245593c836bdfe3f4903dc6e16a837c2c3a842",
+      "shieldX": -5.90625,
+      "shieldStatus": 0,
+      "playerX": -6.1359644,
+      "walletOnDisk": 11,
+      "walletOnRead": 11,
+      "walletAfterContact": 12,
+      "coins": [
+        [
+          "Coin P1",
+          -6.90625,
+          2.6620905
+        ],
+        [
+          "Coin P2",
+          -6.32762,
+          1.9591937
+        ]
+      ],
+      "receipts": [
+        [
+          756,
+          11,
+          "Coin P2",
+          -6.32762
+        ]
+      ],
+      "menuFrame": 3749,
+      "purchaseFrame": null
+    },
+    "cancel": {
+      "nativeSaveSHA256": "58fbd2b80f09e9df8d0ba430972bb57261e82045136aff340f27d249932b1c53",
+      "menuTraceSHA256": "aae7c4199d11099c52d90db352242c4050c06d1f8eab965de948afbbba8a91af",
+      "reloadTraceSHA256": "bf9aa64ae194d49fd00c3c54fa63cf314278787e279925a0346b2a5996fd1166",
+      "shieldX": -5.90625,
+      "shieldStatus": 0,
+      "playerX": -6.0937586,
+      "walletOnDisk": 11,
+      "walletOnRead": 11,
+      "walletAfterContact": 12,
+      "coins": [
+        [
+          "Coin P1",
+          -6.90625,
+          2.6620905
+        ],
+        [
+          "Coin P2",
+          -6.3590126,
+          2.1931512
+        ]
+      ],
+      "receipts": [
+        [
+          1604,
+          11,
+          "Coin P2",
+          -6.3590126
+        ]
+      ],
+      "menuFrame": 2739,
+      "purchaseFrame": null
+    },
+    "full": {
+      "nativeSaveSHA256": "a179b7b3b086c0e6328ccb08723446f0b6504bf394b2a68584a7520251b2c8aa",
+      "menuTraceSHA256": "71447b0a4f4c4ffe7de15ac09b0ecb520cc4eb018b09292cdb0c5ca962a49fdd",
+      "reloadTraceSHA256": "ec2956a1aad2c4d3114349d01c121d7e09168f45f9c6be0548a1ffe1632070eb",
+      "shieldX": -5.90625,
+      "shieldStatus": 1,
+      "playerX": -6.1359644,
+      "walletOnDisk": 7,
+      "walletOnRead": 7,
+      "walletAfterContact": 10,
+      "coins": [
+        [
+          "Coin P1",
+          -6.90625,
+          2.6620905
+        ],
+        [
+          "Coin P2",
+          -6.50625,
+          2.7476006
+        ],
+        [
+          "Coin P3",
+          -6.10625,
+          2.79402
+        ],
+        [
+          "Coin P4",
+          -5.70625,
+          2.79402
+        ],
+        [
+          "Coin P5",
+          -5.30625,
+          2.7476006
+        ],
+        [
+          "Coin P6",
+          -4.90625,
+          2.6620905
+        ]
+      ],
+      "receipts": [
+        [
+          1253,
+          7,
+          "Coin P4",
+          -5.70625
+        ],
+        [
+          1253,
+          8,
+          "Coin P2",
+          -6.50625
+        ],
+        [
+          1253,
+          9,
+          "Coin P3",
+          -6.10625
+        ]
+      ],
+      "menuFrame": 3072,
+      "purchaseFrame": 3070
+    },
+    "settled": {
+      "nativeSaveSHA256": "32a0fbe973a2b8c9a7a0e40b9817bc1017189aa7c67da177da9da110319b8b0e",
+      "menuTraceSHA256": "9b50abbed7b33fa1e383f18da655cab56998c741302166ff05c9ad4be8ad1d6e",
+      "reloadTraceSHA256": "269169d289d5f413dbdb15bf5652d2218c153d06a4e0762a89a4e1da7b89a2a4",
+      "shieldX": -5.90625,
+      "shieldStatus": 1,
+      "playerX": -5.9581375,
+      "walletOnDisk": 7,
+      "walletOnRead": 7,
+      "walletAfterContact": 7,
+      "coins": [],
+      "receipts": [],
+      "menuFrame": 1096,
+      "purchaseFrame": 1050
+    }
+  },
+  "fade": {
+    "traceSHA256": "7044df7aed215ee53e568bc1684f8bdf641fa66a63891900bc857a1a9ea2d4f6",
+    "activeByFrame": [
+      [
+        0,
+        6
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        10,
+        0
+      ],
+      [
+        11,
+        0
+      ],
+      [
+        12,
+        0
+      ],
+      [
+        13,
+        0
+      ],
+      [
+        14,
+        0
+      ],
+      [
+        15,
+        0
+      ],
+      [
+        16,
+        0
+      ],
+      [
+        17,
+        0
+      ],
+      [
+        18,
+        0
+      ],
+      [
+        19,
+        0
+      ],
+      [
+        20,
+        0
+      ]
+    ],
+    "menuByFrame": [
+      [
+        3,
+        6,
+        "d7df3d31f1063140dd04b09e12c05b26f9e82c6cbfe89ba075d44efc8e6685cc",
+        "115ee5ab069601ce288f696e0974446608f3078b00206d5321f8088d8c10646f"
+      ],
+      [
+        4,
+        6,
+        "34ec75d4e1d300c06c7a4af51759f50e0e1c29fa77dcaca2c8119de0203aca62",
+        "d1a7329e0766043e54f81232f7fd37806899e00e6fda1bb9a06ca071df85ab43"
+      ],
+      [
+        5,
+        0,
+        "0a75bc26d9150fa64073e3215f39faecdaac1a5374935e9a161d84a7d7485f4b",
+        "f56115189dffc097e160ccc4ee959647823af101f5f8691be33b2e0acbac5656"
+      ],
+      [
+        6,
+        0,
+        "95830b478eae772355a8aaa681cb1844c04cad8359c3c5701bcb4616b91159ac",
+        "e6e6f510a83130d3b9cf0da14e76644d91759f8493f6b14a0533c04c9f7992e2"
+      ],
+      [
+        7,
+        0,
+        "4685b598db2731c3f20b6bc0047ef1c38412ec98421e9186ff79ef461003dc49",
+        "b5c42a3b71509d594712d22d4e92301bab0774c9ea60c97ea889ae1643e3efb0"
+      ]
+    ]
+  }
+}

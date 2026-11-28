@@ -1,0 +1,210 @@
+{
+  "source": "Kingdom: Classic / Steam build 1062187, isolated first-day observation at 30 frames per second",
+  "managedSHA256": "f74f9e2266eb1d1b97557a15a249adc46cbe20ddc977d5754fe06e392ec14b8e",
+  "captureFrames": 3000,
+  "clumps": [
+    {
+      "nativeId": -57128,
+      "startFrame": 0,
+      "x": 71.5,
+      "interval": 24.6743317,
+      "age": 0.0333333351,
+      "initialCount": 0,
+      "frameSeconds": 0.0333333351,
+      "checks": [
+        {
+          "frame": 740,
+          "previousAge": 24.6666336,
+          "age": 0.0,
+          "living": 1,
+          "positions": [
+            71.5
+          ]
+        },
+        {
+          "frame": 1481,
+          "previousAge": 24.6666336,
+          "age": 0.0,
+          "living": 2,
+          "positions": [
+            72.73891,
+            71.5
+          ]
+        },
+        {
+          "frame": 2222,
+          "previousAge": 24.6666336,
+          "age": 0.0,
+          "living": 3,
+          "positions": [
+            72.70512,
+            70.43915,
+            71.5
+          ]
+        },
+        {
+          "frame": 2963,
+          "previousAge": 24.6666336,
+          "age": 0.0,
+          "living": 3,
+          "positions": [
+            67.16459,
+            73.29248,
+            72.96017
+          ]
+        }
+      ]
+    },
+    {
+      "nativeId": -56896,
+      "startFrame": 0,
+      "x": -163.5,
+      "interval": 24.8846569,
+      "age": 0.0333333351,
+      "initialCount": 0,
+      "frameSeconds": 0.0333333351,
+      "checks": [
+        {
+          "frame": 746,
+          "previousAge": 24.86663,
+          "age": 0.0,
+          "living": 1,
+          "positions": [
+            -163.5
+          ]
+        },
+        {
+          "frame": 1493,
+          "previousAge": 24.86663,
+          "age": 0.0,
+          "living": 2,
+          "positions": [
+            -161.323853,
+            -163.5
+          ]
+        },
+        {
+          "frame": 2240,
+          "previousAge": 24.86663,
+          "age": 0.0,
+          "living": 3,
+          "positions": [
+            -163.072678,
+            -163.936218,
+            -163.5
+          ]
+        },
+        {
+          "frame": 2987,
+          "previousAge": 24.86663,
+          "age": 0.0,
+          "living": 3,
+          "positions": [
+            -162.699524,
+            -166.992859,
+            -164.22818
+          ]
+        }
+      ]
+    },
+    {
+      "nativeId": -56806,
+      "startFrame": 0,
+      "x": 8.0,
+      "interval": 24.8033466,
+      "age": 0.0333333351,
+      "initialCount": 0,
+      "frameSeconds": 0.0333333351,
+      "checks": [
+        {
+          "frame": 744,
+          "previousAge": 24.7999649,
+          "age": 0.0,
+          "living": 1,
+          "positions": [
+            8.0
+          ]
+        },
+        {
+          "frame": 1489,
+          "previousAge": 24.7999649,
+          "age": 0.0,
+          "living": 2,
+          "positions": [
+            6.33075571,
+            8.0
+          ]
+        },
+        {
+          "frame": 2234,
+          "previousAge": 24.7999649,
+          "age": 0.0,
+          "living": 2,
+          "positions": [
+            10.3144512,
+            8.0
+          ]
+        },
+        {
+          "frame": 2979,
+          "previousAge": 24.7999649,
+          "age": 0.0,
+          "living": 1,
+          "positions": [
+            8.0
+          ]
+        }
+      ]
+    },
+    {
+      "nativeId": -56764,
+      "startFrame": 0,
+      "x": -10.0,
+      "interval": 24.7727489,
+      "age": 0.0333333351,
+      "initialCount": 0,
+      "frameSeconds": 0.0333333351,
+      "checks": [
+        {
+          "frame": 743,
+          "previousAge": 24.7666321,
+          "age": 0.0,
+          "living": 1,
+          "positions": [
+            -10.0
+          ]
+        }
+      ]
+    },
+    {
+      "nativeId": -60870,
+      "startFrame": 1335,
+      "x": -14.5,
+      "interval": 24.69443,
+      "age": 0.100000009,
+      "initialCount": 0,
+      "frameSeconds": 0.0333333351,
+      "checks": [
+        {
+          "frame": 2073,
+          "previousAge": 24.6666336,
+          "age": 0.0,
+          "living": 1,
+          "positions": [
+            -14.5
+          ]
+        },
+        {
+          "frame": 2814,
+          "previousAge": 24.6666336,
+          "age": 0.0,
+          "living": 2,
+          "positions": [
+            -16.2265072,
+            -14.5
+          ]
+        }
+      ]
+    }
+  ]
+}

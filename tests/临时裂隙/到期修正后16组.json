@@ -1,0 +1,98 @@
+[
+  {
+    "phase": 0,
+    "partial": false,
+    "age": 900,
+    "wallet": 9
+  },
+  {
+    "phase": 0,
+    "partial": true,
+    "age": 900,
+    "wallet": 8
+  },
+  {
+    "phase": 1,
+    "partial": false,
+    "age": 900,
+    "wallet": 9
+  },
+  {
+    "phase": 1,
+    "partial": true,
+    "age": 900,
+    "wallet": 8
+  },
+  {
+    "phase": 2,
+    "partial": false,
+    "age": 900,
+    "wallet": 9
+  },
+  {
+    "phase": 2,
+    "partial": true,
+    "age": 900,
+    "wallet": 8
+  },
+  {
+    "phase": 3,
+    "partial": false,
+    "age": 900,
+    "wallet": 9
+  },
+  {
+    "phase": 3,
+    "partial": true,
+    "age": 900,
+    "wallet": 8
+  },
+  {
+    "phase": 4,
+    "partial": false,
+    "age": 900,
+    "wallet": 9
+  },
+  {
+    "phase": 4,
+    "partial": true,
+    "age": 900,
+    "wallet": 8
+  },
+  {
+    "phase": 5,
+    "partial": false,
+    "age": 900,
+    "wallet": 9
+  },
+  {
+    "phase": 5,
+    "partial": true,
+    "age": 900,
+    "wallet": 8
+  },
+  {
+    "phase": 6,
+    "partial": false,
+    "age": 900,
+    "wallet": 9
+  },
+  {
+    "phase": 6,
+    "partial": true,
+    "age": 900,
+    "wallet": 8
+  },
+  {
+    "phase": 7,
+    "partial": false,
+    "age": 900,
+    "wallet": 9
+  },
+  {
+    "phase": 7,
+    "partial": true,
+    "age": 900,
+    "wallet": 8
+  }
+]

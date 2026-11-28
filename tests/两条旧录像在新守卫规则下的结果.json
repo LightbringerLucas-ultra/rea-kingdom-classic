@@ -1,0 +1,105 @@
+{
+  "engine": "certified-pl9yu20p",
+  "runs": {
+    "old31": {
+      "sourceTape": "93811213b5deedb0b95d41b8abb0c261c5648a98789eaec4919831a62916b40e",
+      "beforeAfter": [
+        {
+          "step": 66950,
+          "day": 12,
+          "equal": true,
+          "checkpoint": "day12-gate0.json"
+        },
+        {
+          "step": 84925,
+          "day": 15,
+          "equal": false,
+          "checkpoint": "day15-gate1.json"
+        }
+      ],
+      "gates": [
+        {
+          "day": 14,
+          "step": 79633,
+          "time": 3166.8999999977773,
+          "offsets": [
+            -166
+          ]
+        }
+      ],
+      "inputSteps": 152497,
+      "firstGuardDifference": {
+        "step": 79633,
+        "time": 3166.8999999977773,
+        "gateHP": 0,
+        "old": 7.500000000000002,
+        "current": 7.466666666666669
+      },
+      "firstEnemyOrQueueDifference": {
+        "step": 79832,
+        "time": 3174.366666664437,
+        "old": "[3472628000,[[3888,\"greed\"],[3897,\"floater\"],[3899,\"tough\"],[3903,\"greed\"],[3904,\"greed\"],[3905,\"greed\"],[3906,\"greed\"],[3908,\"greed\"],[3912,\"tough\"],[3915,\"greed\"],[3916,\"tough\"],[3922,\"greed\"],[3923,\"greed\"],[3924,\"tough\"],[3925,\"tough\"],[3928,\"tough\"],[3930,\"greed\"],[3931,\"greed\"],[3932,\"tough\"]],[[6,5,0.3162992133758979]]]",
+        "current": "[3472628000,[[3888,\"greed\"],[3897,\"floater\"],[3899,\"tough\"],[3903,\"greed\"],[3904,\"greed\"],[3905,\"greed\"],[3906,\"greed\"],[3908,\"greed\"],[3912,\"tough\"],[3915,\"greed\"],[3916,\"tough\"],[3922,\"greed\"],[3923,\"greed\"],[3924,\"tough\"],[3925,\"tough\"],[3928,\"tough\"],[3930,\"greed\"],[3931,\"greed\"],[3932,\"tough\"]],[[6,6,0.3162992133758979]]]"
+      },
+      "end": {
+        "step": 97016,
+        "day": 16,
+        "time": 3829.3149999971856,
+        "status": "lost",
+        "gates": 1,
+        "saveSHA256": "70f70b0879b1adcbf585382fa1de5caf7cf2bfc9be5260dd090341c4dee24e9f",
+        "equalOldSave": false
+      }
+    },
+    "old45": {
+      "sourceTape": "96b73a121995728ebe1b9f1bebaf0b19e3014eb16e366123081f2bdb61f06f6f",
+      "beforeAfter": [
+        {
+          "step": 85655,
+          "day": 12,
+          "equal": true,
+          "checkpoint": "day12-gate0.json"
+        },
+        {
+          "step": 108918,
+          "day": 15,
+          "equal": false,
+          "checkpoint": "day15-gate1.json"
+        }
+      ],
+      "gates": [
+        {
+          "day": 14,
+          "step": 107109,
+          "time": 3329.799999997629,
+          "offsets": [
+            -166
+          ]
+        }
+      ],
+      "inputSteps": 339683,
+      "firstGuardDifference": {
+        "step": 107109,
+        "time": 3329.799999997629,
+        "gateHP": 0,
+        "old": 6.5333333333333385,
+        "current": 6.500000000000005
+      },
+      "firstEnemyOrQueueDifference": {
+        "step": 107304,
+        "time": 3336.299999997623,
+        "old": "[2811131249,[[4389,\"greed\"],[4390,\"greed\"],[4391,\"greed\"],[4392,\"tough\"],[4393,\"greed\"],[4394,\"greed\"],[4395,\"greed\"],[4396,\"tough\"],[4397,\"greed\"],[4398,\"greed\"],[4399,\"greed\"],[4400,\"greed\"],[4401,\"tough\"],[4402,\"tough\"],[4403,\"greed\"],[4404,\"greed\"],[4406,\"greed\"],[4480,\"greed\"],[4487,\"tough\"],[4488,\"floater\"],[4489,\"greed\"],[4490,\"tough\"],[4491,\"greed\"],[4492,\"floater\"],[4493,\"tough\"],[4497,\"tough\"],[4499,\"greed\"],[4500,\"greed\"],[4501,\"greed\"]],[[6,11,0.11168990076209262]]]",
+        "current": "[2811131249,[[4389,\"greed\"],[4390,\"greed\"],[4391,\"greed\"],[4392,\"tough\"],[4393,\"greed\"],[4394,\"greed\"],[4395,\"greed\"],[4396,\"tough\"],[4397,\"greed\"],[4398,\"greed\"],[4399,\"greed\"],[4400,\"greed\"],[4401,\"tough\"],[4402,\"tough\"],[4403,\"greed\"],[4404,\"greed\"],[4406,\"greed\"],[4480,\"greed\"],[4487,\"tough\"],[4488,\"floater\"],[4489,\"greed\"],[4490,\"tough\"],[4491,\"greed\"],[4492,\"floater\"],[4493,\"tough\"],[4497,\"tough\"],[4499,\"greed\"],[4500,\"greed\"],[4501,\"greed\"]],[[6,12,0.11168990076209262]]]"
+      },
+      "end": {
+        "step": 137997,
+        "day": 18,
+        "time": 4315.961666666404,
+        "status": "lost",
+        "gates": 1,
+        "saveSHA256": "a3b3068412c7b737e97a6d349bec6ff8c2646c5ca7a09aee1ada48c5cfac3c6c",
+        "equalOldSave": false
+      }
+    }
+  }
+}

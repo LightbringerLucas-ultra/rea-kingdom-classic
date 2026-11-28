@@ -1,0 +1,89 @@
+{
+  "build": 1062187,
+  "lineage": {
+    "from": "BY",
+    "to": "CH",
+    "source": "6d74d2b54f685c9fffc653fefdb93b366ca8c513af28a5435a735d88220d6960"
+  },
+  "paid": [
+    {
+      "line": 430,
+      "day": 22,
+      "hour": 8.820248,
+      "x": "-21.000",
+      "item": "Wall0(Clone)"
+    },
+    {
+      "line": 440,
+      "day": 22,
+      "hour": 9.190271,
+      "x": "-26.210",
+      "item": "Wall0(Clone)"
+    }
+  ],
+  "westFlag": {
+    "line": 446,
+    "day": 22,
+    "hour": 10.29364,
+    "flags": "-26.960:4:False",
+    "knights": "",
+    "gates": "-146.000:100:False,-198.000:100:False,-240.781:100:True,189.000:100:True"
+  },
+  "built": [
+    {
+      "line": 473,
+      "day": 22,
+      "hour": 16.46045,
+      "x": "-21.000",
+      "type": "Wall1(Clone)",
+      "hp": "25",
+      "level": "1"
+    },
+    {
+      "line": 474,
+      "day": 22,
+      "hour": 17.62047,
+      "x": "-26.210",
+      "type": "Wall1(Clone)",
+      "hp": "25",
+      "level": "1"
+    }
+  ],
+  "standing": {
+    "line": 476,
+    "day": 22,
+    "hour": 18.30049,
+    "walls": "Wall1(Clone)@-26.210,Wall1(Clone)@-21.000",
+    "workers": "1",
+    "archers": "2",
+    "knights": "0"
+  },
+  "fell": [
+    {
+      "line": 487,
+      "day": 23,
+      "hour": 0.7106195,
+      "x": "-26.210",
+      "type": "Wall1(Clone)",
+      "hp": "-15",
+      "level": "1"
+    },
+    {
+      "line": 488,
+      "day": 23,
+      "hour": 1.750619,
+      "x": "-21.000",
+      "type": "Wall1(Clone)",
+      "hp": "-15",
+      "level": "1"
+    }
+  ],
+  "after": {
+    "line": 489,
+    "day": 23,
+    "hour": 2.300618,
+    "flags": "",
+    "knights": "",
+    "gates": "-146.000:100:False,-198.000:100:False,-240.781:100:True,189.000:100:True"
+  }
+}

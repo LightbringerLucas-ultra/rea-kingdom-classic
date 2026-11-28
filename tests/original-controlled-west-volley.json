@@ -1,0 +1,169 @@
+{
+  "build": 1062187,
+  "scenario": "controlled-west-sortie",
+  "setup": "A saved west knight and two existing tower archers were placed east of the intact western portal. Original assignment and charge methods were called once. Native AI, projectile impulses, collisions and damage ran normally.",
+  "sourceSaveSha256": "23c451346e1a4d42687a9e519e66f88f3dda6c80f75bdef50e8e12dd10113e18",
+  "traceSha256": "5c1c02a96026adf25805428a7eac2f3cebaeae666b22addf2443a455cc61a088",
+  "kingdomDay": 21,
+  "hour": 13.4431,
+  "captain": {
+    "side": "Left",
+    "position": [
+      -141.8,
+      0.882
+    ],
+    "escorts": 2,
+    "canCharge": true
+  },
+  "gate": {
+    "position": [
+      -146.0,
+      0.0
+    ],
+    "startingHp": 100,
+    "selectedByCharge": [
+      "Charge",
+      -146.0,
+      0.0
+    ]
+  },
+  "launchColumns": [
+    "flight",
+    "frame",
+    "shooter",
+    "startX",
+    "startY",
+    "impulseX",
+    "impulseY",
+    "mass",
+    "gravityScale",
+    "perfect",
+    "targetX"
+  ],
+  "launches": [
+    [
+      1,
+      391,
+      -47350,
+      -140.944,
+      1.282,
+      -6.177,
+      6.177,
+      1.0,
+      1.0,
+      false,
+      -146.0
+    ],
+    [
+      2,
+      392,
+      -24802,
+      -141.164,
+      1.283,
+      -7.097,
+      7.097,
+      1.0,
+      1.0,
+      false,
+      -146.0
+    ],
+    [
+      3,
+      443,
+      -47350,
+      -140.944,
+      1.283,
+      -6.554,
+      6.554,
+      1.0,
+      1.0,
+      false,
+      -146.0
+    ],
+    [
+      4,
+      444,
+      -24802,
+      -141.164,
+      1.283,
+      -6.035,
+      6.035,
+      1.0,
+      1.0,
+      false,
+      -146.0
+    ]
+  ],
+  "hitColumns": [
+    "flight",
+    "contactFrame",
+    "contactX",
+    "contactY",
+    "before",
+    "damageFrame",
+    "source",
+    "damage",
+    "after",
+    "contactShooter",
+    "damageShooter"
+  ],
+  "hits": [
+    [
+      2,
+      411,
+      -145.565,
+      2.707,
+      100,
+      411,
+      "Arrow",
+      1,
+      99,
+      -24802,
+      -24802
+    ],
+    [
+      1,
+      413,
+      -145.391,
+      1.734,
+      99,
+      413,
+      "Arrow",
+      1,
+      98,
+      -47350,
+      -47350
+    ],
+    [
+      3,
+      464,
+      -145.531,
+      2.09,
+      98,
+      464,
+      "Arrow",
+      1,
+      97,
+      -47350,
+      -47350
+    ],
+    [
+      4,
+      465,
+      -145.389,
+      1.727,
+      97,
+      465,
+      "Arrow",
+      1,
+      96,
+      -24802,
+      -24802
+    ]
+  ],
+  "final": {
+    "shots": 4,
+    "hits": 4,
+    "hp": 96
+  }
+}

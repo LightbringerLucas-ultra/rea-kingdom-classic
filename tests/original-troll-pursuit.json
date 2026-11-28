@@ -1,0 +1,717 @@
+{
+ "build": 1062187,
+ "rate": 30,
+ "physicsRate": 50,
+ "campX": -4,
+ "method": "隔离原生场景，使用传送门同一 EnemyBlueprint 创建普通、披甲敌人。实验控制国王和近身探针的站位。受击、日出回调、掉冠、选择与拾取由原有组件执行。一个新进程仅复制第72帧的原生 AUTO 读取。",
+ "rawSHA256": {
+  "field2-observations.log": "b1e99bff59419c4a9b89015a448eab0a19108cee8796a199e9fafb2b9bcd62ec",
+  "restore2-observations.log": "ec54fc08e05bd92d48e21838d345429dfdd0738a7e9945f585d96bce05dd0d8e",
+  "progress-points/chasing.dat": "77101b235d10c05de04ed6bff8e3851231b9c5120643f2d05212132aac980bb6"
+ },
+ "archiveBytes": 582080,
+ "firstKingX": 86,
+ "turnKingX": 19,
+ "switchFrame": 60,
+ "saveFrame": 72,
+ "secondarySwitch": {
+  "frame": 305,
+  "x": 82
+ },
+ "origin": {
+  "normal": {
+   "x": 38.0,
+   "hp": 1
+  },
+  "armor": {
+   "x": 44.0,
+   "hp": 4
+  },
+  "arrow": {
+   "x": 57.0,
+   "hp": 4
+  },
+  "dawn": {
+   "x": -49.0,
+   "hp": 1
+  },
+  "near": {
+   "x": -69.0,
+   "hp": 1
+  }
+ },
+ "chaseStarts": {
+  "normal": [
+   {
+    "startFrame": 2,
+    "direction": 1,
+    "wait": 3.546877
+   },
+   {
+    "startFrame": 111,
+    "direction": -1,
+    "wait": 3.867908
+   },
+   {
+    "startFrame": 230,
+    "direction": -1,
+    "wait": 4.488008
+   }
+  ],
+  "armor": [
+   {
+    "startFrame": 2,
+    "direction": 1,
+    "wait": 3.575955
+   },
+   {
+    "startFrame": 112,
+    "direction": -1,
+    "wait": 3.273813
+   },
+   {
+    "startFrame": 213,
+    "direction": -1,
+    "wait": 3.651165
+   }
+  ],
+  "arrow": [
+   {
+    "startFrame": 2,
+    "direction": 1,
+    "wait": 4.088949
+   },
+   {
+    "startFrame": 127,
+    "direction": -1,
+    "wait": 4.551871
+   },
+   {
+    "startFrame": 309,
+    "direction": -1,
+    "wait": 3.976984
+   }
+  ],
+  "dawn": [
+   {
+    "startFrame": 2,
+    "direction": 1,
+    "wait": 4.712152
+   },
+   {
+    "startFrame": 146,
+    "direction": 1,
+    "wait": 4.021484
+   }
+  ],
+  "near": [
+   {
+    "startFrame": 2,
+    "direction": 1,
+    "wait": 4.538531
+   },
+   {
+    "startFrame": 141,
+    "direction": 1,
+    "wait": 4.717779
+   },
+   {
+    "startFrame": 307,
+    "direction": -1,
+    "wait": 3.161469
+   }
+  ]
+ },
+ "motion": {
+  "normal": {
+   "atSave": {
+    "frame": 72,
+    "time": 21.0213089,
+    "kingX": 19.0,
+    "crownX": null,
+    "x": 40.4576454,
+    "vx": 1.88,
+    "state": "Chase",
+    "hp": 1,
+    "loot": "-",
+    "targetLoot": "-",
+    "attackTarget": "-",
+    "retreat": false
+   },
+   "turn": {
+    "frame": 112,
+    "time": 22.354641,
+    "kingX": 19.0,
+    "crownX": null,
+    "x": 42.86414,
+    "vx": -1.88,
+    "state": "Chase",
+    "hp": 1,
+    "loot": "-",
+    "targetLoot": "-",
+    "attackTarget": "-",
+    "retreat": false
+   }
+  },
+  "armor": {
+   "atSave": {
+    "frame": 72,
+    "time": 21.0213089,
+    "kingX": 19.0,
+    "crownX": null,
+    "x": 45.7002449,
+    "vx": 1.88,
+    "state": "Chase",
+    "hp": 4,
+    "loot": "-",
+    "targetLoot": "-",
+    "attackTarget": "-",
+    "retreat": false
+   },
+   "turn": {
+    "frame": 113,
+    "time": 22.3879757,
+    "kingX": 19.0,
+    "crownX": null,
+    "x": 48.10674,
+    "vx": -1.88,
+    "state": "Chase",
+    "hp": 4,
+    "loot": "-",
+    "targetLoot": "-",
+    "attackTarget": "-",
+    "retreat": false
+   }
+  },
+  "arrow": {
+   "atSave": {
+    "frame": 72,
+    "time": 21.0213089,
+    "kingX": 19.0,
+    "crownX": null,
+    "x": 58.4879036,
+    "vx": 1.88,
+    "state": "Chase",
+    "hp": 4,
+    "loot": "-",
+    "targetLoot": "-",
+    "attackTarget": "-",
+    "retreat": false
+   },
+   "turn": {
+    "frame": 128,
+    "time": 22.8879757,
+    "kingX": 19.0,
+    "crownX": null,
+    "x": 61.8344345,
+    "vx": -1.88,
+    "state": "Chase",
+    "hp": 3,
+    "loot": "-",
+    "targetLoot": "-",
+    "attackTarget": "-",
+    "retreat": false
+   }
+  }
+ },
+ "interruptions": {
+  "near": [
+   {
+    "frame": 220,
+    "time": 25.9546413,
+    "kingX": 19.0,
+    "crownX": null,
+    "x": 20.4,
+    "vx": 0.0,
+    "state": "Chase",
+    "hp": 1,
+    "loot": "-",
+    "targetLoot": "-",
+    "attackTarget": "-",
+    "retreat": false
+   },
+   {
+    "frame": 221,
+    "time": 25.9879742,
+    "kingX": 19.0,
+    "crownX": null,
+    "x": 20.4751987,
+    "vx": 1.88,
+    "state": "Chase",
+    "hp": 1,
+    "loot": "-",
+    "targetLoot": "-",
+    "attackTarget": "-",
+    "retreat": false
+   },
+   {
+    "frame": 227,
+    "time": 26.1879749,
+    "kingX": 19.0,
+    "crownX": null,
+    "x": 20.8511944,
+    "vx": -8.0,
+    "state": "Charge",
+    "hp": 1,
+    "loot": "-",
+    "targetLoot": "-",
+    "attackTarget": "Player(Clone)",
+    "retreat": false
+   },
+   {
+    "frame": 233,
+    "time": 26.3879757,
+    "kingX": 19.0,
+    "crownX": 19.0625,
+    "x": 19.2511959,
+    "vx": 0.0,
+    "state": "Charge",
+    "hp": 1,
+    "loot": "-",
+    "targetLoot": "-",
+    "attackTarget": "Player(Clone)",
+    "retreat": false
+   },
+   {
+    "frame": 306,
+    "time": 27.3982162,
+    "kingX": 82.0,
+    "crownX": 14.91981,
+    "x": 18.2949066,
+    "vx": 0.0,
+    "state": "Chase",
+    "hp": 1,
+    "loot": "-",
+    "targetLoot": "-",
+    "attackTarget": "Player(Clone)",
+    "retreat": false
+   },
+   {
+    "frame": 307,
+    "time": 27.4082165,
+    "kingX": 82.0,
+    "crownX": 14.8413534,
+    "x": 18.2949066,
+    "vx": -3.0,
+    "state": "Chase",
+    "hp": 1,
+    "loot": "-",
+    "targetLoot": "-",
+    "attackTarget": "Player(Clone)",
+    "retreat": false
+   },
+   {
+    "frame": 346,
+    "time": 28.435215,
+    "kingX": 82.0,
+    "crownX": 14.42495,
+    "x": 16.3077068,
+    "vx": -1.28,
+    "state": "GrabLoot",
+    "hp": 1,
+    "loot": "-",
+    "targetLoot": "Crown(Clone)",
+    "attackTarget": "Player(Clone)",
+    "retreat": false
+   },
+   {
+    "frame": 365,
+    "time": 29.0685482,
+    "kingX": 82.0,
+    "crownX": 14.4633942,
+    "x": 14.632144,
+    "vx": -2.049618,
+    "state": "Retreat",
+    "hp": 1,
+    "loot": "Crown(Clone)",
+    "targetLoot": "Crown(Clone)",
+    "attackTarget": "Player(Clone)",
+    "retreat": true
+   }
+  ],
+  "dawn": [
+   {
+    "frame": 175,
+    "time": 24.4546413,
+    "kingX": 19.0,
+    "crownX": null,
+    "x": -40.5282135,
+    "vx": 1.88,
+    "state": "Chase",
+    "hp": 1,
+    "loot": "-",
+    "targetLoot": "-",
+    "attackTarget": "-",
+    "retreat": true
+   },
+   {
+    "frame": 176,
+    "time": 24.4879742,
+    "kingX": 19.0,
+    "crownX": null,
+    "x": -40.45301,
+    "vx": 1.88,
+    "state": "Retreat",
+    "hp": 1,
+    "loot": "-",
+    "targetLoot": "-",
+    "attackTarget": "-",
+    "retreat": true
+   },
+   {
+    "frame": 177,
+    "time": 24.5213089,
+    "kingX": 19.0,
+    "crownX": null,
+    "x": -40.56021,
+    "vx": -2.68,
+    "state": "Retreat",
+    "hp": 1,
+    "loot": "-",
+    "targetLoot": "-",
+    "attackTarget": "-",
+    "retreat": true
+   }
+  ],
+  "arrow": [
+   {
+    "frame": 94,
+    "time": 21.7546425,
+    "kingX": 19.0,
+    "crownX": null,
+    "x": 59.8415565,
+    "vx": 1.88,
+    "state": "Chase",
+    "hp": 4,
+    "loot": "-",
+    "targetLoot": "-",
+    "attackTarget": "-",
+    "retreat": false
+   },
+   {
+    "frame": 95,
+    "time": 21.7879753,
+    "kingX": 19.0,
+    "crownX": null,
+    "x": 59.91676,
+    "vx": -2.12,
+    "state": "Chase",
+    "hp": 4,
+    "loot": "-",
+    "targetLoot": "-",
+    "attackTarget": "-",
+    "retreat": false
+   },
+   {
+    "frame": 96,
+    "time": 21.8213081,
+    "kingX": 19.0,
+    "crownX": null,
+    "x": 59.9919624,
+    "vx": 1.88,
+    "state": "Chase",
+    "hp": 4,
+    "loot": "-",
+    "targetLoot": "-",
+    "attackTarget": "-",
+    "retreat": false
+   },
+   {
+    "frame": 102,
+    "time": 22.0213089,
+    "kingX": 19.0,
+    "crownX": null,
+    "x": 60.3679771,
+    "vx": 1.88,
+    "state": "Chase",
+    "hp": 3,
+    "loot": "-",
+    "targetLoot": "-",
+    "attackTarget": "-",
+    "retreat": false
+   },
+   {
+    "frame": 103,
+    "time": 22.0546417,
+    "kingX": 19.0,
+    "crownX": null,
+    "x": 60.40558,
+    "vx": 1.88,
+    "state": "Chase",
+    "hp": 3,
+    "loot": "-",
+    "targetLoot": "-",
+    "attackTarget": "-",
+    "retreat": false
+   }
+  ]
+ },
+ "loadedAtFrame3": [
+  {
+   "frame": 3,
+   "time": 0.5228305,
+   "kingX": 19.0,
+   "crownX": null,
+   "x": -67.08786,
+   "vx": 0.0,
+   "state": "Chase",
+   "hp": 1,
+   "loot": "-",
+   "targetLoot": "-",
+   "attackTarget": "-",
+   "retreat": false,
+   "direction": 1
+  },
+  {
+   "frame": 3,
+   "time": 0.5228305,
+   "kingX": 19.0,
+   "crownX": null,
+   "x": -46.958065,
+   "vx": 0.0,
+   "state": "Chase",
+   "hp": 1,
+   "loot": "-",
+   "targetLoot": "-",
+   "attackTarget": "-",
+   "retreat": false,
+   "direction": 1
+  },
+  {
+   "frame": 3,
+   "time": 0.5228305,
+   "kingX": 19.0,
+   "crownX": null,
+   "x": 40.4576454,
+   "vx": 0.0,
+   "state": "Chase",
+   "hp": 1,
+   "loot": "-",
+   "targetLoot": "-",
+   "attackTarget": "-",
+   "retreat": false,
+   "direction": -1
+  },
+  {
+   "frame": 3,
+   "time": 0.5228305,
+   "kingX": 19.0,
+   "crownX": null,
+   "x": 58.4879036,
+   "vx": 0.0,
+   "state": "Chase",
+   "hp": 4,
+   "loot": "-",
+   "targetLoot": "-",
+   "attackTarget": "-",
+   "retreat": false,
+   "direction": -1
+  },
+  {
+   "frame": 3,
+   "time": 0.5228305,
+   "kingX": 19.0,
+   "crownX": null,
+   "x": 45.7002449,
+   "vx": 0.0,
+   "state": "Chase",
+   "hp": 4,
+   "loot": "-",
+   "targetLoot": "-",
+   "attackTarget": "-",
+   "retreat": false,
+   "direction": -1
+  }
+ ],
+ "resumedSpeeds": [
+  {
+   "savedX": -67.08786,
+   "firstMotion": {
+    "frame": 53,
+    "time": 0.556163847,
+    "kingX": 19.0,
+    "crownX": null,
+    "x": -67.07495,
+    "vx": 0.645622969,
+    "state": "Chase",
+    "hp": 1,
+    "loot": "-",
+    "targetLoot": "-",
+    "attackTarget": "-",
+    "retreat": false
+   },
+   "fullMotion": {
+    "frame": 114,
+    "time": 2.589497,
+    "kingX": 19.0,
+    "crownX": null,
+    "x": -65.70886,
+    "vx": 1.88,
+    "state": "Chase",
+    "hp": 1,
+    "loot": "-",
+    "targetLoot": "-",
+    "attackTarget": "-",
+    "retreat": false
+   }
+  },
+  {
+   "savedX": -46.958065,
+   "firstMotion": {
+    "frame": 53,
+    "time": 0.556163847,
+    "kingX": 19.0,
+    "crownX": null,
+    "x": -46.94339,
+    "vx": 0.733784437,
+    "state": "Chase",
+    "hp": 1,
+    "loot": "-",
+    "targetLoot": "-",
+    "attackTarget": "-",
+    "retreat": false
+   },
+   "fullMotion": {
+    "frame": 114,
+    "time": 2.589497,
+    "kingX": 19.0,
+    "crownX": null,
+    "x": -45.4006729,
+    "vx": 1.88,
+    "state": "Chase",
+    "hp": 1,
+    "loot": "-",
+    "targetLoot": "-",
+    "attackTarget": "-",
+    "retreat": false
+   }
+  },
+  {
+   "savedX": 40.4576454,
+   "firstMotion": {
+    "frame": 53,
+    "time": 0.556163847,
+    "kingX": 19.0,
+    "crownX": null,
+    "x": 40.4437027,
+    "vx": -0.697163641,
+    "state": "Chase",
+    "hp": 1,
+    "loot": "-",
+    "targetLoot": "-",
+    "attackTarget": "-",
+    "retreat": false
+   },
+   "fullMotion": {
+    "frame": 114,
+    "time": 2.589497,
+    "kingX": 19.0,
+    "crownX": null,
+    "x": 38.9742279,
+    "vx": -1.88,
+    "state": "Chase",
+    "hp": 1,
+    "loot": "-",
+    "targetLoot": "-",
+    "attackTarget": "-",
+    "retreat": false
+   }
+  },
+  {
+   "savedX": 58.4879036,
+   "firstMotion": {
+    "frame": 53,
+    "time": 0.556163847,
+    "kingX": 19.0,
+    "crownX": null,
+    "x": 58.4806442,
+    "vx": -0.363001138,
+    "state": "Chase",
+    "hp": 4,
+    "loot": "-",
+    "targetLoot": "-",
+    "attackTarget": "-",
+    "retreat": false
+   },
+   "fullMotion": {
+    "frame": 114,
+    "time": 2.589497,
+    "kingX": 19.0,
+    "crownX": null,
+    "x": 57.6795044,
+    "vx": -1.88,
+    "state": "Chase",
+    "hp": 4,
+    "loot": "-",
+    "targetLoot": "-",
+    "attackTarget": "-",
+    "retreat": false
+   }
+  },
+  {
+   "savedX": 45.7002449,
+   "firstMotion": {
+    "frame": 53,
+    "time": 0.556163847,
+    "kingX": 19.0,
+    "crownX": null,
+    "x": 45.6926575,
+    "vx": -0.379368931,
+    "state": "Chase",
+    "hp": 4,
+    "loot": "-",
+    "targetLoot": "-",
+    "attackTarget": "-",
+    "retreat": false
+   },
+   "fullMotion": {
+    "frame": 114,
+    "time": 2.589497,
+    "kingX": 19.0,
+    "crownX": null,
+    "x": 44.85871,
+    "vx": -1.88,
+    "state": "Chase",
+    "hp": 4,
+    "loot": "-",
+    "targetLoot": "-",
+    "attackTarget": "-",
+    "retreat": false
+   }
+  }
+ ],
+ "end": {
+  "frame": 365,
+  "state": "GameOver"
+ },
+ "ogresInNativePresets": {
+  "blood": {
+   "samples": 202,
+   "max": 0
+  },
+  "final": {
+   "samples": 202,
+   "max": 0
+  },
+  "killer": {
+   "samples": 202,
+   "max": 20
+  },
+  "collapse": {
+   "samples": 202,
+   "max": 0
+  },
+  "defense": {
+   "samples": 202,
+   "max": 0
+  },
+  "recovery": {
+   "samples": 202,
+   "max": 0
+  },
+  "regular": {
+   "samples": 202,
+   "max": 0
+  }
+ }
+}

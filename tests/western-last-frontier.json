@@ -1,0 +1,207 @@
+{
+  "build": 1062187,
+  "说明": "来自三门战役在东外门剩1点时的同一真实存档。此处逐帧的最后一箭是在菜单分支重新打出。新分支随后用原版暂停菜单保存并退出。原生存档独立解码普通门，排除两处永久边界生成器。西骑士带弓手和前哨付款由后续同一次续局的原始记录核验。付款时原前哨为一级墙废墟，随后出现西旗，已采样时点的旗均不可投币。",
+  "source": {
+    "path": "richeast16/progress-points/portal-166-hp-1-four-gates-richeast16.dat",
+    "sha256": "732a71b48d600f9545c7359628d442cb39401bac79f5d434b9a8b5c10ee576c6",
+    "regular": [
+      [
+        -198,
+        100
+      ],
+      [
+        166,
+        1
+      ]
+    ],
+    "kingAndKnights": [
+      {
+        "name": "Knight(Clone)",
+        "x": 163.55292,
+        "gold": 6
+      },
+      {
+        "name": "Player(Clone)",
+        "x": 164.72037,
+        "gold": 2
+      }
+    ],
+    "loadedBy": "oneleftmenu",
+    "loadedHash": "732a71b48d600f9545c7359628d442cb39401bac79f5d434b9a8b5c10ee576c6"
+  },
+  "menuSave": {
+    "path": "oneleftmenu/progress-points/menu-after-eastern-outer.dat",
+    "sha256": "b3e826ee47ad6aabb4ce354621ac20f2411b7d68ac4ca34361aee3640b96f334",
+    "regular": [
+      [
+        -198,
+        100
+      ]
+    ],
+    "kingAndKnights": [
+      {
+        "name": "Knight(Clone)",
+        "x": 163.41339,
+        "gold": 6
+      },
+      {
+        "name": "Player(Clone)",
+        "x": 163.48851,
+        "gold": 2
+      }
+    ],
+    "loadedBy": "homecompany18",
+    "loadedHash": "b3e826ee47ad6aabb4ce354621ac20f2411b7d68ac4ca34361aee3640b96f334"
+  },
+  "menu": {
+    "path": "oneleftmenu/four-gates-oneleftmenu-observations.log",
+    "sha256": "f1f1a6d8b86669ee80548de9ff4465f9bdeec2e0ec306c5290707c5883fe76cc",
+    "lineCount": 32,
+    "rows": {
+      "lastHit": [
+        16,
+        "natural|day=18|hour=0.4558085|scaled=1.960|real=129.882|event=GateHit|type=Portal(Clone)|x=166.000|hp=0"
+      ],
+      "fall": [
+        18,
+        "natural|day=18|hour=0.4558085|scaled=1.960|real=129.886|event=GateFell|type=Portal(Clone)|x=166.000|hp=0"
+      ],
+      "request": [
+        21,
+        "natural|day=18|hour=0.4858085|scaled=2.231|real=131.845|event=request-pause-after-visible-fall|frame=1117|delta=0.271"
+      ],
+      "pause": [
+        22,
+        "natural|day=18|hour=0.4891418|scaled=2.264|real=132.264|event=normal-pause-input|frame=1118"
+      ],
+      "opened": [
+        24,
+        "menu|1118|Menu|2"
+      ],
+      "submit": [
+        31,
+        "submit|1148|Save and Quit|save=True"
+      ],
+      "nativeSave": [
+        32,
+        "native-save|1148|AUTO|   at System.Environment.get_StackTrace() /    at StudyObserver.MenuSaving(System.String slot) /    at PersistentManager.Save(System.String slotName) /    at Menu.OnButtonSaveAndQuit() /    at UnityEngine.Events.InvokableCall.Invoke(System.Object[] args) /    at UnityEngine.Events.InvokableCallList.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEventBase.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEvent.Invoke() /    at UnityEngine.UI.Button.Press() /    at UnityEngine.UI.Button.OnSubmit(UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(ISubmitHandler handler, UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(UnityEngine.GameObject target, UnityEngine.EventSystems.BaseEventData eventData, UnityEngine.EventSystems.EventFunction`1 functor) /    at StudyObserver.MenuInput(UnityEngine.Component game) /    at StudyObserver.WestMenuFrame() /    at StudyObserver.NaturalFrame() /    at StudyObserver.Update()"
+      ]
+    }
+  },
+  "knightCheckpoint": {
+    "path": "homecompany18/progress-points/western-knight-present-four-gates-homecompany18.dat",
+    "sha256": "0918334be3f039f51879225f0fe81671e9ece58d9358f65313aa809ae00a80f4",
+    "regular": [
+      [
+        -198,
+        100
+      ]
+    ],
+    "kingAndKnights": [
+      {
+        "name": "Knight(Clone)",
+        "x": -6.2275257,
+        "gold": 1
+      },
+      {
+        "name": "Player(Clone)",
+        "x": -4.65496,
+        "gold": 4
+      },
+      {
+        "name": "Knight(Clone)",
+        "x": 118.73935,
+        "gold": 6
+      }
+    ]
+  },
+  "day19Checkpoint": {
+    "path": "homecompany18/progress-points/day-19.dat",
+    "sha256": "0fc652ebc80529528ce9ff4850074989f72d9b36e4ed3127f8afc3f910ac0e4f",
+    "regular": [
+      [
+        -198,
+        100
+      ]
+    ],
+    "kingAndKnights": [
+      {
+        "name": "Player(Clone)",
+        "x": -13.399804,
+        "gold": 6
+      },
+      {
+        "name": "Knight(Clone)",
+        "x": -12.471055,
+        "gold": 2
+      },
+      {
+        "name": "Knight(Clone)",
+        "x": 117.000786,
+        "gold": 6
+      }
+    ]
+  },
+  "west": {
+    "path": "homecompany18/four-gates-homecompany18-observations.log",
+    "sha256": "dcc01e4d8413f1f6a7a0facd673ab2d29b3a64bbfaa9e2a301a550ca65f02a8e",
+    "lineCount": 765,
+    "rows": {
+      "loaded": [
+        3,
+        "natural|day=18|hour=0.4891418|scaled=0.529|real=4.207|event=portal-health-on-load|portals=189.000:100:True,-198.000:100:False,-240.781:100:True"
+      ],
+      "start": [
+        15,
+        "natural|day=18|hour=0.4891418|scaled=0.529|real=4.615|event=western-front|playerX=163.489|wallet=2|shields=-5.906:6:True,-5.375:6:True|flags=|knights=Right:163.413:GoToWall:3|site=Wall1 Wreck(Clone)@-99.995:1:True|gates=189.000:100:True,-198.000:100:False,-240.781:100:True"
+      ],
+      "shield": [
+        83,
+        "natural|day=18|hour=9.205858|scaled=87.696|real=45.303|event=ShieldPurchased|type=ShopShield(Clone)|x=-5.906|hp=-"
+      ],
+      "four": [
+        345,
+        "natural|day=18|hour=22.88948|scaled=224.529|real=134.290|event=western-front|playerX=10.298|wallet=6|shields=-5.906:6:False,-5.375:6:True|flags=|knights=Left:-10.930:GoToWall:4,Right:117.001:GoToWall:2|site=Wall1 Wreck(Clone)@-99.995:1:True|gates=189.000:100:True,-198.000:100:False,-240.781:100:True"
+      ],
+      "price": [
+        655,
+        "natural|day=19|hour=9.966242|scaled=335.296|real=203.807|event=western-front|playerX=-100.134|wallet=6|shields=-5.906:6:False,-5.375:6:True|flags=|knights=Left:-17.005:Assemble:4,Right:119.624:Assemble:2|site=Wall1 Wreck(Clone)@-99.995:1:True|gates=189.000:100:True,-198.000:100:False,-240.781:100:True"
+      ],
+      "repair": [
+        659,
+        "natural|day=19|hour=9.999578|scaled=335.629|real=204.325|event=two-front-receipt|object=Wall1 Wreck(Clone)|x=-99.995|purse=6"
+      ],
+      "flag": [
+        666,
+        "natural|day=19|hour=11.96962|scaled=355.329|real=214.426|event=western-front|playerX=-100.591|wallet=6|shields=-5.906:6:False,-5.375:6:True|flags=-100.745:4:False|knights=Left:-24.110:Assemble:4,Right:118.859:Assemble:2|site=-|gates=189.000:100:True,-198.000:100:False,-240.781:100:True"
+      ],
+      "lastFront": [
+        760,
+        "natural|day=19|hour=21.43151|scaled=450.012|real=264.955|event=western-front|playerX=-94.609|wallet=3|shields=-5.906:6:False,-5.375:6:True|flags=-100.745:4:False|knights=Left:-60.175:Assemble:4,Right:119.664:Assemble:2|site=-|gates=189.000:100:True,-198.000:100:False,-240.781:100:True"
+      ],
+      "lastSurvey": [
+        763,
+        "natural|day=19|hour=21.43151|scaled=450.012|real=265.054|event=survey|x=-94.609|wallet=3|castle=Castle6|archers=10|workers=2|knights=2|regularGates=1|farmers=2|fields=3|peasants=1|walls=Wall3(Clone)@-12.500,Wall3(Clone)@4.500,Wall2(Clone)@11.500,Wall1(Clone)@118.575|attackers=49|retreatFlag=50|enemies=50|daytime=True|safe=True|chest=0|crowned=False"
+      ],
+      "end": [
+        764,
+        "natural|day=19|hour=21.43151|scaled=450.012|real=265.055|event=finished|reason=game-over|won=False"
+      ]
+    },
+    "westernFrontChecks": {
+      "count": 60,
+      "first": 15,
+      "last": 760,
+      "ticketStates": [
+        "",
+        "-100.745:4:False"
+      ],
+      "gateStates": [
+        "-198.000:100:False"
+      ],
+      "samplesWithFlag": 14
+    },
+    "orders": [],
+    "gateHits": []
+  }
+}

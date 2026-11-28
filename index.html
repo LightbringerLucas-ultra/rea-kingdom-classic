@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111e26">
+<title>王国经典版 · 加利利海方舟复刻</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="pause.css">
+<main id="field">
+  <canvas id="land" aria-label="横版王国，使用左右方向键移动，向下投币"></canvas>
+  <section id="ending" aria-live="polite" hidden>
+    <div id="endingWords"><h2 id="endingTitle"></h2><span id="endingDays"></span></div>
+    <div id="creditWindow" hidden><div id="creditRoll"><h2>《王国：经典版》原作人员</h2><div id="creditNames" lang="en"></div></div></div>
+    <button id="endingContinue" hidden></button>
+  </section>
+  <div id="hud" hidden>
+    <canvas id="dawnDay" role="img" hidden></canvas>
+    <div class="watch"><span id="sun">黎明</span><strong id="day"></strong></div>
+    <div class="right"><span class="purse" title="钱袋"><i></i><b id="gold">0</b></span><button id="pause" aria-label="暂停游戏">Ⅱ</button></div>
+    <div class="bottom"><div id="event" role="status"></div><div id="action"></div></div>
+    <div class="touch"><button data-key="ArrowLeft" aria-label="向左">◀</button><button data-key="ArrowRight" aria-label="向右">▶</button><button data-key="ShiftLeft">奔跑</button><button data-key="ArrowDown">投币</button></div>
+  </div>
+  <section id="menu" class="titleScreen" aria-labelledby="title">
+    <div id="pauseWall" aria-hidden="true" hidden></div>
+    <canvas id="pauseShield" width="92" height="88" aria-hidden="true" hidden></canvas>
+    <canvas id="pauseDay" width="105" height="35" role="img" hidden></canvas>
+    <div class="panel">
+      <h1 id="title">王国经典版</h1>
+      <p id="titleCredit">加利利海方舟复刻</p>
+      <p id="restartWarning" hidden>开始新一局将覆盖这个浏览器中的当前进度。</p>
+      <div class="buttons"><button class="primary" id="play">开始游戏</button><button id="other" hidden></button><button id="help">操作手册</button><button id="pauseCredits" hidden>制作人员</button><button id="pauseReturn" hidden>保存并返回标题</button></div>
+      <div id="saveStatus" role="status"></div>
+    </div>
+  </section>
+  <dialog id="pauseNames"><h2>原作制作人员</h2><p id="pauseNameList" lang="en"></p><form method="dialog"><button autofocus>返回暂停菜单</button></form></dialog>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <header>
+      <h2 id="guideTitle">操作手册</h2>
+      <form method="dialog"><button id="closeHelp" aria-label="关闭手册" autofocus>×</button></form>
+    </header>
+    <dl>
+      <dt>← → 或 A / D</dt><dd>骑马移动。快速连按同一方向两次可疾驰。</dd>
+      <dt>左 Shift + 移动</dt><dd>疾驰。停在草地上吃草可以恢复体力。</dd>
+      <dt>↓ 或 S</dt><dd>轻按抛出一枚金币，长按向建筑或摊位付款。</dd>
+      <dt>Esc</dt><dd>暂停或继续。暂停时可保存并返回标题。</dd>
+      <dt>手柄</dt><dd>左摇杆或方向键移动，扳机疾驰，A、X 或向下投币，菜单键暂停。</dd>
+    </dl>
+  </dialog>
+  <noscript>请用启用了 JavaScript 的浏览器打开本页。</noscript>
+</main>
+<script src="assets/offline-atlases.js"></script>
+<script src="assets/fire-timing.js"></script><script src="fire-particles.js"></script>
+<script src="viewport.js"></script>
+<script src="camera-follow.js"></script>
+<script src="assets/classic-scenery-data.js"></script><script src="scenery.js"></script><script src="assets/forest-fall.js"></script><script src="assets/forest-leaves.js"></script><script src="forest.js"></script>
+<script src="assets/grass-data.js"></script><script src="grass.js"></script>
+<script src="assets/landscape-data.js"></script><script src="assets/environment.js"></script><script src="assets/price-layout.js"></script><script src="assets/water.js"></script><script src="water-gpu.js"></script><script src="water-surface.js"></script><script src="background-tree-depth.js"></script><script src="landscape.js"></script>
+<script src="assets/heaven-data.js"></script><script src="clouds.js"></script><script src="fog.js"></script><script src="torch-light.js"></script>
+<script src="assets/classic-credits.js"></script><script src="vendor/planck.js"></script><script src="purse.js"></script>
+<script src="world-coins.js"></script><script src="crown.js"></script>
+<script src="assets/opening-title-data.js"></script><script src="opening-title.js"></script>
+<script src="assets/pause/day-glyphs.js"></script><script src="pause-art.js"></script>
+<script src="dawn-display.js"></script>
+<script src="ending-art.js"></script>
+<script src="tower-posts.js"></script>
+<script src="layout.js"></script><script src="scatter-settings.js"></script><script src="scatter.js"></script><script src="variant-settings.js"></script><script src="scene-variants.js"></script><script src="initial-colours.js"></script><script src="scene-transition.js"></script><script src="forest-regions.js"></script><script src="tree-appearance.js"></script><script src="background-trees.js"></script><script src="world.js"></script><script src="monarch.js"></script><script src="tutorial.js"></script><script src="waves.js"></script><script src="fauna.js"></script><script src="combat.js"></script><script src="game.js"></script><script src="assets/actor-frames.js"></script><script src="sprites.js"></script><script src="art.js"></script><script src="audio.js"></script><script src="ui.js"></script>
+</html>

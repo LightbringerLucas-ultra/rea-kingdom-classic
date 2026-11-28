@@ -1,0 +1,843 @@
+{
+  "build": 1062187,
+  "map": 731615947,
+  "firstPlayableSeed": 8283861,
+  "keyChanges": 338,
+  "keySHA256": "538ec89ba65a9920f5ea54f6c5d79e776f523bb631bf8563989605da156f8ae2",
+  "sessions": {
+    "a": {
+      "rawSHA256": "0bb0a6cccfe6a615523926016d7f6a54c60e0496da53d1895a266375f8e1bd14",
+      "keys": 338,
+      "seedHooks": [
+        "Level.Generate:entry",
+        "first-normal-Game-frame:before-input"
+      ],
+      "exit": 0,
+      "sourceSlotUnchanged": true,
+      "firstArcher": "Archer(Clone)@-61778",
+      "firstArcherWallet": [
+        1516,
+        0,
+        1
+      ],
+      "warrens": [
+        {
+          "frame": -1,
+          "id": "Grass Tall(Clone)@-57260",
+          "grass": "Grass(Clone)@-54876",
+          "x": -125.5
+        },
+        {
+          "frame": -1,
+          "id": "Grass Tall(Clone)@-57350",
+          "grass": "Grass(Clone)@-53556",
+          "x": 9.0
+        },
+        {
+          "frame": -1,
+          "id": "Grass Tall(Clone)@-57430",
+          "grass": "Grass(Clone)@-53946",
+          "x": -12.5
+        },
+        {
+          "frame": 106,
+          "id": "Grass Tall(Clone)@-57980",
+          "grass": "Grass(Clone)@-53076",
+          "x": 1.0
+        },
+        {
+          "frame": 2518,
+          "id": "Grass Tall(Clone)@-63604",
+          "grass": "Grass(Clone)@-54066",
+          "x": -14.5
+        }
+      ],
+      "births": {
+        "Bunny(Clone)@-59386": {
+          "frame": 736,
+          "nest": "Grass Tall(Clone)@-57430",
+          "nestX": -12.5,
+          "birthX": -12.5,
+          "ordinal": 1,
+          "firstGoal": [
+            737,
+            -10.3635578
+          ],
+          "firstMotion": [
+            738,
+            -12.4907694,
+            0.461538464
+          ]
+        },
+        "Bunny(Clone)@-59414": {
+          "frame": 740,
+          "nest": "Grass Tall(Clone)@-57260",
+          "nestX": -125.5,
+          "birthX": -125.5,
+          "ordinal": 1,
+          "firstGoal": [
+            741,
+            -128.881683
+          ],
+          "firstMotion": [
+            742,
+            -125.518463,
+            -0.461538464
+          ]
+        },
+        "Bunny(Clone)@-59442": {
+          "frame": 749,
+          "nest": "Grass Tall(Clone)@-57350",
+          "nestX": 9.0,
+          "birthX": 9.0,
+          "ordinal": 1,
+          "firstGoal": [
+            750,
+            10.3939476
+          ],
+          "firstMotion": [
+            751,
+            9.018461,
+            0.461538464
+          ]
+        },
+        "Bunny(Clone)@-59716": {
+          "frame": 857,
+          "nest": "Grass Tall(Clone)@-57980",
+          "nestX": 1.0,
+          "birthX": 1.0,
+          "ordinal": 1,
+          "firstGoal": [
+            858,
+            1.17815888
+          ],
+          "firstMotion": [
+            859,
+            1.01097083,
+            0.272677869
+          ]
+        },
+        "Bunny(Clone)@-61658": {
+          "frame": 1473,
+          "nest": "Grass Tall(Clone)@-57430",
+          "nestX": -12.5,
+          "birthX": -12.5,
+          "ordinal": 2,
+          "firstGoal": [
+            1474,
+            -12.0704975
+          ],
+          "firstMotion": [
+            1475,
+            -12.483263,
+            0.416010767
+          ]
+        },
+        "Bunny(Clone)@-61686": {
+          "frame": 1481,
+          "nest": "Grass Tall(Clone)@-57260",
+          "nestX": -125.5,
+          "birthX": -125.5,
+          "ordinal": 2,
+          "firstGoal": [
+            1482,
+            -130.064148
+          ],
+          "firstMotion": [
+            1483,
+            -125.518463,
+            -0.461538464
+          ]
+        },
+        "Bunny(Clone)@-61742": {
+          "frame": 1499,
+          "nest": "Grass Tall(Clone)@-57350",
+          "nestX": 9.0,
+          "birthX": 9.0,
+          "ordinal": 2,
+          "firstGoal": [
+            1500,
+            11.1407909
+          ],
+          "firstMotion": [
+            1501,
+            9.018461,
+            0.461538464
+          ]
+        },
+        "Bunny(Clone)@-63026": {
+          "frame": 2210,
+          "nest": "Grass Tall(Clone)@-57430",
+          "nestX": -12.5,
+          "birthX": -12.5,
+          "ordinal": 3,
+          "firstGoal": [
+            2211,
+            -11.9121675
+          ],
+          "firstMotion": [
+            2212,
+            -12.4815388,
+            0.461538464
+          ]
+        },
+        "Bunny(Clone)@-63070": {
+          "frame": 2222,
+          "nest": "Grass Tall(Clone)@-57260",
+          "nestX": -125.5,
+          "birthX": -125.5,
+          "ordinal": 3,
+          "firstGoal": [
+            2223,
+            -123.162582
+          ],
+          "firstMotion": [
+            2224,
+            -125.481537,
+            0.461538464
+          ]
+        },
+        "Bunny(Clone)@-63132": {
+          "frame": 2249,
+          "nest": "Grass Tall(Clone)@-57350",
+          "nestX": 9.0,
+          "birthX": 9.0,
+          "ordinal": 3,
+          "firstGoal": [
+            2250,
+            13.1093369
+          ],
+          "firstMotion": [
+            2251,
+            9.018461,
+            0.461538464
+          ]
+        },
+        "Bunny(Clone)@-64408": {
+          "frame": 2999,
+          "nest": "Grass Tall(Clone)@-57350",
+          "nestX": 9.0,
+          "birthX": 9.0,
+          "ordinal": 4,
+          "firstGoal": [
+            3000,
+            7.5176034
+          ],
+          "firstMotion": [
+            3001,
+            8.981539,
+            -0.461538464
+          ]
+        },
+        "Bunny(Clone)@-64996": {
+          "frame": 3269,
+          "nest": "Grass Tall(Clone)@-63604",
+          "nestX": -14.5,
+          "birthX": -14.5,
+          "ordinal": 1,
+          "firstGoal": [
+            3270,
+            -15.6168566
+          ],
+          "firstMotion": [
+            3271,
+            -14.5184612,
+            -0.461538464
+          ]
+        },
+        "Bunny(Clone)@-65726": {
+          "frame": 3749,
+          "nest": "Grass Tall(Clone)@-57350",
+          "nestX": 9.0,
+          "birthX": 9.0,
+          "ordinal": 5,
+          "firstGoal": [
+            3750,
+            10.762373
+          ],
+          "firstMotion": [
+            3751,
+            9.018461,
+            0.461538464
+          ]
+        }
+      },
+      "firstTarget": {
+        "frame": 1540,
+        "id": "Bunny(Clone)@-59716",
+        "archerX": 0.724,
+        "preyX": -2.149,
+        "patrol": "Right"
+      },
+      "firstPrepare": {
+        "frame": 1540,
+        "prey": "Bunny(Clone)@-59716"
+      },
+      "firstHuntCoin": {
+        "animal": "Bunny(Clone)@-59716",
+        "coin": "Coin P8@-55568",
+        "drop": 1733,
+        "recipient": "Archer(Clone)@-61778",
+        "pickup": 1832
+      },
+      "firstFollow": 1745,
+      "attempts": [
+        {
+          "arrow": "Arrow P1@-61886",
+          "prepare": 1540,
+          "fire": 1553,
+          "preparationFrames": 13,
+          "target": "Bunny(Clone)@-59716",
+          "facing": -1,
+          "hunterX": 0.7238109,
+          "targetX": -2.352047,
+          "contacts": [
+            [
+              1554,
+              "Archer(Clone)@-61778"
+            ],
+            [
+              1562,
+              "Peasant(Clone)@-61102"
+            ],
+            [
+              1562,
+              "Player(Clone)@-17152"
+            ],
+            [
+              1564,
+              "Ground@15360"
+            ]
+          ],
+          "hit": []
+        },
+        {
+          "arrow": "Arrow P2@-61980",
+          "prepare": 1592,
+          "fire": 1605,
+          "preparationFrames": 13,
+          "target": "Bunny(Clone)@-59716",
+          "facing": -1,
+          "hunterX": 0.7238109,
+          "targetX": -3.14590025,
+          "contacts": [
+            [
+              1606,
+              "Archer(Clone)@-61778"
+            ],
+            [
+              1616,
+              "Peasant(Clone)@-61102"
+            ],
+            [
+              1618,
+              "Ground@15360"
+            ]
+          ],
+          "hit": []
+        },
+        {
+          "arrow": "Arrow P1@-61886",
+          "prepare": 1654,
+          "fire": 1667,
+          "preparationFrames": 13,
+          "target": "Bunny(Clone)@-59716",
+          "facing": -1,
+          "hunterX": 0.09189649,
+          "targetX": -3.87626863,
+          "contacts": [
+            [
+              1668,
+              "Archer(Clone)@-61778"
+            ],
+            [
+              1680,
+              "Ground@15360"
+            ]
+          ],
+          "hit": []
+        },
+        {
+          "arrow": "Arrow P2@-61980",
+          "prepare": 1706,
+          "fire": 1719,
+          "preparationFrames": 13,
+          "target": "Bunny(Clone)@-59716",
+          "facing": -1,
+          "hunterX": 0.09189649,
+          "targetX": -3.87626863,
+          "contacts": [
+            [
+              1720,
+              "Archer(Clone)@-61778"
+            ],
+            [
+              1733,
+              "Bunny(Clone)@-59716"
+            ]
+          ],
+          "hit": [
+            [
+              1733,
+              "Bunny(Clone)@-59716"
+            ]
+          ]
+        }
+      ],
+      "shootingPauses": [
+        [
+          1540,
+          "pause",
+          "Bunny(Clone)@-59716",
+          5.0
+        ],
+        [
+          1644,
+          "unpause",
+          "Bunny(Clone)@-59716",
+          0.0
+        ],
+        [
+          1654,
+          "pause",
+          "Bunny(Clone)@-59716",
+          5.0
+        ],
+        [
+          1758,
+          "unpause",
+          "Bunny(Clone)@-59716",
+          0.0
+        ]
+      ],
+      "newDeerTargets": [],
+      "firstDeerTarget": [
+        2370,
+        "Deer(Clone)@-55356"
+      ],
+      "firstDeerArrow": [
+        2383,
+        "Deer(Clone)@-55356"
+      ],
+      "huntersCoinReceiptsBeforeFirstWildlife": [],
+      "wildlifeReceiptsBeforeOrAt": [
+        {
+          "animal": "Bunny(Clone)@-59716",
+          "coin": "Coin P8@-55568",
+          "drop": 1733,
+          "recipient": "Archer(Clone)@-61778",
+          "pickup": 1832
+        }
+      ],
+      "localDeerAtFirstDraw": [
+        [
+          "Deer(Clone)@-55356",
+          "8.53597"
+        ],
+        [
+          "Deer(Clone)@-55326",
+          "7.75948668"
+        ]
+      ],
+      "excerptSHA256": "a38d31995f52f5b426873579dc9e20efb95fb70ab0badf70f53121fae10a134b"
+    },
+    "b": {
+      "rawSHA256": "b747b6ed1ffe9dd6bb4cda5e6b6fc1b83f38ca576bd5f678e04595be55779581",
+      "keys": 338,
+      "seedHooks": [
+        "Level.Generate:entry",
+        "first-normal-Game-frame:before-input"
+      ],
+      "exit": 0,
+      "sourceSlotUnchanged": true,
+      "firstArcher": "Archer(Clone)@-61702",
+      "firstArcherWallet": [
+        1443,
+        0,
+        1
+      ],
+      "warrens": [
+        {
+          "frame": -1,
+          "id": "Grass Tall(Clone)@-57260",
+          "grass": "Grass(Clone)@-54876",
+          "x": -125.5
+        },
+        {
+          "frame": -1,
+          "id": "Grass Tall(Clone)@-57350",
+          "grass": "Grass(Clone)@-53556",
+          "x": 9.0
+        },
+        {
+          "frame": -1,
+          "id": "Grass Tall(Clone)@-57430",
+          "grass": "Grass(Clone)@-53946",
+          "x": -12.5
+        },
+        {
+          "frame": 112,
+          "id": "Grass Tall(Clone)@-57980",
+          "grass": "Grass(Clone)@-53076",
+          "x": 1.0
+        },
+        {
+          "frame": 2524,
+          "id": "Grass Tall(Clone)@-63822",
+          "grass": "Grass(Clone)@-54066",
+          "x": -14.5
+        }
+      ],
+      "births": {
+        "Bunny(Clone)@-59394": {
+          "frame": 736,
+          "nest": "Grass Tall(Clone)@-57430",
+          "nestX": -12.5,
+          "birthX": -12.5,
+          "ordinal": 1,
+          "firstGoal": [
+            737,
+            -8.829712
+          ],
+          "firstMotion": [
+            738,
+            -12.4815388,
+            0.461538464
+          ]
+        },
+        "Bunny(Clone)@-59422": {
+          "frame": 740,
+          "nest": "Grass Tall(Clone)@-57260",
+          "nestX": -125.5,
+          "birthX": -125.5,
+          "ordinal": 1,
+          "firstGoal": [
+            741,
+            -128.632721
+          ],
+          "firstMotion": [
+            742,
+            -125.509232,
+            -0.461538464
+          ]
+        },
+        "Bunny(Clone)@-59450": {
+          "frame": 749,
+          "nest": "Grass Tall(Clone)@-57350",
+          "nestX": 9.0,
+          "birthX": 9.0,
+          "ordinal": 1,
+          "firstGoal": [
+            750,
+            12.1251354
+          ],
+          "firstMotion": [
+            751,
+            9.009231,
+            0.461538464
+          ]
+        },
+        "Bunny(Clone)@-59642": {
+          "frame": 851,
+          "nest": "Grass Tall(Clone)@-57980",
+          "nestX": 1.0,
+          "birthX": 1.0,
+          "ordinal": 1,
+          "firstGoal": [
+            852,
+            -1.15748847
+          ],
+          "firstMotion": [
+            853,
+            0.9907692,
+            -0.461538464
+          ]
+        },
+        "Bunny(Clone)@-61850": {
+          "frame": 1473,
+          "nest": "Grass Tall(Clone)@-57430",
+          "nestX": -12.5,
+          "birthX": -12.5,
+          "ordinal": 2,
+          "firstGoal": [
+            1474,
+            -15.4764071
+          ],
+          "firstMotion": [
+            1475,
+            -12.5184612,
+            -0.461538464
+          ]
+        },
+        "Bunny(Clone)@-61878": {
+          "frame": 1481,
+          "nest": "Grass Tall(Clone)@-57260",
+          "nestX": -125.5,
+          "birthX": -125.5,
+          "ordinal": 2,
+          "firstGoal": [
+            1482,
+            -122.015839
+          ],
+          "firstMotion": [
+            1483,
+            -125.490768,
+            0.461538464
+          ]
+        },
+        "Bunny(Clone)@-61914": {
+          "frame": 1499,
+          "nest": "Grass Tall(Clone)@-57350",
+          "nestX": 9.0,
+          "birthX": 9.0,
+          "ordinal": 2,
+          "firstGoal": [
+            1500,
+            5.961752
+          ],
+          "firstMotion": [
+            1501,
+            8.990769,
+            -0.461538464
+          ]
+        },
+        "Bunny(Clone)@-63320": {
+          "frame": 2210,
+          "nest": "Grass Tall(Clone)@-57430",
+          "nestX": -12.5,
+          "birthX": -12.5,
+          "ordinal": 3,
+          "firstGoal": [
+            2211,
+            -8.76348
+          ],
+          "firstMotion": [
+            2212,
+            -12.4907694,
+            0.461538464
+          ]
+        },
+        "Bunny(Clone)@-63356": {
+          "frame": 2222,
+          "nest": "Grass Tall(Clone)@-57260",
+          "nestX": -125.5,
+          "birthX": -125.5,
+          "ordinal": 3,
+          "firstGoal": [
+            2223,
+            -122.202156
+          ],
+          "firstMotion": [
+            2224,
+            -125.490768,
+            0.461538464
+          ]
+        },
+        "Bunny(Clone)@-63436": {
+          "frame": 2249,
+          "nest": "Grass Tall(Clone)@-57350",
+          "nestX": 9.0,
+          "birthX": 9.0,
+          "ordinal": 3,
+          "firstGoal": [
+            2250,
+            6.34205
+          ],
+          "firstMotion": [
+            2251,
+            8.990769,
+            -0.461538464
+          ]
+        },
+        "Bunny(Clone)@-64430": {
+          "frame": 2999,
+          "nest": "Grass Tall(Clone)@-57350",
+          "nestX": 9.0,
+          "birthX": 9.0,
+          "ordinal": 4,
+          "firstGoal": [
+            3000,
+            10.8886957
+          ],
+          "firstMotion": [
+            3001,
+            9.009231,
+            0.461538464
+          ]
+        },
+        "Bunny(Clone)@-64770": {
+          "frame": 3266,
+          "nest": "Grass Tall(Clone)@-63822",
+          "nestX": -14.5,
+          "birthX": -14.5,
+          "ordinal": 1,
+          "firstGoal": [
+            3267,
+            -13.9788685
+          ],
+          "firstMotion": [
+            3268,
+            -14.4907694,
+            0.461538464
+          ]
+        },
+        "Bunny(Clone)@-65302": {
+          "frame": 3749,
+          "nest": "Grass Tall(Clone)@-57350",
+          "nestX": 9.0,
+          "birthX": 9.0,
+          "ordinal": 5,
+          "firstGoal": [
+            3750,
+            12.2470312
+          ],
+          "firstMotion": [
+            3751,
+            9.009231,
+            0.461538464
+          ]
+        }
+      },
+      "firstTarget": {
+        "frame": 1454,
+        "id": "Bunny(Clone)@-59642",
+        "archerX": 0.901,
+        "preyX": -1.228,
+        "patrol": "Right"
+      },
+      "firstPrepare": {
+        "frame": 1454,
+        "prey": "Bunny(Clone)@-59642"
+      },
+      "firstHuntCoin": {
+        "animal": "Bunny(Clone)@-59450",
+        "coin": "Coin P4@-55464",
+        "drop": 1570,
+        "recipient": "Archer(Clone)@-61702",
+        "pickup": 1649
+      },
+      "firstFollow": 1596,
+      "attempts": [
+        {
+          "arrow": "Arrow P1@-61782",
+          "prepare": 1454,
+          "fire": 1467,
+          "preparationFrames": 13,
+          "target": "Bunny(Clone)@-59642",
+          "facing": -1,
+          "hunterX": 0.917465746,
+          "targetX": -1.02498484,
+          "contacts": [
+            [
+              1468,
+              "Archer(Clone)@-61702"
+            ],
+            [
+              1468,
+              "Player(Clone)@-17152"
+            ],
+            [
+              1473,
+              "Bunny(Clone)@-59642"
+            ]
+          ],
+          "hit": [
+            [
+              1473,
+              "Bunny(Clone)@-59642"
+            ]
+          ]
+        },
+        {
+          "arrow": "Arrow P1@-61782",
+          "prepare": 1549,
+          "fire": 1562,
+          "preparationFrames": 13,
+          "target": "Bunny(Clone)@-59450",
+          "facing": 1,
+          "hunterX": 1.67180872,
+          "targetX": 4.239515,
+          "contacts": [
+            [
+              1563,
+              "Archer(Clone)@-61702"
+            ],
+            [
+              1570,
+              "Bunny(Clone)@-59450"
+            ]
+          ],
+          "hit": [
+            [
+              1570,
+              "Bunny(Clone)@-59450"
+            ]
+          ]
+        }
+      ],
+      "shootingPauses": [
+        [
+          1454,
+          "pause",
+          "Bunny(Clone)@-59642",
+          5.0
+        ],
+        [
+          1506,
+          "unpause",
+          "Bunny(Clone)@-59642",
+          0.0
+        ],
+        [
+          1549,
+          "pause",
+          "Bunny(Clone)@-59450",
+          5.0
+        ],
+        [
+          1601,
+          "unpause",
+          "Bunny(Clone)@-59450",
+          0.0
+        ]
+      ],
+      "newDeerTargets": [],
+      "firstDeerTarget": [
+        1830,
+        "Deer(Clone)@-55356"
+      ],
+      "firstDeerArrow": [
+        1843,
+        "Deer(Clone)@-55356"
+      ],
+      "huntersCoinReceiptsBeforeFirstWildlife": [],
+      "wildlifeReceiptsBeforeOrAt": [
+        {
+          "animal": "Bunny(Clone)@-59642",
+          "coin": "Coin P4@-55464",
+          "drop": 1473,
+          "recipient": "Player(Clone)@-17152",
+          "pickup": 1537
+        },
+        {
+          "animal": "Bunny(Clone)@-59450",
+          "coin": "Coin P4@-55464",
+          "drop": 1570,
+          "recipient": "Archer(Clone)@-61702",
+          "pickup": 1649
+        }
+      ],
+      "localDeerAtFirstDraw": [
+        [
+          "Deer(Clone)@-58372",
+          "16.980978"
+        ],
+        [
+          "Deer(Clone)@-55356",
+          "8.881061"
+        ]
+      ],
+      "excerptSHA256": "4a94f119529bcaad0d2604e3de5a8ed86174137816e7a01c5ead953658bd710c"
+    }
+  }
+}

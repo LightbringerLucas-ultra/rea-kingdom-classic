@@ -1,0 +1,128 @@
+{
+  "build": 1062187,
+  "source": "four-gates-bo-observations.log",
+  "sourceSHA256": "41f2a57500d8384d7b10c894d7abd016aceb733fb017141e1b5b32fb0c0137e4",
+  "nativeAssemblySHA256": "f74f9e2266eb1d1b97557a15a249adc46cbe20ddc977d5754fe06e392ec14b8e",
+  "note": "队列时刻由原版 Portal.SpawnEnemies 回调采集。scaled 是模拟秒。空队列是相同入口收到的空编组。",
+  "order": {
+    "line": 536,
+    "day": "18",
+    "hour": "8.15843",
+    "scaled": "747.294",
+    "real": "657.281",
+    "event": "AttackOrder",
+    "type": "Border(Clone)",
+    "x": "12.250",
+    "hp": "-"
+  },
+  "squad": {
+    "line": 658,
+    "day": "18",
+    "hour": "20.65203",
+    "scaled": "872.227",
+    "real": "737.296",
+    "event": "army-detail",
+    "borders": "12.250:False",
+    "knights": "163.128:Charge:4:Right"
+  },
+  "survey": {
+    "line": 660,
+    "day": "18",
+    "hour": "20.65203",
+    "scaled": "872.227",
+    "real": "737.390",
+    "event": "survey",
+    "x": "-4.062",
+    "wallet": "6",
+    "castle": "Castle6",
+    "archers": "7",
+    "workers": "3",
+    "knights": "1",
+    "regularGates": "3",
+    "farmers": "3",
+    "fields": "4",
+    "peasants": "2",
+    "walls": "Wall3(Clone)@11.500,Wall3(Clone)@4.500,Wall3(Clone)@-12.500",
+    "attackers": "1",
+    "retreatFlag": "0",
+    "enemies": "1",
+    "daytime": "True",
+    "safe": "True",
+    "chest": "0",
+    "crowned": "True"
+  },
+  "firstHit": {
+    "line": 647,
+    "day": "18",
+    "hour": "20.14201",
+    "scaled": "867.220",
+    "real": "733.565",
+    "event": "GateHit",
+    "type": "Portal(Clone)",
+    "x": "166.000",
+    "hp": "99"
+  },
+  "lastHit": {
+    "line": 690,
+    "day": "18",
+    "hour": "22.21206",
+    "scaled": "887.880",
+    "real": "748.507",
+    "event": "GateHit",
+    "type": "Portal(Clone)",
+    "x": "166.000",
+    "hp": "78"
+  },
+  "queues": [
+    {
+      "line": 651,
+      "day": "18",
+      "hour": "20.26202",
+      "scaled": "868.327",
+      "real": "734.767",
+      "event": "portal-queue",
+      "x": "166.000",
+      "roster": "TrollWeak:1"
+    },
+    {
+      "line": 671,
+      "day": "18",
+      "hour": "21.06203",
+      "scaled": "876.327",
+      "real": "740.774",
+      "event": "portal-queue",
+      "x": "166.000",
+      "roster": "TrollWeak:1"
+    },
+    {
+      "line": 683,
+      "day": "18",
+      "hour": "21.86205",
+      "scaled": "884.327",
+      "real": "745.562",
+      "event": "portal-queue",
+      "x": "166.000",
+      "roster": "TrollWeak:1"
+    },
+    {
+      "line": 685,
+      "day": "18",
+      "hour": "21.91205",
+      "scaled": "884.827",
+      "real": "745.790",
+      "event": "portal-queue",
+      "x": "166.000",
+      "roster": ""
+    },
+    {
+      "line": 693,
+      "day": "18",
+      "hour": "22.66207",
+      "scaled": "892.327",
+      "real": "751.503",
+      "event": "portal-queue",
+      "x": "166.000",
+      "roster": "TrollWeak:1"
+    }
+  ]
+}

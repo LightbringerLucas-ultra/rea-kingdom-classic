@@ -1,0 +1,99 @@
+{
+  "schema": 2,
+  "seed": "border-map-17",
+  "source": {
+    "assets/price-layout.js": "d3dbcbbab616c4f6afd76a7f142bf40522393a9f0dd9dadb86a58d3dc11f01fd",
+    "background-trees.js": "de7f2ff088b1b87892e231f3b4666eee60209e347050338fd034601057744327",
+    "combat.js": "d893f5faa50fadcc472ce8ccb6cff4835edf1b12d3a227d7a42c4dff49aed5a3",
+    "crown.js": "274d8b83299808af1df2f495bfd95d9a3944c52cc5050f3da92320c11a19d5d0",
+    "fauna.js": "610724c01cf904b8283f117af46a11d37f4c8e452cd970505d4c5ce15753bcba",
+    "forest-regions.js": "58b5d55c3107e4a8db0ebc4dc3b364d426f5cf76280dc4002eae0f67bb6aed1f",
+    "game.js": "9d92c9cdf306334b450de497307d8e4ed40b494333ad494507a4901239f3c790",
+    "initial-colours.js": "fa81c1edfe83f493bc98fd7ac81229e0fbddfe15fba4293f510b92648ebf99c6",
+    "layout.js": "c38cf5b38c4a114de9eae4886f6de9a0fe611d8af44b30fc64875623cdf35975",
+    "monarch.js": "090e4e8004aba4e663d13637034655ec8ecdd4eb5bae8a56bec96f3e03b3bf5e",
+    "purse.js": "f61a469dd9276aacab9c78b1a3dc8191e64b56201abbc7452724908c332eb6ac",
+    "scatter-settings.js": "a74572062929e35a3dec77b0b4c3c4da3458cf154a4b8a06ced7fac8d4c0198d",
+    "scatter.js": "9aa98987a46732658c50b264cea343a80493b054395e26edc9a29850ef04bf1d",
+    "scene-transition.js": "6735794b9b639190e70525107695f6add8df794f6d5114fd15f3d1c6911af418",
+    "scene-variants.js": "f93f2c751b385390dc9758ed96d7d8555826fbf92401a053f0349c053018df2f",
+    "tower-posts.js": "25d7541d193447e4e90601de7bc0113dc11267bf83db19f77877b6fd9182caad",
+    "tree-appearance.js": "d44cc6cf38b7bcf87f396838b15e12712829581c61884419cc2fd1294b7daacd",
+    "tutorial.js": "8a5d9c2bbcea3312f04fb93e870dfeaebb6bea4ec08addaf6a3b2685bb843af4",
+    "variant-settings.js": "a05c68136a583d3f4de1ced980cbf3624ff6ca56deb2634fa10dcb49e6d66419",
+    "vendor/planck.js": "a658235961119ed6849ff97392642d1e0e9b038241aa1dbc01c6ad08b0280ce9",
+    "waves.js": "14feeb7cb3ef02fea34462bf33a1b0b78d3637076ff04d1f6915afeb55fd5190",
+    "world-coins.js": "482c094e7c63b37e5accda8d287b62e4fcf54aacc7e6b29b9016265c70c1cee5",
+    "world.js": "fa5159347693d659edb6e766f393ec71162f01af8ceeb6b4a6be544fbeb099bc"
+  },
+  "inputSHA256": "23281303d15f393ba013b6e2734dae0f3ac0e79d54f62d2f9663aa89a06bc5fc",
+  "resume": {
+    "step": 112867,
+    "day": 15,
+    "gates": 1,
+    "wallet": 34,
+    "before": {
+      "grass": 98,
+      "clumps": 3,
+      "rabbits": 3,
+      "deer": 12
+    },
+    "after": {
+      "grass": 98,
+      "clumps": 0,
+      "rabbits": 0,
+      "deer": 0
+    },
+    "continuousSHA256": "9f27c0e920632e37b38202264e70608ce336bb222dea31865608b831b15d2e3a",
+    "menuSlotSHA256": "9f27c0e920632e37b38202264e70608ce336bb222dea31865608b831b15d2e3a",
+    "resumedSHA256": "909cd2b1f9dea3c40a9f4622aba4b62cb96ee8f471d98e92ea82fe132daa236d"
+  },
+  "midEnd": {
+    "steps": 113767,
+    "status": "playing",
+    "gates": 1,
+    "day": 15,
+    "wallet": 34,
+    "crowned": true,
+    "saveSHA256": "f85396e11aba47837c75c3679fd1a8fcde5493c84d0ac0a370bc7b1fe8288701"
+  },
+  "finalResume": {
+    "step": 266444,
+    "day": 35,
+    "gates": 4,
+    "wallet": 56,
+    "before": {
+      "grass": 106,
+      "clumps": 3,
+      "rabbits": 9,
+      "deer": 12
+    },
+    "after": {
+      "grass": 106,
+      "clumps": 0,
+      "rabbits": 0,
+      "deer": 0
+    },
+    "continuousSHA256": "4508ccc641f98ee75426a85a60cf42cfae07c3effdbe200fd2514aa1b664d9f7",
+    "menuSlotSHA256": "4508ccc641f98ee75426a85a60cf42cfae07c3effdbe200fd2514aa1b664d9f7",
+    "resumedSHA256": "05f79b723e6c9f59024e3a54a43aeb800cf59037f7a9b7ebd45f643dcc020c0d"
+  },
+  "end": {
+    "steps": 266489,
+    "status": "won",
+    "gates": 4,
+    "day": 35,
+    "wallet": 56,
+    "crowned": true,
+    "saveSHA256": "79357c3f26a7138f198677cc889de03fc2a84cc72eb402109d7a1128b5fbf8f6"
+  },
+  "unbroken": {
+    "steps": 266489,
+    "status": "won",
+    "gates": 4,
+    "day": 35,
+    "wallet": 56,
+    "crowned": true,
+    "saveSHA256": "2f3bdd87c88b731e1cf43b78b8b7a633d1138c866f959416c0e1097c600acc6b"
+  }
+}

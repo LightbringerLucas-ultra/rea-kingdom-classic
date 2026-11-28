@@ -1,0 +1,173 @@
+{
+  "steamBuild": 1062187,
+  "resourceSHA256": "5a12caff539e156ee28a97040c0935e63f00e8d22b48f22a0910bce1934e0c31",
+  "assemblySHA256": "f74f9e2266eb1d1b97557a15a249adc46cbe20ddc977d5754fe06e392ec14b8e",
+  "reaEvidence": "ev_d3da321e280173092f6f4452624651bdb1e0990f395e504ed5ee972ea95abbac",
+  "prefabSlots": {
+    "Tower3": {
+      "Guard Position 1": [
+        0.1875,
+        1.90625
+      ],
+      "Guard Position 2": [
+        -0.25,
+        1.90625
+      ]
+    },
+    "Tower2": {
+      "Guard Position 1": [
+        0.03125,
+        1.96875
+      ]
+    },
+    "Tower4": {
+      "Guard Position 1": [
+        0.1875,
+        1.90625
+      ],
+      "Guard Position 3": [
+        0.0,
+        2.6875
+      ],
+      "Guard Position 2": [
+        -0.25,
+        1.90625
+      ]
+    },
+    "Tower1": {
+      "Guard Position 1": [
+        -0.375,
+        1.5625
+      ]
+    }
+  },
+  "slotSHA256": "6b8cfe864c9403ea04c1ee6bad6487013e452abbe9c8b3483ec9a3923135185a",
+  "traceSHA256": "39fe2421b7f758180cef0523e9f66bad58ca1074da6be11d5733c5a6a2c268fa",
+  "guardHoldersAtContinue": [
+    {
+      "id": "Archer(Clone)@-25490",
+      "root": [
+        3.03125,
+        1.96875
+      ],
+      "tower": "Tower2(Clone)",
+      "baseX": 3.0,
+      "height": 0.0
+    },
+    {
+      "id": "Archer(Clone)@-24068",
+      "root": [
+        -11.03125,
+        1.96875
+      ],
+      "tower": "Tower2(Clone)",
+      "baseX": -11.0,
+      "height": 0.0
+    }
+  ],
+  "shots": [
+    {
+      "frame": 97,
+      "shooter": "Archer(Clone)@-25490",
+      "root": [
+        3.03125,
+        1.96875
+      ],
+      "origin": [
+        3.18125,
+        2.36875
+      ],
+      "facing": 1,
+      "target": "Troll P38@-30176",
+      "tower": "Tower2(Clone)",
+      "baseX": 3.0,
+      "height": 0.0
+    },
+    {
+      "frame": 149,
+      "shooter": "Archer(Clone)@-25490",
+      "root": [
+        3.03125,
+        1.96875
+      ],
+      "origin": [
+        3.18125,
+        2.36875
+      ],
+      "facing": 1,
+      "target": "Troll P38@-30176",
+      "tower": "Tower2(Clone)",
+      "baseX": 3.0,
+      "height": 0.0
+    },
+    {
+      "frame": 211,
+      "shooter": "Archer(Clone)@-25490",
+      "root": [
+        3.03125,
+        1.96875
+      ],
+      "origin": [
+        3.18125,
+        2.36875
+      ],
+      "facing": 1,
+      "target": "Troll P38@-30176",
+      "tower": "Tower2(Clone)",
+      "baseX": 3.0,
+      "height": 0.0
+    },
+    {
+      "frame": 263,
+      "shooter": "Archer(Clone)@-25490",
+      "root": [
+        3.03125,
+        1.96875
+      ],
+      "origin": [
+        3.18125,
+        2.36875
+      ],
+      "facing": 1,
+      "target": "Troll P38@-30176",
+      "tower": "Tower2(Clone)",
+      "baseX": 3.0,
+      "height": 0.0
+    },
+    {
+      "frame": 325,
+      "shooter": "Archer(Clone)@-25490",
+      "root": [
+        3.03125,
+        1.96875
+      ],
+      "origin": [
+        3.18125,
+        2.36875
+      ],
+      "facing": 1,
+      "target": "Troll P12@-36292",
+      "tower": "Tower2(Clone)",
+      "baseX": 3.0,
+      "height": 0.0
+    },
+    {
+      "frame": 377,
+      "shooter": "Archer(Clone)@-25490",
+      "root": [
+        3.03125,
+        1.96875
+      ],
+      "origin": [
+        3.18125,
+        2.36875
+      ],
+      "facing": 1,
+      "target": "Troll P12@-36292",
+      "tower": "Tower2(Clone)",
+      "baseX": 3.0,
+      "height": 0.0
+    }
+  ],
+  "allArrowReleases": 21
+}

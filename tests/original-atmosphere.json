@@ -1,0 +1,31 @@
+{
+  "source": "Kingdom Classic Steam build 1062187 · Unity 5.3.4f1",
+  "condition": "隔离副本的自然开局，主相机固定在首日 04:00 的森林。四组原生 Renderer 在同一次更新末分别开关；每次调用 Camera.Render 前还原相同的上一帧反射缓冲。此前未修改雾的场景、材质或生成器。",
+  "frame": 9454,
+  "resolution": [512, 256],
+  "states": ["DefaultState", "Dawn First", "Forest"],
+  "ambientColor": [0.225, 0.241, 0.303, 1],
+  "fogDensity": 1,
+  "mistDensity": 0.502,
+  "fogColor": [0.509, 0.509, 0.509, 0.494],
+  "mistColor": [1, 1, 1, 0.578],
+  "hazeColor": [0.566, 0.487, 0.487, 0.778],
+  "rain": 0,
+  "renderers": {"farHaze": 1, "nearHaze": 1, "fog": 30, "mist": 12},
+  "switches": {
+    "measure": "与全开图 RGB 不同的像素数，范围为从图像上缘算起的首末行（含）。",
+    "farHaze": {"count": 34922, "rows": [79, 159]},
+    "nearHaze": {"count": 34945, "rows": [78, 159]},
+    "mist": {"count": 5535, "rows": [130, 159]},
+    "fog": {"count": 40680, "rows": [145, 255]},
+    "combined": {"count": 75181, "rows": [78, 255]},
+    "repeated": 0,
+    "restored": 0
+  },
+  "foregroundCalibration": {"condition": "仅将原生30团浓雾的位置、翻转、当前透明度输入学习版绘图器，原机的无浓雾帧作为下层。统计原机开关该层时变化的像素。", "pixels": 40680, "maxAbsoluteChannelError": 2, "meanAbsoluteChannelError": 0.1071861684693543},
+  "sha256": {
+    "observationLog": "b1580b36459652982a63c03056e7bee232f6f6bcd656762b3e748c70071117b9",
+    "allEnabledPng": "b27cb6de5cb06ff2b19f82613ef6d64cd18ceaee438e7f94f818453494d2ca98",
+    "allDisabledPng": "9f12b648a42868b8f5eefd869a4314c347da1665ac0af54a6b7033a312c53571"
+  }
+}

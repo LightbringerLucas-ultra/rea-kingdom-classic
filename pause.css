@@ -1,0 +1,62 @@
+#menu.classicPause {
+  --pause-pixel: 2px;
+  display: block;
+  background: rgb(0 0 0 / 28.4%);
+}
+#menu.classicPause .panel { position: static; margin: 0; padding: 0; max-width: none; }
+#menu.classicPause h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#pauseWall {
+  pointer-events: none;
+  position: absolute;
+  inset: 0 auto 0 calc(-42 * var(--pause-pixel));
+  width: calc(135 * var(--pause-pixel));
+  background: url("assets/pause/wall_bricks.png") repeat-y;
+  background-size: 100% calc(64 * var(--pause-pixel));
+  image-rendering: pixelated;
+}
+#menu.classicPause .buttons {
+  position: absolute;
+  left: 0;
+  top: calc(6 * var(--pause-pixel));
+  width: calc(88 * var(--pause-pixel));
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin: 0;
+  padding: calc(8 * var(--pause-pixel)) calc(6 * var(--pause-pixel)) calc(8 * var(--pause-pixel)) calc(4 * var(--pause-pixel));
+  background: url("assets/pause/wall_back.png") center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+#menu.classicPause .buttons button {
+  position: relative; isolation: isolate;
+  display: grid; place-items: center;
+  width: 100%; height: calc(26 * var(--pause-pixel));
+  margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent;
+  color: #26242b; text-shadow: 0 1px #ccc3a378;
+  font: 700 clamp(12px,calc(8.5 * var(--pause-pixel)),28px)/1 "Microsoft YaHei",system-ui,sans-serif;
+  white-space: nowrap; touch-action: manipulation;
+}
+#menu.classicPause .buttons button+button { margin-top: calc(-1 * var(--pause-pixel)); }
+#menu.classicPause .buttons button::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  border-style: solid; border-color: transparent;
+  border-width: 0 calc(10 * var(--pause-pixel)) 0 calc(16 * var(--pause-pixel));
+  border-image: url("assets/pause/button_stone_normal.png") 0 10 0 16 fill stretch;
+}
+#menu.classicPause .buttons button:hover::before, #menu.classicPause .buttons button:focus-visible::before { border-image-source: url("assets/pause/button_stone_highlight.png"); }
+#menu.classicPause .buttons button:active::before { border-image-source: url("assets/pause/button_stone_pressed.png"); }
+#menu.classicPause .buttons button:focus-visible { outline: 1px solid #efdfac; outline-offset: calc(-2 * var(--pause-pixel)); }
+#menu.classicPause #saveStatus { position: absolute; right: 2vw; bottom: max(2vh,env(safe-area-inset-bottom)); margin: 0; font-size: clamp(11px,1.2vw,15px); text-shadow: 0 2px 3px #111; }
+#pauseShield, #pauseDay { pointer-events: none; image-rendering: pixelated; position: absolute; }
+#pauseShield { left: 50%; top: calc(50% - 67.8 * var(--pause-pixel)); transform: translateX(-50%); width: calc(92 * var(--pause-pixel)); height: calc(88 * var(--pause-pixel)); }
+#pauseDay { right: 0; top: max(0px,env(safe-area-inset-top)); width: calc(105 * var(--pause-pixel)); height: calc(35 * var(--pause-pixel)); }
+#pauseNames { max-height: 85dvh; min-width: min(78vw,340px); overflow-y: auto; }
+#pauseNameList { white-space: pre-line; text-align: center; line-height: 1.65; }
+#pauseNames form { position: sticky; bottom: 0; text-align: center; padding-block: .45em; background: #142723; }
+@media(max-aspect-ratio:1/1){
+  #pauseShield { left: calc(50% + 36 * var(--pause-pixel)); }
+}
+@media(max-width:350px){
+  #pauseShield { left: 73%; width: calc(76 * var(--pause-pixel)); height: auto; }
+}
+.classicPause .buttons button:disabled { opacity:.55; }

@@ -1,0 +1,102 @@
+{
+  "build": 1062187,
+  "sourceSHA256": "e5c694bbbbf5701d9ce0d6a871e0cf9e9d4a3fb307b88a4d4c7b5146235262b7",
+  "cases": [
+    {
+      "horse": "Horse Regular(Clone)",
+      "rate": 30,
+      "gait": "Run",
+      "stamina": 0.25,
+      "tired": 0,
+      "duration": 20
+    },
+    {
+      "horse": "Horse Regular(Clone)",
+      "rate": 30,
+      "gait": "Walk",
+      "stamina": 0.0,
+      "tired": 19.9666672,
+      "duration": 20
+    },
+    {
+      "horse": "Horse Regular(Clone)",
+      "rate": 50,
+      "gait": "Run",
+      "stamina": 0.25,
+      "tired": 0,
+      "duration": 20
+    },
+    {
+      "horse": "Horse Regular(Clone)",
+      "rate": 50,
+      "gait": "Walk",
+      "stamina": 0.0,
+      "tired": 19.98,
+      "duration": 20
+    },
+    {
+      "horse": "Horse Regular(Clone)",
+      "rate": 60,
+      "gait": "Run",
+      "stamina": 0.25,
+      "tired": 0,
+      "duration": 20
+    },
+    {
+      "horse": "Horse Regular(Clone)",
+      "rate": 60,
+      "gait": "Walk",
+      "stamina": 0.0,
+      "tired": 19.9833336,
+      "duration": 20
+    },
+    {
+      "horse": "Horse Fast(Clone)(Clone)",
+      "rate": 30,
+      "gait": "Run",
+      "stamina": 0.25,
+      "tired": 0,
+      "duration": 30
+    },
+    {
+      "horse": "Horse Fast(Clone)(Clone)",
+      "rate": 30,
+      "gait": "Walk",
+      "stamina": 0.0,
+      "tired": 29.9666672,
+      "duration": 30
+    },
+    {
+      "horse": "Horse Fast(Clone)(Clone)",
+      "rate": 50,
+      "gait": "Run",
+      "stamina": 0.25,
+      "tired": 0,
+      "duration": 30
+    },
+    {
+      "horse": "Horse Fast(Clone)(Clone)",
+      "rate": 50,
+      "gait": "Walk",
+      "stamina": 0.0,
+      "tired": 29.98,
+      "duration": 30
+    },
+    {
+      "horse": "Horse Fast(Clone)(Clone)",
+      "rate": 60,
+      "gait": "Walk",
+      "stamina": 0.0,
+      "tired": 29.9833336,
+      "duration": 30
+    },
+    {
+      "horse": "Horse Fast(Clone)(Clone)",
+      "rate": 60,
+      "gait": "Run",
+      "stamina": 0.25,
+      "tired": 0,
+      "duration": 30
+    }
+  ]
+}

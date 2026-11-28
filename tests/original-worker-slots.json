@@ -1,0 +1,35 @@
+{
+  "build": 1062187,
+  "assemblySha256": "f74f9e2266eb1d1b97557a15a249adc46cbe20ddc977d5754fe06e392ec14b8e",
+  "observationLog": "work/runtime-slot-study-1062187/wall-slots-observations.log",
+  "observationLogSha256": "771437a30f168f60a27004b9e2bf95da385a072eacb78541603d916090fe6ecf",
+  "experiment": "隔离版经典游戏以移动和投币完成教程，订购第一面木墙。在原工人已收到工单后，观测器摆放三位工人。不改原版工单位分配、行走、敲锤或施工点。记录每帧更新末的墙施工人数和施工点变化。",
+  "site": "Wall1(Clone)",
+  "wallX": 4.5,
+  "buildPoints": 10,
+  "scale": "坐标为 Unity 世界单位，时间为游戏内缩放秒数，保留到毫秒。",
+  "workers": {
+    "original": {"id": -61668, "startOffset": 1.65, "workPositionOffset": -0.3070053},
+    "near": {"id": -62158, "startOffset": 0.05, "workPositionOffset": -0.8632395},
+    "newcomer": {"id": -62194, "startOffset": -0.08, "workPositionOffset": -0.8077757}
+  },
+  "frameColumns": ["frame", "scaledSeconds", "builtPoints", "workersSwinging", "workersWalkingOrQueued"],
+  "frames": [
+    [7162, 75.306, 0, 0, 2],
+    [7168, 75.902, 0, 1, 2],
+    [7183, 76.069, 0, 2, 1],
+    [7249, 76.512, 1, 2, 1],
+    [7278, 76.720, 2, 2, 1],
+    [7317, 77.001, 2, 3, 0],
+    [7344, 77.365, 3, 3, 0],
+    [7346, 77.591, 4, 3, 0],
+    [7351, 77.704, 5, 3, 0],
+    [7380, 78.034, 6, 3, 0],
+    [7395, 78.354, 7, 3, 0],
+    [7402, 78.487, 8, 3, 0],
+    [7408, 78.816, 9, 3, 0],
+    [7415, 79.080, 10, 2, 0],
+    [7417, 79.279, 10, 1, 0],
+    [7420, 79.641, 10, 0, 0]
+  ]
+}

@@ -1,0 +1,732 @@
+{
+  "a": {
+    "dawn": [
+      8202,
+      0,
+      9
+    ],
+    "archer": "Archer(Clone)@-62250",
+    "royal": [
+      {
+        "f": 976,
+        "before": 0,
+        "after": 1,
+        "coin": "Coin P2@-55412",
+        "source": "-",
+        "kind": "opening"
+      },
+      {
+        "f": 996,
+        "before": 1,
+        "after": 2,
+        "coin": "Coin P10@-55620",
+        "source": "-",
+        "kind": "opening"
+      },
+      {
+        "f": 1029,
+        "before": 2,
+        "after": 3,
+        "coin": "Coin P6@-55516",
+        "source": "-",
+        "kind": "opening"
+      },
+      {
+        "f": 1044,
+        "before": 3,
+        "after": 4,
+        "coin": "Coin P8@-55568",
+        "source": "-",
+        "kind": "opening"
+      },
+      {
+        "f": 1053,
+        "before": 4,
+        "after": 5,
+        "coin": "Coin P9@-55594",
+        "source": "-",
+        "kind": "opening"
+      },
+      {
+        "f": 1054,
+        "before": 5,
+        "after": 6,
+        "coin": "Coin P5@-55490",
+        "source": "-",
+        "kind": "opening"
+      },
+      {
+        "f": 1066,
+        "before": 6,
+        "after": 7,
+        "coin": "Coin P4@-55464",
+        "source": "-",
+        "kind": "opening"
+      },
+      {
+        "f": 1097,
+        "before": 7,
+        "after": 8,
+        "coin": "Coin P7@-55542",
+        "source": "-",
+        "kind": "opening"
+      },
+      {
+        "f": 1100,
+        "before": 8,
+        "after": 9,
+        "coin": "Coin P1@-55386",
+        "source": "-",
+        "kind": "opening"
+      },
+      {
+        "f": 1106,
+        "before": 9,
+        "after": 10,
+        "coin": "Coin P3@-55438",
+        "source": "-",
+        "kind": "opening"
+      },
+      {
+        "f": 1228,
+        "before": 10,
+        "after": 9,
+        "kind": "payment",
+        "phase": "Completed",
+        "kingX": -3.48493385
+      },
+      {
+        "f": 1288,
+        "before": 9,
+        "after": 8,
+        "kind": "toss",
+        "coin": "Coin P1@-55386",
+        "policy": 1,
+        "recipient": [
+          1315,
+          "Beggar(Clone)@-18082"
+        ]
+      },
+      {
+        "f": 1339,
+        "before": 8,
+        "after": 7,
+        "kind": "toss",
+        "coin": "Coin P1@-55386",
+        "policy": 1,
+        "recipient": [
+          1350,
+          "Beggar(Clone)@-18118"
+        ]
+      },
+      {
+        "f": 1387,
+        "before": 7,
+        "after": 6,
+        "kind": "payment",
+        "phase": "Cancelling",
+        "kingX": 1.01002657
+      },
+      {
+        "f": 1404,
+        "before": 6,
+        "after": 7,
+        "coin": "Coin P1@-55386",
+        "source": "-",
+        "kind": "refund"
+      },
+      {
+        "f": 1408,
+        "before": 7,
+        "after": 6,
+        "kind": "payment",
+        "phase": "Transaction",
+        "kingX": 0.9314782
+      },
+      {
+        "f": 1418,
+        "before": 6,
+        "after": 5,
+        "kind": "payment",
+        "phase": "Completed",
+        "kingX": 0.9314782
+      },
+      {
+        "f": 1669,
+        "before": 5,
+        "after": 4,
+        "kind": "payment",
+        "phase": "Cancelling",
+        "kingX": -8.269245
+      },
+      {
+        "f": 1693,
+        "before": 4,
+        "after": 3,
+        "kind": "payment",
+        "phase": "Cancelling",
+        "kingX": -8.269244
+      },
+      {
+        "f": 1717,
+        "before": 3,
+        "after": 2,
+        "kind": "payment",
+        "phase": "Cancelling",
+        "kingX": -8.269243
+      },
+      {
+        "f": 1741,
+        "before": 2,
+        "after": 1,
+        "kind": "payment",
+        "phase": "Cancelling",
+        "kingX": -8.269242
+      },
+      {
+        "f": 1765,
+        "before": 1,
+        "after": 0,
+        "kind": "payment",
+        "phase": "Cancelling",
+        "kingX": -8.269241
+      }
+    ],
+    "archerTaxes": [],
+    "patrol": [
+      [
+        1515,
+        "Right"
+      ]
+    ]
+  },
+  "b": {
+    "dawn": [
+      8202,
+      0,
+      10
+    ],
+    "archer": "Archer(Clone)@-61754",
+    "royal": [
+      {
+        "f": 976,
+        "before": 0,
+        "after": 1,
+        "coin": "Coin P2@-55412",
+        "source": "-",
+        "kind": "opening"
+      },
+      {
+        "f": 995,
+        "before": 1,
+        "after": 2,
+        "coin": "Coin P10@-55620",
+        "source": "-",
+        "kind": "opening"
+      },
+      {
+        "f": 1029,
+        "before": 2,
+        "after": 3,
+        "coin": "Coin P6@-55516",
+        "source": "-",
+        "kind": "opening"
+      },
+      {
+        "f": 1044,
+        "before": 3,
+        "after": 4,
+        "coin": "Coin P8@-55568",
+        "source": "-",
+        "kind": "opening"
+      },
+      {
+        "f": 1053,
+        "before": 4,
+        "after": 5,
+        "coin": "Coin P9@-55594",
+        "source": "-",
+        "kind": "opening"
+      },
+      {
+        "f": 1054,
+        "before": 5,
+        "after": 6,
+        "coin": "Coin P5@-55490",
+        "source": "-",
+        "kind": "opening"
+      },
+      {
+        "f": 1066,
+        "before": 6,
+        "after": 7,
+        "coin": "Coin P4@-55464",
+        "source": "-",
+        "kind": "opening"
+      },
+      {
+        "f": 1097,
+        "before": 7,
+        "after": 8,
+        "coin": "Coin P7@-55542",
+        "source": "-",
+        "kind": "opening"
+      },
+      {
+        "f": 1100,
+        "before": 8,
+        "after": 9,
+        "coin": "Coin P1@-55386",
+        "source": "-",
+        "kind": "opening"
+      },
+      {
+        "f": 1106,
+        "before": 9,
+        "after": 10,
+        "coin": "Coin P3@-55438",
+        "source": "-",
+        "kind": "opening"
+      },
+      {
+        "f": 1228,
+        "before": 10,
+        "after": 9,
+        "kind": "payment",
+        "phase": "Completed",
+        "kingX": -3.49093437
+      },
+      {
+        "f": 1288,
+        "before": 9,
+        "after": 8,
+        "kind": "toss",
+        "coin": "Coin P1@-55386",
+        "policy": 1,
+        "recipient": [
+          1299,
+          "Beggar(Clone)@-18082"
+        ]
+      },
+      {
+        "f": 1339,
+        "before": 8,
+        "after": 7,
+        "kind": "toss",
+        "coin": "Coin P1@-55386",
+        "policy": 1,
+        "recipient": [
+          1356,
+          "Beggar(Clone)@-18118"
+        ]
+      },
+      {
+        "f": 1387,
+        "before": 7,
+        "after": 6,
+        "kind": "payment",
+        "phase": "Cancelling",
+        "kingX": 1.004026
+      },
+      {
+        "f": 1404,
+        "before": 6,
+        "after": 7,
+        "coin": "Coin P1@-55386",
+        "source": "-",
+        "kind": "refund"
+      },
+      {
+        "f": 1408,
+        "before": 7,
+        "after": 6,
+        "kind": "payment",
+        "phase": "Transaction",
+        "kingX": 0.9254777
+      },
+      {
+        "f": 1418,
+        "before": 6,
+        "after": 5,
+        "kind": "payment",
+        "phase": "Completed",
+        "kingX": 0.9254777
+      },
+      {
+        "f": 1554,
+        "before": 5,
+        "after": 6,
+        "coin": "Coin P4@-55464",
+        "source": "Bunny(Clone)@-59708",
+        "kind": "hunt"
+      },
+      {
+        "f": 1669,
+        "before": 6,
+        "after": 5,
+        "kind": "payment",
+        "phase": "Cancelling",
+        "kingX": -8.275246
+      },
+      {
+        "f": 1693,
+        "before": 5,
+        "after": 4,
+        "kind": "payment",
+        "phase": "Cancelling",
+        "kingX": -8.275245
+      },
+      {
+        "f": 1717,
+        "before": 4,
+        "after": 3,
+        "kind": "payment",
+        "phase": "Cancelling",
+        "kingX": -8.275244
+      },
+      {
+        "f": 1741,
+        "before": 3,
+        "after": 2,
+        "kind": "payment",
+        "phase": "Cancelling",
+        "kingX": -8.275243
+      },
+      {
+        "f": 1765,
+        "before": 2,
+        "after": 1,
+        "kind": "payment",
+        "phase": "Cancelling",
+        "kingX": -8.275242
+      },
+      {
+        "f": 1789,
+        "before": 1,
+        "after": 0,
+        "kind": "payment",
+        "phase": "Cancelling",
+        "kingX": -8.275241
+      }
+    ],
+    "archerTaxes": [],
+    "patrol": [
+      [
+        1530,
+        "Right"
+      ]
+    ]
+  },
+  "c": {
+    "dawn": [
+      8202,
+      8,
+      1
+    ],
+    "archer": "Archer(Clone)@-62062",
+    "royal": [
+      {
+        "f": 976,
+        "before": 0,
+        "after": 1,
+        "coin": "Coin P2@-55412",
+        "source": "-",
+        "kind": "opening"
+      },
+      {
+        "f": 995,
+        "before": 1,
+        "after": 2,
+        "coin": "Coin P10@-55620",
+        "source": "-",
+        "kind": "opening"
+      },
+      {
+        "f": 1029,
+        "before": 2,
+        "after": 3,
+        "coin": "Coin P6@-55516",
+        "source": "-",
+        "kind": "opening"
+      },
+      {
+        "f": 1044,
+        "before": 3,
+        "after": 4,
+        "coin": "Coin P8@-55568",
+        "source": "-",
+        "kind": "opening"
+      },
+      {
+        "f": 1053,
+        "before": 4,
+        "after": 5,
+        "coin": "Coin P9@-55594",
+        "source": "-",
+        "kind": "opening"
+      },
+      {
+        "f": 1054,
+        "before": 5,
+        "after": 6,
+        "coin": "Coin P5@-55490",
+        "source": "-",
+        "kind": "opening"
+      },
+      {
+        "f": 1066,
+        "before": 6,
+        "after": 7,
+        "coin": "Coin P4@-55464",
+        "source": "-",
+        "kind": "opening"
+      },
+      {
+        "f": 1097,
+        "before": 7,
+        "after": 8,
+        "coin": "Coin P7@-55542",
+        "source": "-",
+        "kind": "opening"
+      },
+      {
+        "f": 1100,
+        "before": 8,
+        "after": 9,
+        "coin": "Coin P1@-55386",
+        "source": "-",
+        "kind": "opening"
+      },
+      {
+        "f": 1106,
+        "before": 9,
+        "after": 10,
+        "coin": "Coin P3@-55438",
+        "source": "-",
+        "kind": "opening"
+      },
+      {
+        "f": 1228,
+        "before": 10,
+        "after": 9,
+        "kind": "payment",
+        "phase": "Completed",
+        "kingX": -3.49093437
+      },
+      {
+        "f": 1288,
+        "before": 9,
+        "after": 8,
+        "kind": "toss",
+        "coin": "Coin P1@-55386",
+        "policy": 1,
+        "recipient": [
+          1313,
+          "Beggar(Clone)@-18082"
+        ]
+      },
+      {
+        "f": 1339,
+        "before": 8,
+        "after": 7,
+        "kind": "toss",
+        "coin": "Coin P1@-55386",
+        "policy": 1,
+        "recipient": [
+          1350,
+          "Beggar(Clone)@-18118"
+        ]
+      },
+      {
+        "f": 1387,
+        "before": 7,
+        "after": 6,
+        "kind": "payment",
+        "phase": "Cancelling",
+        "kingX": 1.004026
+      },
+      {
+        "f": 1404,
+        "before": 6,
+        "after": 7,
+        "coin": "Coin P1@-55386",
+        "source": "-",
+        "kind": "refund"
+      },
+      {
+        "f": 1408,
+        "before": 7,
+        "after": 6,
+        "kind": "payment",
+        "phase": "Transaction",
+        "kingX": 0.9254777
+      },
+      {
+        "f": 1418,
+        "before": 6,
+        "after": 5,
+        "kind": "payment",
+        "phase": "Completed",
+        "kingX": 0.9254777
+      },
+      {
+        "f": 1669,
+        "before": 5,
+        "after": 4,
+        "kind": "payment",
+        "phase": "Cancelling",
+        "kingX": -8.275246
+      },
+      {
+        "f": 1693,
+        "before": 4,
+        "after": 3,
+        "kind": "payment",
+        "phase": "Cancelling",
+        "kingX": -8.275245
+      },
+      {
+        "f": 1717,
+        "before": 3,
+        "after": 2,
+        "kind": "payment",
+        "phase": "Cancelling",
+        "kingX": -8.275244
+      },
+      {
+        "f": 1741,
+        "before": 2,
+        "after": 1,
+        "kind": "payment",
+        "phase": "Cancelling",
+        "kingX": -8.275243
+      },
+      {
+        "f": 1765,
+        "before": 1,
+        "after": 0,
+        "kind": "payment",
+        "phase": "Cancelling",
+        "kingX": -8.275242
+      },
+      {
+        "f": 2289,
+        "before": 0,
+        "after": 1,
+        "coin": "Coin P2@-55412",
+        "source": "Archer(Clone)@-62062",
+        "kind": "tax"
+      },
+      {
+        "f": 2305,
+        "before": 1,
+        "after": 0,
+        "kind": "payment",
+        "phase": "Cancelling",
+        "kingX": -7.97911835
+      },
+      {
+        "f": 6273,
+        "before": 0,
+        "after": 1,
+        "coin": "Coin P10@-55620",
+        "source": "Archer(Clone)@-62062",
+        "kind": "tax"
+      },
+      {
+        "f": 6277,
+        "before": 1,
+        "after": 2,
+        "coin": "Coin P2@-55412",
+        "source": "Archer(Clone)@-62062",
+        "kind": "tax"
+      },
+      {
+        "f": 6281,
+        "before": 2,
+        "after": 3,
+        "coin": "Coin P6@-55516",
+        "source": "Archer(Clone)@-62062",
+        "kind": "tax"
+      },
+      {
+        "f": 6285,
+        "before": 3,
+        "after": 4,
+        "coin": "Coin P8@-55568",
+        "source": "Archer(Clone)@-62062",
+        "kind": "tax"
+      },
+      {
+        "f": 6289,
+        "before": 4,
+        "after": 5,
+        "coin": "Coin P9@-55594",
+        "source": "Archer(Clone)@-62062",
+        "kind": "tax"
+      },
+      {
+        "f": 6301,
+        "before": 5,
+        "after": 6,
+        "coin": "Coin P10@-55620",
+        "source": "Archer(Clone)@-62062",
+        "kind": "tax"
+      },
+      {
+        "f": 6305,
+        "before": 6,
+        "after": 7,
+        "coin": "Coin P2@-55412",
+        "source": "Archer(Clone)@-62062",
+        "kind": "tax"
+      },
+      {
+        "f": 6309,
+        "before": 7,
+        "after": 8,
+        "coin": "Coin P6@-55516",
+        "source": "Archer(Clone)@-62062",
+        "kind": "tax"
+      },
+      {
+        "f": 6313,
+        "before": 8,
+        "after": 9,
+        "coin": "Coin P8@-55568",
+        "source": "Archer(Clone)@-62062",
+        "kind": "tax"
+      },
+      {
+        "f": 7419,
+        "before": 9,
+        "after": 8,
+        "kind": "toss",
+        "coin": "Coin P8@-55568",
+        "policy": 3
+      }
+    ],
+    "archerTaxes": [
+      [
+        2254,
+        "Archer(Clone)@-62062",
+        2
+      ],
+      [
+        6238,
+        "Archer(Clone)@-62062",
+        12
+      ]
+    ],
+    "patrol": [
+      [
+        1470,
+        "Left"
+      ],
+      [
+        5952,
+        "Right"
+      ]
+    ]
+  }
+}

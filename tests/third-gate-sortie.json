@@ -1,0 +1,248 @@
+{
+  "说明": "从同一个第11日满血开局→第15日西内门倒下的存档谱系，承接 opposite-inner-gates.json 中东内门最后2点的原生断点。此处分出等东骑士开始回城再按暂停的真实菜单续局，与0.27秒菜单样本分别独立。东外门进攻实际采用2名弓手、1名骑士。保留至第18日7.193139的原版磁盘终点。",
+  "parent": "opposite-inner-gates.json",
+  "commonBeforeEastInnerFall": {
+    "file": "portal-106-hp-2-four-gates-eastturn16.dat",
+    "sha256": "4fad8861f475092ea75f8fb99850188f2241c0be1ee428e12e874e23db7559f6",
+    "regular": [
+      [
+        -198,
+        100
+      ],
+      [
+        106,
+        2
+      ],
+      [
+        166,
+        100
+      ]
+    ],
+    "rifts": [
+      -146
+    ]
+  },
+  "menuEvents": {
+    "fell": {
+      "line": 20,
+      "raw": "natural|day=16|hour=17.72263|scaled=1.920|real=76.857|event=GateFell|type=Portal(Clone)|x=106.000|hp=0"
+    },
+    "moving": {
+      "line": 27,
+      "raw": "natural|day=16|hour=17.86933|scaled=3.366|real=90.504|event=officer-walking-from-fallen-gate|x=103.596|escorts=4"
+    },
+    "pause": {
+      "line": 28,
+      "raw": "natural|day=16|hour=17.86933|scaled=3.366|real=91.076|event=request-pause-after-visible-fall|frame=800|delta=1.446"
+    },
+    "open": {
+      "line": 29,
+      "raw": "natural|day=16|hour=17.87267|scaled=3.399|real=91.084|event=normal-pause-input|frame=801"
+    },
+    "frozen": {
+      "line": 30,
+      "raw": "freeze|801|scaled=3.399|scale=0.000|knights=-21754:GoToWall,-21472:GoToWall"
+    },
+    "submit": {
+      "line": 38,
+      "raw": "submit|831|Save and Quit|save=True"
+    },
+    "native": {
+      "line": 39,
+      "raw": "native-save|831|AUTO|   at System.Environment.get_StackTrace() /    at StudyObserver.MenuSaving(System.String slot) /    at PersistentManager.Save(System.String slotName) /    at Menu.OnButtonSaveAndQuit() /    at UnityEngine.Events.InvokableCall.Invoke(System.Object[] args) /    at UnityEngine.Events.InvokableCallList.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEventBase.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEvent.Invoke() /    at UnityEngine.UI.Button.Press() /    at UnityEngine.UI.Button.OnSubmit(UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(ISubmitHandler handler, UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(UnityEngine.GameObject target, UnityEngine.EventSystems.BaseEventData eventData, UnityEngine.EventSystems.EventFunction`1 functor) /    at StudyObserver.MenuInput(UnityEngine.Component game) /    at StudyObserver.WestMenuFrame() /    at StudyObserver.NaturalFrame() /    at StudyObserver.Update()"
+    }
+  },
+  "menuSave": {
+    "file": "menu-after-walking-eastern-inner.dat",
+    "sha256": "c15f6e9909118936070251ea806a9c88a7fefd43fb41dcc1de741e3f1099b4b3",
+    "regular": [
+      [
+        -198,
+        100
+      ],
+      [
+        166,
+        100
+      ]
+    ],
+    "rifts": [
+      -146
+    ]
+  },
+  "outerAttack": {
+    "log": "four-gates-mobileeast16-observations.log",
+    "selected": {
+      "load": {
+        "line": 3,
+        "raw": "natural|day=16|hour=17.87267|scaled=0.529|real=4.193|event=portal-health-on-load|portals=166.000:100:False,189.000:100:True,-240.781:100:True,-198.000:100:False"
+      },
+      "post": {
+        "line": 36,
+        "raw": "natural|day=16|hour=18.71265|scaled=8.929|real=11.186|event=two-front-receipt|object=Wall0(Clone)|x=118.575|purse=0"
+      },
+      "payment": {
+        "line": 306,
+        "raw": "natural|day=17|hour=23.86308|scaled=300.429|real=202.889|event=two-front-receipt|object=Border(Clone)|x=119.325|purse=0"
+      },
+      "flag": {
+        "line": 307,
+        "raw": "natural|day=17|hour=23.86308|scaled=300.429|real=202.891|event=AttackOrder|type=Border(Clone)|x=119.325|hp=-"
+      },
+      "party": {
+        "line": 370,
+        "raw": "natural|day=18|hour=1.823087|scaled=320.029|real=218.549|event=army-detail|borders=119.325:False,-100.745:False|knights=141.599:Charge:2:Right"
+      },
+      "persisted": {
+        "line": 482,
+        "raw": "natural|day=18|hour=7.193139|scaled=373.729|real=273.184|event=gate-health-save|file=<project>\\work\\two-front-classic\\mobileeast16\\progress-points\\gate-166-hp-at-most-99-four-gates-mobileeast16.dat|portals=166.000:79:False,189.000:100:True,-240.781:100:True,-198.000:100:False"
+      }
+    },
+    "gateHits": {
+      "166": [
+        [
+          422,
+          18,
+          3.543085,
+          99
+        ],
+        [
+          426,
+          18,
+          3.693085,
+          98
+        ],
+        [
+          427,
+          18,
+          3.733085,
+          97
+        ],
+        [
+          434,
+          18,
+          3.983085,
+          96
+        ],
+        [
+          435,
+          18,
+          4.033085,
+          95
+        ],
+        [
+          439,
+          18,
+          4.173089,
+          94
+        ],
+        [
+          440,
+          18,
+          4.213089,
+          93
+        ],
+        [
+          442,
+          18,
+          4.6531,
+          92
+        ],
+        [
+          443,
+          18,
+          4.703101,
+          91
+        ],
+        [
+          445,
+          18,
+          4.963107,
+          90
+        ],
+        [
+          454,
+          18,
+          5.143111,
+          89
+        ],
+        [
+          456,
+          18,
+          5.193112,
+          88
+        ],
+        [
+          457,
+          18,
+          5.443118,
+          87
+        ],
+        [
+          458,
+          18,
+          5.493119,
+          86
+        ],
+        [
+          459,
+          18,
+          5.633122,
+          85
+        ],
+        [
+          462,
+          18,
+          5.673123,
+          84
+        ],
+        [
+          465,
+          18,
+          5.943129,
+          83
+        ],
+        [
+          467,
+          18,
+          5.99313,
+          82
+        ],
+        [
+          468,
+          18,
+          6.123133,
+          81
+        ],
+        [
+          469,
+          18,
+          6.173134,
+          80
+        ],
+        [
+          477,
+          18,
+          6.613139,
+          79
+        ]
+      ]
+    }
+  },
+  "diskAfter21Hits": {
+    "file": "gate-166-hp-at-most-99-four-gates-mobileeast16.dat",
+    "sha256": "3fbbc349e1336d80df5fce60329219df2fe562f027482d8220a9c1c982908ec1",
+    "regular": [
+      [
+        -198,
+        100
+      ],
+      [
+        166,
+        79
+      ]
+    ],
+    "rifts": [
+      -146
+    ]
+  }
+}

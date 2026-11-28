@@ -1,0 +1,182 @@
+{
+  "build": 1062187,
+  "chain": [
+    {
+      "from": "by",
+      "to": "ca",
+      "name": "remaining-2-four-gates-by.dat",
+      "sha256": "1fbd7b4717ad7690222ffeec8d76de01f619b19e47ce39decf08643a0a7df203",
+      "line": 720
+    },
+    {
+      "from": "ca",
+      "to": "cb",
+      "name": "western-road-1-four-gates-ca.dat",
+      "sha256": "af16231e19a3950cdf200c45a7891fc63b3d218ccd488857084b2aa120f696e2",
+      "line": 41
+    },
+    {
+      "from": "cb",
+      "to": "cc",
+      "name": "western-captain-funded-four-gates-cb.dat",
+      "sha256": "ebb52fe4c2ec52766750cd464cf64e36e5266c9c170f26c03b56a00e69dea373",
+      "line": 73
+    },
+    {
+      "from": "cc",
+      "to": "cf",
+      "name": "western-knight-present-four-gates-cc.dat",
+      "sha256": "b0c121a0020ef3502084609fc89be07a4d4e322c5f3d829678465a7f30f63e53",
+      "line": 57
+    },
+    {
+      "from": "cf",
+      "to": "cg",
+      "name": "western-two-knights-four-gates-cf.dat",
+      "sha256": "3186d9c16a48bd66e02df17085b67ea3378dbd32dc6fa1c6d51659d830961cce",
+      "line": 30
+    }
+  ],
+  "westernFront": {
+    "line": 14,
+    "day": "19",
+    "hour": "14.47239",
+    "event": "western-front",
+    "playerX": "128.438",
+    "wallet": "1",
+    "shields": "-5.906:6:True,-5.375:6:True",
+    "flags": "",
+    "knights": "Right:144.196:GoToWall:0",
+    "site": "Wall0(Clone)@-99.995:1:True",
+    "gates": "189.000:100:True,-198.000:100:False,-240.781:100:True,-146.000:100:False"
+  },
+  "westRoadReload": {
+    "line": 25,
+    "day": "19",
+    "hour": "21.81256",
+    "event": "western-front",
+    "playerX": "-23.018",
+    "wallet": "1",
+    "shields": "-5.375:6:True,-5.906:6:True",
+    "flags": "",
+    "knights": "",
+    "gates": "-240.781:100:True,-146.000:100:False,-198.000:100:False,189.000:100:True"
+  },
+  "waves": [
+    {
+      "line": 21,
+      "day": "19",
+      "hour": "17.29245",
+      "event": "portal-queue",
+      "scaled": "28.730",
+      "x": "-146.000",
+      "roster": "ToughTroll:6,TrollWeak:19"
+    },
+    {
+      "line": 29,
+      "day": "19",
+      "hour": "18.33248",
+      "event": "portal-queue",
+      "scaled": "39.130",
+      "x": "-146.000",
+      "roster": "ToughTroll:6,TrollWeak:19"
+    }
+  ],
+  "firstPaid": {
+    "line": 72,
+    "day": "20",
+    "hour": "0.2792441",
+    "event": "ShieldPurchased",
+    "x": "-5.906",
+    "scaled": "25.199"
+  },
+  "firstPaidReload": {
+    "line": 15,
+    "day": "20",
+    "hour": "0.2792441",
+    "event": "western-front",
+    "shields": "-5.906:6:False,-5.375:6:True",
+    "knights": "",
+    "wallet": "0"
+  },
+  "secondPaid": {
+    "line": 49,
+    "day": "20",
+    "hour": "0.7625769",
+    "event": "ShieldPurchased",
+    "x": "-5.375",
+    "scaled": "5.749"
+  },
+  "firstKnightReload": {
+    "line": 9,
+    "day": "20",
+    "hour": "0.8725768",
+    "event": "western-muster",
+    "shops": "-5.375:False:Taken,-5.906:False:Available",
+    "shields": "-5.906:False",
+    "knights": "-27742:GoToWall:0"
+  },
+  "bothTaken": {
+    "line": 29,
+    "day": "20",
+    "hour": "1.372576",
+    "event": "western-muster",
+    "shops": "-5.375:False:Taken,-5.906:False:Taken",
+    "shields": "",
+    "knights": "-59070:Stand:0,-27742:Stand:0"
+  },
+  "pairedReload": {
+    "line": 9,
+    "day": "20",
+    "hour": "1.372576",
+    "event": "western-muster",
+    "shops": "-5.375:False:Taken,-5.906:False:Taken",
+    "shields": "",
+    "knights": "-29430:GoToWall:0,-16134:GoToWall:0"
+  },
+  "pairedFront": {
+    "line": 15,
+    "day": "20",
+    "hour": "1.372576",
+    "event": "western-front",
+    "playerX": "-2.690",
+    "wallet": "0",
+    "flags": "",
+    "knights": "Left:-5.577:GoToWall:0,Left:-10.873:GoToWall:0",
+    "gates": "-240.781:100:True,189.000:100:True,-198.000:100:False,-146.000:100:False"
+  },
+  "westernArrowHits": {
+    "ca": 0,
+    "cb": 0,
+    "cc": 0,
+    "cf": 0,
+    "cg": 0
+  },
+  "traces": {
+    "ca": {
+      "file": "four-gates-ca-c6452a5533fa.log",
+      "sha256": "c6452a5533fa8b643a2ef30356e1c8083dd97464b3ae2552e25996f8a930104d",
+      "lines": 50
+    },
+    "cb": {
+      "file": "four-gates-cb-f31bb69efc40.log",
+      "sha256": "f31bb69efc404ed109f151432e55067047413c0ddfb4ac133bc104289e9b7727",
+      "lines": 116
+    },
+    "cc": {
+      "file": "four-gates-cc-d89f5093db98.log",
+      "sha256": "d89f5093db988e8cf1e70cd361f863d1d97af8a3297ba76c5ab42a41d153f19a",
+      "lines": 88
+    },
+    "cf": {
+      "file": "four-gates-cf-c17a11eb91de.log",
+      "sha256": "c17a11eb91de869f81a58eabb51f3c9e60b344135687d5ec0ee7b61e976e9147",
+      "lines": 52
+    },
+    "cg": {
+      "file": "four-gates-cg-9d55f0c8a8e7.log",
+      "sha256": "9d55f0c8a8e7762b531e04206a2b99f1adae66567227a4cef5ed33ab72298ab0",
+      "lines": 48
+    }
+  }
+}

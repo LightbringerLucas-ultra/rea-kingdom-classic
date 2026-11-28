@@ -1,0 +1,1462 @@
+{
+  "build": 1062187,
+  "scope": "以下路线来自同一战役的西外门阶段。各次不同按键、菜单读档和门注销观察器存档按分支列出。东内门初始76，东外门初始100。",
+  "menus": {
+    "outersaveslow": {
+      "parent": {
+        "parent": "lastthirtyseven",
+        "filename": "portal--198-hp-1-four-gates-lastthirtyseven.dat",
+        "sha256": "84632fc4e0a62f17e74b4e81f24e8daf679efe873baf9e634099c78ccddaf907",
+        "portals": [
+          [
+            -198.0,
+            1
+          ],
+          [
+            106.0,
+            76
+          ],
+          [
+            166.0,
+            100
+          ]
+        ],
+        "created": [
+          949,
+          "natural|day=17|hour=17.6115|scaled=529.585|real=615.479|event=gate-health-save|file=<project>\\work\\west-early\\lastthirtyseven\\progress-points\\portal--198-hp-1-four-gates-lastthirtyseven.dat|portals=-198.000:1:False,189.000:100:True,-240.781:100:True,166.000:100:False,106.000:76:False"
+        ]
+      },
+      "slotSHA256": "5a93938ff3cc4034a956a67c3951813e3342dffd46b41647c8d9a623608a1c28",
+      "portals": [
+        [
+          106.0,
+          76
+        ],
+        [
+          166.0,
+          100
+        ]
+      ],
+      "savedTrollBossSquid": [
+        {
+          "side": "east",
+          "type": "Squid",
+          "count": 1
+        },
+        {
+          "side": "east",
+          "type": "Troll",
+          "count": 27
+        },
+        {
+          "side": "west",
+          "type": "Boss",
+          "count": 1
+        },
+        {
+          "side": "west",
+          "type": "Squid",
+          "count": 1
+        },
+        {
+          "side": "west",
+          "type": "Troll",
+          "count": 1
+        }
+      ],
+      "sourceSHA256": "a2d7081acef5e518b3a8730161917ff5debb4b3bc41d6627ea4b549d16110864",
+      "events": [
+        [
+          17,
+          "natural|day=17|hour=17.73153|scaled=1.760|real=5.889|event=GateHit|type=Portal(Clone)|x=-198.000|hp=0"
+        ],
+        [
+          18,
+          "natural|day=17|hour=17.73153|scaled=1.760|real=5.892|event=GateFell|type=Portal(Clone)|x=-198.000|hp=0"
+        ],
+        [
+          22,
+          "natural|day=17|hour=17.85489|scaled=2.965|real=6.959|event=request-pause-after-visible-fall|frame=500|delta=1.205"
+        ],
+        [
+          23,
+          "natural|day=17|hour=17.85822|scaled=2.999|real=6.964|event=normal-pause-input|frame=501"
+        ],
+        [
+          32,
+          "submit|531|Save and Quit|save=True"
+        ],
+        [
+          33,
+          "native-save|531|AUTO|   at System.Environment.get_StackTrace() /    at StudyObserver.MenuSaving(System.String slot) /    at PersistentManager.Save(System.String slotName) /    at Menu.OnButtonSaveAndQuit() /    at UnityEngine.Events.InvokableCall.Invoke(System.Object[] args) /    at UnityEngine.Events.InvokableCallList.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEventBase.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEvent.Invoke() /    at UnityEngine.UI.Button.Press() /    at UnityEngine.UI.Button.OnSubmit(UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(ISubmitHandler handler, UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(UnityEngine.GameObject target, UnityEngine.EventSystems.BaseEventData eventData, UnityEngine.EventSystems.EventFunction`1 functor) /    at StudyObserver.MenuInput(UnityEngine.Component game) /    at StudyObserver.WestMenuFrame() /    at StudyObserver.NaturalFrame() /    at StudyObserver.Update()"
+        ]
+      ]
+    },
+    "outersavequarter": {
+      "parent": {
+        "parent": "lastthirtyseven",
+        "filename": "portal--198-hp-1-four-gates-lastthirtyseven.dat",
+        "sha256": "84632fc4e0a62f17e74b4e81f24e8daf679efe873baf9e634099c78ccddaf907",
+        "portals": [
+          [
+            -198.0,
+            1
+          ],
+          [
+            106.0,
+            76
+          ],
+          [
+            166.0,
+            100
+          ]
+        ],
+        "created": [
+          949,
+          "natural|day=17|hour=17.6115|scaled=529.585|real=615.479|event=gate-health-save|file=<project>\\work\\west-early\\lastthirtyseven\\progress-points\\portal--198-hp-1-four-gates-lastthirtyseven.dat|portals=-198.000:1:False,189.000:100:True,-240.781:100:True,166.000:100:False,106.000:76:False"
+        ]
+      },
+      "slotSHA256": "81e2c753b957dcacb470cd27cb47869ee2ab79470d476c124eed00e6ad46aa49",
+      "portals": [
+        [
+          106.0,
+          76
+        ],
+        [
+          166.0,
+          100
+        ]
+      ],
+      "savedTrollBossSquid": [
+        {
+          "side": "east",
+          "type": "Squid",
+          "count": 1
+        },
+        {
+          "side": "east",
+          "type": "Troll",
+          "count": 27
+        },
+        {
+          "side": "west",
+          "type": "Troll",
+          "count": 1
+        }
+      ],
+      "sourceSHA256": "beb694dcdc29fe09ed7fea66ce29b5da005c404748b972a83692c1409cf3e845",
+      "events": [
+        [
+          26,
+          "natural|day=17|hour=17.7482|scaled=2.200|real=103.990|event=GateHit|type=Portal(Clone)|x=-198.000|hp=0"
+        ],
+        [
+          27,
+          "natural|day=17|hour=17.7482|scaled=2.200|real=104.176|event=GateFell|type=Portal(Clone)|x=-198.000|hp=0"
+        ],
+        [
+          31,
+          "natural|day=17|hour=17.7782|scaled=2.498|real=104.462|event=request-pause-after-visible-fall|frame=1072|delta=0.298"
+        ],
+        [
+          32,
+          "natural|day=17|hour=17.78154|scaled=2.531|real=104.469|event=normal-pause-input|frame=1073"
+        ],
+        [
+          41,
+          "submit|1103|Save and Quit|save=True"
+        ],
+        [
+          42,
+          "native-save|1103|AUTO|   at System.Environment.get_StackTrace() /    at StudyObserver.MenuSaving(System.String slot) /    at PersistentManager.Save(System.String slotName) /    at Menu.OnButtonSaveAndQuit() /    at UnityEngine.Events.InvokableCall.Invoke(System.Object[] args) /    at UnityEngine.Events.InvokableCallList.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEventBase.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEvent.Invoke() /    at UnityEngine.UI.Button.Press() /    at UnityEngine.UI.Button.OnSubmit(UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(ISubmitHandler handler, UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(UnityEngine.GameObject target, UnityEngine.EventSystems.BaseEventData eventData, UnityEngine.EventSystems.EventFunction`1 functor) /    at StudyObserver.MenuInput(UnityEngine.Component game) /    at StudyObserver.WestMenuFrame() /    at StudyObserver.NaturalFrame() /    at StudyObserver.Update()"
+        ]
+      ]
+    }
+  },
+  "attempts": {
+    "westhaven": {
+      "ancestry": {
+        "parent": "lastthirtyseven",
+        "filename": "remaining-2-four-gates-lastthirtyseven.dat",
+        "sha256": "16551fb9d43942e7bcba943e2fb9b330a984a3b5eba0b1e73af7815e5ac53258",
+        "portals": [
+          [
+            106.0,
+            76
+          ],
+          [
+            166.0,
+            100
+          ]
+        ],
+        "created": [
+          1027,
+          "natural|day=17|hour=19.65818|scaled=550.051|real=639.742|event=remaining-gates-save|registered=2|file=<project>\\work\\west-early\\lastthirtyseven\\progress-points\\remaining-2-four-gates-lastthirtyseven.dat"
+        ]
+      },
+      "strategy": "eastern-refuge",
+      "originalSaveVerifiedUnchanged": true,
+      "native": "four-gates-westhaven-observations.log",
+      "afterLine": 30,
+      "prefixSHA256": "51dae8b8626a1253e667c8742fa9b02de0ce568f8810841b911ae7f2ccfb230f",
+      "first": [
+        16,
+        "natural|day=17|hour=19.65818|scaled=0.550|real=48.439|event=survey|x=3.299|wallet=5|castle=Castle6|archers=8|workers=1|knights=0|regularGates=2|farmers=2|fields=3|peasants=5|walls=Wall1(Clone)@-99.995,Wall3(Clone)@-12.500|attackers=66|retreatFlag=0|enemies=66|daytime=True|safe=True|chest=0|crowned=True"
+      ],
+      "last": [
+        29,
+        "natural|day=18|hour=1.001748|scaled=54.051|real=69.674|event=survey|x=-109.488|wallet=0|castle=Castle6|archers=5|workers=0|knights=0|regularGates=2|farmers=1|fields=3|peasants=5|walls=Wall1(Clone)@-99.995,Wall3(Clone)@-12.500|attackers=37|retreatFlag=47|enemies=47|daytime=False|safe=False|chest=0|crowned=False"
+      ],
+      "end": [
+        30,
+        "natural|day=18|hour=1.001748|scaled=54.051|real=69.674|event=finished|reason=game-over|won=False"
+      ],
+      "shields": [],
+      "recoveries": [],
+      "orders": [],
+      "hits": {},
+      "falls": [],
+      "verifiedDisk": {},
+      "lastGates": "-240.781:100:True,189.000:100:True,166.000:100:False,106.000:76:False"
+    },
+    "eastcross": {
+      "ancestry": {
+        "parent": "lastthirtyseven",
+        "filename": "remaining-2-four-gates-lastthirtyseven.dat",
+        "sha256": "16551fb9d43942e7bcba943e2fb9b330a984a3b5eba0b1e73af7815e5ac53258",
+        "portals": [
+          [
+            106.0,
+            76
+          ],
+          [
+            166.0,
+            100
+          ]
+        ],
+        "created": [
+          1027,
+          "natural|day=17|hour=19.65818|scaled=550.051|real=639.742|event=remaining-gates-save|registered=2|file=<project>\\work\\west-early\\lastthirtyseven\\progress-points\\remaining-2-four-gates-lastthirtyseven.dat"
+        ]
+      },
+      "strategy": "eastern-crossing",
+      "originalSaveVerifiedUnchanged": true,
+      "native": "four-gates-eastcross-observations.log",
+      "afterLine": 26,
+      "prefixSHA256": "d8a0a74ef0be5c22c1ea2c80ddd0791161eeabbbac04b452c71a01ab94391fd2",
+      "first": [
+        16,
+        "natural|day=17|hour=19.65818|scaled=0.531|real=3.065|event=survey|x=3.299|wallet=5|castle=Castle6|archers=8|workers=1|knights=0|regularGates=2|farmers=2|fields=3|peasants=5|walls=Wall1(Clone)@-99.995,Wall3(Clone)@-12.500|attackers=66|retreatFlag=0|enemies=66|daytime=True|safe=True|chest=0|crowned=True"
+      ],
+      "last": [
+        25,
+        "natural|day=17|hour=20.9769|scaled=13.784|real=8.986|event=survey|x=42.867|wallet=0|castle=Castle6|archers=8|workers=1|knights=0|regularGates=2|farmers=2|fields=3|peasants=5|walls=Wall1(Clone)@-99.995,Wall3(Clone)@-12.500|attackers=64|retreatFlag=66|enemies=66|daytime=True|safe=True|chest=0|crowned=False"
+      ],
+      "end": [
+        26,
+        "natural|day=17|hour=20.9769|scaled=13.784|real=8.987|event=finished|reason=game-over|won=False"
+      ],
+      "shields": [],
+      "recoveries": [],
+      "orders": [],
+      "hits": {},
+      "falls": [],
+      "verifiedDisk": {},
+      "lastGates": "-240.781:100:True,189.000:100:True,166.000:100:False,106.000:76:False"
+    },
+    "standardeast": {
+      "ancestry": {
+        "parent": "lastthirtyseven",
+        "filename": "remaining-2-four-gates-lastthirtyseven.dat",
+        "sha256": "16551fb9d43942e7bcba943e2fb9b330a984a3b5eba0b1e73af7815e5ac53258",
+        "portals": [
+          [
+            106.0,
+            76
+          ],
+          [
+            166.0,
+            100
+          ]
+        ],
+        "created": [
+          1027,
+          "natural|day=17|hour=19.65818|scaled=550.051|real=639.742|event=remaining-gates-save|registered=2|file=<project>\\work\\west-early\\lastthirtyseven\\progress-points\\remaining-2-four-gates-lastthirtyseven.dat"
+        ]
+      },
+      "strategy": "eastern-reserve",
+      "originalSaveVerifiedUnchanged": true,
+      "native": "four-gates-standardeast-observations.log",
+      "afterLine": 40,
+      "prefixSHA256": "c64ea710b5ee5cefe0ef5544a91ef6292639fd2b5b92dd29f3f1cc3038a369f2",
+      "first": [
+        16,
+        "natural|day=17|hour=19.65818|scaled=0.888|real=11.271|event=survey|x=3.299|wallet=5|castle=Castle6|archers=8|workers=1|knights=0|regularGates=2|farmers=2|fields=3|peasants=5|walls=Wall1(Clone)@-99.995,Wall3(Clone)@-12.500|attackers=66|retreatFlag=0|enemies=66|daytime=True|safe=True|chest=0|crowned=True"
+      ],
+      "last": [
+        39,
+        "natural|day=18|hour=2.299284|scaled=67.365|real=46.765|event=survey|x=-95.401|wallet=0|castle=Castle6|archers=3|workers=0|knights=0|regularGates=2|farmers=0|fields=3|peasants=1|walls=Wall3(Clone)@-12.500|attackers=31|retreatFlag=50|enemies=50|daytime=False|safe=False|chest=0|crowned=False"
+      ],
+      "end": [
+        40,
+        "natural|day=18|hour=2.299284|scaled=67.365|real=46.767|event=finished|reason=game-over|won=False"
+      ],
+      "shields": [],
+      "recoveries": [],
+      "orders": [],
+      "hits": {},
+      "falls": [],
+      "verifiedDisk": {},
+      "lastGates": "-240.781:100:True,189.000:100:True,166.000:100:False,106.000:76:False"
+    },
+    "betweenraids": {
+      "ancestry": {
+        "parent": "lastthirtyseven",
+        "filename": "remaining-2-four-gates-lastthirtyseven.dat",
+        "sha256": "16551fb9d43942e7bcba943e2fb9b330a984a3b5eba0b1e73af7815e5ac53258",
+        "portals": [
+          [
+            106.0,
+            76
+          ],
+          [
+            166.0,
+            100
+          ]
+        ],
+        "created": [
+          1027,
+          "natural|day=17|hour=19.65818|scaled=550.051|real=639.742|event=remaining-gates-save|registered=2|file=<project>\\work\\west-early\\lastthirtyseven\\progress-points\\remaining-2-four-gates-lastthirtyseven.dat"
+        ]
+      },
+      "strategy": "eastern-in-between",
+      "originalSaveVerifiedUnchanged": true,
+      "native": "four-gates-betweenraids-observations.log",
+      "afterLine": 174,
+      "prefixSHA256": "1ae6115ffb5c4d18ba49e8a0b40a175dd1ffd4bdb36511302999aebbc000422b",
+      "first": [
+        16,
+        "natural|day=17|hour=19.65818|scaled=0.530|real=14.173|event=survey|x=3.299|wallet=5|castle=Castle6|archers=8|workers=1|knights=0|regularGates=2|farmers=2|fields=3|peasants=5|walls=Wall1(Clone)@-99.995,Wall3(Clone)@-12.500|attackers=66|retreatFlag=0|enemies=66|daytime=True|safe=True|chest=0|crowned=True"
+      ],
+      "last": [
+        173,
+        "natural|day=19|hour=0.8814648|scaled=292.825|real=195.154|event=survey|x=178.458|wallet=0|castle=Castle6|archers=2|workers=0|knights=0|regularGates=2|farmers=0|fields=3|peasants=1|walls=|attackers=32|retreatFlag=38|enemies=38|daytime=False|safe=False|chest=0|crowned=False"
+      ],
+      "end": [
+        174,
+        "natural|day=19|hour=0.8814648|scaled=292.825|real=195.154|event=finished|reason=game-over|won=False"
+      ],
+      "shields": [],
+      "recoveries": [],
+      "orders": [],
+      "hits": {},
+      "falls": [],
+      "verifiedDisk": {},
+      "lastGates": "-240.781:100:True,189.000:100:True,166.000:100:False,106.000:76:False"
+    },
+    "outerretreat": {
+      "ancestry": {
+        "parent": "lastthirtyseven",
+        "filename": "portal--198-hp-0-four-gates-lastthirtyseven.dat",
+        "sha256": "a63583a275a6aafd897739a70d0a34855a031dd9aaa62b36a1430d37bb55835b",
+        "portals": [
+          [
+            106.0,
+            76
+          ],
+          [
+            166.0,
+            100
+          ]
+        ],
+        "created": [
+          955,
+          "natural|day=17|hour=17.7515|scaled=530.985|real=617.094|event=gate-health-save|file=<project>\\work\\west-early\\lastthirtyseven\\progress-points\\portal--198-hp-0-four-gates-lastthirtyseven.dat|portals=-198.000:0:False,189.000:100:True,-240.781:100:True,166.000:100:False,106.000:76:False"
+        ]
+      },
+      "strategy": "eastern-refuge",
+      "originalSaveVerifiedUnchanged": true,
+      "native": "four-gates-outerretreat-observations.log",
+      "afterLine": 1743,
+      "prefixSHA256": "ee04555bfcf5de453c8e468ba181498242fd17405fc76f3d88fec479854289a0",
+      "first": [
+        18,
+        "natural|day=17|hour=17.7515|scaled=0.604|real=23.463|event=survey|x=7.311|wallet=3|castle=Castle6|archers=11|workers=1|knights=1|regularGates=2|farmers=2|fields=3|peasants=5|walls=Wall1(Clone)@-99.995,Wall3(Clone)@-12.500|attackers=28|retreatFlag=0|enemies=28|daytime=True|safe=True|chest=0|crowned=True"
+      ],
+      "last": [
+        1742,
+        "natural|day=22|hour=5.033216|scaled=1073.404|real=1104.291|event=survey|x=-85.095|wallet=1|castle=Castle6|archers=6|workers=0|knights=1|regularGates=2|farmers=0|fields=2|peasants=0|walls=Wall1(Clone)@-99.995|attackers=0|retreatFlag=40|enemies=40|daytime=True|safe=True|chest=1|crowned=True"
+      ],
+      "end": [
+        1743,
+        "natural|day=22|hour=5.033216|scaled=1073.404|real=1104.292|event=finished|reason=verified-native-save"
+      ],
+      "shields": [
+        [
+          547,
+          "natural|day=19|hour=7.902081|scaled=382.104|real=220.510|event=ShieldPurchased|type=ShopShield(Clone)|x=-2.094|hp=-"
+        ],
+        [
+          730,
+          "natural|day=19|hour=20.82905|scaled=511.370|real=302.231|event=ShieldPurchased|type=ShopShield(Clone)|x=-2.094|hp=-"
+        ]
+      ],
+      "recoveries": [],
+      "orders": [
+        {
+          "order": [
+            644,
+            "natural|day=19|hour=11.67553|scaled=419.837|real=253.166|event=AttackOrder|type=Border(Clone)|x=12.250|hp=-"
+          ],
+          "purchase": [
+            643,
+            "natural|day=19|hour=11.67553|scaled=419.837|real=253.165|event=PurchaseCompleted|item=Border(Clone)|action=fund-eastern-march|x=12.250"
+          ],
+          "purse": [
+            [
+              614,
+              13
+            ],
+            [
+              627,
+              12
+            ],
+            [
+              631,
+              11
+            ],
+            [
+              635,
+              10
+            ],
+            [
+              639,
+              9
+            ]
+          ],
+          "charge": [
+            653,
+            "natural|day=19|hour=12.7189|scaled=430.270|real=261.723|event=army-detail|borders=12.250:False,-100.745:False|knights=22.987:Charge:2:Right,-101.583:Assemble:4:Left"
+          ],
+          "context": {
+            "army-detail": [
+              640,
+              "natural|day=19|hour=11.6422|scaled=419.504|real=252.594|event=army-detail|borders=12.250:True,-100.745:False|knights=9.735:Assemble:2:Right,-100.231:Assemble:4:Left"
+            ],
+            "escort-detail": [
+              641,
+              "natural|day=19|hour=11.6422|scaled=419.504|real=252.600|event=escort-detail|archers=3.031:GoToTower,-81.381:Hunt,9.084:FollowKnight,-100.600:FollowKnight,-101.523:FollowKnight,8.192:FollowKnight,-101.001:FollowKnight,-101.695:FollowKnight,-11.031:GoToTower|villagers=Peasant(Clone)@35.411"
+            ],
+            "survey": [
+              642,
+              "natural|day=19|hour=11.6422|scaled=419.504|real=252.781|event=survey|x=12.413|wallet=9|castle=Castle6|archers=9|workers=1|knights=2|regularGates=2|farmers=0|fields=3|peasants=1|walls=Wall1(Clone)@-99.995,Wall3(Clone)@-12.500|attackers=0|retreatFlag=0|enemies=0|daytime=True|safe=True|chest=0|crowned=True"
+            ],
+            "western-front": [
+              639,
+              "natural|day=19|hour=11.6422|scaled=419.504|real=252.592|event=western-front|playerX=12.413|wallet=9|shields=-5.906:6:False,-5.375:6:True|flags=-100.745:4:False|knights=Right:9.735:Assemble:2,Left:-100.231:Assemble:4|site=Wall1(Clone)@-99.995:3:True|gates=189.000:100:True,-240.781:100:True,166.000:100:False,106.000:76:False"
+            ]
+          }
+        }
+      ],
+      "hits": {
+        "106.000": [
+          [
+            679,
+            19,
+            19.10571,
+            75
+          ],
+          [
+            682,
+            19,
+            19.28572,
+            74
+          ],
+          [
+            683,
+            19,
+            19.33572,
+            73
+          ],
+          [
+            685,
+            19,
+            19.57572,
+            72
+          ],
+          [
+            686,
+            19,
+            19.64573,
+            71
+          ],
+          [
+            692,
+            19,
+            19.76573,
+            70
+          ]
+        ]
+      },
+      "falls": [],
+      "verifiedDisk": {
+        "106": {
+          "filename": "day-22.dat",
+          "hp": 70,
+          "sha256": "9f1e83f563542e2b17044e4706f5b4c8b6678261076925d2f7a0b3ff9533f7d6",
+          "portals": [
+            [
+              106.0,
+              70
+            ],
+            [
+              166.0,
+              100
+            ]
+          ],
+          "saveCall": [
+            1738,
+            "natural|day=22|hour=5.033216|scaled=1073.404|real=1103.826|event=private-native-save|file=<project>\\work\\west-early\\outerretreat\\progress-points\\day-22.dat|bytes=606933"
+          ]
+        }
+      },
+      "lastGates": "189.000:100:True,-240.781:100:True,166.000:100:False,106.000:70:False",
+      "continuedFrom": {
+        "reinforcement-knight-paid-four-gates-outerretreat.dat": {
+          "sha256": "1fb1e172bc5d76c5e7f287aef2e992d832840d13310499d8dc03e77062c01c7e",
+          "created": [
+            548,
+            "natural|day=19|hour=7.902081|scaled=382.104|real=220.747|event=gate-health-save|file=<project>\\work\\west-early\\outerretreat\\progress-points\\reinforcement-knight-paid-four-gates-outerretreat.dat|portals=189.000:100:True,-240.781:100:True,166.000:100:False,106.000:76:False"
+          ],
+          "portals": [
+            [
+              106.0,
+              76
+            ],
+            [
+              166.0,
+              100
+            ]
+          ]
+        },
+        "funded-east-rally-four-gates-outerretreat.dat": {
+          "sha256": "ad96bf9b3a53f94aeea226f54332e57d44ba436d5b8949e0f4366591d47db308",
+          "created": [
+            623,
+            "natural|day=19|hour=10.90884|scaled=412.170|real=244.808|event=gate-health-save|file=<project>\\work\\west-early\\outerretreat\\progress-points\\funded-east-rally-four-gates-outerretreat.dat|portals=189.000:100:True,-240.781:100:True,166.000:100:False,106.000:76:False"
+          ],
+          "portals": [
+            [
+              106.0,
+              76
+            ],
+            [
+              166.0,
+              100
+            ]
+          ]
+        },
+        "day-18.dat": {
+          "sha256": "e4f062fd5b4a35d76db2a7bffe6b0965e0a56b17e370a3fbc243ad1b555083b4",
+          "created": [
+            91,
+            "natural|day=18|hour=5.431678|scaled=117.404|real=70.755|event=private-native-save|file=<project>\\work\\west-early\\outerretreat\\progress-points\\day-18.dat|bytes=572902"
+          ],
+          "portals": [
+            [
+              106.0,
+              76
+            ],
+            [
+              166.0,
+              100
+            ]
+          ]
+        }
+      }
+    },
+    "menufunds": {
+      "ancestry": {
+        "parent": "outersaveslow",
+        "filename": "menu-after-western-gate.dat",
+        "sha256": "5a93938ff3cc4034a956a67c3951813e3342dffd46b41647c8d9a623608a1c28",
+        "portals": [
+          [
+            106.0,
+            76
+          ],
+          [
+            166.0,
+            100
+          ]
+        ],
+        "created": [
+          33,
+          "native-save|531|AUTO|   at System.Environment.get_StackTrace() /    at StudyObserver.MenuSaving(System.String slot) /    at PersistentManager.Save(System.String slotName) /    at Menu.OnButtonSaveAndQuit() /    at UnityEngine.Events.InvokableCall.Invoke(System.Object[] args) /    at UnityEngine.Events.InvokableCallList.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEventBase.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEvent.Invoke() /    at UnityEngine.UI.Button.Press() /    at UnityEngine.UI.Button.OnSubmit(UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(ISubmitHandler handler, UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(UnityEngine.GameObject target, UnityEngine.EventSystems.BaseEventData eventData, UnityEngine.EventSystems.EventFunction`1 functor) /    at StudyObserver.MenuInput(UnityEngine.Component game) /    at StudyObserver.WestMenuFrame() /    at StudyObserver.NaturalFrame() /    at StudyObserver.Update()"
+        ]
+      },
+      "strategy": "eastern-treasurer",
+      "originalSaveVerifiedUnchanged": true,
+      "native": "four-gates-menufunds-observations.log",
+      "afterLine": 94,
+      "prefixSHA256": "7c62c3dcc2da583b676c69fd91fc21ff6388bbc6225a0825ae0ed2fc27e8e4bf",
+      "first": [
+        18,
+        "natural|day=17|hour=17.85822|scaled=0.568|real=33.202|event=survey|x=-5.161|wallet=3|castle=Castle6|archers=12|workers=1|knights=1|regularGates=2|farmers=2|fields=3|peasants=4|walls=Wall3(Clone)@-12.500,Wall1(Clone)@-99.995|attackers=31|retreatFlag=0|enemies=31|daytime=True|safe=True|chest=0|crowned=True"
+      ],
+      "last": [
+        93,
+        "natural|day=18|hour=0.03101294|scaled=62.331|real=73.447|event=survey|x=-125.056|wallet=0|castle=Castle6|archers=6|workers=1|knights=0|regularGates=2|farmers=0|fields=3|peasants=5|walls=Wall3(Clone)@-12.500,Wall1(Clone)@-99.995|attackers=25|retreatFlag=38|enemies=38|daytime=False|safe=False|chest=0|crowned=False"
+      ],
+      "end": [
+        94,
+        "natural|day=18|hour=0.03101294|scaled=62.331|real=73.448|event=finished|reason=game-over|won=False"
+      ],
+      "shields": [],
+      "recoveries": [],
+      "orders": [],
+      "hits": {},
+      "falls": [],
+      "verifiedDisk": {},
+      "lastGates": "106.000:76:False,166.000:100:False,189.000:100:True,-240.781:100:True"
+    },
+    "menubetween": {
+      "ancestry": {
+        "parent": "outersaveslow",
+        "filename": "menu-after-western-gate.dat",
+        "sha256": "5a93938ff3cc4034a956a67c3951813e3342dffd46b41647c8d9a623608a1c28",
+        "portals": [
+          [
+            106.0,
+            76
+          ],
+          [
+            166.0,
+            100
+          ]
+        ],
+        "created": [
+          33,
+          "native-save|531|AUTO|   at System.Environment.get_StackTrace() /    at StudyObserver.MenuSaving(System.String slot) /    at PersistentManager.Save(System.String slotName) /    at Menu.OnButtonSaveAndQuit() /    at UnityEngine.Events.InvokableCall.Invoke(System.Object[] args) /    at UnityEngine.Events.InvokableCallList.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEventBase.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEvent.Invoke() /    at UnityEngine.UI.Button.Press() /    at UnityEngine.UI.Button.OnSubmit(UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(ISubmitHandler handler, UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(UnityEngine.GameObject target, UnityEngine.EventSystems.BaseEventData eventData, UnityEngine.EventSystems.EventFunction`1 functor) /    at StudyObserver.MenuInput(UnityEngine.Component game) /    at StudyObserver.WestMenuFrame() /    at StudyObserver.NaturalFrame() /    at StudyObserver.Update()"
+        ]
+      },
+      "strategy": "eastern-in-between",
+      "originalSaveVerifiedUnchanged": true,
+      "native": "four-gates-menubetween-observations.log",
+      "afterLine": 51,
+      "prefixSHA256": "cffe7ae9e7c2a26a085cbc8aa1268bc8db82e5e9fa9b196b147a21ed0fbc44e3",
+      "first": [
+        18,
+        "natural|day=17|hour=17.85822|scaled=0.530|real=5.414|event=survey|x=-5.161|wallet=3|castle=Castle6|archers=12|workers=1|knights=1|regularGates=2|farmers=2|fields=3|peasants=4|walls=Wall3(Clone)@-12.500,Wall1(Clone)@-99.995|attackers=31|retreatFlag=0|enemies=31|daytime=True|safe=True|chest=0|crowned=True"
+      ],
+      "last": [
+        50,
+        "natural|day=18|hour=2.841048|scaled=90.423|real=57.474|event=survey|x=28.449|wallet=0|castle=Castle6|archers=5|workers=0|knights=0|regularGates=2|farmers=0|fields=3|peasants=2|walls=Wall3(Clone)@-12.500|attackers=12|retreatFlag=22|enemies=22|daytime=False|safe=False|chest=0|crowned=False"
+      ],
+      "end": [
+        51,
+        "natural|day=18|hour=2.841048|scaled=90.423|real=57.476|event=finished|reason=game-over|won=False"
+      ],
+      "shields": [],
+      "recoveries": [],
+      "orders": [],
+      "hits": {},
+      "falls": [],
+      "verifiedDisk": {},
+      "lastGates": "106.000:76:False,166.000:100:False,189.000:100:True,-240.781:100:True"
+    },
+    "earlycommission": {
+      "ancestry": {
+        "parent": "outersaveslow",
+        "filename": "menu-after-western-gate.dat",
+        "sha256": "5a93938ff3cc4034a956a67c3951813e3342dffd46b41647c8d9a623608a1c28",
+        "portals": [
+          [
+            106.0,
+            76
+          ],
+          [
+            166.0,
+            100
+          ]
+        ],
+        "created": [
+          33,
+          "native-save|531|AUTO|   at System.Environment.get_StackTrace() /    at StudyObserver.MenuSaving(System.String slot) /    at PersistentManager.Save(System.String slotName) /    at Menu.OnButtonSaveAndQuit() /    at UnityEngine.Events.InvokableCall.Invoke(System.Object[] args) /    at UnityEngine.Events.InvokableCallList.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEventBase.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEvent.Invoke() /    at UnityEngine.UI.Button.Press() /    at UnityEngine.UI.Button.OnSubmit(UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(ISubmitHandler handler, UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(UnityEngine.GameObject target, UnityEngine.EventSystems.BaseEventData eventData, UnityEngine.EventSystems.EventFunction`1 functor) /    at StudyObserver.MenuInput(UnityEngine.Component game) /    at StudyObserver.WestMenuFrame() /    at StudyObserver.NaturalFrame() /    at StudyObserver.Update()"
+        ]
+      },
+      "strategy": "eastern-commission",
+      "originalSaveVerifiedUnchanged": true,
+      "native": "four-gates-earlycommission-observations.log",
+      "afterLine": 127,
+      "prefixSHA256": "0f7ecbbc53c7fb0bd3f5eb4988ee64a9e0230c9630a5017ce600ba9ff9aa2b00",
+      "first": [
+        18,
+        "natural|day=17|hour=17.85822|scaled=0.947|real=13.534|event=survey|x=-5.161|wallet=3|castle=Castle6|archers=12|workers=1|knights=1|regularGates=2|farmers=2|fields=3|peasants=4|walls=Wall3(Clone)@-12.500,Wall1(Clone)@-99.995|attackers=31|retreatFlag=0|enemies=31|daytime=True|safe=True|chest=0|crowned=True"
+      ],
+      "last": [
+        126,
+        "natural|day=18|hour=1.662134|scaled=79.014|real=70.179|event=survey|x=-103.238|wallet=0|castle=Castle6|archers=4|workers=0|knights=0|regularGates=2|farmers=0|fields=3|peasants=2|walls=Wall3(Clone)@-12.500|attackers=17|retreatFlag=31|enemies=31|daytime=False|safe=False|chest=0|crowned=False"
+      ],
+      "end": [
+        127,
+        "natural|day=18|hour=1.662134|scaled=79.014|real=70.180|event=finished|reason=game-over|won=False"
+      ],
+      "shields": [
+        [
+          77,
+          "natural|day=17|hour=19.77822|scaled=20.147|real=33.267|event=ShieldPurchased|type=ShopShield(Clone)|x=-2.094|hp=-"
+        ]
+      ],
+      "recoveries": [],
+      "orders": [],
+      "hits": {},
+      "falls": [],
+      "verifiedDisk": {},
+      "lastGates": "106.000:76:False,166.000:100:False,189.000:100:True,-240.781:100:True"
+    },
+    "easterncolumn": {
+      "ancestry": {
+        "parent": "outerretreat",
+        "filename": "reinforcement-knight-paid-four-gates-outerretreat.dat",
+        "sha256": "1fb1e172bc5d76c5e7f287aef2e992d832840d13310499d8dc03e77062c01c7e",
+        "portals": [
+          [
+            106.0,
+            76
+          ],
+          [
+            166.0,
+            100
+          ]
+        ],
+        "created": [
+          548,
+          "natural|day=19|hour=7.902081|scaled=382.104|real=220.747|event=gate-health-save|file=<project>\\work\\west-early\\outerretreat\\progress-points\\reinforcement-knight-paid-four-gates-outerretreat.dat|portals=189.000:100:True,-240.781:100:True,166.000:100:False,106.000:76:False"
+        ]
+      },
+      "strategy": "eastern-column",
+      "originalSaveVerifiedUnchanged": true,
+      "native": "four-gates-easterncolumn-observations.log",
+      "afterLine": 1367,
+      "prefixSHA256": "cab9a864b6eb732aa88d16d4138b77fe21d37d0be005d28df0a04ef694bb097a",
+      "first": [
+        18,
+        "natural|day=19|hour=7.902081|scaled=0.616|real=72.465|event=survey|x=-1.772|wallet=7|castle=Castle6|archers=9|workers=1|knights=1|regularGates=2|farmers=0|fields=3|peasants=1|walls=Wall3(Clone)@-12.500,Wall1(Clone)@-99.995|attackers=0|retreatFlag=0|enemies=0|daytime=True|safe=True|chest=0|crowned=True"
+      ],
+      "last": [
+        1365,
+        "natural|day=22|hour=5.039964|scaled=691.983|real=592.339|event=survey|x=-80.941|wallet=1|castle=Castle6|archers=6|workers=0|knights=1|regularGates=2|farmers=0|fields=2|peasants=0|walls=Wall1(Clone)@-99.995|attackers=0|retreatFlag=45|enemies=45|daytime=True|safe=True|chest=1|crowned=True"
+      ],
+      "end": [
+        1366,
+        "natural|day=22|hour=5.039964|scaled=691.983|real=592.340|event=finished|reason=verified-native-save"
+      ],
+      "shields": [
+        [
+          53,
+          "natural|day=19|hour=8.168759|scaled=3.283|real=76.287|event=ShieldPurchased|type=ShopShield(Clone)|x=-2.625|hp=-"
+        ]
+      ],
+      "recoveries": [],
+      "orders": [
+        {
+          "order": [
+            149,
+            "natural|day=19|hour=11.59556|scaled=37.550|real=102.377|event=AttackOrder|type=Border(Clone)|x=12.250|hp=-"
+          ],
+          "purchase": [
+            148,
+            "natural|day=19|hour=11.59556|scaled=37.550|real=102.376|event=PurchaseCompleted|item=Border(Clone)|action=fund-eastern-march|x=12.250"
+          ],
+          "purse": [
+            [
+              118,
+              8
+            ],
+            [
+              132,
+              7
+            ],
+            [
+              136,
+              6
+            ],
+            [
+              140,
+              5
+            ],
+            [
+              144,
+              4
+            ]
+          ],
+          "charge": [
+            159,
+            "natural|day=19|hour=11.94223|scaled=41.016|real=106.040|event=army-detail|borders=12.250:False,-100.745:False|knights=12.616:Charge:2:Right,-99.920:Assemble:4:Left"
+          ],
+          "context": {
+            "army-detail": [
+              145,
+              "natural|day=19|hour=11.56222|scaled=37.216|real=101.908|event=army-detail|borders=12.250:True,-100.745:False|knights=8.114:Assemble:2:Right,-101.386:Assemble:4:Left"
+            ],
+            "escort-detail": [
+              146,
+              "natural|day=19|hour=11.56222|scaled=37.216|real=102.014|event=escort-detail|archers=3.031:GoToTower,-82.394:Hunt,-11.031:GoToTower,-102.070:FollowKnight,-102.722:FollowKnight,6.843:FollowKnight,-102.015:FollowKnight,-102.489:FollowKnight,6.957:FollowKnight|villagers=Peasant(Clone)@38.207,Peasant(Clone)@32.453"
+            ],
+            "survey": [
+              147,
+              "natural|day=19|hour=11.56222|scaled=37.216|real=102.040|event=survey|x=12.148|wallet=4|castle=Castle6|archers=9|workers=1|knights=2|regularGates=2|farmers=0|fields=3|peasants=2|walls=Wall3(Clone)@-12.500,Wall1(Clone)@-99.995|attackers=0|retreatFlag=0|enemies=0|daytime=True|safe=True|chest=0|crowned=True"
+            ],
+            "western-front": [
+              144,
+              "natural|day=19|hour=11.56222|scaled=37.216|real=101.906|event=western-front|playerX=12.148|wallet=4|shields=-5.375:6:True,-5.906:6:False|flags=-100.745:4:False|knights=Right:8.114:Assemble:2,Left:-101.386:Assemble:4|site=Wall1(Clone)@-99.995:3:True|gates=166.000:100:False,106.000:76:False,189.000:100:True,-240.781:100:True"
+            ]
+          }
+        }
+      ],
+      "hits": {
+        "106.000": [
+          [
+            303,
+            19,
+            19.41241,
+            75
+          ],
+          [
+            306,
+            19,
+            19.59241,
+            74
+          ],
+          [
+            307,
+            19,
+            19.64241,
+            73
+          ],
+          [
+            312,
+            19,
+            19.87242,
+            72
+          ]
+        ]
+      },
+      "falls": [],
+      "verifiedDisk": {
+        "106": {
+          "filename": "day-22.dat",
+          "hp": 72,
+          "sha256": "3d240df5b5138507b29f541f4f15d1cdde866edb49aabd84e5dd970982bd071a",
+          "portals": [
+            [
+              106.0,
+              72
+            ],
+            [
+              166.0,
+              100
+            ]
+          ],
+          "saveCall": [
+            1361,
+            "natural|day=22|hour=5.039964|scaled=691.983|real=592.130|event=private-native-save|file=<project>\\work\\west-early\\easterncolumn\\progress-points\\day-22.dat|bytes=611649"
+          ]
+        }
+      },
+      "lastGates": "166.000:100:False,106.000:72:False,189.000:100:True,-240.781:100:True"
+    },
+    "easternvanguard": {
+      "ancestry": {
+        "parent": "outerretreat",
+        "filename": "funded-east-rally-four-gates-outerretreat.dat",
+        "sha256": "ad96bf9b3a53f94aeea226f54332e57d44ba436d5b8949e0f4366591d47db308",
+        "portals": [
+          [
+            106.0,
+            76
+          ],
+          [
+            166.0,
+            100
+          ]
+        ],
+        "created": [
+          623,
+          "natural|day=19|hour=10.90884|scaled=412.170|real=244.808|event=gate-health-save|file=<project>\\work\\west-early\\outerretreat\\progress-points\\funded-east-rally-four-gates-outerretreat.dat|portals=189.000:100:True,-240.781:100:True,166.000:100:False,106.000:76:False"
+        ]
+      },
+      "strategy": "eastern-vanguard",
+      "originalSaveVerifiedUnchanged": true,
+      "native": "four-gates-easternvanguard-observations.log",
+      "afterLine": 338,
+      "prefixSHA256": "ac0c3bf7c964772574899e98b8661807c89f40185ee68ae26582324c1cc4c1af",
+      "first": [
+        18,
+        "natural|day=19|hour=10.90884|scaled=0.541|real=58.902|event=survey|x=33.332|wallet=13|castle=Castle6|archers=9|workers=1|knights=2|regularGates=2|farmers=0|fields=3|peasants=1|walls=Wall3(Clone)@-12.500,Wall1(Clone)@-99.995|attackers=0|retreatFlag=0|enemies=0|daytime=True|safe=True|chest=0|crowned=True"
+      ],
+      "last": [
+        336,
+        "natural|day=19|hour=20.49833|scaled=96.454|real=107.099|event=survey|x=101.087|wallet=0|castle=Castle6|archers=8|workers=1|knights=2|regularGates=2|farmers=0|fields=3|peasants=3|walls=Wall3(Clone)@-12.500,Wall2(Clone)@11.500,Wall1(Clone)@-99.995|attackers=21|retreatFlag=22|enemies=22|daytime=True|safe=True|chest=0|crowned=False"
+      ],
+      "end": [
+        337,
+        "natural|day=19|hour=20.49833|scaled=96.454|real=107.100|event=finished|reason=game-over|won=False"
+      ],
+      "shields": [],
+      "recoveries": [],
+      "orders": [
+        {
+          "order": [
+            80,
+            "natural|day=19|hour=12.83557|scaled=19.808|real=69.914|event=AttackOrder|type=Border(Clone)|x=12.250|hp=-"
+          ],
+          "purchase": [
+            79,
+            "natural|day=19|hour=12.83557|scaled=19.808|real=69.913|event=PurchaseCompleted|item=Border(Clone)|action=fund-eastern-march|x=12.250"
+          ],
+          "purse": [
+            [
+              59,
+              9
+            ],
+            [
+              63,
+              8
+            ],
+            [
+              67,
+              7
+            ],
+            [
+              71,
+              6
+            ],
+            [
+              75,
+              5
+            ]
+          ],
+          "charge": [
+            92,
+            "natural|day=19|hour=13.08891|scaled=22.341|real=72.055|event=army-detail|borders=12.250:False,-100.745:False|knights=16.174:Charge:2:Right,-102.775:Assemble:4:Left"
+          ],
+          "context": {
+            "army-detail": [
+              76,
+              "natural|day=19|hour=12.80224|scaled=19.474|real=69.656|event=army-detail|borders=12.250:True,-100.745:False|knights=13.146:Assemble:2:Right,-104.131:Assemble:4:Left"
+            ],
+            "escort-detail": [
+              77,
+              "natural|day=19|hour=12.80224|scaled=19.474|real=69.771|event=escort-detail|archers=-76.231:Hunt,3.031:GoToTower,-11.031:GoToTower,-103.981:FollowKnight,13.852:FollowKnight,-103.693:FollowKnight,-103.353:FollowKnight,-103.348:FollowKnight,13.933:FollowKnight|villagers=Peasant(Clone)@35.191,Peasant(Clone)@29.963"
+            ],
+            "survey": [
+              78,
+              "natural|day=19|hour=12.80224|scaled=19.474|real=69.796|event=survey|x=12.868|wallet=5|castle=Castle6|archers=9|workers=1|knights=2|regularGates=2|farmers=0|fields=3|peasants=2|walls=Wall3(Clone)@-12.500,Wall2(Clone)@11.500,Wall1(Clone)@-99.995|attackers=0|retreatFlag=0|enemies=0|daytime=True|safe=True|chest=0|crowned=True"
+            ],
+            "western-front": [
+              75,
+              "natural|day=19|hour=12.80224|scaled=19.474|real=69.654|event=western-front|playerX=12.868|wallet=5|shields=-5.906:6:False,-5.375:6:True|flags=-100.745:4:False|knights=Right:13.146:Assemble:2,Left:-104.131:Assemble:4|site=Wall1(Clone)@-99.995:3:True|gates=106.000:76:False,166.000:100:False,189.000:100:True,-240.781:100:True"
+            ]
+          }
+        }
+      ],
+      "hits": {},
+      "falls": [],
+      "verifiedDisk": {},
+      "lastGates": "106.000:76:False,166.000:100:False,189.000:100:True,-240.781:100:True"
+    },
+    "menuafterfall": {
+      "ancestry": {
+        "parent": "outersavequarter",
+        "filename": "menu-after-western-gate.dat",
+        "sha256": "81e2c753b957dcacb470cd27cb47869ee2ab79470d476c124eed00e6ad46aa49",
+        "portals": [
+          [
+            106.0,
+            76
+          ],
+          [
+            166.0,
+            100
+          ]
+        ],
+        "created": [
+          42,
+          "native-save|1103|AUTO|   at System.Environment.get_StackTrace() /    at StudyObserver.MenuSaving(System.String slot) /    at PersistentManager.Save(System.String slotName) /    at Menu.OnButtonSaveAndQuit() /    at UnityEngine.Events.InvokableCall.Invoke(System.Object[] args) /    at UnityEngine.Events.InvokableCallList.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEventBase.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEvent.Invoke() /    at UnityEngine.UI.Button.Press() /    at UnityEngine.UI.Button.OnSubmit(UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(ISubmitHandler handler, UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(UnityEngine.GameObject target, UnityEngine.EventSystems.BaseEventData eventData, UnityEngine.EventSystems.EventFunction`1 functor) /    at StudyObserver.MenuInput(UnityEngine.Component game) /    at StudyObserver.WestMenuFrame() /    at StudyObserver.NaturalFrame() /    at StudyObserver.Update()"
+        ]
+      },
+      "strategy": "eastern-treasurer",
+      "originalSaveVerifiedUnchanged": true,
+      "native": "four-gates-menuafterfall-observations.log",
+      "afterLine": 1375,
+      "prefixSHA256": "a5f42c2b8522cb4347bc9d0608340257588e2632ec8807196aaa36586fd474f0",
+      "first": [
+        18,
+        "natural|day=17|hour=17.78154|scaled=0.884|real=43.706|event=survey|x=-2.569|wallet=3|castle=Castle6|archers=11|workers=1|knights=1|regularGates=2|farmers=2|fields=3|peasants=5|walls=Wall3(Clone)@-12.500,Wall1(Clone)@-99.995|attackers=29|retreatFlag=0|enemies=29|daytime=True|safe=True|chest=0|crowned=True"
+      ],
+      "last": [
+        1374,
+        "natural|day=21|hour=5.029488|scaled=833.351|real=886.803|event=survey|x=-82.019|wallet=2|castle=Castle6|archers=6|workers=0|knights=1|regularGates=2|farmers=0|fields=2|peasants=0|walls=Wall1(Clone)@-99.995|attackers=0|retreatFlag=47|enemies=47|daytime=True|safe=True|chest=1|crowned=True"
+      ],
+      "end": [
+        1375,
+        "natural|day=21|hour=5.029488|scaled=833.351|real=886.804|event=finished|reason=verified-native-save"
+      ],
+      "shields": [
+        [
+          283,
+          "natural|day=18|hour=18.91194|scaled=252.184|real=323.994|event=ShieldPurchased|type=ShopShield(Clone)|x=-2.094|hp=-"
+        ]
+      ],
+      "recoveries": [],
+      "orders": [
+        {
+          "order": [
+            559,
+            "natural|day=19|hour=3.85536|scaled=341.617|real=425.531|event=AttackOrder|type=Border(Clone)|x=12.250|hp=-"
+          ],
+          "purchase": [
+            558,
+            "natural|day=19|hour=3.85536|scaled=341.617|real=425.530|event=PurchaseCompleted|item=Border(Clone)|action=manual-buy|x=12.250"
+          ],
+          "purse": [
+            [
+              477,
+              8
+            ],
+            [
+              542,
+              7
+            ],
+            [
+              546,
+              6
+            ],
+            [
+              550,
+              5
+            ],
+            [
+              554,
+              4
+            ]
+          ],
+          "charge": [
+            611,
+            "natural|day=19|hour=5.002032|scaled=353.084|real=438.979|event=army-detail|borders=12.250:False,-100.745:False|knights=24.278:Charge:1:Right,-98.417:GoToWall:4:Left"
+          ],
+          "context": {
+            "army-detail": [
+              555,
+              "natural|day=19|hour=3.822026|scaled=341.284|real=425.152|event=army-detail|borders=12.250:True,-100.745:False|knights=9.872:GoToWall:1:Right,-98.417:GoToWall:4:Left"
+            ],
+            "escort-detail": [
+              556,
+              "natural|day=19|hour=3.822026|scaled=341.284|real=425.162|event=escort-detail|archers=-97.159:FollowKnight,3.031:GoToTower,-11.031:GoToTower,-97.985:FollowKnight,-97.812:FollowKnight,-98.588:GoToWall,-97.390:FollowKnight,8.662:FollowKnight|villagers="
+            ],
+            "survey": [
+              557,
+              "natural|day=19|hour=3.822026|scaled=341.284|real=425.179|event=survey|x=12.318|wallet=4|castle=Castle6|archers=8|workers=1|knights=2|regularGates=2|farmers=0|fields=3|peasants=0|walls=Wall3(Clone)@-12.500,Wall1(Clone)@-99.995|attackers=0|retreatFlag=0|enemies=0|daytime=False|safe=False|chest=0|crowned=True"
+            ],
+            "western-front": [
+              554,
+              "natural|day=19|hour=3.822026|scaled=341.284|real=424.996|event=western-front|playerX=12.318|wallet=4|shields=-5.375:6:True,-5.906:6:False|flags=-100.745:4:False|knights=Right:9.872:GoToWall:1,Left:-98.417:GoToWall:4|site=Wall1(Clone)@-99.995:3:True|gates=106.000:76:False,166.000:100:False,189.000:100:True,-240.781:100:True"
+            ]
+          }
+        }
+      ],
+      "hits": {
+        "106.000": [
+          [
+            658,
+            19,
+            11.33545,
+            75
+          ],
+          [
+            661,
+            19,
+            11.79546,
+            74
+          ],
+          [
+            665,
+            19,
+            12.62548,
+            73
+          ],
+          [
+            670,
+            19,
+            12.81548,
+            72
+          ]
+        ]
+      },
+      "falls": [],
+      "verifiedDisk": {
+        "106": {
+          "filename": "day-21.dat",
+          "hp": 72,
+          "sha256": "3e1dca5f1c31c351990bbea5c6b197b280f74649b91f734ce6a69b90f97c80a6",
+          "portals": [
+            [
+              106.0,
+              72
+            ],
+            [
+              166.0,
+              100
+            ]
+          ],
+          "saveCall": [
+            1370,
+            "natural|day=21|hour=5.029488|scaled=833.351|real=886.594|event=private-native-save|file=<project>\\work\\west-early\\menuafterfall\\progress-points\\day-21.dat|bytes=617879"
+          ]
+        }
+      },
+      "lastGates": "106.000:72:False,166.000:100:False,189.000:100:True,-240.781:100:True",
+      "continuedFrom": {
+        "day-19.dat": {
+          "sha256": "b547af5999a60d8d39bc486cf1155a3c0fcef8601ac7834410bc19fbd84be4ca",
+          "created": [
+            608,
+            "natural|day=19|hour=5.002032|scaled=353.084|real=438.974|event=private-native-save|file=<project>\\work\\west-early\\menuafterfall\\progress-points\\day-19.dat|bytes=560095"
+          ],
+          "portals": [
+            [
+              106.0,
+              76
+            ],
+            [
+              166.0,
+              100
+            ]
+          ]
+        },
+        "day-18.dat": {
+          "sha256": "27337e1f331d1388f83ca2eb430c87f3e3814ed9fe7a6c5a5f58b1fbf7841811",
+          "created": [
+            188,
+            "natural|day=18|hour=5.0017|scaled=113.084|real=205.526|event=private-native-save|file=<project>\\work\\west-early\\menuafterfall\\progress-points\\day-18.dat|bytes=571698"
+          ],
+          "portals": [
+            [
+              106.0,
+              76
+            ],
+            [
+              166.0,
+              100
+            ]
+          ]
+        }
+      }
+    },
+    "easterngarrison": {
+      "ancestry": {
+        "parent": "outerretreat",
+        "filename": "day-18.dat",
+        "sha256": "e4f062fd5b4a35d76db2a7bffe6b0965e0a56b17e370a3fbc243ad1b555083b4",
+        "portals": [
+          [
+            106.0,
+            76
+          ],
+          [
+            166.0,
+            100
+          ]
+        ],
+        "created": [
+          91,
+          "natural|day=18|hour=5.431678|scaled=117.404|real=70.755|event=private-native-save|file=<project>\\work\\west-early\\outerretreat\\progress-points\\day-18.dat|bytes=572902"
+        ]
+      },
+      "strategy": "eastern-rebuild",
+      "originalSaveVerifiedUnchanged": true,
+      "native": "four-gates-easterngarrison-observations.log",
+      "afterLine": 768,
+      "prefixSHA256": "d43c9580c4fd1ad27f6651d19635c3893616ba12a863170178493e342c10b2d9",
+      "first": [
+        18,
+        "natural|day=18|hour=5.431678|scaled=0.557|real=14.621|event=survey|x=-135.112|wallet=3|castle=Castle6|archers=10|workers=0|knights=1|regularGates=2|farmers=0|fields=3|peasants=0|walls=Wall3(Clone)@-12.500,Wall1(Clone)@-99.995|attackers=0|retreatFlag=0|enemies=1|daytime=True|safe=True|chest=1|crowned=True"
+      ],
+      "last": [
+        767,
+        "natural|day=22|hour=5.036526|scaled=956.591|real=584.824|event=survey|x=-95.856|wallet=0|castle=Castle6|archers=6|workers=0|knights=1|regularGates=2|farmers=0|fields=2|peasants=0|walls=Wall1(Clone)@-99.995|attackers=0|retreatFlag=44|enemies=44|daytime=True|safe=True|chest=1|crowned=True"
+      ],
+      "end": [
+        768,
+        "natural|day=22|hour=5.036526|scaled=956.591|real=584.826|event=finished|reason=verified-native-save"
+      ],
+      "shields": [
+        [
+          207,
+          "natural|day=19|hour=7.888707|scaled=265.124|real=137.690|event=ShieldPurchased|type=ShopShield(Clone)|x=-2.094|hp=-"
+        ],
+        [
+          477,
+          "natural|day=20|hour=8.879083|scaled=515.024|real=277.741|event=ShieldPurchased|type=ShopShield(Clone)|x=-2.094|hp=-"
+        ]
+      ],
+      "recoveries": [],
+      "orders": [],
+      "hits": {},
+      "falls": [],
+      "verifiedDisk": {},
+      "lastGates": "166.000:100:False,106.000:76:False,189.000:100:True,-240.781:100:True"
+    },
+    "dawnescort": {
+      "ancestry": {
+        "parent": "menuafterfall",
+        "filename": "day-19.dat",
+        "sha256": "b547af5999a60d8d39bc486cf1155a3c0fcef8601ac7834410bc19fbd84be4ca",
+        "portals": [
+          [
+            106.0,
+            76
+          ],
+          [
+            166.0,
+            100
+          ]
+        ],
+        "created": [
+          608,
+          "natural|day=19|hour=5.002032|scaled=353.084|real=438.974|event=private-native-save|file=<project>\\work\\west-early\\menuafterfall\\progress-points\\day-19.dat|bytes=560095"
+        ]
+      },
+      "strategy": "eastern-column",
+      "originalSaveVerifiedUnchanged": true,
+      "native": "four-gates-dawnescort-observations.log",
+      "afterLine": 614,
+      "prefixSHA256": "7c9d1cbdb5a674ecccc922e5157b48d18a4705d84ed4455ea7ceed636d9065b3",
+      "first": [
+        18,
+        "natural|day=19|hour=5.002032|scaled=0.860|real=51.305|event=survey|x=11.806|wallet=4|castle=Castle6|archers=8|workers=1|knights=2|regularGates=2|farmers=0|fields=3|peasants=0|walls=Wall3(Clone)@-12.500,Wall1(Clone)@-99.995|attackers=0|retreatFlag=0|enemies=0|daytime=True|safe=True|chest=1|crowned=True"
+      ],
+      "last": [
+        612,
+        "natural|day=20|hour=5.182456|scaled=242.660|real=236.234|event=survey|x=-43.500|wallet=2|castle=Castle6|archers=7|workers=1|knights=1|regularGates=2|farmers=0|fields=2|peasants=0|walls=Wall1(Clone)@-99.995|attackers=0|retreatFlag=37|enemies=37|daytime=True|safe=True|chest=1|crowned=True"
+      ],
+      "end": [
+        613,
+        "natural|day=20|hour=5.182456|scaled=242.660|real=236.235|event=finished|reason=verified-native-save"
+      ],
+      "shields": [],
+      "recoveries": [],
+      "orders": [],
+      "hits": {
+        "106.000": [
+          [
+            236,
+            19,
+            11.54218,
+            75
+          ],
+          [
+            246,
+            19,
+            12.04219,
+            74
+          ],
+          [
+            261,
+            19,
+            13.20221,
+            73
+          ],
+          [
+            264,
+            19,
+            13.69222,
+            72
+          ],
+          [
+            273,
+            19,
+            14.48224,
+            71
+          ],
+          [
+            278,
+            19,
+            14.66225,
+            70
+          ],
+          [
+            281,
+            19,
+            14.88225,
+            69
+          ],
+          [
+            285,
+            19,
+            15.10226,
+            68
+          ]
+        ]
+      },
+      "falls": [],
+      "verifiedDisk": {
+        "106": {
+          "filename": "day-20.dat",
+          "hp": 68,
+          "sha256": "9d0eb2294f805696495f7e721cadcbe40571dc409c8d2835abecae3b56dfdb0b",
+          "portals": [
+            [
+              106.0,
+              68
+            ],
+            [
+              166.0,
+              100
+            ]
+          ],
+          "saveCall": [
+            608,
+            "natural|day=20|hour=5.182456|scaled=242.660|real=236.023|event=private-native-save|file=<project>\\work\\west-early\\dawnescort\\progress-points\\day-20.dat|bytes=606647"
+          ]
+        }
+      },
+      "lastGates": "189.000:100:True,-240.781:100:True,166.000:100:False,106.000:68:False"
+    },
+    "eastcompany": {
+      "ancestry": {
+        "parent": "menuafterfall",
+        "filename": "day-18.dat",
+        "sha256": "27337e1f331d1388f83ca2eb430c87f3e3814ed9fe7a6c5a5f58b1fbf7841811",
+        "portals": [
+          [
+            106.0,
+            76
+          ],
+          [
+            166.0,
+            100
+          ]
+        ],
+        "created": [
+          188,
+          "natural|day=18|hour=5.0017|scaled=113.084|real=205.526|event=private-native-save|file=<project>\\work\\west-early\\menuafterfall\\progress-points\\day-18.dat|bytes=571698"
+        ]
+      },
+      "strategy": "eastern-field-company",
+      "originalSaveVerifiedUnchanged": true,
+      "native": "four-gates-eastcompany-observations.log",
+      "afterLine": 1911,
+      "prefixSHA256": "af099d3c2fee18fe31032f45ec1d279fa0a61c53a8ded3ec643cf6719ec1e9dd",
+      "first": [
+        18,
+        "natural|day=18|hour=5.0017|scaled=0.574|real=6.935|event=survey|x=-134.961|wallet=8|castle=Castle6|archers=9|workers=0|knights=1|regularGates=2|farmers=0|fields=3|peasants=0|walls=Wall3(Clone)@-12.500,Wall1(Clone)@-99.995|attackers=0|retreatFlag=0|enemies=1|daytime=True|safe=True|chest=1|crowned=True"
+      ],
+      "last": [
+        1910,
+        "natural|day=22|hour=5.016598|scaled=960.707|real=517.186|event=survey|x=-96.441|wallet=2|castle=Castle6|archers=6|workers=0|knights=1|regularGates=2|farmers=0|fields=2|peasants=0|walls=Wall1(Clone)@-99.995|attackers=0|retreatFlag=44|enemies=44|daytime=True|safe=True|chest=1|crowned=True"
+      ],
+      "end": [
+        1911,
+        "natural|day=22|hour=5.016598|scaled=960.707|real=517.187|event=finished|reason=verified-native-save"
+      ],
+      "shields": [
+        [
+          107,
+          "natural|day=18|hour=13.42186|scaled=84.774|real=153.456|event=ShieldPurchased|type=ShopShield(Clone)|x=-2.094|hp=-"
+        ],
+        [
+          1116,
+          "natural|day=20|hour=10.61254|scaled=536.674|real=370.605|event=ShieldPurchased|type=ShopShield(Clone)|x=-2.094|hp=-"
+        ]
+      ],
+      "recoveries": [],
+      "orders": [],
+      "hits": {},
+      "falls": [],
+      "verifiedDisk": {},
+      "lastGates": "189.000:100:True,-240.781:100:True,106.000:76:False,166.000:100:False"
+    },
+    "easternhomeguard": {
+      "ancestry": {
+        "parent": "outersavequarter",
+        "filename": "menu-after-western-gate.dat",
+        "sha256": "81e2c753b957dcacb470cd27cb47869ee2ab79470d476c124eed00e6ad46aa49",
+        "portals": [
+          [
+            106.0,
+            76
+          ],
+          [
+            166.0,
+            100
+          ]
+        ],
+        "created": [
+          42,
+          "native-save|1103|AUTO|   at System.Environment.get_StackTrace() /    at StudyObserver.MenuSaving(System.String slot) /    at PersistentManager.Save(System.String slotName) /    at Menu.OnButtonSaveAndQuit() /    at UnityEngine.Events.InvokableCall.Invoke(System.Object[] args) /    at UnityEngine.Events.InvokableCallList.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEventBase.Invoke(System.Object[] parameters) /    at UnityEngine.Events.UnityEvent.Invoke() /    at UnityEngine.UI.Button.Press() /    at UnityEngine.UI.Button.OnSubmit(UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(ISubmitHandler handler, UnityEngine.EventSystems.BaseEventData eventData) /    at UnityEngine.EventSystems.ExecuteEvents.Execute(UnityEngine.GameObject target, UnityEngine.EventSystems.BaseEventData eventData, UnityEngine.EventSystems.EventFunction`1 functor) /    at StudyObserver.MenuInput(UnityEngine.Component game) /    at StudyObserver.WestMenuFrame() /    at StudyObserver.NaturalFrame() /    at StudyObserver.Update()"
+        ]
+      },
+      "strategy": "eastern-homeguard",
+      "originalSaveVerifiedUnchanged": true,
+      "native": "four-gates-easternhomeguard-observations.log",
+      "afterLine": 1666,
+      "prefixSHA256": "618e04967c8ed9f2f897eb6184871da300f242228ecf03642c97b6c82858e74e",
+      "first": [
+        18,
+        "natural|day=17|hour=17.78154|scaled=0.860|real=19.005|event=survey|x=-2.569|wallet=3|castle=Castle6|archers=11|workers=1|knights=1|regularGates=2|farmers=2|fields=3|peasants=5|walls=Wall3(Clone)@-12.500,Wall1(Clone)@-99.995|attackers=29|retreatFlag=0|enemies=29|daytime=True|safe=True|chest=0|crowned=True"
+      ],
+      "last": [
+        1664,
+        "natural|day=21|hour=5.446032|scaled=837.494|real=269.820|event=survey|x=-77.782|wallet=3|castle=Castle6|archers=6|workers=0|knights=1|regularGates=2|farmers=0|fields=3|peasants=0|walls=Wall3(Clone)@-12.500,Wall1(Clone)@-99.995|attackers=0|retreatFlag=17|enemies=17|daytime=True|safe=True|chest=1|crowned=True"
+      ],
+      "end": [
+        1665,
+        "natural|day=21|hour=5.446032|scaled=837.494|real=269.821|event=finished|reason=verified-native-save"
+      ],
+      "shields": [
+        [
+          432,
+          "natural|day=18|hour=21.71858|scaled=280.227|real=100.439|event=ShieldPurchased|type=ShopShield(Clone)|x=-2.094|hp=-"
+        ]
+      ],
+      "recoveries": [
+        [
+          29,
+          "natural|day=17|hour=18.26485|scaled=5.694|real=20.577|event=PurchaseCompleted|item=Wall3 Wreck(Clone)|action=repair-castle-before-retaliation|x=4.500"
+        ],
+        [
+          39,
+          "natural|day=17|hour=18.73483|scaled=10.394|real=21.645|event=PurchaseCompleted|item=Wall2 Wreck(Clone)|action=repair-castle-before-retaliation|x=11.500"
+        ],
+        [
+          359,
+          "natural|day=18|hour=15.54849|scaled=218.527|real=82.025|event=PurchaseCompleted|item=ShopScythe(Clone)|action=manual-buy|x=7.000"
+        ],
+        [
+          877,
+          "natural|day=19|hour=13.19876|scaled=435.027|real=147.185|event=PurchaseCompleted|item=Tower0B 1(Clone)|action=manual-buy|x=10.000"
+        ],
+        [
+          1132,
+          "natural|day=20|hour=1.938965|scaled=562.427|real=186.665|event=WallFell|type=Wall2(Clone)|x=11.500|hp=0|level=2"
+        ],
+        [
+          1194,
+          "natural|day=20|hour=3.628964|scaled=579.327|real=193.271|event=WallFell|type=Wall3(Clone)|x=4.500|hp=0|level=3"
+        ],
+        [
+          1520,
+          "natural|day=21|hour=1.856028|scaled=801.594|real=258.217|event=WallFell|type=Wall2(Clone)|x=11.500|hp=0|level=2"
+        ]
+      ],
+      "orders": [],
+      "hits": {},
+      "falls": [],
+      "verifiedDisk": {},
+      "lastGates": "106.000:76:False,166.000:100:False,189.000:100:True,-240.781:100:True"
+    }
+  }
+}

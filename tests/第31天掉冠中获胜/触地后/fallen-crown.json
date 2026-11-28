@@ -1,0 +1,296 @@
+{
+  "scope": "正式独立学习版普通按键新局，控制器可读取地图，仅输入移动、奔跑和付款。",
+  "seed": "border-map-177",
+  "snapshot": "work/certified-49_dyy8z",
+  "sourceSHA256": {
+    "assets/price-layout.js": "d3dbcbbab616c4f6afd76a7f142bf40522393a9f0dd9dadb86a58d3dc11f01fd",
+    "background-trees.js": "de7f2ff088b1b87892e231f3b4666eee60209e347050338fd034601057744327",
+    "combat.js": "adbd1a7235bdd84183dfea6c3f80f3e5f22869866b0bd42c141bd7fac459d15c",
+    "crown.js": "274d8b83299808af1df2f495bfd95d9a3944c52cc5050f3da92320c11a19d5d0",
+    "fauna.js": "b9ad95ce5cb1bd86e742c13e5fc15c0e6fe07c84d60baea480169b82def52395",
+    "forest-regions.js": "58b5d55c3107e4a8db0ebc4dc3b364d426f5cf76280dc4002eae0f67bb6aed1f",
+    "game.js": "f9f3e89fc961da2b690aceb9a27a32165d115c334ac1937b676927c8e98e2401",
+    "initial-colours.js": "fa81c1edfe83f493bc98fd7ac81229e0fbddfe15fba4293f510b92648ebf99c6",
+    "layout.js": "c38cf5b38c4a114de9eae4886f6de9a0fe611d8af44b30fc64875623cdf35975",
+    "monarch.js": "5faf9519e64554b97a47740bf5e81b85c5a9296b571cdc18c3e6dfd8b4f38eec",
+    "purse.js": "f61a469dd9276aacab9c78b1a3dc8191e64b56201abbc7452724908c332eb6ac",
+    "scatter-settings.js": "a74572062929e35a3dec77b0b4c3c4da3458cf154a4b8a06ced7fac8d4c0198d",
+    "scatter.js": "9aa98987a46732658c50b264cea343a80493b054395e26edc9a29850ef04bf1d",
+    "scene-transition.js": "30da7f4acb71535b980d89f684692883ac7a6b84f30b86550116b7b62cb7305f",
+    "scene-variants.js": "f93f2c751b385390dc9758ed96d7d8555826fbf92401a053f0349c053018df2f",
+    "tree-appearance.js": "d44cc6cf38b7bcf87f396838b15e12712829581c61884419cc2fd1294b7daacd",
+    "tutorial.js": "8a5d9c2bbcea3312f04fb93e870dfeaebb6bea4ec08addaf6a3b2685bb843af4",
+    "variant-settings.js": "a05c68136a583d3f4de1ced980cbf3624ff6ca56deb2634fa10dcb49e6d66419",
+    "vendor/planck.js": "a658235961119ed6849ff97392642d1e0e9b038241aa1dbc01c6ad08b0280ce9",
+    "waves.js": "e957d7008879057d960d726c1afe13259ed39f70d7d1cc1b4a3462bcd1e5c6c2",
+    "world-coins.js": "482c094e7c63b37e5accda8d287b62e4fcf54aacc7e6b29b9016265c70c1cee5",
+    "world.js": "1c88606b442117996f7d0075aafff3bb66965e271d0b86f3235f1dae4d18ec98"
+  },
+  "inputSteps": 235074,
+  "inputBytes": 10353,
+  "inputSHA256": "10cc4269447706558371b98652a76fcc793004e59e245f0393598c435c4715b0",
+  "maxStep": 0.03333333333333333,
+  "start": {
+    "frame": 0,
+    "day": 1,
+    "elapsed": 0,
+    "status": "playing",
+    "gates": 0,
+    "wallet": 0,
+    "crowned": true,
+    "riderX": 6880,
+    "crown": null,
+    "active": {},
+    "inField": {}
+  },
+  "gateDays": [
+    {
+      "frame": 123916,
+      "day": 16,
+      "gates": 1
+    },
+    {
+      "frame": 139017,
+      "day": 18,
+      "gates": 2
+    },
+    {
+      "frame": 170386,
+      "day": 22,
+      "gates": 3
+    },
+    {
+      "frame": 227294,
+      "day": 30,
+      "gates": 4
+    }
+  ],
+  "peakAttack": 128,
+  "events": [
+    {
+      "event": "final-start",
+      "frame": 227294,
+      "day": 30,
+      "elapsed": 7094.866666701783,
+      "status": "playing",
+      "gates": 4,
+      "wallet": 49,
+      "crowned": true,
+      "riderX": 9429.330628016183,
+      "crown": null,
+      "active": {},
+      "inField": {}
+    },
+    {
+      "event": "drop",
+      "frame": 234571,
+      "day": 31,
+      "elapsed": 7337.4333333715385,
+      "status": "playing",
+      "gates": 4,
+      "wallet": 0,
+      "crowned": false,
+      "riderX": 9429.330628016183,
+      "crown": {
+        "x": 9422.305663356203,
+        "y": 55.632044571288176,
+        "landed": false,
+        "rest": false,
+        "age": 0.03333333333333333,
+        "vy": 218.81124585487703
+      },
+      "active": {
+        "breeder": 3,
+        "greed": 1
+      },
+      "inField": {
+        "breeder": 3,
+        "greed": 13
+      }
+    },
+    {
+      "event": "first-contact",
+      "frame": 234678,
+      "day": 31,
+      "elapsed": 7338.666666704897,
+      "status": "playing",
+      "gates": 4,
+      "wallet": 1,
+      "crowned": false,
+      "riderX": 9293.313746576208,
+      "crown": {
+        "x": 9156.544078033925,
+        "y": 0.04162695361307012,
+        "landed": true,
+        "rest": false,
+        "age": 1.2666666666666675,
+        "vy": -101.15090809339034
+      },
+      "active": {
+        "breeder": 3
+      },
+      "inField": {
+        "breeder": 3,
+        "greed": 9
+      }
+    },
+    {
+      "event": "hover",
+      "frame": 234710,
+      "day": 31,
+      "elapsed": 7339.675000038242,
+      "status": "playing",
+      "gates": 4,
+      "wallet": 1,
+      "crowned": false,
+      "riderX": 9154.175002304235,
+      "crown": {
+        "x": 9044.027258078853,
+        "y": 3.5046434148821834,
+        "landed": true,
+        "rest": true,
+        "age": 2.2750000000000017,
+        "vy": 0
+      },
+      "active": {
+        "breeder": 3
+      },
+      "inField": {
+        "breeder": 3,
+        "greed": 9
+      }
+    },
+    {
+      "event": "recovered",
+      "frame": 234761,
+      "day": 31,
+      "elapsed": 7341.375000038263,
+      "status": "playing",
+      "gates": 4,
+      "wallet": 1,
+      "crowned": true,
+      "riderX": 9096.15774380827,
+      "crown": null,
+      "active": {
+        "breeder": 3,
+        "greed": 3
+      },
+      "inField": {
+        "breeder": 3,
+        "greed": 12
+      }
+    },
+    {
+      "event": "drop",
+      "frame": 234954,
+      "day": 31,
+      "elapsed": 7347.808333371679,
+      "status": "playing",
+      "gates": 4,
+      "wallet": 0,
+      "crowned": false,
+      "riderX": 9469.864970320401,
+      "crown": {
+        "x": 9471.992989906947,
+        "y": 55.728408943412035,
+        "landed": false,
+        "rest": false,
+        "age": 0.03333333333333333,
+        "vy": 224.02495974730587
+      },
+      "active": {
+        "breeder": 1,
+        "greed": 1
+      },
+      "inField": {
+        "breeder": 1,
+        "greed": 12
+      }
+    },
+    {
+      "event": "first-contact",
+      "frame": 235063,
+      "day": 31,
+      "elapsed": 7349.061666705037,
+      "status": "playing",
+      "gates": 4,
+      "wallet": 2,
+      "crowned": false,
+      "riderX": 9462.213383360402,
+      "crown": {
+        "x": 9747.28526193006,
+        "y": -1.283332834299689,
+        "landed": true,
+        "rest": false,
+        "age": 1.2866666666666675,
+        "vy": -180.76221187305464
+      },
+      "active": {
+        "breeder": 1
+      },
+      "inField": {
+        "breeder": 1,
+        "greed": 9
+      }
+    },
+    {
+      "event": "won",
+      "frame": 235074,
+      "day": 31,
+      "elapsed": 7349.370000038373,
+      "status": "won",
+      "gates": 4,
+      "wallet": 2,
+      "crowned": false,
+      "riderX": 9462.213383360402,
+      "crown": {
+        "x": 9778.057753287598,
+        "y": 11.604990700671316,
+        "landed": true,
+        "rest": false,
+        "age": 1.5950000000000013,
+        "vy": -17.143943172233747
+      },
+      "active": {},
+      "inField": {
+        "greed": 9
+      },
+      "previousActive": [
+        {
+          "id": 14171,
+          "kind": "breeder",
+          "x": 9441.47622182053,
+          "hp": 1,
+          "loot": null,
+          "flee": false
+        }
+      ],
+      "afterLastAttacker": [
+        null
+      ]
+    }
+  ],
+  "end": {
+    "frame": 235074,
+    "day": 31,
+    "elapsed": 7349.370000038373,
+    "status": "won",
+    "gates": 4,
+    "wallet": 2,
+    "crowned": false,
+    "riderX": 9462.213383360402,
+    "crown": {
+      "x": 9778.057753287598,
+      "y": 11.604990700671316,
+      "landed": true,
+      "rest": false,
+      "age": 1.5950000000000013,
+      "vy": -17.143943172233747
+    },
+    "active": {},
+    "inField": {
+      "greed": 9
+    }
+  },
+  "endSHA256": "9303183ac4870d2d2fa4b495e1228fb8daf5ca1838fd42cdea294f21ef23a7f3"
+}

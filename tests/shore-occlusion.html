@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>河岸前景对照 · 狮王边境</title>
+<style>body{background:#192527;color:#f6edd8;font:16px system-ui;margin:2rem}canvas{display:block;width:min(100%,800px);image-rendering:pixelated;margin:4px 0}p{line-height:1.6}</style>
+<h1>芦苇和树根怎样遮住河水</h1>
+<p>每组从上到下依次是原版、学习版。两者使用同一背景、相机和芦苇位置。原版测试关闭了局部光源和其他前景，以核对水边的轮廓和着色。</p>
+<output id="result">正在对照五个位置。</output>
+<script src="../assets/offline-atlases.js"></script><script src="../assets/landscape-data.js"></script>
+<script src="../landscape.js"></script><script src="original-shore.js"></script>
+<script>
+const canvas=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
+const png=async data=>{const image=new Image();image.src='data:image/png;base64,'+data;await image.decode();return image;};
+async function compare(){
+  const ref=originalShore,summary=[];
+  for(const c of ref.cases){
+    const [under,expected]=await Promise.all([png(c.under),png(c.expected)]);
+    const sample=canvas(512,64),g=sample.getContext('2d',{willReadFrequently:true});
+    const original=canvas(512,64),native=original.getContext('2d',{willReadFrequently:true});
+    native.drawImage(expected,0,0);g.drawImage(under,0,0);
+    const before=g.getImageData(0,0,512,64).data;
+    classicLandscape.placements[5]=c.items;
+    g.imageSmoothingEnabled=false;g.translate(0,-ref.top);g.scale(.8,.8);
+    const draw=()=>drawClassicLandscape(g,(c.cameraX-8)*40,640,200,{campX:0,width:16000},[5],ref.ambient);
+    for(let tryIndex=0;!draw();tryIndex++){
+      if(tryIndex>=200)throw Error('场景图集未加载');
+      await new Promise(resolve=>setTimeout(resolve,25));
+    }
+    const a=native.getImageData(0,0,512,64).data,b=g.getImageData(0,0,512,64).data;
+    let union=0,match=0,max=0,withinOne=0;
+    for(let i=0;i<a.length;i+=4){
+      let actual=false,study=false,err=0;
+      for(let j=0;j<3;j++){
+        actual||=before[i+j]!==a[i+j];study||=before[i+j]!==b[i+j];
+        err=Math.max(err,Math.abs(a[i+j]-b[i+j]));
+      }
+      if(actual || study){union++;if(actual && study)match++;if(err<=1)withinOne++;max=Math.max(max,err);}
+    }
+    const title=document.createElement('p');title.textContent='相机 '+c.cameraX+'，轮廓重合 '+(100*match/union).toFixed(2)+'%，其中 '+(100*withinOne/union).toFixed(2)+'% 的像素最大色差在一级以内。';
+    document.body.append(title,original,sample);
+    summary.push({camera:c.cameraX,match,union,withinOne,max});
+  }
+  window.shoreComparison=summary;
+  document.getElementById('result').textContent='完成五处原版河岸对照。';
+}
+compare().catch(error=>{document.getElementById('result').textContent=error.message;throw error;});
+</script></html>

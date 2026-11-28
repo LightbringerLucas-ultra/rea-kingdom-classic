@@ -1,0 +1,44 @@
+[
+  {
+    "seed": 7412,
+    "origin": -204,
+    "trees": 104,
+    "visibleMoss": 0,
+    "digest": "1867f6f2c864bc1a492632a70188dd2aaa51dbd9ab079090c1e2f3aa33dad0b0"
+  },
+  {
+    "seed": -6321,
+    "origin": -240,
+    "trees": 97,
+    "visibleMoss": 0,
+    "digest": "85d2054cd0d3508f229c313856d7a504d0ace09db446d0e53d2c80b44cbce964"
+  },
+  {
+    "seed": 731615947,
+    "origin": -256,
+    "trees": 101,
+    "visibleMoss": 0,
+    "digest": "a44855531ef25ba3c2f950a0500c56df26ef3d63066916d955f7aebb6c68eef1"
+  },
+  {
+    "seed": 1,
+    "origin": -244,
+    "trees": 101,
+    "visibleMoss": 0,
+    "digest": "4ef9467bc4ebe39a4943735244d99c3aa31ceb2f975627672f2b70e3c4c58130"
+  },
+  {
+    "seed": 183746821,
+    "origin": -224,
+    "trees": 109,
+    "visibleMoss": 0,
+    "digest": "6513ffb35602b683817e4941aa60c397b5987d5c40f3092a360356fe9a134d8d"
+  },
+  {
+    "seed": -94728,
+    "origin": -248,
+    "trees": 99,
+    "visibleMoss": 0,
+    "digest": "456f648e0ad6aa144422077103c588a8fc8c6605f23f45f95cbd30e220c17086"
+  }
+]

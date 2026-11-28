@@ -1,0 +1,66 @@
+{
+  "build": 1062187,
+  "rateHz": 60,
+  "stunnedContact": {
+    "rawSHA256": "da86c2fc3424b27a55bd6855246085582e0d17eab1e4bd11f95d8ebe308c6561",
+    "timeout": 1.97879851,
+    "firstStunned": 14,
+    "firstAwake": 146,
+    "firstEquipped": 147,
+    "frames": [
+      [
+        14,
+        50.6508,
+        50.6508,
+        true,
+        0
+      ],
+      [
+        15,
+        50.6508,
+        50.6508,
+        true,
+        0
+      ],
+      [
+        145,
+        50.6508,
+        50.6508,
+        true,
+        0
+      ],
+      [
+        146,
+        50.6413879,
+        50.6508,
+        false,
+        0
+      ],
+      [
+        147,
+        null,
+        null,
+        false,
+        1
+      ],
+      [
+        148,
+        null,
+        null,
+        false,
+        1
+      ]
+    ]
+  },
+  "actualDamage": {
+    "rawSHA256": "8bf0898238fca37c8e0e29165c905807801184ed42fcebec95453931048aac2f",
+    "source": "damage=Troll",
+    "strength": 1,
+    "demoted": "Peasant(Clone)",
+    "tool": "ToolBow(Clone)",
+    "timeout": 2.17804718,
+    "activeFrames": 131,
+    "firstAwake": 131,
+    "firstEquipped": 135
+  }
+}

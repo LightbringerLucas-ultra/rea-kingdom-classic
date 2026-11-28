@@ -1,0 +1,47 @@
+{
+  "seed": 731615947,
+  "hz": 30,
+  "action": "首次可骑行后一直按住向右。原版截取主相机纹理；学习版使用独立浏览器按相同按键，通过游戏入口以 30 帧/秒渲染。两次均以种子 731615947 开始。",
+  "sourceObservationSha256": "382e44e209701e3ac8c71e557d10678b05f2f160183e632e73b24cac1903ccd5",
+  "frames": [
+    {
+      "frame": 0,
+      "nativeX": -68.0,
+      "studyX": -68,
+      "nativeCamera": [
+        -59.625,
+        1.875
+      ],
+      "coinsBoth": 0,
+      "originalSHA256": "93402f440dba8ca1f801b5c3e57aaa06c6bd290a467ab3b85b1f5207dd7473b6",
+      "studySHA256": "40701a781e22b6c4ee845cf5a322e830125452bfbbc82c8bfe5bf286115e6537",
+      "wholeImageEqual": false
+    },
+    {
+      "frame": 976,
+      "nativeX": -18.484,
+      "studyX": -18.48943604477836,
+      "nativeCamera": [
+        -16.469,
+        1.875
+      ],
+      "coinsBoth": 1,
+      "originalSHA256": "34f235b72e6d57dc52a5ce669324b0f41bc2957630037baef33385ea10804e2d",
+      "studySHA256": "d6c25bacf693521dcf3cf17dd348a2c9b7d020941abe211b0f57348e41eee5da",
+      "wholeImageEqual": false
+    },
+    {
+      "frame": 1106,
+      "nativeX": -10.664,
+      "studyX": -10.63289314917488,
+      "nativeCamera": [
+        -8.656,
+        1.875
+      ],
+      "coinsBoth": 10,
+      "originalSHA256": "02e9978d4a52e610a811c20c6f83496a34f781beb7a3ff9edd3968d95ba18d28",
+      "studySHA256": "d903e65595df7cfc085be280e1b40ce75f5799db98ae62bc8b32c0ed9f605509",
+      "wholeImageEqual": false
+    }
+  ]
+}

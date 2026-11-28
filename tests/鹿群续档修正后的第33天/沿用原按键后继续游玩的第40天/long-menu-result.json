@@ -1,0 +1,43 @@
+{
+  "seed": "border-map-198",
+  "snapshot": "work/certified-l6nrtxrs",
+  "originalInputs": "987d3b94f8547bdddee25b7e79225515891f7364c6f1272def81a9f0d524e4a5",
+  "checkpoint": {
+    "day": 27,
+    "gates": 3,
+    "wallet": 16,
+    "elapsed": 6270.166666691282,
+    "before": "5e387fc5ce3a68cf7e360d99b2790a36c2288e0a3cacbf9d38ed9840fa2402b6",
+    "slot": "5e387fc5ce3a68cf7e360d99b2790a36c2288e0a3cacbf9d38ed9840fa2402b6",
+    "resumed": "5820c46ab029c81cb54347f20b307b980c7b47f29844a3bc3ae8dcb2efcbcc2c",
+    "step": 200899
+  },
+  "branch": {
+    "file": "after-menu-inputs.jsonl.gz",
+    "steps": 98374,
+    "sha256": "e0e319b5364440617a4bc6751088bba4a18c9db9264922bbbc7179b705c32b02"
+  },
+  "end": {
+    "day": 40,
+    "status": "won",
+    "gates": 4,
+    "wallet": 23,
+    "crowned": true,
+    "elapsed": 9416.266666697937,
+    "saveSHA256": "9c5dc69a47a0acd916d07b6649329d8a7d5707bb5ca4b49b742aed4680e922fc"
+  },
+  "previousUninterruptedInputs": {
+    "stepsAfterMenu": 48610,
+    "stepsOfNewControls": 49764,
+    "beforeChangingControls": {
+      "mode": "old-unbroken",
+      "steps": 48610,
+      "day": 33,
+      "status": "playing",
+      "wallet": 19,
+      "gates": 3,
+      "crown": true,
+      "hash": "0893505f450674c6f8c7d4e4f2f8890ab910ca11b29d4045f802e1b76236f441"
+    }
+  }
+}

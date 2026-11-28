@@ -1,0 +1,511 @@
+{
+  "build": 1062187,
+  "reaEvidence": "ev_71dd548821ec1156dc8346d8a034cec6941f95198a844f2d47629a4820a93464",
+  "cases": [
+    {
+      "branch": "east-bn",
+      "observationPrefixSHA256": "2886ce8f8ee2388ed8822cafb1a14de91b45c4738bfa4d4f56ca65a674786d63",
+      "saveSHA256": "f04b50a3e3c74e32b50f29a45153793aa54252ab09d37cee8cf76afd9626c239",
+      "frame": 29,
+      "gateX": 106.0,
+      "order": [
+        "HandleOnDeath-before",
+        "BecomeUnsafe-before",
+        "DistributeFreeArchers-before",
+        "DistributeFreeArchers-after",
+        "BecomeUnsafe-after",
+        "HandleOnDeath-after"
+      ],
+      "archers": [
+        {
+          "actor": "Archer(Clone)@-30076",
+          "x": -13.3086023,
+          "side": "Left",
+          "free": true,
+          "after": "Left"
+        },
+        {
+          "actor": "Archer(Clone)@-30004",
+          "x": -16.63413,
+          "side": "Left",
+          "free": true,
+          "after": "Left"
+        },
+        {
+          "actor": "Archer(Clone)@-29968",
+          "x": -14.8017349,
+          "side": "Left",
+          "free": true,
+          "after": "Left"
+        },
+        {
+          "actor": "Archer(Clone)@-29628",
+          "x": 23.455162,
+          "side": "Right",
+          "free": true,
+          "after": "Right"
+        },
+        {
+          "actor": "Archer(Clone)@-29592",
+          "x": 96.99289,
+          "side": "Right",
+          "free": true,
+          "after": "Right"
+        },
+        {
+          "actor": "Archer(Clone)@-26364",
+          "x": 3.03125,
+          "side": "Right",
+          "free": false,
+          "after": "Right"
+        },
+        {
+          "actor": "Archer(Clone)@-24426",
+          "x": 23.66962,
+          "side": "Right",
+          "free": true,
+          "after": "Right"
+        },
+        {
+          "actor": "Archer(Clone)@-24078",
+          "x": 103.646271,
+          "side": "Right",
+          "free": false,
+          "after": "Right"
+        },
+        {
+          "actor": "Archer(Clone)@-23848",
+          "x": 21.7782536,
+          "side": "Right",
+          "free": true,
+          "after": "Right"
+        },
+        {
+          "actor": "Archer(Clone)@-20938",
+          "x": 27.05721,
+          "side": "Right",
+          "free": true,
+          "after": "Right"
+        },
+        {
+          "actor": "Archer(Clone)@-20730",
+          "x": -11.03125,
+          "side": "Left",
+          "free": false,
+          "after": "Left"
+        },
+        {
+          "actor": "Archer(Clone)@-19250",
+          "x": 103.946426,
+          "side": "Right",
+          "free": false,
+          "after": "Right"
+        },
+        {
+          "actor": "Archer(Clone)@-17870",
+          "x": 19.8770046,
+          "side": "Right",
+          "free": true,
+          "after": "Left"
+        },
+        {
+          "actor": "Archer(Clone)@-17834",
+          "x": -14.6405125,
+          "side": "Left",
+          "free": true,
+          "after": "Left"
+        }
+      ]
+    },
+    {
+      "branch": "east-bv",
+      "observationPrefixSHA256": "0824d3d0dde32243b51d3a22e5f1b94f008b9f3db9b55c013305f8cbc6424c62",
+      "saveSHA256": "0a907bcc4aa64203ecd9de420043c1629e49826e6b62d3b70d6f86e1b7a91eaa",
+      "frame": 31,
+      "gateX": 106.0,
+      "order": [
+        "HandleOnDeath-before",
+        "BecomeUnsafe-before",
+        "DistributeFreeArchers-before",
+        "DistributeFreeArchers-after",
+        "BecomeUnsafe-after",
+        "HandleOnDeath-after"
+      ],
+      "archers": [
+        {
+          "actor": "Archer(Clone)@-26234",
+          "x": 3.03125,
+          "side": "Right",
+          "free": false,
+          "after": "Right"
+        },
+        {
+          "actor": "Archer(Clone)@-24352",
+          "x": 22.9803028,
+          "side": "Right",
+          "free": true,
+          "after": "Right"
+        },
+        {
+          "actor": "Archer(Clone)@-24212",
+          "x": 101.182396,
+          "side": "Right",
+          "free": false,
+          "after": "Right"
+        },
+        {
+          "actor": "Archer(Clone)@-24132",
+          "x": 101.799614,
+          "side": "Right",
+          "free": false,
+          "after": "Right"
+        },
+        {
+          "actor": "Archer(Clone)@-24056",
+          "x": 102.211411,
+          "side": "Right",
+          "free": false,
+          "after": "Right"
+        },
+        {
+          "actor": "Archer(Clone)@-21550",
+          "x": 103.424934,
+          "side": "Right",
+          "free": false,
+          "after": "Right"
+        },
+        {
+          "actor": "Archer(Clone)@-20440",
+          "x": 103.040871,
+          "side": "Right",
+          "free": false,
+          "after": "Right"
+        },
+        {
+          "actor": "Archer(Clone)@-20360",
+          "x": 22.4278717,
+          "side": "Right",
+          "free": true,
+          "after": "Right"
+        },
+        {
+          "actor": "Archer(Clone)@-20324",
+          "x": 102.583878,
+          "side": "Left",
+          "free": false,
+          "after": "Left"
+        },
+        {
+          "actor": "Archer(Clone)@-20014",
+          "x": -11.03125,
+          "side": "Left",
+          "free": false,
+          "after": "Left"
+        },
+        {
+          "actor": "Archer(Clone)@-19978",
+          "x": 21.8773766,
+          "side": "Right",
+          "free": true,
+          "after": "Left"
+        },
+        {
+          "actor": "Archer(Clone)@-19256",
+          "x": 101.780708,
+          "side": "Right",
+          "free": false,
+          "after": "Right"
+        },
+        {
+          "actor": "Archer(Clone)@-17870",
+          "x": 21.43884,
+          "side": "Right",
+          "free": true,
+          "after": "Left"
+        },
+        {
+          "actor": "Archer(Clone)@-17834",
+          "x": 102.596039,
+          "side": "Right",
+          "free": false,
+          "after": "Right"
+        }
+      ]
+    },
+    {
+      "branch": "inner16",
+      "observationPrefixSHA256": "c34d234c5335d3f546aa5d9ad56712a245936da4ba27d1143deed365f68516af",
+      "saveSHA256": "4fad8861f475092ea75f8fb99850188f2241c0be1ee428e12e874e23db7559f6",
+      "frame": 40,
+      "gateX": 106.0,
+      "order": [
+        "HandleOnDeath-before",
+        "BecomeUnsafe-before",
+        "DistributeFreeArchers-before",
+        "DistributeFreeArchers-after",
+        "BecomeUnsafe-after",
+        "HandleOnDeath-after"
+      ],
+      "archers": [
+        {
+          "actor": "Archer(Clone)@-51546",
+          "x": 102.154526,
+          "side": "Right",
+          "free": false,
+          "after": "Right"
+        },
+        {
+          "actor": "Archer(Clone)@-44616",
+          "x": 3.03125,
+          "side": "Right",
+          "free": false,
+          "after": "Right"
+        },
+        {
+          "actor": "Archer(Clone)@-34874",
+          "x": 102.523087,
+          "side": "Right",
+          "free": false,
+          "after": "Right"
+        },
+        {
+          "actor": "Archer(Clone)@-33726",
+          "x": -11.03125,
+          "side": "Left",
+          "free": false,
+          "after": "Left"
+        },
+        {
+          "actor": "Archer(Clone)@-28144",
+          "x": 102.341385,
+          "side": "Right",
+          "free": false,
+          "after": "Right"
+        },
+        {
+          "actor": "Archer(Clone)@-28108",
+          "x": 101.9127,
+          "side": "Right",
+          "free": false,
+          "after": "Right"
+        },
+        {
+          "actor": "Archer(Clone)@-21424",
+          "x": 20.469408,
+          "side": "Right",
+          "free": true,
+          "after": "Right"
+        }
+      ]
+    },
+    {
+      "branch": "outer19",
+      "observationPrefixSHA256": "71ab6486578e75e644e6ef7995930df20649d5f3897419f54e03a2c706204ae9",
+      "saveSHA256": "52c1d0a539bc399fabf8ffe34bb1bdbd9d9cdd58b62b40fd54b6906a3780a3b5",
+      "frame": 41,
+      "gateX": 166.0,
+      "order": [
+        "HandleOnDeath-before",
+        "BecomeUnsafe-before",
+        "DistributeFreeArchers-before",
+        "DistributeFreeArchers-after",
+        "BecomeUnsafe-after",
+        "HandleOnDeath-after"
+      ],
+      "archers": [
+        {
+          "actor": "Archer(Clone)@-47170",
+          "x": 161.781174,
+          "side": "Left",
+          "free": false,
+          "after": "Left"
+        },
+        {
+          "actor": "Archer(Clone)@-37210",
+          "x": -11.03125,
+          "side": "Left",
+          "free": false,
+          "after": "Left"
+        },
+        {
+          "actor": "Archer(Clone)@-25974",
+          "x": 161.7601,
+          "side": "Left",
+          "free": false,
+          "after": "Left"
+        },
+        {
+          "actor": "Archer(Clone)@-24250",
+          "x": 161.36412,
+          "side": "Left",
+          "free": false,
+          "after": "Left"
+        },
+        {
+          "actor": "Archer(Clone)@-20646",
+          "x": 161.837433,
+          "side": "Left",
+          "free": false,
+          "after": "Left"
+        },
+        {
+          "actor": "Archer(Clone)@-16866",
+          "x": 3.03125,
+          "side": "Right",
+          "free": false,
+          "after": "Right"
+        }
+      ]
+    },
+    {
+      "branch": "west15",
+      "observationPrefixSHA256": "63361015a82105c37689fb5f8f42295feb0a044a54eb969da02fb1b61e9b6648",
+      "saveSHA256": "a587384ed51a567f9f8b676a8b81c4a5d7443c6a79cdf8c56a3b9bd145ca4986",
+      "frame": 31,
+      "gateX": -146.0,
+      "order": [
+        "HandleOnDeath-before",
+        "BecomeUnsafe-before",
+        "DistributeFreeArchers-before",
+        "DistributeFreeArchers-after",
+        "BecomeUnsafe-after",
+        "HandleOnDeath-after"
+      ],
+      "archers": [
+        {
+          "actor": "Archer(Clone)@-48876",
+          "x": -11.03125,
+          "side": "Left",
+          "free": false,
+          "after": "Left"
+        },
+        {
+          "actor": "Archer(Clone)@-47960",
+          "x": 10.8724527,
+          "side": "Right",
+          "free": false,
+          "after": "Right"
+        },
+        {
+          "actor": "Archer(Clone)@-47842",
+          "x": 10.7437019,
+          "side": "Right",
+          "free": false,
+          "after": "Right"
+        },
+        {
+          "actor": "Archer(Clone)@-47762",
+          "x": -142.4932,
+          "side": "Left",
+          "free": false,
+          "after": "Left"
+        },
+        {
+          "actor": "Archer(Clone)@-47474",
+          "x": -66.6551743,
+          "side": "Left",
+          "free": true,
+          "after": "Left"
+        },
+        {
+          "actor": "Archer(Clone)@-47334",
+          "x": 10.6988411,
+          "side": "Right",
+          "free": false,
+          "after": "Right"
+        },
+        {
+          "actor": "Archer(Clone)@-47298",
+          "x": -142.123535,
+          "side": "Left",
+          "free": false,
+          "after": "Left"
+        },
+        {
+          "actor": "Archer(Clone)@-29044",
+          "x": -142.2031,
+          "side": "Left",
+          "free": false,
+          "after": "Left"
+        },
+        {
+          "actor": "Archer(Clone)@-28948",
+          "x": 3.03125,
+          "side": "Right",
+          "free": false,
+          "after": "Right"
+        },
+        {
+          "actor": "Archer(Clone)@-24066",
+          "x": -60.4974823,
+          "side": "Left",
+          "free": true,
+          "after": "Left"
+        },
+        {
+          "actor": "Archer(Clone)@-22856",
+          "x": -142.72316,
+          "side": "Left",
+          "free": false,
+          "after": "Left"
+        },
+        {
+          "actor": "Archer(Clone)@-22802",
+          "x": 19.8146286,
+          "side": "Right",
+          "free": true,
+          "after": "Right"
+        },
+        {
+          "actor": "Archer(Clone)@-22766",
+          "x": -62.89753,
+          "side": "Left",
+          "free": true,
+          "after": "Left"
+        },
+        {
+          "actor": "Archer(Clone)@-22674",
+          "x": 22.5056343,
+          "side": "Right",
+          "free": true,
+          "after": "Right"
+        },
+        {
+          "actor": "Archer(Clone)@-22638",
+          "x": -74.79641,
+          "side": "Left",
+          "free": true,
+          "after": "Left"
+        },
+        {
+          "actor": "Archer(Clone)@-22602",
+          "x": 20.5061359,
+          "side": "Right",
+          "free": true,
+          "after": "Right"
+        },
+        {
+          "actor": "Archer(Clone)@-19776",
+          "x": 14.7964649,
+          "side": "Right",
+          "free": true,
+          "after": "Right"
+        },
+        {
+          "actor": "Archer(Clone)@-17618",
+          "x": 10.4829912,
+          "side": "Right",
+          "free": false,
+          "after": "Right"
+        },
+        {
+          "actor": "Archer(Clone)@-16478",
+          "x": 19.77454,
+          "side": "Right",
+          "free": true,
+          "after": "Right"
+        }
+      ]
+    }
+  ]
+}

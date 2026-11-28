@@ -1,0 +1,237 @@
+{
+  "source": "Kingdom Classic build 1062187 · Unity 5.3.4f1",
+  "conditions": "隔离原机建立同一局的两个真实检查点。沿已复核的最终波实验，受控移除三个普通门登记，原生箭伤击破最后一门，在尚有待生成敌人的时刻对已在攻击的怪发原生 AttackDone，由原生获胜条件启动 WinSequence。结束演出以五倍速播放。进入真实名单后立即调用原生 HandleEndListeners(Credits) 以跳过滚动；其后按住向右方向、对继续按钮发 OnSubmit，并调用实际菜单的保存退出处理器。",
+  "interpretation": "胜利演出期间，日历停转，而已排队的敌人继续生成。名单结束后游戏保留原局对象，GameOver/Menu 同时生效，时间缩放为0，继续按钮禁用。已存在的手动、自动检查点退出后保留原字节。",
+  "nativeLogSHA256": "118b189632975373dee21cf12450893d710623521395f5696a665475c24dc4ff",
+  "elapsedRealSecondsWithoutMovement": 3.997,
+  "checkpoints": {
+    "storage_v26_.dat": {
+      "bytes": 578535,
+      "preWinSHA256": "f4e868a51222e915c0218779197b507dd09483fbc965d040745a351107f94602",
+      "afterProcessExitSHA256": "f4e868a51222e915c0218779197b507dd09483fbc965d040745a351107f94602"
+    },
+    "storage_v26_AUTO.dat": {
+      "bytes": 578535,
+      "preWinSHA256": "f4e868a51222e915c0218779197b507dd09483fbc965d040745a351107f94602",
+      "afterProcessExitSHA256": "f4e868a51222e915c0218779197b507dd09483fbc965d040745a351107f94602"
+    }
+  },
+  "observations": [
+    {
+      "observation": "win-sequence-start",
+      "frame": 5606,
+      "real": 21.452,
+      "scaled": 8.112,
+      "speed": 1.0,
+      "game": "GameOver",
+      "menu": "None",
+      "won": true,
+      "menuVisible": false,
+      "credits": false,
+      "clock": false,
+      "day": 0,
+      "hour": 4.0,
+      "playerId": -17084,
+      "x": -68.0,
+      "input": "none",
+      "attackers": 2,
+      "waiting": 132,
+      "continueButton": {
+        "visible": false,
+        "interactable": true
+      }
+    },
+    {
+      "observation": "victory-running",
+      "frame": 5621,
+      "real": 21.592,
+      "scaled": 8.796,
+      "speed": 5.0,
+      "game": "GameOver",
+      "menu": "None",
+      "won": true,
+      "menuVisible": false,
+      "credits": false,
+      "clock": false,
+      "day": 0,
+      "hour": 4.0,
+      "playerId": -17084,
+      "x": -68.0,
+      "input": "none",
+      "attackers": 4,
+      "waiting": 130,
+      "continueButton": {
+        "visible": false,
+        "interactable": true
+      }
+    },
+    {
+      "observation": "victory-running",
+      "frame": 5864,
+      "real": 24.689,
+      "scaled": 24.263,
+      "speed": 5.0,
+      "game": "GameOver",
+      "menu": "None",
+      "won": true,
+      "menuVisible": false,
+      "credits": false,
+      "clock": false,
+      "day": 0,
+      "hour": 4.0,
+      "playerId": -17084,
+      "x": -68.0,
+      "input": "none",
+      "attackers": 85,
+      "waiting": 49,
+      "continueButton": {
+        "visible": false,
+        "interactable": true
+      }
+    },
+    {
+      "observation": "native-credits-visible",
+      "frame": 5954,
+      "real": 26.275,
+      "scaled": 31.736,
+      "speed": 1.0,
+      "game": "GameOver",
+      "menu": "Credits",
+      "won": true,
+      "menuVisible": false,
+      "credits": true,
+      "clock": false,
+      "day": 0,
+      "hour": 4.0,
+      "playerId": -17084,
+      "x": -68.0,
+      "input": "none",
+      "attackers": 126,
+      "waiting": 8,
+      "continueButton": {
+        "visible": false,
+        "interactable": true
+      }
+    },
+    {
+      "observation": "credits-end-callback-return",
+      "frame": 5954,
+      "real": 26.323,
+      "scaled": 31.736,
+      "speed": 0.0,
+      "game": "GameOver",
+      "menu": "Menu",
+      "won": false,
+      "menuVisible": true,
+      "credits": false,
+      "clock": false,
+      "day": 0,
+      "hour": 4.0,
+      "playerId": -17084,
+      "x": -68.0,
+      "input": "none",
+      "attackers": 126,
+      "waiting": 8,
+      "continueButton": {
+        "visible": true,
+        "interactable": false
+      }
+    },
+    {
+      "observation": "held-move-before-submit",
+      "frame": 6029,
+      "real": 27.279,
+      "scaled": 31.736,
+      "speed": 0.0,
+      "game": "GameOver",
+      "menu": "Menu",
+      "won": false,
+      "menuVisible": true,
+      "credits": false,
+      "clock": false,
+      "day": 0,
+      "hour": 4.0,
+      "playerId": -17084,
+      "x": -68.0,
+      "input": "none",
+      "attackers": 126,
+      "waiting": 8,
+      "continueButton": {
+        "visible": true,
+        "interactable": false
+      }
+    },
+    {
+      "observation": "submit-continue-return",
+      "frame": 6029,
+      "real": 27.298,
+      "scaled": 31.736,
+      "speed": 0.0,
+      "game": "GameOver",
+      "menu": "Menu",
+      "won": false,
+      "menuVisible": true,
+      "credits": false,
+      "clock": false,
+      "day": 0,
+      "hour": 4.0,
+      "playerId": -17084,
+      "x": -68.0,
+      "input": "none",
+      "attackers": 126,
+      "waiting": 8,
+      "continueButton": {
+        "visible": true,
+        "interactable": false
+      }
+    },
+    {
+      "observation": "four-real-seconds-after-credits",
+      "frame": 6291,
+      "real": 30.32,
+      "scaled": 31.736,
+      "speed": 0.0,
+      "game": "GameOver",
+      "menu": "Menu",
+      "won": false,
+      "menuVisible": true,
+      "credits": false,
+      "clock": false,
+      "day": 0,
+      "hour": 4.0,
+      "playerId": -17084,
+      "x": -68.0,
+      "input": "none",
+      "attackers": 126,
+      "waiting": 8,
+      "continueButton": {
+        "visible": true,
+        "interactable": false
+      }
+    },
+    {
+      "observation": "save-and-quit-return",
+      "frame": 6291,
+      "real": 30.34,
+      "scaled": 31.736,
+      "speed": 0.0,
+      "game": "GameOver",
+      "menu": "Menu",
+      "won": false,
+      "menuVisible": true,
+      "credits": false,
+      "clock": false,
+      "day": 0,
+      "hour": 4.0,
+      "playerId": -17084,
+      "x": -68.0,
+      "input": "none",
+      "attackers": 126,
+      "waiting": 8,
+      "continueButton": {
+        "visible": true,
+        "interactable": false
+      }
+    }
+  ]
+}

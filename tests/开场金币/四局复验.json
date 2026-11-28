@@ -1,0 +1,434 @@
+[
+  {
+    "seed": 7412,
+    "phases": {
+      "Level.Generate.entry": 0,
+      "LevelLayout.Generate.before": 129,
+      "LevelLayout.Generate.after": 289,
+      "Level.AddScatteredObjects.before": 389,
+      "Level.AddScatteredObjects.after": 2955,
+      "Randomizer.RandomizeChildren.before": 2955,
+      "Randomizer.RandomizeChildren.after": 6967,
+      "Managers.OnLevelLoaded.before": 6967,
+      "Kingdom.CalculateForestEdges.before": 7063,
+      "Kingdom.CalculateForestEdges.after": 7063,
+      "IntroSequence.RunIntro.before": 7063,
+      "IntroSequence.RunIntro.after": 7069,
+      "Kingdom.SpawnStartingCoins.before": 7069,
+      "Kingdom.SpawnStartingCoins.after": 7079,
+      "SpawnStartingCoins.exit": 7079
+    },
+    "scatter": [
+      [
+        "Farmhouse0",
+        389
+      ],
+      [
+        "BackdropNear",
+        425
+      ],
+      [
+        "BackdropFar",
+        430
+      ],
+      [
+        "Rocks",
+        435
+      ],
+      [
+        "Fireflies",
+        464
+      ],
+      [
+        "Shrub Birds",
+        491
+      ],
+      [
+        "Tower0",
+        540
+      ],
+      [
+        "Light Beam BG",
+        611
+      ],
+      [
+        "Tree Curtain",
+        660
+      ],
+      [
+        "Wall0",
+        703
+      ],
+      [
+        "Shrub",
+        793
+      ],
+      [
+        "Roots",
+        874
+      ],
+      [
+        "WaterReed",
+        994
+      ],
+      [
+        "Moss",
+        1292
+      ],
+      [
+        "Hill",
+        1394
+      ],
+      [
+        "Shrub Big",
+        1757
+      ],
+      [
+        "Tree",
+        1886
+      ],
+      [
+        "TreeBG",
+        2104
+      ],
+      [
+        "Shrub Big BG",
+        2489
+      ]
+    ],
+    "layoutToFirstCoinExclusive": 6780,
+    "range": [
+      7070,
+      7079
+    ],
+    "originalEdge": -19.3903522,
+    "studyEdge": -19.390350341796875,
+    "maxOriginalRangeError": 6.341552740707357e-7,
+    "maxNaturalGameError": 6.341552740707357e-7,
+    "maxUsingOnlyMeasuredEdge": 0.0000018614514800674442
+  },
+  {
+    "seed": -6321,
+    "phases": {
+      "Level.Generate.entry": 0,
+      "LevelLayout.Generate.before": 129,
+      "LevelLayout.Generate.after": 289,
+      "Level.AddScatteredObjects.before": 389,
+      "Level.AddScatteredObjects.after": 2907,
+      "Randomizer.RandomizeChildren.before": 2907,
+      "Randomizer.RandomizeChildren.after": 6800,
+      "Managers.OnLevelLoaded.before": 6800,
+      "Kingdom.CalculateForestEdges.before": 6901,
+      "Kingdom.CalculateForestEdges.after": 6901,
+      "IntroSequence.RunIntro.before": 6901,
+      "IntroSequence.RunIntro.after": 6907,
+      "Kingdom.SpawnStartingCoins.before": 6907,
+      "Kingdom.SpawnStartingCoins.after": 6917,
+      "SpawnStartingCoins.exit": 6917
+    },
+    "scatter": [
+      [
+        "Farmhouse0",
+        389
+      ],
+      [
+        "BackdropNear",
+        420
+      ],
+      [
+        "BackdropFar",
+        425
+      ],
+      [
+        "Rocks",
+        430
+      ],
+      [
+        "Fireflies",
+        458
+      ],
+      [
+        "Shrub Birds",
+        482
+      ],
+      [
+        "Tower0",
+        524
+      ],
+      [
+        "Light Beam BG",
+        586
+      ],
+      [
+        "Tree Curtain",
+        644
+      ],
+      [
+        "Wall0",
+        690
+      ],
+      [
+        "Shrub",
+        788
+      ],
+      [
+        "Roots",
+        872
+      ],
+      [
+        "WaterReed",
+        1008
+      ],
+      [
+        "Moss",
+        1277
+      ],
+      [
+        "Hill",
+        1371
+      ],
+      [
+        "Shrub Big",
+        1709
+      ],
+      [
+        "Tree",
+        1842
+      ],
+      [
+        "TreeBG",
+        2054
+      ],
+      [
+        "Shrub Big BG",
+        2445
+      ]
+    ],
+    "layoutToFirstCoinExclusive": 6618,
+    "range": [
+      6908,
+      6917
+    ],
+    "originalEdge": -18.0373974,
+    "studyEdge": -18.037397384643555,
+    "maxOriginalRangeError": 3.25500488784769e-7,
+    "maxNaturalGameError": 3.25500488784769e-7,
+    "maxUsingOnlyMeasuredEdge": 3.25500488784769e-7
+  },
+  {
+    "seed": 731615947,
+    "phases": {
+      "Level.Generate.entry": 0,
+      "LevelLayout.Generate.before": 129,
+      "LevelLayout.Generate.after": 289,
+      "Level.AddScatteredObjects.before": 389,
+      "Level.AddScatteredObjects.after": 2981,
+      "Randomizer.RandomizeChildren.before": 2981,
+      "Randomizer.RandomizeChildren.after": 7034,
+      "Managers.OnLevelLoaded.before": 7034,
+      "Kingdom.CalculateForestEdges.before": 7129,
+      "Kingdom.CalculateForestEdges.after": 7129,
+      "IntroSequence.RunIntro.before": 7129,
+      "IntroSequence.RunIntro.after": 7135,
+      "Kingdom.SpawnStartingCoins.before": 7135,
+      "Kingdom.SpawnStartingCoins.after": 7145,
+      "SpawnStartingCoins.exit": 7145
+    },
+    "scatter": [
+      [
+        "Farmhouse0",
+        389
+      ],
+      [
+        "BackdropNear",
+        418
+      ],
+      [
+        "BackdropFar",
+        423
+      ],
+      [
+        "Rocks",
+        428
+      ],
+      [
+        "Fireflies",
+        463
+      ],
+      [
+        "Shrub Birds",
+        494
+      ],
+      [
+        "Tower0",
+        543
+      ],
+      [
+        "Light Beam BG",
+        603
+      ],
+      [
+        "Tree Curtain",
+        671
+      ],
+      [
+        "Wall0",
+        716
+      ],
+      [
+        "Shrub",
+        815
+      ],
+      [
+        "Roots",
+        901
+      ],
+      [
+        "WaterReed",
+        1030
+      ],
+      [
+        "Moss",
+        1331
+      ],
+      [
+        "Hill",
+        1432
+      ],
+      [
+        "Shrub Big",
+        1770
+      ],
+      [
+        "Tree",
+        1902
+      ],
+      [
+        "TreeBG",
+        2116
+      ],
+      [
+        "Shrub Big BG",
+        2509
+      ]
+    ],
+    "layoutToFirstCoinExclusive": 6846,
+    "range": [
+      7136,
+      7145
+    ],
+    "originalEdge": -20.3804817,
+    "studyEdge": -20.380481719970703,
+    "maxOriginalRangeError": 2.3284912131771307e-7,
+    "maxNaturalGameError": 2.3284912131771307e-7,
+    "maxUsingOnlyMeasuredEdge": 2.3284912131771307e-7
+  },
+  {
+    "seed": 1,
+    "phases": {
+      "Level.Generate.entry": 0,
+      "LevelLayout.Generate.before": 129,
+      "LevelLayout.Generate.after": 289,
+      "Level.AddScatteredObjects.before": 389,
+      "Level.AddScatteredObjects.after": 2930,
+      "Randomizer.RandomizeChildren.before": 2930,
+      "Randomizer.RandomizeChildren.after": 6870,
+      "Managers.OnLevelLoaded.before": 6870,
+      "Kingdom.CalculateForestEdges.before": 6966,
+      "Kingdom.CalculateForestEdges.after": 6966,
+      "IntroSequence.RunIntro.before": 6966,
+      "IntroSequence.RunIntro.after": 6972,
+      "Kingdom.SpawnStartingCoins.before": 6972,
+      "Kingdom.SpawnStartingCoins.after": 6982,
+      "SpawnStartingCoins.exit": 6982
+    },
+    "scatter": [
+      [
+        "Farmhouse0",
+        389
+      ],
+      [
+        "BackdropNear",
+        417
+      ],
+      [
+        "BackdropFar",
+        422
+      ],
+      [
+        "Rocks",
+        427
+      ],
+      [
+        "Fireflies",
+        460
+      ],
+      [
+        "Shrub Birds",
+        490
+      ],
+      [
+        "Tower0",
+        539
+      ],
+      [
+        "Light Beam BG",
+        601
+      ],
+      [
+        "Tree Curtain",
+        669
+      ],
+      [
+        "Wall0",
+        710
+      ],
+      [
+        "Shrub",
+        808
+      ],
+      [
+        "Roots",
+        895
+      ],
+      [
+        "WaterReed",
+        1014
+      ],
+      [
+        "Moss",
+        1281
+      ],
+      [
+        "Hill",
+        1371
+      ],
+      [
+        "Shrub Big",
+        1721
+      ],
+      [
+        "Tree",
+        1855
+      ],
+      [
+        "TreeBG",
+        2076
+      ],
+      [
+        "Shrub Big BG",
+        2464
+      ]
+    ],
+    "layoutToFirstCoinExclusive": 6683,
+    "range": [
+      6973,
+      6982
+    ],
+    "originalEdge": -18.34309,
+    "studyEdge": -18.343090057373047,
+    "maxOriginalRangeError": 4.5196533271507633e-7,
+    "maxNaturalGameError": 4.5196533271507633e-7,
+    "maxUsingOnlyMeasuredEdge": 4.5196533271507633e-7
+  }
+]

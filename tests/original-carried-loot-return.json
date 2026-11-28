@@ -1,0 +1,263 @@
+{
+ "build": 1062187,
+ "renderHz": 30,
+ "physicsHz": 50,
+ "campX": -4,
+ "setup": "原版独立进程和隔离私有存档。敌人由原版门使用的 EnemyBlueprint 创建，再布置到指定拾物点。金币与弓依靠实体接触拾取。两扇普通东门承受真实箭伤，去除隐藏东门的额外对照通过原生登记接口模拟无出生点。",
+ "rawSHA256": {
+  "savepass-observations.log": "c9999d5f76705a98e5a67ea0cb7f37cdab6cf0d8d4380de67f7a2d4ad61cdd92",
+  "restore-observations.log": "869e9cd9eaa0e63362f0d81ca9f1fc53873d95da25ee311077e47c2156dc6d67",
+  "progress-points/returning.dat": "c97e6f027d8ca2cdfde420c75d31b79e2e3472ecd68fa6f92317bba7091adb5b"
+ },
+ "portals": [
+  {
+   "x": 177.0,
+   "outer": true
+  },
+  {
+   "x": 154.0,
+   "outer": false
+  },
+  {
+   "x": 106.0,
+   "outer": false
+  },
+  {
+   "x": -110.0,
+   "outer": false
+  },
+  {
+   "x": -230.0,
+   "outer": false
+  },
+  {
+   "x": -252.78125,
+   "outer": true
+  }
+ ],
+ "eastHPZeroFrame": 16,
+ "eastUnregisteredFrame": 326,
+ "hiddenRemovedFrame": 597,
+ "nativeSave": {
+  "frame": 338,
+  "bytes": 659444,
+  "restored": [
+   {
+    "label": "long-carry",
+    "savedX": 83.0266953,
+    "loadedX": 83.0266953,
+    "item": "coin",
+    "savedGoalX": 106.0,
+    "loadedGoalX": 177.0,
+    "departedX": 176.992477,
+    "arrivedWithItem": true
+   },
+   {
+    "label": "outer-bow",
+    "savedX": 165.1643,
+    "loadedX": 165.1643,
+    "item": "bow",
+    "savedGoalX": 177.0,
+    "loadedGoalX": 177.0,
+    "departedX": 177.01265,
+    "arrivedWithItem": true
+   },
+   {
+    "label": "outer-coin",
+    "savedX": 171.484619,
+    "loadedX": 171.484619,
+    "item": "coin",
+    "savedGoalX": 177.0,
+    "loadedGoalX": 177.0,
+    "departedX": 176.999466,
+    "arrivedWithItem": true
+   }
+  ]
+ },
+ "trials": [
+  {
+   "label": "east-coin",
+   "originGateX": 106.0,
+   "pickupX": 100.0,
+   "carry": "coin",
+   "firstRetreat": {
+    "frame": 2,
+    "time": 11.3544817,
+    "x": 100.0,
+    "goalX": 106.0,
+    "goalOuter": false,
+    "holdingActualItem": true
+   },
+   "movingSpeedAtStart": 1.33063233,
+   "firstMovementFrame": 3,
+   "departure": {
+    "frame": 100,
+    "time": 14.6211481,
+    "lastX": 105.985695,
+    "reusedSameFrame": false,
+    "itemInactiveAfterward": true
+   }
+  },
+  {
+   "label": "west-bow",
+   "originGateX": -110.0,
+   "pickupX": -104.0,
+   "carry": "bow",
+   "firstRetreat": {
+    "frame": 2,
+    "time": 11.3544817,
+    "x": -104.0,
+    "goalX": -110.0,
+    "goalOuter": false,
+    "holdingActualItem": true
+   },
+   "movingSpeedAtStart": -1.73649943,
+   "firstMovementFrame": 3,
+   "departure": {
+    "frame": 91,
+    "time": 14.3211479,
+    "lastX": -109.9217,
+    "reusedSameFrame": true,
+    "itemInactiveAfterward": true
+   }
+  },
+  {
+   "label": "crossed-bow",
+   "originGateX": -110.0,
+   "pickupX": 96.0,
+   "carry": "bow",
+   "firstRetreat": {
+    "frame": 2,
+    "time": 11.3544817,
+    "x": 96.0,
+    "goalX": 106.0,
+    "goalOuter": false,
+    "holdingActualItem": true
+   },
+   "movingSpeedAtStart": 1.20704424,
+   "firstMovementFrame": 3,
+   "departure": {
+    "frame": 148,
+    "time": 16.2211475,
+    "lastX": 106.004692,
+    "reusedSameFrame": false,
+    "itemInactiveAfterward": true
+   }
+  },
+  {
+   "label": "long-carry",
+   "originGateX": -110.0,
+   "pickupX": 57.0,
+   "carry": "coin",
+   "firstRetreat": {
+    "frame": 2,
+    "time": 11.3544817,
+    "x": 57.0,
+    "goalX": 106.0,
+    "goalOuter": false,
+    "holdingActualItem": true
+   },
+   "movingSpeedAtStart": 0.6453321,
+   "firstMovementFrame": 3,
+   "departure": {
+    "frame": 597,
+    "time": 31.1878147,
+    "lastX": 105.998436,
+    "reusedSameFrame": false,
+    "itemInactiveAfterward": true
+   }
+  },
+  {
+   "label": "zero-hp-registered",
+   "originGateX": -110.0,
+   "pickupX": 100.0,
+   "carry": "bow",
+   "firstRetreat": {
+    "frame": 27,
+    "time": 12.1878147,
+    "x": 100.0,
+    "goalX": 106.0,
+    "goalOuter": false,
+    "holdingActualItem": true
+   },
+   "movingSpeedAtStart": 1.44148326,
+   "firstMovementFrame": 28,
+   "departure": {
+    "frame": 123,
+    "time": 15.3878145,
+    "lastX": 105.986931,
+    "reusedSameFrame": false,
+    "itemInactiveAfterward": true
+   }
+  },
+  {
+   "label": "outer-coin",
+   "originGateX": -110.0,
+   "pickupX": 171.0,
+   "carry": "coin",
+   "firstRetreat": {
+    "frame": 328,
+    "time": 22.2211475,
+    "x": 171.0,
+    "goalX": 177.0,
+    "goalOuter": true,
+    "holdingActualItem": true
+   },
+   "movingSpeedAtStart": 1.51434875,
+   "firstMovementFrame": 329,
+   "departure": {
+    "frame": 423,
+    "time": 25.3878155,
+    "lastX": 177.013718,
+    "reusedSameFrame": false,
+    "itemInactiveAfterward": true
+   }
+  },
+  {
+   "label": "outer-bow",
+   "originGateX": -110.0,
+   "pickupX": 165.0,
+   "carry": "bow",
+   "firstRetreat": {
+    "frame": 328,
+    "time": 22.2211475,
+    "x": 165.0,
+    "goalX": 177.0,
+    "goalOuter": true,
+    "holdingActualItem": true
+   },
+   "movingSpeedAtStart": 0.513789237,
+   "firstMovementFrame": 329,
+   "departure": {
+    "frame": 511,
+    "time": 28.3211479,
+    "lastX": 176.98584,
+    "reusedSameFrame": false,
+    "itemInactiveAfterward": true
+   }
+  },
+  {
+   "label": "no-east-bow",
+   "originGateX": -110.0,
+   "pickupX": 36.0,
+   "carry": "bow",
+   "firstRetreat": {
+    "frame": 599,
+    "time": 31.2544823,
+    "x": 36.0,
+    "goalX": null,
+    "goalOuter": null,
+    "holdingActualItem": true
+   },
+   "movingSpeedAtStart": 0.5749822,
+   "firstMovementFrame": 600,
+   "departure": {
+    "frame": 1200,
+    "time": 51.2878151,
+    "lastX": 85.58028,
+    "reusedSameFrame": false,
+    "itemInactiveAfterward": true
+   }
+  }
+ ]
+}

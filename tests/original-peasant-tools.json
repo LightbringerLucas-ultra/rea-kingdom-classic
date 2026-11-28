@@ -1,0 +1,390 @@
+{
+  "build": 1062187,
+  "hz": 30,
+  "mapSeed": 731615947,
+  "gameplaySeedUsedByOriginalObserver": 8283861,
+  "nativeInputComparison": [
+    {
+      "run": "a",
+      "sha256": "a4a6a0d92c9a15f304a3ed7f8f12927ba2c6a6a050a6053d85918e5314073ff8",
+      "opening": [
+        976,
+        996,
+        1029,
+        1044,
+        1053,
+        1054,
+        1066,
+        1097,
+        1100,
+        1106
+      ],
+      "paymentAndRefund": [
+        [
+          1228,
+          9
+        ],
+        [
+          1288,
+          8
+        ],
+        [
+          1339,
+          7
+        ],
+        [
+          1387,
+          6
+        ],
+        [
+          1404,
+          7
+        ],
+        [
+          1408,
+          6
+        ],
+        [
+          1418,
+          5
+        ]
+      ],
+      "recruits": [
+        1315,
+        1350
+      ],
+      "firstArcherWallet": [
+        1506,
+        0.722680449
+      ],
+      "firstSampled": [
+        1515,
+        0.85
+      ]
+    },
+    {
+      "run": "b",
+      "sha256": "fcffbb1454988c399f97171a7906da11b61a1d69aa8ed2ffd2e3d23247bf282b",
+      "opening": [
+        976,
+        995,
+        1029,
+        1044,
+        1053,
+        1054,
+        1066,
+        1097,
+        1100,
+        1106
+      ],
+      "paymentAndRefund": [
+        [
+          1228,
+          9
+        ],
+        [
+          1288,
+          8
+        ],
+        [
+          1339,
+          7
+        ],
+        [
+          1387,
+          6
+        ],
+        [
+          1404,
+          7
+        ],
+        [
+          1408,
+          6
+        ],
+        [
+          1418,
+          5
+        ]
+      ],
+      "recruits": [
+        1299,
+        1356
+      ],
+      "firstArcherWallet": [
+        1516,
+        0.731932
+      ],
+      "firstSampled": [
+        1530,
+        0.826
+      ]
+    },
+    {
+      "run": "c",
+      "sha256": "ce0034f8a6d6f7ad82756f8063b927f543eb7b656e5c01de6090427415151531",
+      "opening": [
+        976,
+        995,
+        1029,
+        1044,
+        1053,
+        1054,
+        1066,
+        1097,
+        1100,
+        1106
+      ],
+      "paymentAndRefund": [
+        [
+          1228,
+          9
+        ],
+        [
+          1288,
+          8
+        ],
+        [
+          1339,
+          7
+        ],
+        [
+          1387,
+          6
+        ],
+        [
+          1404,
+          7
+        ],
+        [
+          1408,
+          6
+        ],
+        [
+          1418,
+          5
+        ]
+      ],
+      "recruits": [
+        1313,
+        1350
+      ],
+      "firstArcherWallet": [
+        1459,
+        0.732239366
+      ],
+      "firstSampled": [
+        1470,
+        0.653
+      ]
+    }
+  ],
+  "registrations": {
+    "source": "a-shop-register",
+    "before": [
+      1330,
+      []
+    ],
+    "after": [
+      1332,
+      [
+        [
+          "ShopBow(Clone)",
+          "0.5"
+        ],
+        [
+          "ShopHammer(Clone)",
+          "-8.5"
+        ]
+      ]
+    ]
+  },
+  "observedGames": [
+    {
+      "run": "d-tool-seek",
+      "sha256": "eb8b4903b152f16354a981b8855a78008258f169b936602b8252aaf01600dcfc",
+      "recruits": [
+        1299,
+        1353
+      ],
+      "shopPaid": 1428,
+      "firstArcher": 1462
+    },
+    {
+      "run": "e-tool-seek",
+      "sha256": "b68c10aeb984d844cd333886b6506261b95139dce2ae4a2f51169e52699eb6d6",
+      "recruits": [
+        1307,
+        1436
+      ],
+      "shopPaid": null,
+      "firstArcher": null
+    },
+    {
+      "run": "f-tool-seek",
+      "sha256": "07eaedb4be39b0064a56944d567b36a6e2bab7e3fb2e940fcebcbfdcb95e66d3",
+      "recruits": [
+        1307,
+        1350
+      ],
+      "shopPaid": 1428,
+      "firstArcher": 1453
+    },
+    {
+      "run": "a-shop-register",
+      "sha256": "1d3c30d200219d94e63de31e664f57a3a397d763c43dd657a5eb954215f5beaa",
+      "recruits": [
+        1303,
+        1350
+      ],
+      "shopPaid": 1428,
+      "firstArcher": 1465
+    }
+  ],
+  "competition": {
+    "source": "d-tool-seek",
+    "sceneXUnits": true,
+    "observations": {
+      "1428": [
+        {
+          "id": -61482,
+          "role": "Peasant",
+          "x": -0.112879589,
+          "state": "Idle",
+          "goal": 0.5,
+          "speed": 0.6,
+          "target": "-"
+        },
+        {
+          "id": -61150,
+          "role": "Peasant",
+          "x": -3.02023,
+          "state": "Idle",
+          "goal": -7.160992,
+          "speed": 0.6,
+          "target": "-"
+        }
+      ],
+      "1434": [
+        {
+          "id": -61482,
+          "role": "Peasant",
+          "x": -0.0187619217,
+          "state": "Idle",
+          "goal": 0.5,
+          "speed": 0.6,
+          "target": "-"
+        },
+        {
+          "id": -61150,
+          "role": "Peasant",
+          "x": -3.11434817,
+          "state": "Idle",
+          "goal": -7.160992,
+          "speed": 0.6,
+          "target": "-"
+        }
+      ],
+      "1436": [
+        {
+          "id": -61482,
+          "role": "Peasant",
+          "x": 0.00947265,
+          "state": "Idle",
+          "goal": 0.5,
+          "speed": 0.6,
+          "target": "-"
+        },
+        {
+          "id": -61150,
+          "role": "Peasant",
+          "x": -3.14258361,
+          "state": "GrabTool",
+          "goal": -7.160992,
+          "speed": 1.4,
+          "target": "ToolBow(Clone)@-61674@0.900"
+        }
+      ],
+      "1444": [
+        {
+          "id": -61482,
+          "role": "Peasant",
+          "x": 0.130174085,
+          "state": "Idle",
+          "goal": 0.5,
+          "speed": 0.6,
+          "target": "-"
+        },
+        {
+          "id": -61150,
+          "role": "Peasant",
+          "x": -2.79121041,
+          "state": "GrabTool",
+          "goal": 0.9,
+          "speed": 1.4,
+          "target": "ToolBow(Clone)@-61674@0.900"
+        }
+      ],
+      "1446": [
+        {
+          "id": -61482,
+          "role": "Peasant",
+          "x": 0.153537959,
+          "state": "GrabTool",
+          "goal": 0.5,
+          "speed": 1.4,
+          "target": "ToolBow(Clone)@-61674@0.900"
+        },
+        {
+          "id": -61150,
+          "role": "Peasant",
+          "x": -2.71591616,
+          "state": "GrabTool",
+          "goal": 0.9,
+          "speed": 1.4,
+          "target": "ToolBow(Clone)@-61674@0.900"
+        }
+      ],
+      "1460": [
+        {
+          "id": -61482,
+          "role": "Peasant",
+          "x": 0.680737138,
+          "state": "GrabTool",
+          "goal": 0.9,
+          "speed": 1.4,
+          "target": "ToolBow(Clone)@-61674@0.900"
+        },
+        {
+          "id": -61150,
+          "role": "Peasant",
+          "x": -2.13866019,
+          "state": "GrabTool",
+          "goal": 0.9,
+          "speed": 1.4,
+          "target": "ToolBow(Clone)@-61674@0.900"
+        }
+      ],
+      "1462": [
+        {
+          "id": -61150,
+          "role": "Peasant",
+          "x": -2.03826785,
+          "state": "GrabTool",
+          "goal": 0.9,
+          "speed": 1.4,
+          "target": "-"
+        },
+        {
+          "id": -61750,
+          "role": "Archer",
+          "x": 0.7314926,
+          "state": "Stand",
+          "goal": 0.0,
+          "speed": 0.0,
+          "target": "-"
+        }
+      ]
+    }
+  }
+}

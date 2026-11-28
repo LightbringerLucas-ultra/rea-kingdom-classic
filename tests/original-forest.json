@@ -1,0 +1,7239 @@
+{
+ "build": 1062187,
+ "observations": "Independent new games in an isolated clean copy. A/B use the opening camera. C keeps its original projection and moves camera X to a stand near the spawn point. Each run captures the same frame repeatedly with trees on/off/restored. Albedo uses the same actual renderers, colors and transforms, an unlit material and a black background to isolate their geometry. The gameplay path uses its own visual seed.",
+ "prefab": {
+  "resource": "resources.assets/Tree",
+  "level2SerializedTrees": 102,
+  "frontZ": 0.01,
+  "backZ": 1.6,
+  "jitter": 0.01,
+  "frontProbability": 0.5,
+  "canopyZ": [
+   -0.2,
+   -0.4,
+   -0.6,
+   -0.8
+  ],
+  "backColor": [
+   0.674279153,
+   0.674564421,
+   0.725490212,
+   1
+  ],
+  "rootScale": [
+   -1,
+   1,
+   1
+  ],
+  "mossInitiallyEnabled": false
+ },
+ "samples": [
+  {
+   "sample": "a",
+   "camera": {
+    "xyz": [
+     -59.0,
+     1.875,
+     -10.0
+    ],
+    "size": [
+     512.0,
+     256.0
+    ],
+    "orthographicSize": 4.0,
+    "actor": [
+     -68.0,
+     0.875,
+     1.00673711
+    ],
+    "frame": 5957
+   },
+   "allTrees": 105,
+   "allCloned": true,
+   "allRootX": [
+    -206.0,
+    -196.571487,
+    -195.984161,
+    -195.688171,
+    -194.592072,
+    -192.195847,
+    -190.870331,
+    -190.652863,
+    -181.109177,
+    -180.018158,
+    -177.516022,
+    -177.297287,
+    -176.79213,
+    -175.91748,
+    -174.261337,
+    -160.844864,
+    -159.799332,
+    -149.509079,
+    -148.297028,
+    -145.961639,
+    -145.5522,
+    -145.236649,
+    -144.938919,
+    -144.228531,
+    -142.684143,
+    -133.708862,
+    -131.022339,
+    -129.988,
+    -127.7119,
+    -125.965469,
+    -123.503105,
+    -122.491234,
+    -109.497429,
+    -108.298584,
+    -107.374718,
+    -106.899559,
+    -105.2087,
+    -104.338219,
+    -102.510124,
+    -102.054855,
+    -93.53865,
+    -92.3663254,
+    -90.0160141,
+    -88.82556,
+    -87.20921,
+    -86.54152,
+    -86.1701355,
+    -72.13483,
+    -70.77133,
+    -56.41487,
+    -54.467495,
+    -37.219593,
+    -36.48267,
+    -34.81954,
+    -24.59581,
+    -22.1417542,
+    18.0,
+    27.85027,
+    29.97887,
+    31.1575165,
+    32.34502,
+    34.7304726,
+    36.2025833,
+    37.9761162,
+    46.7683678,
+    47.0882149,
+    47.8511047,
+    48.7706223,
+    49.4849548,
+    50.0869865,
+    50.3709641,
+    51.13598,
+    52.87155,
+    63.53649,
+    65.36351,
+    74.5683746,
+    77.30284,
+    77.5298538,
+    79.8803,
+    81.86451,
+    90.70054,
+    91.75852,
+    92.99441,
+    93.42164,
+    94.36766,
+    95.2816238,
+    96.30058,
+    111.973953,
+    112.998436,
+    123.09153,
+    124.555641,
+    135.2189,
+    136.843872,
+    139.654282,
+    140.498062,
+    150.1473,
+    150.472855,
+    151.627365,
+    153.370224,
+    154.474655,
+    156.8813,
+    166.368774,
+    167.185287,
+    169.278488,
+    186.0
+   ],
+   "observedNearTrees": [
+    {
+     "xyz": [
+      -54.467495,
+      0.0,
+      1.60046053
+     ],
+     "scale": [
+      -1.0,
+      1.0,
+      1.0
+     ],
+     "parts": [
+      {
+       "node": "Tree(Clone)",
+       "sprite": "trees_stump_01",
+       "enabled": true,
+       "xyz": [
+        -54.467495,
+        0.0,
+        1.60046053
+       ],
+       "flip": true,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "trunk",
+       "sprite": "trees_trunk_01",
+       "enabled": true,
+       "xyz": [
+        -54.467495,
+        0.0,
+        1.60046053
+       ],
+       "flip": true,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "Chop Mark",
+       "sprite": "trees_mark_01",
+       "enabled": false,
+       "xyz": [
+        -54.467495,
+        0.0,
+        1.59946048
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "leaves1",
+       "sprite": "trees_leaves1_01",
+       "enabled": true,
+       "xyz": [
+        -54.467495,
+        0.0,
+        1.40046048
+       ],
+       "flip": true,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves2",
+       "sprite": "trees_leaves2_01",
+       "enabled": true,
+       "xyz": [
+        -54.467495,
+        0.0,
+        1.20046055
+       ],
+       "flip": true,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves3",
+       "sprite": "trees_leaves3_01",
+       "enabled": true,
+       "xyz": [
+        -54.467495,
+        0.0,
+        1.00046051
+       ],
+       "flip": true,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves4",
+       "sprite": "trees_leaves4_01",
+       "enabled": true,
+       "xyz": [
+        -54.467495,
+        0.0,
+        0.8004606
+       ],
+       "flip": true,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "Moss",
+       "sprite": "trees_moss_01",
+       "enabled": false,
+       "xyz": [
+        -54.467495,
+        0.0,
+        1.59046054
+       ],
+       "flip": true,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      }
+     ]
+    },
+    {
+     "xyz": [
+      -56.41487,
+      0.0,
+      1.60512006
+     ],
+     "scale": [
+      -1.0,
+      1.0,
+      1.0
+     ],
+     "parts": [
+      {
+       "node": "Tree(Clone)",
+       "sprite": "trees_stump_04",
+       "enabled": true,
+       "xyz": [
+        -56.41487,
+        0.0,
+        1.60512006
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "trunk",
+       "sprite": "trees_trunk_04",
+       "enabled": true,
+       "xyz": [
+        -56.41487,
+        0.0,
+        1.60512006
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "Chop Mark",
+       "sprite": "trees_mark_01",
+       "enabled": false,
+       "xyz": [
+        -56.41487,
+        0.0,
+        1.60412
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "leaves1",
+       "sprite": "trees_leaves1_04",
+       "enabled": true,
+       "xyz": [
+        -56.41487,
+        0.0,
+        1.40512
+       ],
+       "flip": false,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves2",
+       "sprite": "trees_leaves2_04",
+       "enabled": true,
+       "xyz": [
+        -56.41487,
+        0.0,
+        1.20512009
+       ],
+       "flip": false,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves3",
+       "sprite": "trees_leaves3_04",
+       "enabled": true,
+       "xyz": [
+        -56.41487,
+        0.0,
+        1.00512
+       ],
+       "flip": false,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves4",
+       "sprite": "trees_leaves4_04",
+       "enabled": true,
+       "xyz": [
+        -56.41487,
+        0.0,
+        0.8051201
+       ],
+       "flip": false,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "Moss",
+       "sprite": "trees_moss_04",
+       "enabled": false,
+       "xyz": [
+        -56.41487,
+        0.0,
+        1.59512007
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      }
+     ]
+    },
+    {
+     "xyz": [
+      -70.77133,
+      0.0,
+      0.019444989
+     ],
+     "scale": [
+      -1.0,
+      1.0,
+      1.0
+     ],
+     "parts": [
+      {
+       "node": "Tree(Clone)",
+       "sprite": "trees_stump_01",
+       "enabled": true,
+       "xyz": [
+        -70.77133,
+        0.0,
+        0.019444989
+       ],
+       "flip": false,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "trunk",
+       "sprite": "trees_trunk_01",
+       "enabled": true,
+       "xyz": [
+        -70.77133,
+        0.0,
+        0.019444989
+       ],
+       "flip": false,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "Chop Mark",
+       "sprite": "trees_mark_01",
+       "enabled": false,
+       "xyz": [
+        -70.77133,
+        0.0,
+        0.0184449889
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "leaves1",
+       "sprite": "trees_leaves1_01",
+       "enabled": true,
+       "xyz": [
+        -70.77133,
+        0.0,
+        -0.180555061
+       ],
+       "flip": false,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves2",
+       "sprite": "trees_leaves2_01",
+       "enabled": true,
+       "xyz": [
+        -70.77133,
+        0.0,
+        -0.380554974
+       ],
+       "flip": false,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves3",
+       "sprite": "trees_leaves3_01",
+       "enabled": true,
+       "xyz": [
+        -70.77133,
+        0.0,
+        -0.580555
+       ],
+       "flip": false,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves4",
+       "sprite": "trees_leaves4_01",
+       "enabled": true,
+       "xyz": [
+        -70.77133,
+        0.0,
+        -0.78055495
+       ],
+       "flip": false,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "Moss",
+       "sprite": "trees_moss_01",
+       "enabled": false,
+       "xyz": [
+        -70.77133,
+        0.0,
+        0.009444989
+       ],
+       "flip": false,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      }
+     ]
+    }
+   ],
+   "logSHA256": "8173ee8fd0b2dbbdf18435e70e0bd34b543200e68c67adeb3ac62bdb94462e6a",
+   "albedoSHA256": "84fe08b37fdbde535e31bcf0931a0e5222f58da4c652663db8b4df5e1dc42e10",
+   "albedoRawRGBSHA256": "fe41be5224606eacf46ed8d3ec4e8f3392b73c1b1150ccddb73dedc4e753f031",
+   "nonblackPixels": 9498,
+   "nativeSHA256": "ef276fc5eb794126fc39386c7b9635b4eabeef5d50afb00598ab88bd8daa29cc",
+   "withoutTreePixelsChanged": 9377,
+   "repeatPixelsChanged": 0,
+   "restoredPixelsChanged": 0
+  },
+  {
+   "sample": "b",
+   "camera": {
+    "xyz": [
+     -59.0,
+     1.875,
+     -10.0
+    ],
+    "size": [
+     512.0,
+     256.0
+    ],
+    "orthographicSize": 4.0,
+    "actor": [
+     -68.0,
+     0.875,
+     1.00761211
+    ],
+    "frame": 5101
+   },
+   "allTrees": 95,
+   "allCloned": true,
+   "allRootX": [
+    -214.0,
+    -205.785645,
+    -204.172592,
+    -202.176483,
+    -199.985687,
+    -199.739944,
+    -189.6054,
+    -188.52742,
+    -187.5332,
+    -186.512924,
+    -185.037476,
+    -184.701645,
+    -182.027,
+    -168.38504,
+    -167.5675,
+    -166.640564,
+    -156.090988,
+    -155.018387,
+    -145.033691,
+    -143.3777,
+    -140.820129,
+    -138.078568,
+    -129.975815,
+    -127.2024,
+    -126.180756,
+    -124.653,
+    -122.760834,
+    -109.1583,
+    -106.691406,
+    -106.11203,
+    -92.28532,
+    -90.3599548,
+    -88.0516739,
+    -86.04183,
+    -77.77918,
+    -75.7407455,
+    -75.14868,
+    -73.2570953,
+    -71.92014,
+    -70.7063141,
+    -70.19102,
+    -57.2683372,
+    -55.3323822,
+    -37.129425,
+    -35.9642944,
+    -34.9935722,
+    -24.5898457,
+    -24.0176125,
+    -23.6246071,
+    18.0,
+    27.8315372,
+    29.0417023,
+    31.2976418,
+    31.9092846,
+    32.8775673,
+    35.3741875,
+    37.1122437,
+    46.6487732,
+    48.6463852,
+    48.8912964,
+    50.31355,
+    51.929863,
+    53.3102264,
+    63.7204933,
+    65.15402,
+    75.14462,
+    75.66415,
+    78.30422,
+    81.03247,
+    90.24803,
+    92.21798,
+    93.05263,
+    94.36116,
+    95.3828354,
+    96.32143,
+    97.95724,
+    99.47234,
+    101.359489,
+    115.053276,
+    115.904274,
+    126.606766,
+    127.09874,
+    128.681686,
+    130.023132,
+    131.219574,
+    132.897934,
+    142.653763,
+    145.006836,
+    146.967865,
+    147.2082,
+    148.930954,
+    158.44072,
+    159.965988,
+    160.97554,
+    178.0
+   ],
+   "observedNearTrees": [
+    {
+     "xyz": [
+      -57.2683372,
+      0.0,
+      1.60291314
+     ],
+     "scale": [
+      -1.0,
+      1.0,
+      1.0
+     ],
+     "parts": [
+      {
+       "node": "Tree(Clone)",
+       "sprite": "trees_stump_01",
+       "enabled": true,
+       "xyz": [
+        -57.2683372,
+        0.0,
+        1.60291314
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "trunk",
+       "sprite": "trees_trunk_01",
+       "enabled": true,
+       "xyz": [
+        -57.2683372,
+        0.0,
+        1.60291314
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "Chop Mark",
+       "sprite": "trees_mark_01",
+       "enabled": false,
+       "xyz": [
+        -57.2683372,
+        0.0,
+        1.60191309
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "leaves1",
+       "sprite": "trees_leaves1_01",
+       "enabled": true,
+       "xyz": [
+        -57.2683372,
+        0.0,
+        1.40291309
+       ],
+       "flip": false,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves2",
+       "sprite": "trees_leaves2_01",
+       "enabled": true,
+       "xyz": [
+        -57.2683372,
+        0.0,
+        1.20291317
+       ],
+       "flip": false,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves3",
+       "sprite": "trees_leaves3_01",
+       "enabled": true,
+       "xyz": [
+        -57.2683372,
+        0.0,
+        1.00291312
+       ],
+       "flip": false,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves4",
+       "sprite": "trees_leaves4_01",
+       "enabled": true,
+       "xyz": [
+        -57.2683372,
+        0.0,
+        0.8029132
+       ],
+       "flip": false,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "Moss",
+       "sprite": "trees_moss_01",
+       "enabled": false,
+       "xyz": [
+        -57.2683372,
+        0.0,
+        1.59291315
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      }
+     ]
+    },
+    {
+     "xyz": [
+      -55.3323822,
+      0.0,
+      1.6085372
+     ],
+     "scale": [
+      -1.0,
+      1.0,
+      1.0
+     ],
+     "parts": [
+      {
+       "node": "Tree(Clone)",
+       "sprite": "trees_stump_01",
+       "enabled": true,
+       "xyz": [
+        -55.3323822,
+        0.0,
+        1.6085372
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "trunk",
+       "sprite": "trees_trunk_01",
+       "enabled": true,
+       "xyz": [
+        -55.3323822,
+        0.0,
+        1.6085372
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "Chop Mark",
+       "sprite": "trees_mark_01",
+       "enabled": false,
+       "xyz": [
+        -55.3323822,
+        0.0,
+        1.60753715
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "leaves1",
+       "sprite": "trees_leaves1_01",
+       "enabled": true,
+       "xyz": [
+        -55.3323822,
+        0.0,
+        1.40853715
+       ],
+       "flip": false,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves2",
+       "sprite": "trees_leaves2_01",
+       "enabled": true,
+       "xyz": [
+        -55.3323822,
+        0.0,
+        1.20853722
+       ],
+       "flip": false,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves3",
+       "sprite": "trees_leaves3_01",
+       "enabled": true,
+       "xyz": [
+        -55.3323822,
+        0.0,
+        1.00853717
+       ],
+       "flip": false,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves4",
+       "sprite": "trees_leaves4_01",
+       "enabled": true,
+       "xyz": [
+        -55.3323822,
+        0.0,
+        0.808537245
+       ],
+       "flip": false,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "Moss",
+       "sprite": "trees_moss_01",
+       "enabled": false,
+       "xyz": [
+        -55.3323822,
+        0.0,
+        1.59853721
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      }
+     ]
+    },
+    {
+     "xyz": [
+      -70.19102,
+      0.0,
+      0.0196135435
+     ],
+     "scale": [
+      -1.0,
+      1.0,
+      1.0
+     ],
+     "parts": [
+      {
+       "node": "Tree(Clone)",
+       "sprite": "trees_stump_04",
+       "enabled": true,
+       "xyz": [
+        -70.19102,
+        0.0,
+        0.0196135435
+       ],
+       "flip": true,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "trunk",
+       "sprite": "trees_trunk_04",
+       "enabled": true,
+       "xyz": [
+        -70.19102,
+        0.0,
+        0.0196135435
+       ],
+       "flip": true,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "Chop Mark",
+       "sprite": "trees_mark_01",
+       "enabled": false,
+       "xyz": [
+        -70.19102,
+        0.0,
+        0.0186135434
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "leaves1",
+       "sprite": "trees_leaves1_04",
+       "enabled": true,
+       "xyz": [
+        -70.19102,
+        0.0,
+        -0.1803865
+       ],
+       "flip": true,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves2",
+       "sprite": "trees_leaves2_04",
+       "enabled": true,
+       "xyz": [
+        -70.19102,
+        0.0,
+        -0.380386442
+       ],
+       "flip": true,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves3",
+       "sprite": "trees_leaves3_04",
+       "enabled": true,
+       "xyz": [
+        -70.19102,
+        0.0,
+        -0.58038646
+       ],
+       "flip": true,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves4",
+       "sprite": "trees_leaves4_04",
+       "enabled": true,
+       "xyz": [
+        -70.19102,
+        0.0,
+        -0.7803864
+       ],
+       "flip": true,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "Moss",
+       "sprite": "trees_moss_04",
+       "enabled": false,
+       "xyz": [
+        -70.19102,
+        0.0,
+        0.009613544
+       ],
+       "flip": true,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      }
+     ]
+    },
+    {
+     "xyz": [
+      -70.7063141,
+      0.0,
+      0.0152328955
+     ],
+     "scale": [
+      -1.0,
+      1.0,
+      1.0
+     ],
+     "parts": [
+      {
+       "node": "Tree(Clone)",
+       "sprite": "trees_stump_02",
+       "enabled": true,
+       "xyz": [
+        -70.7063141,
+        0.0,
+        0.0152328955
+       ],
+       "flip": true,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "trunk",
+       "sprite": "trees_trunk_02",
+       "enabled": true,
+       "xyz": [
+        -70.7063141,
+        0.0,
+        0.0152328955
+       ],
+       "flip": true,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "Chop Mark",
+       "sprite": "trees_mark_01",
+       "enabled": false,
+       "xyz": [
+        -70.7063141,
+        0.0,
+        0.0142328953
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "leaves1",
+       "sprite": "trees_leaves1_02",
+       "enabled": true,
+       "xyz": [
+        -70.7063141,
+        0.0,
+        -0.184767157
+       ],
+       "flip": true,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves2",
+       "sprite": "trees_leaves2_02",
+       "enabled": true,
+       "xyz": [
+        -70.7063141,
+        0.0,
+        -0.3847671
+       ],
+       "flip": true,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves3",
+       "sprite": "trees_leaves3_02",
+       "enabled": true,
+       "xyz": [
+        -70.7063141,
+        0.0,
+        -0.5847671
+       ],
+       "flip": true,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves4",
+       "sprite": "trees_leaves4_02",
+       "enabled": true,
+       "xyz": [
+        -70.7063141,
+        0.0,
+        -0.784767032
+       ],
+       "flip": true,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "Moss",
+       "sprite": "trees_moss_02",
+       "enabled": false,
+       "xyz": [
+        -70.7063141,
+        0.0,
+        0.00523289572
+       ],
+       "flip": true,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      }
+     ]
+    },
+    {
+     "xyz": [
+      -71.92014,
+      0.0,
+      1.603363
+     ],
+     "scale": [
+      -1.0,
+      1.0,
+      1.0
+     ],
+     "parts": [
+      {
+       "node": "Tree(Clone)",
+       "sprite": "trees_stump_03",
+       "enabled": true,
+       "xyz": [
+        -71.92014,
+        0.0,
+        1.603363
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "trunk",
+       "sprite": "trees_trunk_03",
+       "enabled": true,
+       "xyz": [
+        -71.92014,
+        0.0,
+        1.603363
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "Chop Mark",
+       "sprite": "trees_mark_01",
+       "enabled": false,
+       "xyz": [
+        -71.92014,
+        0.0,
+        1.602363
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "leaves1",
+       "sprite": "trees_leaves1_03",
+       "enabled": true,
+       "xyz": [
+        -71.92014,
+        0.0,
+        1.403363
+       ],
+       "flip": false,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves2",
+       "sprite": "trees_leaves2_03",
+       "enabled": true,
+       "xyz": [
+        -71.92014,
+        0.0,
+        1.20336306
+       ],
+       "flip": false,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves3",
+       "sprite": "trees_leaves3_03",
+       "enabled": true,
+       "xyz": [
+        -71.92014,
+        0.0,
+        1.003363
+       ],
+       "flip": false,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves4",
+       "sprite": "trees_leaves4_03",
+       "enabled": true,
+       "xyz": [
+        -71.92014,
+        0.0,
+        0.8033631
+       ],
+       "flip": false,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "Moss",
+       "sprite": "trees_moss_03",
+       "enabled": false,
+       "xyz": [
+        -71.92014,
+        0.0,
+        1.593363
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      }
+     ]
+    }
+   ],
+   "logSHA256": "aa1cb7b7507e3a8fad3033801ba7053234a649161c738783aba8dd4a91258ad2",
+   "albedoSHA256": "8cc7fe1d0803d6e36e0c1c8ff380aa52f16da478f237a29a863d716544c31329",
+   "albedoRawRGBSHA256": "f4367d7b804ab4bdf8db9fc01d76c29f28d812f806c39a2e8c4dc4f36c7c9ec8",
+   "nonblackPixels": 8659,
+   "nativeSHA256": "11fe57161a6a647280c5ba78266d5089c03eb33909c146d4f1718297f9ca54ec",
+   "withoutTreePixelsChanged": 8170,
+   "repeatPixelsChanged": 0,
+   "restoredPixelsChanged": 0
+  },
+  {
+   "sample": "c",
+   "camera": {
+    "xyz": [
+     -72.0,
+     1.875,
+     -10.0
+    ],
+    "size": [
+     512.0,
+     256.0
+    ],
+    "orthographicSize": 4.0,
+    "actor": [
+     -68.0,
+     0.875,
+     1.00592351
+    ],
+    "frame": 1912
+   },
+   "allTrees": 108,
+   "allCloned": true,
+   "allRootX": [
+    -210.0,
+    -201.668427,
+    -198.976242,
+    -198.29628,
+    -197.912384,
+    -197.312973,
+    -196.460052,
+    -194.349838,
+    -183.275665,
+    -181.024841,
+    -178.618744,
+    -165.581635,
+    -163.893082,
+    -163.038467,
+    -162.7039,
+    -152.809952,
+    -152.193741,
+    -151.763977,
+    -149.145325,
+    -147.906708,
+    -136.843109,
+    -136.117035,
+    -133.95079,
+    -131.155075,
+    -130.859329,
+    -121.050117,
+    -119.319237,
+    -108.32338,
+    -106.332222,
+    -92.896904,
+    -92.10298,
+    -91.13963,
+    -89.60892,
+    -88.88031,
+    -87.0308762,
+    -86.78593,
+    -77.6857758,
+    -76.92907,
+    -75.08792,
+    -74.25226,
+    -72.02699,
+    -70.22204,
+    -56.9432526,
+    -55.7100372,
+    -54.4714355,
+    -36.84799,
+    -36.4152641,
+    -35.5154533,
+    -24.386097,
+    -23.6845932,
+    -22.7913036,
+    18.0,
+    27.6972733,
+    29.5096474,
+    31.7688141,
+    32.22027,
+    33.7987976,
+    50.5305519,
+    51.76527,
+    54.0247,
+    54.3934746,
+    54.7674,
+    56.8294754,
+    66.68471,
+    67.77282,
+    68.04264,
+    70.7179,
+    71.46457,
+    72.86736,
+    73.43822,
+    86.57796,
+    87.98979,
+    90.23834,
+    92.01283,
+    92.97021,
+    103.182083,
+    105.931633,
+    106.352364,
+    107.213737,
+    109.01532,
+    109.256866,
+    118.836693,
+    119.650467,
+    120.1247,
+    120.552864,
+    120.845886,
+    121.299934,
+    122.059357,
+    122.3314,
+    122.845451,
+    124.158676,
+    125.051788,
+    139.235809,
+    141.762283,
+    150.154221,
+    150.466354,
+    151.799515,
+    152.1308,
+    152.734756,
+    163.10939,
+    164.815475,
+    165.094727,
+    165.281158,
+    165.626328,
+    167.157822,
+    169.746109,
+    178.730469,
+    180.478592
+   ],
+   "observedNearTrees": [
+    {
+     "xyz": [
+      -70.22204,
+      0.0,
+      0.0151512781
+     ],
+     "scale": [
+      -1.0,
+      1.0,
+      1.0
+     ],
+     "parts": [
+      {
+       "node": "Tree(Clone)",
+       "sprite": "trees_stump_02",
+       "enabled": true,
+       "xyz": [
+        -70.22204,
+        0.0,
+        0.0151512781
+       ],
+       "flip": false,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "trunk",
+       "sprite": "trees_trunk_02",
+       "enabled": true,
+       "xyz": [
+        -70.22204,
+        0.0,
+        0.0151512781
+       ],
+       "flip": false,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "Chop Mark",
+       "sprite": "trees_mark_01",
+       "enabled": false,
+       "xyz": [
+        -70.22204,
+        0.0,
+        0.014151278
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "leaves1",
+       "sprite": "trees_leaves1_02",
+       "enabled": true,
+       "xyz": [
+        -70.22204,
+        0.0,
+        -0.18484877
+       ],
+       "flip": false,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves2",
+       "sprite": "trees_leaves2_02",
+       "enabled": true,
+       "xyz": [
+        -70.22204,
+        0.0,
+        -0.384848684
+       ],
+       "flip": false,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves3",
+       "sprite": "trees_leaves3_02",
+       "enabled": true,
+       "xyz": [
+        -70.22204,
+        0.0,
+        -0.584848762
+       ],
+       "flip": false,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves4",
+       "sprite": "trees_leaves4_02",
+       "enabled": true,
+       "xyz": [
+        -70.22204,
+        0.0,
+        -0.7848487
+       ],
+       "flip": false,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "Moss",
+       "sprite": "trees_moss_02",
+       "enabled": false,
+       "xyz": [
+        -70.22204,
+        0.0,
+        0.00515127834
+       ],
+       "flip": false,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      }
+     ]
+    },
+    {
+     "xyz": [
+      -72.02699,
+      0.0,
+      1.60207677
+     ],
+     "scale": [
+      -1.0,
+      1.0,
+      1.0
+     ],
+     "parts": [
+      {
+       "node": "Tree(Clone)",
+       "sprite": "trees_stump_04",
+       "enabled": true,
+       "xyz": [
+        -72.02699,
+        0.0,
+        1.60207677
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "trunk",
+       "sprite": "trees_trunk_04",
+       "enabled": true,
+       "xyz": [
+        -72.02699,
+        0.0,
+        1.60207677
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "Chop Mark",
+       "sprite": "trees_mark_01",
+       "enabled": false,
+       "xyz": [
+        -72.02699,
+        0.0,
+        1.60107672
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "leaves1",
+       "sprite": "trees_leaves1_04",
+       "enabled": true,
+       "xyz": [
+        -72.02699,
+        0.0,
+        1.40207672
+       ],
+       "flip": false,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves2",
+       "sprite": "trees_leaves2_04",
+       "enabled": true,
+       "xyz": [
+        -72.02699,
+        0.0,
+        1.20207679
+       ],
+       "flip": false,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves3",
+       "sprite": "trees_leaves3_04",
+       "enabled": true,
+       "xyz": [
+        -72.02699,
+        0.0,
+        1.00207675
+       ],
+       "flip": false,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves4",
+       "sprite": "trees_leaves4_04",
+       "enabled": true,
+       "xyz": [
+        -72.02699,
+        0.0,
+        0.8020768
+       ],
+       "flip": false,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "Moss",
+       "sprite": "trees_moss_04",
+       "enabled": false,
+       "xyz": [
+        -72.02699,
+        0.0,
+        1.59207678
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      }
+     ]
+    },
+    {
+     "xyz": [
+      -77.6857758,
+      0.0,
+      1.60267293
+     ],
+     "scale": [
+      -1.0,
+      1.0,
+      1.0
+     ],
+     "parts": [
+      {
+       "node": "Tree(Clone)",
+       "sprite": "trees_stump_04",
+       "enabled": true,
+       "xyz": [
+        -77.6857758,
+        0.0,
+        1.60267293
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "trunk",
+       "sprite": "trees_trunk_04",
+       "enabled": true,
+       "xyz": [
+        -77.6857758,
+        0.0,
+        1.60267293
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "Chop Mark",
+       "sprite": "trees_mark_01",
+       "enabled": false,
+       "xyz": [
+        -77.6857758,
+        0.0,
+        1.60167289
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "leaves1",
+       "sprite": "trees_leaves1_04",
+       "enabled": true,
+       "xyz": [
+        -77.6857758,
+        0.0,
+        1.40267289
+       ],
+       "flip": false,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves2",
+       "sprite": "trees_leaves2_04",
+       "enabled": true,
+       "xyz": [
+        -77.6857758,
+        0.0,
+        1.202673
+       ],
+       "flip": false,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves3",
+       "sprite": "trees_leaves3_04",
+       "enabled": true,
+       "xyz": [
+        -77.6857758,
+        0.0,
+        1.00267291
+       ],
+       "flip": false,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves4",
+       "sprite": "trees_leaves4_04",
+       "enabled": true,
+       "xyz": [
+        -77.6857758,
+        0.0,
+        0.802673
+       ],
+       "flip": false,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "Moss",
+       "sprite": "trees_moss_04",
+       "enabled": false,
+       "xyz": [
+        -77.6857758,
+        0.0,
+        1.592673
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      }
+     ]
+    },
+    {
+     "xyz": [
+      -76.92907,
+      0.0,
+      0.01641865
+     ],
+     "scale": [
+      -1.0,
+      1.0,
+      1.0
+     ],
+     "parts": [
+      {
+       "node": "Tree(Clone)",
+       "sprite": "trees_stump_03",
+       "enabled": true,
+       "xyz": [
+        -76.92907,
+        0.0,
+        0.01641865
+       ],
+       "flip": false,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "trunk",
+       "sprite": "trees_trunk_03",
+       "enabled": true,
+       "xyz": [
+        -76.92907,
+        0.0,
+        0.01641865
+       ],
+       "flip": false,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "Chop Mark",
+       "sprite": "trees_mark_01",
+       "enabled": false,
+       "xyz": [
+        -76.92907,
+        0.0,
+        0.0154186506
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "leaves1",
+       "sprite": "trees_leaves1_03",
+       "enabled": true,
+       "xyz": [
+        -76.92907,
+        0.0,
+        -0.1835814
+       ],
+       "flip": false,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves2",
+       "sprite": "trees_leaves2_03",
+       "enabled": true,
+       "xyz": [
+        -76.92907,
+        0.0,
+        -0.38358134
+       ],
+       "flip": false,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves3",
+       "sprite": "trees_leaves3_03",
+       "enabled": true,
+       "xyz": [
+        -76.92907,
+        0.0,
+        -0.5835814
+       ],
+       "flip": false,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves4",
+       "sprite": "trees_leaves4_03",
+       "enabled": true,
+       "xyz": [
+        -76.92907,
+        0.0,
+        -0.7835813
+       ],
+       "flip": false,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "Moss",
+       "sprite": "trees_moss_03",
+       "enabled": false,
+       "xyz": [
+        -76.92907,
+        0.0,
+        0.006418651
+       ],
+       "flip": false,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      }
+     ]
+    },
+    {
+     "xyz": [
+      -75.08792,
+      0.0,
+      0.0102158124
+     ],
+     "scale": [
+      -1.0,
+      1.0,
+      1.0
+     ],
+     "parts": [
+      {
+       "node": "Tree(Clone)",
+       "sprite": "trees_stump_02",
+       "enabled": true,
+       "xyz": [
+        -75.08792,
+        0.0,
+        0.0102158124
+       ],
+       "flip": true,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "trunk",
+       "sprite": "trees_trunk_02",
+       "enabled": true,
+       "xyz": [
+        -75.08792,
+        0.0,
+        0.0102158124
+       ],
+       "flip": true,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "Chop Mark",
+       "sprite": "trees_mark_01",
+       "enabled": false,
+       "xyz": [
+        -75.08792,
+        0.0,
+        0.009215812
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "leaves1",
+       "sprite": "trees_leaves1_02",
+       "enabled": true,
+       "xyz": [
+        -75.08792,
+        0.0,
+        -0.189784229
+       ],
+       "flip": true,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves2",
+       "sprite": "trees_leaves2_02",
+       "enabled": true,
+       "xyz": [
+        -75.08792,
+        0.0,
+        -0.389784157
+       ],
+       "flip": true,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves3",
+       "sprite": "trees_leaves3_02",
+       "enabled": true,
+       "xyz": [
+        -75.08792,
+        0.0,
+        -0.5897842
+       ],
+       "flip": true,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves4",
+       "sprite": "trees_leaves4_02",
+       "enabled": true,
+       "xyz": [
+        -75.08792,
+        0.0,
+        -0.789784133
+       ],
+       "flip": true,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "Moss",
+       "sprite": "trees_moss_02",
+       "enabled": false,
+       "xyz": [
+        -75.08792,
+        0.0,
+        0.000215812586
+       ],
+       "flip": true,
+       "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      }
+     ]
+    },
+    {
+     "xyz": [
+      -74.25226,
+      0.0,
+      1.60761857
+     ],
+     "scale": [
+      -1.0,
+      1.0,
+      1.0
+     ],
+     "parts": [
+      {
+       "node": "Tree(Clone)",
+       "sprite": "trees_stump_03",
+       "enabled": true,
+       "xyz": [
+        -74.25226,
+        0.0,
+        1.60761857
+       ],
+       "flip": true,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "trunk",
+       "sprite": "trees_trunk_03",
+       "enabled": true,
+       "xyz": [
+        -74.25226,
+        0.0,
+        1.60761857
+       ],
+       "flip": true,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "Chop Mark",
+       "sprite": "trees_mark_01",
+       "enabled": false,
+       "xyz": [
+        -74.25226,
+        0.0,
+        1.60661852
+       ],
+       "flip": false,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      },
+      {
+       "node": "leaves1",
+       "sprite": "trees_leaves1_03",
+       "enabled": true,
+       "xyz": [
+        -74.25226,
+        0.0,
+        1.40761852
+       ],
+       "flip": true,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves2",
+       "sprite": "trees_leaves2_03",
+       "enabled": true,
+       "xyz": [
+        -74.25226,
+        0.0,
+        1.20761859
+       ],
+       "flip": true,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves3",
+       "sprite": "trees_leaves3_03",
+       "enabled": true,
+       "xyz": [
+        -74.25226,
+        0.0,
+        1.00761855
+       ],
+       "flip": true,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "leaves4",
+       "sprite": "trees_leaves4_03",
+       "enabled": true,
+       "xyz": [
+        -74.25226,
+        0.0,
+        0.8076186
+       ],
+       "flip": true,
+       "color": [
+        0.6745098,
+        0.6745098,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Wind (Instance)",
+       "sorting": 0
+      },
+      {
+       "node": "Moss",
+       "sprite": "trees_moss_03",
+       "enabled": false,
+       "xyz": [
+        -74.25226,
+        0.0,
+        1.59761858
+       ],
+       "flip": true,
+       "color": [
+        0.674279153,
+        0.6745644,
+        0.7254902,
+        1.0
+       ],
+       "shader": "Pow-Diffuse",
+       "sorting": 0
+      }
+     ]
+    }
+   ],
+   "logSHA256": "90c911da2e18c3439bf5daa44dcb813b350ca0cdca369287a2fa5babb2c17b3d",
+   "albedoSHA256": "68ae31e02272a5bdfb3ac3436756491cd30b304d7b8b2cc54e7bfbd66c6be737",
+   "albedoRawRGBSHA256": "de0ace5b9ad99f5626f3c961734e0cf882e6fe2979d9a638079bf7a1346825ff",
+   "nonblackPixels": 23240,
+   "nativeSHA256": "221135d26429767d3a980f1f4bfb075bf7c50dd806d73dca6fca979615046f5f",
+   "withoutTreePixelsChanged": 22134,
+   "repeatPixelsChanged": 0,
+   "restoredPixelsChanged": 0
+  }
+ ],
+ "treeScatter": {
+  "orderedBy": "spacing descending",
+  "spacing": 1.5,
+  "irregularity": 0.88,
+  "minimumStep": 0.18,
+  "runtimeHalfWidth": 2,
+  "runtimeHalfWidthLogSHA256": "63e6b3b9b6549edbe3b9620191d2d77df793ea6f6ca8de047eee989b662c6a3c",
+  "exclusions": {
+   "Tree": [],
+   "Wall0": [
+    "Farmhouse",
+    "Tower"
+   ],
+   "Tower0": [
+    "Farmhouse",
+    "Wall"
+   ],
+   "Farmhouse0": [
+    "Wall",
+    "Tower"
+   ]
+  }
+ },
+ "nativeGroves": {
+  "logSHA256": "b021709678cefd21a602826210b710116d609260e93ab67db49af63c7e068bd6",
+  "items": [
+   [
+    148.666672,
+    150.666672,
+    false
+   ],
+   [
+    147.708328,
+    149.708328,
+    false
+   ],
+   [
+    146.875,
+    148.875,
+    false
+   ],
+   [
+    145.625,
+    147.625,
+    false
+   ],
+   [
+    144.791672,
+    146.791672,
+    false
+   ],
+   [
+    143.75,
+    145.75,
+    false
+   ],
+   [
+    142.541672,
+    144.541672,
+    false
+   ],
+   [
+    141.541672,
+    143.541672,
+    false
+   ],
+   [
+    139.625,
+    141.625,
+    false
+   ],
+   [
+    138.458328,
+    140.458328,
+    false
+   ],
+   [
+    137.25,
+    139.25,
+    false
+   ],
+   [
+    135.458328,
+    137.458328,
+    false
+   ],
+   [
+    134.291672,
+    136.291672,
+    false
+   ],
+   [
+    117.125,
+    119.125,
+    false
+   ],
+   [
+    118.083336,
+    120.083336,
+    false
+   ],
+   [
+    120.083336,
+    122.083336,
+    false
+   ],
+   [
+    122.0,
+    124.0,
+    false
+   ],
+   [
+    123.875,
+    125.875,
+    false
+   ],
+   [
+    124.583336,
+    126.583336,
+    false
+   ],
+   [
+    126.25,
+    128.25,
+    false
+   ],
+   [
+    127.833328,
+    129.833328,
+    false
+   ],
+   [
+    129.041672,
+    131.041672,
+    false
+   ],
+   [
+    129.75,
+    131.75,
+    false
+   ],
+   [
+    131.416672,
+    133.416672,
+    false
+   ],
+   [
+    132.625,
+    134.625,
+    false
+   ],
+   [
+    105.458336,
+    107.458336,
+    false
+   ],
+   [
+    103.5,
+    105.5,
+    false
+   ],
+   [
+    102.5,
+    104.5,
+    false
+   ],
+   [
+    101.5,
+    103.5,
+    false
+   ],
+   [
+    100.166664,
+    102.166664,
+    false
+   ],
+   [
+    99.125,
+    101.125,
+    false
+   ],
+   [
+    98.3333359,
+    100.333336,
+    false
+   ],
+   [
+    97.5416641,
+    99.5416641,
+    false
+   ],
+   [
+    96.3333359,
+    98.3333359,
+    false
+   ],
+   [
+    95.0,
+    97.0,
+    false
+   ],
+   [
+    94.1666641,
+    96.1666641,
+    false
+   ],
+   [
+    92.9166641,
+    94.9166641,
+    false
+   ],
+   [
+    91.875,
+    93.875,
+    false
+   ],
+   [
+    90.9583359,
+    92.9583359,
+    false
+   ],
+   [
+    89.6666641,
+    91.6666641,
+    false
+   ],
+   [
+    88.0416641,
+    90.0416641,
+    false
+   ],
+   [
+    86.25,
+    88.25,
+    false
+   ],
+   [
+    84.125,
+    86.125,
+    false
+   ],
+   [
+    82.7916641,
+    84.7916641,
+    false
+   ],
+   [
+    81.0833359,
+    83.0833359,
+    false
+   ],
+   [
+    79.5,
+    81.5,
+    false
+   ],
+   [
+    78.25,
+    80.25,
+    false
+   ],
+   [
+    77.4166641,
+    79.4166641,
+    false
+   ],
+   [
+    76.2083359,
+    78.2083359,
+    false
+   ],
+   [
+    74.5416641,
+    76.5416641,
+    false
+   ],
+   [
+    72.75,
+    74.75,
+    false
+   ],
+   [
+    71.7916641,
+    73.7916641,
+    false
+   ],
+   [
+    69.8333359,
+    71.8333359,
+    false
+   ],
+   [
+    67.8333359,
+    69.8333359,
+    false
+   ],
+   [
+    66.6666641,
+    68.6666641,
+    false
+   ],
+   [
+    64.9166641,
+    66.9166641,
+    false
+   ],
+   [
+    63.5833359,
+    65.5833359,
+    false
+   ],
+   [
+    17.208334,
+    19.208334,
+    false
+   ],
+   [
+    18.208334,
+    20.208334,
+    false
+   ],
+   [
+    19.625,
+    21.625,
+    false
+   ],
+   [
+    21.458334,
+    23.458334,
+    false
+   ],
+   [
+    23.041666,
+    25.041666,
+    false
+   ],
+   [
+    23.958334,
+    25.958334,
+    false
+   ],
+   [
+    24.791666,
+    26.791666,
+    false
+   ],
+   [
+    26.833334,
+    28.833334,
+    false
+   ],
+   [
+    28.583334,
+    30.583334,
+    false
+   ],
+   [
+    30.208334,
+    32.2083359,
+    false
+   ],
+   [
+    31.4166679,
+    33.4166679,
+    false
+   ],
+   [
+    33.5,
+    35.5,
+    false
+   ],
+   [
+    34.5833321,
+    36.5833321,
+    false
+   ],
+   [
+    36.5416679,
+    38.5416679,
+    false
+   ],
+   [
+    38.5416679,
+    40.5416679,
+    false
+   ],
+   [
+    40.4166679,
+    42.4166679,
+    false
+   ],
+   [
+    41.125,
+    43.125,
+    false
+   ],
+   [
+    42.0,
+    44.0,
+    false
+   ],
+   [
+    44.0416679,
+    46.0416679,
+    false
+   ],
+   [
+    46.125,
+    48.125,
+    false
+   ],
+   [
+    47.2083321,
+    49.2083321,
+    false
+   ],
+   [
+    48.7083321,
+    50.7083321,
+    false
+   ],
+   [
+    50.4166679,
+    52.4166679,
+    false
+   ],
+   [
+    51.1666679,
+    53.1666679,
+    false
+   ],
+   [
+    51.9166679,
+    53.9166679,
+    false
+   ],
+   [
+    53.125,
+    55.125,
+    false
+   ],
+   [
+    54.25,
+    56.25,
+    false
+   ],
+   [
+    55.5833321,
+    57.5833321,
+    false
+   ],
+   [
+    56.5416679,
+    58.5416679,
+    false
+   ],
+   [
+    57.8333321,
+    59.8333321,
+    false
+   ],
+   [
+    59.4166679,
+    61.4166679,
+    false
+   ],
+   [
+    61.5,
+    63.5,
+    false
+   ],
+   [
+    -22.791666,
+    -20.791666,
+    false
+   ],
+   [
+    -23.875,
+    -21.875,
+    false
+   ],
+   [
+    -25.583334,
+    -23.583334,
+    false
+   ],
+   [
+    -24.708334,
+    -22.708334,
+    false
+   ],
+   [
+    -35.2916679,
+    -33.2916679,
+    false
+   ],
+   [
+    -36.2083321,
+    -34.2083321,
+    false
+   ],
+   [
+    -37.875,
+    -35.875,
+    false
+   ],
+   [
+    -39.5416679,
+    -37.5416679,
+    false
+   ],
+   [
+    -41.1666679,
+    -39.1666679,
+    false
+   ],
+   [
+    -42.0,
+    -40.0,
+    false
+   ],
+   [
+    -43.6666679,
+    -41.6666679,
+    false
+   ],
+   [
+    -45.75,
+    -43.75,
+    false
+   ],
+   [
+    -47.0833321,
+    -45.0833321,
+    false
+   ],
+   [
+    -48.4583321,
+    -46.4583321,
+    false
+   ],
+   [
+    -49.7916679,
+    -47.7916679,
+    false
+   ],
+   [
+    -50.5416679,
+    -48.5416679,
+    false
+   ],
+   [
+    -51.7083321,
+    -49.7083321,
+    false
+   ],
+   [
+    -53.375,
+    -51.375,
+    false
+   ],
+   [
+    -55.1666679,
+    -53.1666679,
+    false
+   ],
+   [
+    -57.2083321,
+    -55.2083321,
+    false
+   ],
+   [
+    -58.0416679,
+    -56.0416679,
+    false
+   ],
+   [
+    -59.625,
+    -57.625,
+    false
+   ],
+   [
+    -61.3333321,
+    -59.3333321,
+    false
+   ],
+   [
+    -62.625,
+    -60.625,
+    false
+   ],
+   [
+    -64.25,
+    -62.25,
+    false
+   ],
+   [
+    -65.2916641,
+    -63.2916641,
+    false
+   ],
+   [
+    -66.4166641,
+    -64.4166641,
+    false
+   ],
+   [
+    -67.5833359,
+    -65.5833359,
+    false
+   ],
+   [
+    -69.2916641,
+    -67.2916641,
+    false
+   ],
+   [
+    -70.8333359,
+    -68.8333359,
+    false
+   ],
+   [
+    -72.7916641,
+    -70.7916641,
+    false
+   ],
+   [
+    -73.5416641,
+    -71.5416641,
+    false
+   ],
+   [
+    -74.6666641,
+    -72.6666641,
+    false
+   ],
+   [
+    -75.4583359,
+    -73.4583359,
+    false
+   ],
+   [
+    -76.5416641,
+    -74.5416641,
+    false
+   ],
+   [
+    -77.875,
+    -75.875,
+    false
+   ],
+   [
+    -79.75,
+    -77.75,
+    false
+   ],
+   [
+    -80.875,
+    -78.875,
+    false
+   ],
+   [
+    -82.5,
+    -80.5,
+    false
+   ],
+   [
+    -83.7083359,
+    -81.7083359,
+    false
+   ],
+   [
+    -84.5416641,
+    -82.5416641,
+    false
+   ],
+   [
+    -86.1666641,
+    -84.1666641,
+    false
+   ],
+   [
+    -88.0416641,
+    -86.0416641,
+    false
+   ],
+   [
+    -89.0,
+    -87.0,
+    false
+   ],
+   [
+    -90.75,
+    -88.75,
+    false
+   ],
+   [
+    -92.375,
+    -90.375,
+    false
+   ],
+   [
+    -93.375,
+    -91.375,
+    false
+   ],
+   [
+    -95.25,
+    -93.25,
+    false
+   ],
+   [
+    -97.2916641,
+    -95.2916641,
+    false
+   ],
+   [
+    -99.25,
+    -97.25,
+    false
+   ],
+   [
+    -166.083328,
+    -164.083328,
+    false
+   ],
+   [
+    -164.0,
+    -162.0,
+    false
+   ],
+   [
+    -162.041672,
+    -160.041672,
+    false
+   ],
+   [
+    -161.041672,
+    -159.041672,
+    false
+   ],
+   [
+    -160.125,
+    -158.125,
+    false
+   ],
+   [
+    -158.583328,
+    -156.583328,
+    false
+   ],
+   [
+    -157.708328,
+    -155.708328,
+    false
+   ],
+   [
+    -156.5,
+    -154.5,
+    false
+   ],
+   [
+    -154.791672,
+    -152.791672,
+    false
+   ],
+   [
+    -153.958328,
+    -151.958328,
+    false
+   ],
+   [
+    -152.791672,
+    -150.791672,
+    false
+   ],
+   [
+    -150.875,
+    -148.875,
+    false
+   ],
+   [
+    -148.833328,
+    -146.833328,
+    false
+   ],
+   [
+    -148.041672,
+    -146.041672,
+    false
+   ],
+   [
+    -146.458328,
+    -144.458328,
+    false
+   ],
+   [
+    -145.625,
+    -143.625,
+    false
+   ],
+   [
+    -144.291672,
+    -142.291672,
+    false
+   ],
+   [
+    -143.25,
+    -141.25,
+    false
+   ],
+   [
+    -142.375,
+    -140.375,
+    false
+   ],
+   [
+    -140.958328,
+    -138.958328,
+    false
+   ],
+   [
+    -139.5,
+    -137.5,
+    false
+   ],
+   [
+    -138.666672,
+    -136.666672,
+    false
+   ],
+   [
+    -137.583328,
+    -135.583328,
+    false
+   ],
+   [
+    -135.75,
+    -133.75,
+    false
+   ],
+   [
+    -134.208328,
+    -132.208328,
+    false
+   ],
+   [
+    -133.208328,
+    -131.208328,
+    false
+   ],
+   [
+    -131.958328,
+    -129.958328,
+    false
+   ],
+   [
+    -130.125,
+    -128.125,
+    false
+   ],
+   [
+    -128.458344,
+    -126.458344,
+    false
+   ],
+   [
+    -126.875,
+    -124.875,
+    false
+   ],
+   [
+    -125.791664,
+    -123.791664,
+    false
+   ],
+   [
+    -124.333336,
+    -122.333336,
+    false
+   ],
+   [
+    -123.083336,
+    -121.083336,
+    false
+   ],
+   [
+    -121.333336,
+    -119.333336,
+    false
+   ],
+   [
+    -119.416664,
+    -117.416664,
+    false
+   ],
+   [
+    -118.125,
+    -116.125,
+    false
+   ],
+   [
+    -116.083336,
+    -114.083336,
+    false
+   ],
+   [
+    -114.75,
+    -112.75,
+    false
+   ],
+   [
+    -113.291664,
+    -111.291664,
+    false
+   ],
+   [
+    -111.458336,
+    -109.458336,
+    false
+   ],
+   [
+    -110.333336,
+    -108.333336,
+    false
+   ],
+   [
+    -109.541664,
+    -107.541664,
+    false
+   ],
+   [
+    -108.75,
+    -106.75,
+    false
+   ],
+   [
+    -106.958336,
+    -104.958336,
+    false
+   ],
+   [
+    -104.958336,
+    -102.958336,
+    false
+   ],
+   [
+    -103.958336,
+    -101.958336,
+    false
+   ],
+   [
+    -102.75,
+    -100.75,
+    false
+   ],
+   [
+    -101.125,
+    -99.125,
+    false
+   ],
+   [
+    -178.583328,
+    -176.583328,
+    false
+   ],
+   [
+    -180.0,
+    -178.0,
+    false
+   ],
+   [
+    -182.083328,
+    -180.083328,
+    false
+   ],
+   [
+    -182.875,
+    -180.875,
+    false
+   ],
+   [
+    -184.333328,
+    -182.333328,
+    false
+   ],
+   [
+    -185.666672,
+    -183.666672,
+    false
+   ],
+   [
+    -187.291672,
+    -185.291672,
+    false
+   ],
+   [
+    -189.041672,
+    -187.041672,
+    false
+   ],
+   [
+    -190.125,
+    -188.125,
+    false
+   ],
+   [
+    -190.833328,
+    -188.833328,
+    false
+   ],
+   [
+    -191.583328,
+    -189.583328,
+    false
+   ],
+   [
+    -193.041672,
+    -191.041672,
+    false
+   ],
+   [
+    -194.333328,
+    -192.333328,
+    false
+   ],
+   [
+    -195.5,
+    -193.5,
+    false
+   ],
+   [
+    -215.333328,
+    -213.333328,
+    false
+   ],
+   [
+    -213.791672,
+    -211.791672,
+    false
+   ],
+   [
+    -212.75,
+    -210.75,
+    false
+   ],
+   [
+    -210.791672,
+    -208.791672,
+    false
+   ],
+   [
+    -209.083328,
+    -207.083328,
+    false
+   ],
+   [
+    -208.083328,
+    -206.083328,
+    false
+   ],
+   [
+    -206.375,
+    -204.375,
+    false
+   ],
+   [
+    -205.0,
+    -203.0,
+    false
+   ],
+   [
+    -203.0,
+    -201.0,
+    false
+   ],
+   [
+    -201.291672,
+    -199.291672,
+    false
+   ],
+   [
+    -199.666672,
+    -197.666672,
+    false
+   ],
+   [
+    -197.958328,
+    -195.958328,
+    false
+   ],
+   [
+    -196.916672,
+    -194.916672,
+    false
+   ],
+   [
+    -231.375,
+    -229.375,
+    false
+   ],
+   [
+    -232.5,
+    -230.5,
+    false
+   ],
+   [
+    -233.458328,
+    -231.458328,
+    false
+   ],
+   [
+    -235.166672,
+    -233.166672,
+    false
+   ],
+   [
+    -242.833328,
+    -240.833328,
+    false
+   ],
+   [
+    -241.791672,
+    -239.791672,
+    false
+   ],
+   [
+    -240.666672,
+    -238.666672,
+    false
+   ],
+   [
+    -238.708328,
+    -236.708328,
+    false
+   ],
+   [
+    -237.041672,
+    -235.041672,
+    false
+   ],
+   [
+    145.791672,
+    149.791672,
+    false
+   ],
+   [
+    144.333328,
+    148.333328,
+    false
+   ],
+   [
+    143.375,
+    147.375,
+    false
+   ],
+   [
+    142.791672,
+    146.791672,
+    false
+   ],
+   [
+    141.208328,
+    145.208328,
+    false
+   ],
+   [
+    139.833328,
+    143.833328,
+    false
+   ],
+   [
+    134.791672,
+    138.791672,
+    false
+   ],
+   [
+    135.791672,
+    139.791672,
+    false
+   ],
+   [
+    137.458328,
+    141.458328,
+    false
+   ],
+   [
+    139.375,
+    143.375,
+    false
+   ],
+   [
+    121.791664,
+    125.791664,
+    false
+   ],
+   [
+    120.916664,
+    124.916664,
+    false
+   ],
+   [
+    118.375,
+    122.375,
+    false
+   ],
+   [
+    120.041664,
+    124.041664,
+    false
+   ],
+   [
+    101.208336,
+    105.208336,
+    false
+   ],
+   [
+    99.4583359,
+    103.458336,
+    false
+   ],
+   [
+    93.2916641,
+    97.2916641,
+    false
+   ],
+   [
+    95.4583359,
+    99.4583359,
+    false
+   ],
+   [
+    96.1666641,
+    100.166664,
+    false
+   ],
+   [
+    98.5,
+    102.5,
+    false
+   ],
+   [
+    82.1666641,
+    86.1666641,
+    false
+   ],
+   [
+    79.7916641,
+    83.7916641,
+    false
+   ],
+   [
+    78.0833359,
+    82.0833359,
+    false
+   ],
+   [
+    76.0833359,
+    80.0833359,
+    false
+   ],
+   [
+    75.0,
+    79.0,
+    false
+   ],
+   [
+    74.5,
+    78.5,
+    false
+   ],
+   [
+    72.4583359,
+    76.4583359,
+    false
+   ],
+   [
+    70.625,
+    74.625,
+    false
+   ],
+   [
+    69.4583359,
+    73.4583359,
+    false
+   ],
+   [
+    67.25,
+    71.25,
+    false
+   ],
+   [
+    65.0833359,
+    69.0833359,
+    false
+   ],
+   [
+    45.9166679,
+    49.9166679,
+    false
+   ],
+   [
+    48.4166679,
+    52.4166679,
+    false
+   ],
+   [
+    49.4166679,
+    53.4166679,
+    false
+   ],
+   [
+    50.9166679,
+    54.9166679,
+    false
+   ],
+   [
+    51.75,
+    55.75,
+    false
+   ],
+   [
+    53.125,
+    57.125,
+    false
+   ],
+   [
+    55.625,
+    59.625,
+    false
+   ],
+   [
+    57.375,
+    61.375,
+    false
+   ],
+   [
+    59.5416679,
+    63.5416679,
+    false
+   ],
+   [
+    61.0833321,
+    65.08333,
+    false
+   ],
+   [
+    61.6666679,
+    65.66667,
+    false
+   ],
+   [
+    63.875,
+    67.875,
+    false
+   ],
+   [
+    33.0,
+    37.0,
+    false
+   ],
+   [
+    26.583334,
+    30.583334,
+    false
+   ],
+   [
+    28.583334,
+    32.5833359,
+    false
+   ],
+   [
+    30.9583321,
+    34.9583321,
+    false
+   ],
+   [
+    -25.166666,
+    -21.166666,
+    false
+   ],
+   [
+    -26.041666,
+    -22.041666,
+    false
+   ],
+   [
+    -26.75,
+    -22.75,
+    false
+   ],
+   [
+    -37.5416679,
+    -33.5416679,
+    false
+   ],
+   [
+    -38.1666679,
+    -34.1666679,
+    false
+   ],
+   [
+    -39.0833321,
+    -35.0833321,
+    false
+   ],
+   [
+    -40.9166679,
+    -36.9166679,
+    false
+   ],
+   [
+    -41.5416679,
+    -37.5416679,
+    false
+   ],
+   [
+    -42.375,
+    -38.375,
+    false
+   ],
+   [
+    -43.5833321,
+    -39.5833321,
+    false
+   ],
+   [
+    -45.625,
+    -41.625,
+    false
+   ],
+   [
+    -46.5833321,
+    -42.5833321,
+    false
+   ],
+   [
+    -47.875,
+    -43.875,
+    false
+   ],
+   [
+    -50.2916679,
+    -46.2916679,
+    false
+   ],
+   [
+    -52.5416679,
+    -48.5416679,
+    false
+   ],
+   [
+    -53.875,
+    -49.875,
+    false
+   ],
+   [
+    -54.5,
+    -50.5,
+    false
+   ],
+   [
+    -55.1666679,
+    -51.1666679,
+    false
+   ],
+   [
+    -56.5833321,
+    -52.5833321,
+    false
+   ],
+   [
+    -57.75,
+    -53.75,
+    false
+   ],
+   [
+    -77.4166641,
+    -73.4166641,
+    false
+   ],
+   [
+    -75.3333359,
+    -71.3333359,
+    false
+   ],
+   [
+    -73.7083359,
+    -69.7083359,
+    false
+   ],
+   [
+    -73.0416641,
+    -69.0416641,
+    false
+   ],
+   [
+    -72.4166641,
+    -68.4166641,
+    false
+   ],
+   [
+    -70.2083359,
+    -66.2083359,
+    false
+   ],
+   [
+    -69.1666641,
+    -65.1666641,
+    false
+   ],
+   [
+    -68.625,
+    -64.625,
+    false
+   ],
+   [
+    -66.9166641,
+    -62.9166641,
+    false
+   ],
+   [
+    -66.4583359,
+    -62.4583359,
+    false
+   ],
+   [
+    -65.04167,
+    -61.04167,
+    false
+   ],
+   [
+    -64.33333,
+    -60.33333,
+    false
+   ],
+   [
+    -61.8333321,
+    -57.8333321,
+    false
+   ],
+   [
+    -61.2916679,
+    -57.2916679,
+    false
+   ],
+   [
+    -58.875,
+    -54.875,
+    false
+   ],
+   [
+    -90.75,
+    -86.75,
+    false
+   ],
+   [
+    -93.2083359,
+    -89.2083359,
+    false
+   ],
+   [
+    -95.75,
+    -91.75,
+    false
+   ],
+   [
+    -97.9583359,
+    -93.9583359,
+    false
+   ],
+   [
+    -99.9583359,
+    -95.9583359,
+    false
+   ],
+   [
+    -101.333336,
+    -97.3333359,
+    false
+   ],
+   [
+    -101.791664,
+    -97.7916641,
+    false
+   ],
+   [
+    -103.625,
+    -99.625,
+    false
+   ],
+   [
+    -104.166664,
+    -100.166664,
+    false
+   ],
+   [
+    -105.875,
+    -101.875,
+    false
+   ],
+   [
+    -107.958336,
+    -103.958336,
+    false
+   ],
+   [
+    -109.791664,
+    -105.791664,
+    false
+   ],
+   [
+    -112.291664,
+    -108.291664,
+    false
+   ],
+   [
+    -113.416664,
+    -109.416664,
+    false
+   ],
+   [
+    -137.833328,
+    -133.833328,
+    false
+   ],
+   [
+    -136.791672,
+    -132.791672,
+    false
+   ],
+   [
+    -135.75,
+    -131.75,
+    false
+   ],
+   [
+    -134.333328,
+    -130.333328,
+    false
+   ],
+   [
+    -131.875,
+    -127.875,
+    false
+   ],
+   [
+    -131.416672,
+    -127.416672,
+    false
+   ],
+   [
+    -129.416656,
+    -125.416656,
+    false
+   ],
+   [
+    -128.5,
+    -124.5,
+    false
+   ],
+   [
+    -126.875,
+    -122.875,
+    false
+   ],
+   [
+    -125.916664,
+    -121.916664,
+    false
+   ],
+   [
+    -125.375,
+    -121.375,
+    false
+   ],
+   [
+    -124.375,
+    -120.375,
+    false
+   ],
+   [
+    -123.833336,
+    -119.833336,
+    false
+   ],
+   [
+    -121.583336,
+    -117.583336,
+    false
+   ],
+   [
+    -119.708336,
+    -115.708336,
+    false
+   ],
+   [
+    -119.25,
+    -115.25,
+    false
+   ],
+   [
+    -118.583336,
+    -114.583336,
+    false
+   ],
+   [
+    -117.083336,
+    -113.083336,
+    false
+   ],
+   [
+    -114.833336,
+    -110.833336,
+    false
+   ],
+   [
+    -114.208336,
+    -110.208336,
+    false
+   ],
+   [
+    -149.625,
+    -145.625,
+    false
+   ],
+   [
+    -151.916672,
+    -147.916672,
+    false
+   ],
+   [
+    -152.375,
+    -148.375,
+    false
+   ],
+   [
+    -153.541672,
+    -149.541672,
+    false
+   ],
+   [
+    -155.125,
+    -151.125,
+    false
+   ],
+   [
+    -155.625,
+    -151.625,
+    false
+   ],
+   [
+    -166.375,
+    -162.375,
+    false
+   ],
+   [
+    -165.291672,
+    -161.291672,
+    false
+   ],
+   [
+    -163.0,
+    -159.0,
+    false
+   ],
+   [
+    -162.416672,
+    -158.416672,
+    false
+   ],
+   [
+    -160.583328,
+    -156.583328,
+    false
+   ],
+   [
+    -159.5,
+    -155.5,
+    false
+   ],
+   [
+    -158.416672,
+    -154.416672,
+    false
+   ],
+   [
+    -157.833328,
+    -153.833328,
+    false
+   ],
+   [
+    -182.583328,
+    -178.583328,
+    false
+   ],
+   [
+    -186.208328,
+    -182.208328,
+    false
+   ],
+   [
+    -185.75,
+    -181.75,
+    false
+   ],
+   [
+    -184.833328,
+    -180.833328,
+    false
+   ],
+   [
+    -183.541672,
+    -179.541672,
+    false
+   ],
+   [
+    -183.041672,
+    -179.041672,
+    false
+   ],
+   [
+    -199.083328,
+    -195.083328,
+    false
+   ],
+   [
+    -199.958328,
+    -195.958328,
+    false
+   ],
+   [
+    -201.666672,
+    -197.666672,
+    false
+   ],
+   [
+    -202.875,
+    -198.875,
+    false
+   ],
+   [
+    -203.708328,
+    -199.708328,
+    false
+   ],
+   [
+    -204.5,
+    -200.5,
+    false
+   ],
+   [
+    -214.666672,
+    -210.666672,
+    false
+   ],
+   [
+    -213.5,
+    -209.5,
+    false
+   ],
+   [
+    -211.083328,
+    -207.083328,
+    false
+   ],
+   [
+    -209.333328,
+    -205.333328,
+    false
+   ],
+   [
+    -206.875,
+    -202.875,
+    false
+   ],
+   [
+    -205.041672,
+    -201.041672,
+    false
+   ],
+   [
+    -234.375,
+    -230.375,
+    false
+   ],
+   [
+    -236.791672,
+    -232.791672,
+    false
+   ],
+   [
+    -237.291672,
+    -233.291672,
+    false
+   ],
+   [
+    -242.25,
+    -238.25,
+    false
+   ],
+   [
+    -241.791672,
+    -237.791672,
+    false
+   ],
+   [
+    -240.875,
+    -236.875,
+    false
+   ],
+   [
+    -240.333328,
+    -236.333328,
+    false
+   ],
+   [
+    -239.0,
+    -235.0,
+    false
+   ],
+   [
+    146.0,
+    154.0,
+    true
+   ],
+   [
+    136.917755,
+    144.917755,
+    true
+   ],
+   [
+    135.670715,
+    143.670715,
+    true
+   ],
+   [
+    130.846542,
+    138.846542,
+    true
+   ],
+   [
+    133.409119,
+    141.409119,
+    true
+   ],
+   [
+    134.124756,
+    142.124756,
+    true
+   ],
+   [
+    121.557518,
+    129.557526,
+    true
+   ],
+   [
+    119.428642,
+    127.428642,
+    true
+   ],
+   [
+    118.21682,
+    126.21682,
+    true
+   ],
+   [
+    117.583282,
+    125.583282,
+    true
+   ],
+   [
+    114.973686,
+    122.973686,
+    true
+   ],
+   [
+    116.871208,
+    124.871208,
+    true
+   ],
+   [
+    101.878746,
+    109.878746,
+    true
+   ],
+   [
+    100.333115,
+    108.333115,
+    true
+   ],
+   [
+    97.7255554,
+    105.725555,
+    true
+   ],
+   [
+    97.4229355,
+    105.422935,
+    true
+   ],
+   [
+    95.83542,
+    103.835419,
+    true
+   ],
+   [
+    95.52178,
+    103.521782,
+    true
+   ],
+   [
+    91.92115,
+    99.92115,
+    true
+   ],
+   [
+    94.44516,
+    102.44516,
+    true
+   ],
+   [
+    94.73174,
+    102.731743,
+    true
+   ],
+   [
+    81.95414,
+    89.95414,
+    true
+   ],
+   [
+    80.08259,
+    88.08259,
+    true
+   ],
+   [
+    79.68796,
+    87.68796,
+    true
+   ],
+   [
+    75.4724045,
+    83.4724045,
+    true
+   ],
+   [
+    78.2642,
+    86.2642,
+    true
+   ],
+   [
+    64.8677444,
+    72.8677444,
+    true
+   ],
+   [
+    62.2269058,
+    70.2269058,
+    true
+   ],
+   [
+    63.817688,
+    71.81769,
+    true
+   ],
+   [
+    49.985714,
+    57.985714,
+    true
+   ],
+   [
+    49.01752,
+    57.01752,
+    true
+   ],
+   [
+    48.627346,
+    56.627346,
+    true
+   ],
+   [
+    42.4686661,
+    50.4686661,
+    true
+   ],
+   [
+    44.86939,
+    52.86939,
+    true
+   ],
+   [
+    46.06176,
+    54.06176,
+    true
+   ],
+   [
+    33.4972153,
+    41.4972153,
+    true
+   ],
+   [
+    31.802906,
+    39.802906,
+    true
+   ],
+   [
+    30.15274,
+    38.15274,
+    true
+   ],
+   [
+    23.5281925,
+    31.5281925,
+    true
+   ],
+   [
+    24.99206,
+    32.9920578,
+    true
+   ],
+   [
+    27.6598778,
+    35.659874,
+    true
+   ],
+   [
+    27.9263649,
+    35.92637,
+    true
+   ],
+   [
+    28.2321777,
+    36.2321777,
+    true
+   ],
+   [
+    14.0,
+    22.0,
+    true
+   ],
+   [
+    -26.7690048,
+    -18.7690048,
+    true
+   ],
+   [
+    -27.1912937,
+    -19.1912937,
+    true
+   ],
+   [
+    -29.2580776,
+    -21.2580776,
+    true
+   ],
+   [
+    -28.9628372,
+    -20.9628372,
+    true
+   ],
+   [
+    -28.4860668,
+    -20.4860668,
+    true
+   ],
+   [
+    -38.0147552,
+    -30.0147552,
+    true
+   ],
+   [
+    -39.9124031,
+    -31.9124031,
+    true
+   ],
+   [
+    -40.8638153,
+    -32.8638153,
+    true
+   ],
+   [
+    -60.4806,
+    -52.4806,
+    true
+   ],
+   [
+    -59.0866737,
+    -51.0866737,
+    true
+   ],
+   [
+    -74.03995,
+    -66.03995,
+    true
+   ],
+   [
+    -74.407135,
+    -66.407135,
+    true
+   ],
+   [
+    -75.39108,
+    -67.39108,
+    true
+   ],
+   [
+    -75.87375,
+    -67.87375,
+    true
+   ],
+   [
+    -77.06338,
+    -69.06338,
+    true
+   ],
+   [
+    -78.5398,
+    -70.5398,
+    true
+   ],
+   [
+    -80.9638062,
+    -72.9638062,
+    true
+   ],
+   [
+    -78.89839,
+    -70.89839,
+    true
+   ],
+   [
+    -91.12887,
+    -83.12887,
+    true
+   ],
+   [
+    -96.86444,
+    -88.86444,
+    true
+   ],
+   [
+    -95.03968,
+    -87.03968,
+    true
+   ],
+   [
+    -94.64347,
+    -86.64347,
+    true
+   ],
+   [
+    -93.0361557,
+    -85.0361557,
+    true
+   ],
+   [
+    -110.051559,
+    -102.051559,
+    true
+   ],
+   [
+    -112.518356,
+    -104.518356,
+    true
+   ],
+   [
+    -112.082344,
+    -104.082344,
+    true
+   ],
+   [
+    -111.871674,
+    -103.871674,
+    true
+   ],
+   [
+    -124.185455,
+    -116.185455,
+    true
+   ],
+   [
+    -122.866364,
+    -114.866364,
+    true
+   ],
+   [
+    -135.286423,
+    -127.286423,
+    true
+   ],
+   [
+    -135.82959,
+    -127.82959,
+    true
+   ],
+   [
+    -137.67128,
+    -129.67128,
+    true
+   ],
+   [
+    -137.860519,
+    -129.860519,
+    true
+   ],
+   [
+    -140.481766,
+    -132.481766,
+    true
+   ],
+   [
+    -139.269257,
+    -131.269257,
+    true
+   ],
+   [
+    -150.5999,
+    -142.5999,
+    true
+   ],
+   [
+    -151.786224,
+    -143.786224,
+    true
+   ],
+   [
+    -156.582336,
+    -148.582336,
+    true
+   ],
+   [
+    -155.253769,
+    -147.253769,
+    true
+   ],
+   [
+    -153.557632,
+    -145.557632,
+    true
+   ],
+   [
+    -152.8582,
+    -144.8582,
+    true
+   ],
+   [
+    -167.0447,
+    -159.0447,
+    true
+   ],
+   [
+    -169.167725,
+    -161.167725,
+    true
+   ],
+   [
+    -168.244766,
+    -160.244766,
+    true
+   ],
+   [
+    -167.900162,
+    -159.900162,
+    true
+   ],
+   [
+    -182.121552,
+    -174.121552,
+    true
+   ],
+   [
+    -189.069733,
+    -181.069733,
+    true
+   ],
+   [
+    -187.2243,
+    -179.2243,
+    true
+   ],
+   [
+    -184.824875,
+    -176.824875,
+    true
+   ],
+   [
+    -198.336655,
+    -190.336655,
+    true
+   ],
+   [
+    -199.557022,
+    -191.557022,
+    true
+   ],
+   [
+    -199.8254,
+    -191.8254,
+    true
+   ],
+   [
+    -205.477676,
+    -197.477676,
+    true
+   ],
+   [
+    -203.729172,
+    -195.729172,
+    true
+   ],
+   [
+    -203.200775,
+    -195.200775,
+    true
+   ],
+   [
+    -202.188461,
+    -194.188461,
+    true
+   ],
+   [
+    -201.412079,
+    -193.412079,
+    true
+   ],
+   [
+    -215.953064,
+    -207.953064,
+    true
+   ],
+   [
+    -217.326981,
+    -209.326981,
+    true
+   ],
+   [
+    -217.0626,
+    -209.0626,
+    true
+   ],
+   [
+    -237.534943,
+    -229.534943,
+    true
+   ],
+   [
+    -234.950455,
+    -226.950455,
+    true
+   ],
+   [
+    -246.0,
+    -238.0,
+    true
+   ],
+   [
+    148.857452,
+    150.857452,
+    false
+   ],
+   [
+    147.1212,
+    149.1212,
+    false
+   ],
+   [
+    145.250732,
+    147.250732,
+    false
+   ],
+   [
+    142.728653,
+    144.728653,
+    false
+   ],
+   [
+    133.286469,
+    135.286469,
+    false
+   ],
+   [
+    136.570938,
+    138.570938,
+    false
+   ],
+   [
+    137.857773,
+    139.857773,
+    false
+   ],
+   [
+    140.926041,
+    142.926041,
+    false
+   ],
+   [
+    124.465553,
+    126.465553,
+    false
+   ],
+   [
+    118.148483,
+    120.148483,
+    false
+   ],
+   [
+    120.7362,
+    122.7362,
+    false
+   ],
+   [
+    104.280548,
+    106.280548,
+    false
+   ],
+   [
+    102.293777,
+    104.293777,
+    false
+   ],
+   [
+    92.5574951,
+    94.5574951,
+    false
+   ],
+   [
+    93.8357,
+    95.8357,
+    false
+   ],
+   [
+    97.00383,
+    99.00383,
+    false
+   ],
+   [
+    100.130516,
+    102.130516,
+    false
+   ],
+   [
+    84.5039,
+    86.5039,
+    false
+   ],
+   [
+    81.50611,
+    83.50611,
+    false
+   ],
+   [
+    79.14625,
+    81.14625,
+    false
+   ],
+   [
+    70.1075439,
+    72.1075439,
+    false
+   ],
+   [
+    71.39622,
+    73.39622,
+    false
+   ],
+   [
+    74.93977,
+    76.93977,
+    false
+   ],
+   [
+    77.69817,
+    79.69817,
+    false
+   ],
+   [
+    48.6084442,
+    50.6084442,
+    false
+   ],
+   [
+    45.0361443,
+    47.0361443,
+    false
+   ],
+   [
+    47.31902,
+    49.31902,
+    false
+   ],
+   [
+    37.60455,
+    39.60455,
+    false
+   ],
+   [
+    35.8455925,
+    37.8455925,
+    false
+   ],
+   [
+    32.66904,
+    34.66904,
+    false
+   ],
+   [
+    29.7603226,
+    31.7603226,
+    false
+   ],
+   [
+    16.2516346,
+    18.2516346,
+    false
+   ],
+   [
+    18.1629162,
+    20.1629162,
+    false
+   ],
+   [
+    21.0195255,
+    23.0195255,
+    false
+   ],
+   [
+    23.8138046,
+    25.8138046,
+    false
+   ],
+   [
+    27.5575523,
+    29.5575523,
+    false
+   ],
+   [
+    -22.5343933,
+    -20.5343933,
+    false
+   ],
+   [
+    -27.3578968,
+    -25.3578968,
+    false
+   ],
+   [
+    -25.8631821,
+    -23.8631821,
+    false
+   ],
+   [
+    -34.6824341,
+    -32.6824341,
+    false
+   ],
+   [
+    -37.7816734,
+    -35.7816734,
+    false
+   ],
+   [
+    -70.18331,
+    -68.18331,
+    false
+   ],
+   [
+    -71.44778,
+    -69.44778,
+    false
+   ],
+   [
+    -79.04813,
+    -77.04813,
+    false
+   ],
+   [
+    -77.57274,
+    -75.57274,
+    false
+   ],
+   [
+    -73.94888,
+    -71.94888,
+    false
+   ],
+   [
+    -91.84419,
+    -89.84419,
+    false
+   ],
+   [
+    -88.13686,
+    -86.13686,
+    false
+   ],
+   [
+    -110.013618,
+    -108.013618,
+    false
+   ],
+   [
+    -111.897133,
+    -109.897133,
+    false
+   ],
+   [
+    -114.885048,
+    -112.885048,
+    false
+   ],
+   [
+    -123.669167,
+    -121.669167,
+    false
+   ],
+   [
+    -121.752449,
+    -119.752449,
+    false
+   ],
+   [
+    -118.234047,
+    -116.234047,
+    false
+   ],
+   [
+    -130.10202,
+    -128.10202,
+    false
+   ],
+   [
+    -133.825638,
+    -131.825638,
+    false
+   ],
+   [
+    -139.1513,
+    -137.1513,
+    false
+   ],
+   [
+    -135.547211,
+    -133.547211,
+    false
+   ],
+   [
+    -148.555008,
+    -146.555008,
+    false
+   ],
+   [
+    -155.111,
+    -153.111,
+    false
+   ],
+   [
+    -153.291367,
+    -151.291367,
+    false
+   ],
+   [
+    -151.538025,
+    -149.538025,
+    false
+   ],
+   [
+    -163.816177,
+    -161.816177,
+    false
+   ],
+   [
+    -167.056213,
+    -165.056213,
+    false
+   ],
+   [
+    -165.525574,
+    -163.525574,
+    false
+   ],
+   [
+    -180.248947,
+    -178.248947,
+    false
+   ],
+   [
+    -182.056015,
+    -180.056015,
+    false
+   ],
+   [
+    -187.197342,
+    -185.197342,
+    false
+   ],
+   [
+    -183.88208,
+    -181.88208,
+    false
+   ],
+   [
+    -195.811157,
+    -193.811157,
+    false
+   ],
+   [
+    -198.795792,
+    -196.795792,
+    false
+   ],
+   [
+    -200.94989,
+    -198.94989,
+    false
+   ],
+   [
+    -215.785309,
+    -213.785309,
+    false
+   ],
+   [
+    -213.5571,
+    -211.5571,
+    false
+   ],
+   [
+    -211.409027,
+    -209.409027,
+    false
+   ],
+   [
+    -207.9399,
+    -205.9399,
+    false
+   ],
+   [
+    -206.100342,
+    -204.100342,
+    false
+   ],
+   [
+    -203.880585,
+    -201.880585,
+    false
+   ],
+   [
+    -231.269775,
+    -229.269775,
+    false
+   ],
+   [
+    -232.734467,
+    -230.734467,
+    false
+   ],
+   [
+    -234.0423,
+    -232.0423,
+    false
+   ],
+   [
+    -242.592911,
+    -240.592911,
+    false
+   ],
+   [
+    148.10408,
+    151.10408,
+    false
+   ],
+   [
+    142.57,
+    145.57,
+    false
+   ],
+   [
+    140.351181,
+    143.351181,
+    false
+   ],
+   [
+    137.542633,
+    140.542633,
+    false
+   ],
+   [
+    116.801628,
+    119.801628,
+    false
+   ],
+   [
+    123.505508,
+    126.505508,
+    false
+   ],
+   [
+    129.0802,
+    132.0802,
+    false
+   ],
+   [
+    132.385,
+    135.385,
+    false
+   ],
+   [
+    103.205513,
+    106.205513,
+    false
+   ],
+   [
+    97.12565,
+    100.125648,
+    false
+   ],
+   [
+    93.58891,
+    96.58891,
+    false
+   ],
+   [
+    86.84906,
+    89.84906,
+    false
+   ],
+   [
+    83.27078,
+    86.27078,
+    false
+   ],
+   [
+    80.7163849,
+    83.7163849,
+    false
+   ],
+   [
+    75.95238,
+    78.95238,
+    false
+   ],
+   [
+    74.28432,
+    77.28432,
+    false
+   ],
+   [
+    68.94767,
+    71.94767,
+    false
+   ],
+   [
+    67.3937759,
+    70.3937759,
+    false
+   ],
+   [
+    65.0562,
+    68.0562,
+    false
+   ],
+   [
+    62.5262527,
+    65.52625,
+    false
+   ],
+   [
+    20.59483,
+    23.59483,
+    false
+   ],
+   [
+    26.2863235,
+    29.2863235,
+    false
+   ],
+   [
+    31.3599625,
+    34.3599625,
+    false
+   ],
+   [
+    36.8348846,
+    39.8348846,
+    false
+   ],
+   [
+    38.30363,
+    41.30363,
+    false
+   ],
+   [
+    44.6644325,
+    47.6644325,
+    false
+   ],
+   [
+    46.16234,
+    49.16234,
+    false
+   ],
+   [
+    50.3564262,
+    53.3564262,
+    false
+   ],
+   [
+    54.6748161,
+    57.6748161,
+    false
+   ],
+   [
+    60.80042,
+    63.80042,
+    false
+   ],
+   [
+    -27.3834229,
+    -24.3834229,
+    false
+   ],
+   [
+    -37.34017,
+    -34.34017,
+    false
+   ],
+   [
+    -42.74174,
+    -39.74174,
+    false
+   ],
+   [
+    -46.7262268,
+    -43.7262268,
+    false
+   ],
+   [
+    -48.0535469,
+    -45.0535469,
+    false
+   ],
+   [
+    -50.956543,
+    -47.956543,
+    false
+   ],
+   [
+    -57.0681648,
+    -54.0681648,
+    false
+   ],
+   [
+    -60.59181,
+    -57.59181,
+    false
+   ],
+   [
+    -63.3582535,
+    -60.3582535,
+    false
+   ],
+   [
+    -67.0697556,
+    -64.0697556,
+    false
+   ],
+   [
+    -70.42534,
+    -67.42534,
+    false
+   ],
+   [
+    -76.26526,
+    -73.26526,
+    false
+   ],
+   [
+    -78.0913239,
+    -75.0913239,
+    false
+   ],
+   [
+    -82.9104156,
+    -79.9104156,
+    false
+   ],
+   [
+    -85.7918854,
+    -82.7918854,
+    false
+   ],
+   [
+    -90.85356,
+    -87.85356,
+    false
+   ],
+   [
+    -97.23427,
+    -94.23427,
+    false
+   ],
+   [
+    -167.492325,
+    -164.492325,
+    false
+   ],
+   [
+    -162.450653,
+    -159.450653,
+    false
+   ],
+   [
+    -160.683685,
+    -157.683685,
+    false
+   ],
+   [
+    -157.245117,
+    -154.245117,
+    false
+   ],
+   [
+    -151.808167,
+    -148.808167,
+    false
+   ],
+   [
+    -146.9252,
+    -143.9252,
+    false
+   ],
+   [
+    -141.1879,
+    -138.1879,
+    false
+   ],
+   [
+    -139.305344,
+    -136.305344,
+    false
+   ],
+   [
+    -135.060547,
+    -132.060547,
+    false
+   ],
+   [
+    -130.049042,
+    -127.049042,
+    false
+   ],
+   [
+    -128.678375,
+    -125.678375,
+    false
+   ],
+   [
+    -125.02417,
+    -122.02417,
+    false
+   ],
+   [
+    -119.65271,
+    -116.65271,
+    false
+   ],
+   [
+    -117.441277,
+    -114.441277,
+    false
+   ],
+   [
+    -113.84539,
+    -110.84539,
+    false
+   ],
+   [
+    -108.801308,
+    -105.801308,
+    false
+   ],
+   [
+    -103.441223,
+    -100.441223,
+    false
+   ],
+   [
+    -180.339737,
+    -177.339737,
+    false
+   ],
+   [
+    -185.099365,
+    -182.099365,
+    false
+   ],
+   [
+    -188.638779,
+    -185.638779,
+    false
+   ],
+   [
+    -190.528427,
+    -187.528427,
+    false
+   ],
+   [
+    -193.0794,
+    -190.0794,
+    false
+   ],
+   [
+    -211.993073,
+    -208.993073,
+    false
+   ],
+   [
+    -209.410049,
+    -206.410049,
+    false
+   ],
+   [
+    -205.700623,
+    -202.700623,
+    false
+   ],
+   [
+    -202.912781,
+    -199.912781,
+    false
+   ],
+   [
+    -199.908112,
+    -196.908112,
+    false
+   ],
+   [
+    -196.058075,
+    -193.058075,
+    false
+   ],
+   [
+    -239.242508,
+    -236.242508,
+    false
+   ],
+   [
+    -235.451477,
+    -232.451477,
+    false
+   ],
+   [
+    145.500854,
+    147.500854,
+    false
+   ],
+   [
+    133.370972,
+    135.370972,
+    false
+   ],
+   [
+    139.730743,
+    141.730743,
+    false
+   ],
+   [
+    125.581093,
+    127.581093,
+    false
+   ],
+   [
+    117.509659,
+    119.509659,
+    false
+   ],
+   [
+    102.906357,
+    104.906357,
+    false
+   ],
+   [
+    96.0427,
+    98.0427,
+    false
+   ],
+   [
+    82.98262,
+    84.98262,
+    false
+   ],
+   [
+    79.82293,
+    81.82293,
+    false
+   ],
+   [
+    77.0406,
+    79.0406,
+    false
+   ],
+   [
+    68.95405,
+    70.95405,
+    false
+   ],
+   [
+    74.36195,
+    76.36195,
+    false
+   ],
+   [
+    51.7527542,
+    53.7527542,
+    false
+   ],
+   [
+    47.7224846,
+    49.7224846,
+    false
+   ],
+   [
+    32.4115219,
+    34.4115219,
+    false
+   ],
+   [
+    24.7662868,
+    26.7662868,
+    false
+   ],
+   [
+    29.2045021,
+    31.2045021,
+    false
+   ],
+   [
+    -24.00359,
+    -22.00359,
+    false
+   ],
+   [
+    -35.2637138,
+    -33.2637138,
+    false
+   ],
+   [
+    -44.5759735,
+    -42.5759735,
+    false
+   ],
+   [
+    -48.006134,
+    -46.006134,
+    false
+   ],
+   [
+    -73.09203,
+    -71.09203,
+    false
+   ],
+   [
+    -67.9396439,
+    -65.9396439,
+    false
+   ],
+   [
+    -58.188858,
+    -56.188858,
+    false
+   ],
+   [
+    -55.08813,
+    -53.08813,
+    false
+   ],
+   [
+    -94.84764,
+    -92.84764,
+    false
+   ],
+   [
+    -91.9105453,
+    -89.9105453,
+    false
+   ],
+   [
+    -123.16114,
+    -121.16114,
+    false
+   ],
+   [
+    -119.463295,
+    -117.463295,
+    false
+   ],
+   [
+    -115.971375,
+    -113.971375,
+    false
+   ],
+   [
+    -112.240929,
+    -110.240929,
+    false
+   ],
+   [
+    -137.984863,
+    -135.984863,
+    false
+   ],
+   [
+    -133.9477,
+    -131.9477,
+    false
+   ],
+   [
+    -150.494766,
+    -148.494766,
+    false
+   ],
+   [
+    -164.277756,
+    -162.277756,
+    false
+   ],
+   [
+    -179.130722,
+    -177.130722,
+    false
+   ],
+   [
+    -181.698517,
+    -179.698517,
+    false
+   ],
+   [
+    -198.567947,
+    -196.567947,
+    false
+   ],
+   [
+    -201.605713,
+    -199.605713,
+    false
+   ],
+   [
+    -211.619354,
+    -209.619354,
+    false
+   ],
+   [
+    -207.547028,
+    -205.547028,
+    false
+   ],
+   [
+    -235.0471,
+    -233.0471,
+    false
+   ],
+   [
+    -230.96254,
+    -228.96254,
+    false
+   ],
+   [
+    -242.0,
+    -240.0,
+    false
+   ],
+   [
+    122.375,
+    138.375,
+    false
+   ],
+   [
+    130.75,
+    146.75,
+    false
+   ],
+   [
+    88.0625,
+    104.0625,
+    false
+   ],
+   [
+    82.0625,
+    98.0625,
+    false
+   ],
+   [
+    70.5625,
+    86.5625,
+    false
+   ],
+   [
+    57.125,
+    73.125,
+    false
+   ],
+   [
+    28.125,
+    44.125,
+    false
+   ],
+   [
+    37.5,
+    53.5,
+    false
+   ],
+   [
+    50.8125,
+    66.8125,
+    false
+   ],
+   [
+    -50.9375,
+    -34.9375,
+    false
+   ],
+   [
+    -63.5,
+    -47.5,
+    false
+   ],
+   [
+    -78.25,
+    -62.25,
+    false
+   ],
+   [
+    -83.4375,
+    -67.4375,
+    false
+   ],
+   [
+    -96.5625,
+    -80.5625,
+    false
+   ],
+   [
+    -167.375,
+    -151.375,
+    false
+   ],
+   [
+    -153.1875,
+    -137.1875,
+    false
+   ],
+   [
+    -140.25,
+    -124.25,
+    false
+   ],
+   [
+    -131.5625,
+    -115.5625,
+    false
+   ],
+   [
+    -125.9375,
+    -109.9375,
+    false
+   ],
+   [
+    -118.375,
+    -102.375,
+    false
+   ],
+   [
+    -112.0625,
+    -96.0625,
+    false
+   ],
+   [
+    -105.3125,
+    -89.3125,
+    false
+   ],
+   [
+    -194.6875,
+    -178.6875,
+    false
+   ],
+   [
+    -207.4375,
+    -191.4375,
+    false
+   ],
+   [
+    -200.5625,
+    -184.5625,
+    false
+   ],
+   [
+    -244.0,
+    -228.0,
+    false
+   ],
+   [
+    84.0,
+    99.5,
+    false
+   ],
+   [
+    51.7083321,
+    67.20833,
+    false
+   ],
+   [
+    50.25,
+    65.25,
+    false
+   ],
+   [
+    34.7083321,
+    49.7083321,
+    false
+   ],
+   [
+    -87.5833359,
+    -72.5833359,
+    false
+   ],
+   [
+    -104.791664,
+    -89.2916641,
+    false
+   ],
+   [
+    -96.6666641,
+    -81.6666641,
+    false
+   ],
+   [
+    -150.0,
+    -135.0,
+    false
+   ],
+   [
+    116.0,
+    118.0,
+    false
+   ],
+   [
+    106.0,
+    108.0,
+    false
+   ],
+   [
+    -72.0,
+    -70.0,
+    false
+   ],
+   [
+    -168.0,
+    -166.0,
+    false
+   ],
+   [
+    -180.0,
+    -178.0,
+    false
+   ],
+   [
+    -216.0,
+    -214.0,
+    false
+   ],
+   [
+    -231.9124,
+    -229.9124,
+    false
+   ],
+   [
+    128.0,
+    132.0,
+    false
+   ],
+   [
+    88.0,
+    92.0,
+    false
+   ],
+   [
+    40.0,
+    44.0,
+    false
+   ],
+   [
+    20.0,
+    24.0,
+    false
+   ],
+   [
+    -56.4375,
+    -54.4375,
+    false
+   ],
+   [
+    -84.0,
+    -80.0,
+    false
+   ],
+   [
+    -144.0,
+    -140.0,
+    false
+   ],
+   [
+    -192.0,
+    -188.0,
+    false
+   ]
+  ],
+  "checks": [
+   [
+    150.0,
+    114.973694,
+    154.0,
+    -2.0,
+    true
+   ],
+   [
+    140.917755,
+    114.973694,
+    154.0,
+    7.082245,
+    false
+   ],
+   [
+    139.670715,
+    114.973694,
+    154.0,
+    8.329285,
+    false
+   ],
+   [
+    134.846542,
+    114.973694,
+    154.0,
+    13.1534576,
+    false
+   ],
+   [
+    137.409119,
+    114.973694,
+    154.0,
+    10.5908813,
+    false
+   ],
+   [
+    138.124756,
+    114.973694,
+    154.0,
+    9.875244,
+    false
+   ],
+   [
+    125.557518,
+    114.973694,
+    154.0,
+    4.583824,
+    false
+   ],
+   [
+    123.428642,
+    114.973694,
+    154.0,
+    2.45494843,
+    true
+   ],
+   [
+    122.21682,
+    114.973694,
+    154.0,
+    1.24312592,
+    true
+   ],
+   [
+    121.583282,
+    114.973694,
+    154.0,
+    0.6095886,
+    true
+   ],
+   [
+    118.973686,
+    114.973694,
+    154.0,
+    -2.00000763,
+    true
+   ],
+   [
+    120.871208,
+    114.973694,
+    154.0,
+    -0.102485657,
+    true
+   ],
+   [
+    105.878746,
+    14.0,
+    109.878746,
+    -2.0,
+    true
+   ],
+   [
+    104.333115,
+    14.0,
+    109.878746,
+    -0.4543686,
+    true
+   ],
+   [
+    101.725555,
+    14.0,
+    109.878746,
+    2.15319061,
+    true
+   ],
+   [
+    101.422935,
+    14.0,
+    109.878746,
+    2.45581055,
+    true
+   ],
+   [
+    99.83542,
+    14.0,
+    109.878746,
+    4.04332733,
+    false
+   ],
+   [
+    99.52178,
+    14.0,
+    109.878746,
+    4.356964,
+    false
+   ],
+   [
+    95.92115,
+    14.0,
+    109.878746,
+    7.957596,
+    false
+   ],
+   [
+    98.44516,
+    14.0,
+    109.878746,
+    5.433586,
+    false
+   ],
+   [
+    98.73174,
+    14.0,
+    109.878746,
+    5.147003,
+    false
+   ],
+   [
+    85.95414,
+    14.0,
+    109.878746,
+    17.9246063,
+    false
+   ],
+   [
+    84.08259,
+    14.0,
+    109.878746,
+    19.7961578,
+    false
+   ],
+   [
+    83.68796,
+    14.0,
+    109.878746,
+    20.1907883,
+    false
+   ],
+   [
+    79.4724045,
+    14.0,
+    109.878746,
+    24.4063416,
+    false
+   ],
+   [
+    82.2642,
+    14.0,
+    109.878746,
+    21.6145477,
+    false
+   ],
+   [
+    68.8677444,
+    14.0,
+    109.878746,
+    35.011,
+    false
+   ],
+   [
+    66.2269058,
+    14.0,
+    109.878746,
+    37.65184,
+    false
+   ],
+   [
+    67.81769,
+    14.0,
+    109.878746,
+    36.061058,
+    false
+   ],
+   [
+    53.985714,
+    14.0,
+    109.878746,
+    33.985714,
+    false
+   ],
+   [
+    53.01752,
+    14.0,
+    109.878746,
+    33.01752,
+    false
+   ],
+   [
+    52.627346,
+    14.0,
+    109.878746,
+    32.627346,
+    false
+   ],
+   [
+    46.4686661,
+    14.0,
+    109.878746,
+    26.4686661,
+    false
+   ],
+   [
+    48.86939,
+    14.0,
+    109.878746,
+    28.8693886,
+    false
+   ],
+   [
+    50.06176,
+    14.0,
+    109.878746,
+    30.06176,
+    false
+   ],
+   [
+    37.4972153,
+    14.0,
+    109.878746,
+    17.4972153,
+    false
+   ],
+   [
+    35.802906,
+    14.0,
+    109.878746,
+    15.802906,
+    false
+   ],
+   [
+    34.15274,
+    14.0,
+    109.878746,
+    14.1527405,
+    false
+   ],
+   [
+    27.5281925,
+    14.0,
+    109.878746,
+    7.52819252,
+    false
+   ],
+   [
+    28.99206,
+    14.0,
+    109.878746,
+    8.99206,
+    false
+   ],
+   [
+    31.6598759,
+    14.0,
+    109.878746,
+    11.6598778,
+    false
+   ],
+   [
+    31.9263668,
+    14.0,
+    109.878746,
+    11.9263649,
+    false
+   ],
+   [
+    32.2321777,
+    14.0,
+    109.878746,
+    12.2321777,
+    false
+   ],
+   [
+    18.0,
+    14.0,
+    109.878746,
+    -2.0,
+    true
+   ],
+   [
+    -22.7690048,
+    -29.25808,
+    -18.7690067,
+    -2.000002,
+    true
+   ],
+   [
+    -23.1912937,
+    -29.25808,
+    -18.7690067,
+    -1.577713,
+    true
+   ],
+   [
+    -25.2580776,
+    -29.25808,
+    -18.7690067,
+    -1.99999809,
+    true
+   ],
+   [
+    -24.9628372,
+    -29.25808,
+    -18.7690067,
+    -1.70475769,
+    true
+   ],
+   [
+    -24.4860668,
+    -29.25808,
+    -18.7690067,
+    -1.22798729,
+    true
+   ],
+   [
+    -34.0147552,
+    -169.167725,
+    -30.0147552,
+    -2.0,
+    true
+   ],
+   [
+    -35.9124031,
+    -169.167725,
+    -30.0147552,
+    -0.102352142,
+    true
+   ],
+   [
+    -36.8638153,
+    -169.167725,
+    -30.0147552,
+    0.849060059,
+    true
+   ],
+   [
+    -56.4806,
+    -169.167725,
+    -30.0147552,
+    20.4658432,
+    false
+   ],
+   [
+    -55.0866737,
+    -169.167725,
+    -30.0147552,
+    19.0719185,
+    false
+   ],
+   [
+    -70.03995,
+    -169.167725,
+    -30.0147552,
+    34.0251923,
+    false
+   ],
+   [
+    -70.407135,
+    -169.167725,
+    -30.0147552,
+    34.39238,
+    false
+   ],
+   [
+    -71.39108,
+    -169.167725,
+    -30.0147552,
+    35.3763275,
+    false
+   ],
+   [
+    -71.87375,
+    -169.167725,
+    -30.0147552,
+    35.8589935,
+    false
+   ],
+   [
+    -73.06338,
+    -169.167725,
+    -30.0147552,
+    37.0486221,
+    false
+   ],
+   [
+    -74.5398,
+    -169.167725,
+    -30.0147552,
+    38.5250473,
+    false
+   ],
+   [
+    -76.9638062,
+    -169.167725,
+    -30.0147552,
+    40.94905,
+    false
+   ],
+   [
+    -74.89839,
+    -169.167725,
+    -30.0147552,
+    38.8836365,
+    false
+   ],
+   [
+    -87.12887,
+    -169.167725,
+    -30.0147552,
+    51.1141129,
+    false
+   ],
+   [
+    -92.86444,
+    -169.167725,
+    -30.0147552,
+    56.8496857,
+    false
+   ],
+   [
+    -91.03968,
+    -169.167725,
+    -30.0147552,
+    55.0249252,
+    false
+   ],
+   [
+    -90.64347,
+    -169.167725,
+    -30.0147552,
+    54.6287155,
+    false
+   ],
+   [
+    -89.0361557,
+    -169.167725,
+    -30.0147552,
+    53.0214,
+    false
+   ],
+   [
+    -106.051559,
+    -169.167725,
+    -30.0147552,
+    57.1161652,
+    false
+   ],
+   [
+    -108.518356,
+    -169.167725,
+    -30.0147552,
+    54.64937,
+    false
+   ],
+   [
+    -108.082344,
+    -169.167725,
+    -30.0147552,
+    55.08538,
+    false
+   ],
+   [
+    -107.871674,
+    -169.167725,
+    -30.0147552,
+    55.29605,
+    false
+   ],
+   [
+    -120.185455,
+    -169.167725,
+    -30.0147552,
+    42.98227,
+    false
+   ],
+   [
+    -118.866364,
+    -169.167725,
+    -30.0147552,
+    44.30136,
+    false
+   ],
+   [
+    -131.286423,
+    -169.167725,
+    -30.0147552,
+    31.8813019,
+    false
+   ],
+   [
+    -131.82959,
+    -169.167725,
+    -30.0147552,
+    31.3381348,
+    false
+   ],
+   [
+    -133.67128,
+    -169.167725,
+    -30.0147552,
+    29.4964447,
+    false
+   ],
+   [
+    -133.860519,
+    -169.167725,
+    -30.0147552,
+    29.3072052,
+    false
+   ],
+   [
+    -136.481766,
+    -169.167725,
+    -30.0147552,
+    26.6859589,
+    false
+   ],
+   [
+    -135.269257,
+    -169.167725,
+    -30.0147552,
+    27.898468,
+    false
+   ],
+   [
+    -146.5999,
+    -169.167725,
+    -30.0147552,
+    16.5678253,
+    false
+   ],
+   [
+    -147.786224,
+    -169.167725,
+    -30.0147552,
+    15.3815,
+    false
+   ],
+   [
+    -152.582336,
+    -169.167725,
+    -30.0147552,
+    10.5853882,
+    false
+   ],
+   [
+    -151.253769,
+    -169.167725,
+    -30.0147552,
+    11.9139557,
+    false
+   ],
+   [
+    -149.557632,
+    -169.167725,
+    -30.0147552,
+    13.6100922,
+    false
+   ],
+   [
+    -148.8582,
+    -169.167725,
+    -30.0147552,
+    14.3095245,
+    false
+   ],
+   [
+    -163.0447,
+    -169.167725,
+    -30.0147552,
+    0.123031616,
+    true
+   ],
+   [
+    -165.167725,
+    -169.167725,
+    -30.0147552,
+    -2.0,
+    true
+   ],
+   [
+    -164.244766,
+    -169.167725,
+    -30.0147552,
+    -1.07704163,
+    true
+   ],
+   [
+    -163.900162,
+    -169.167725,
+    -30.0147552,
+    -0.732437134,
+    true
+   ],
+   [
+    -178.121552,
+    -217.327,
+    -174.121567,
+    -2.00001526,
+    true
+   ],
+   [
+    -185.069733,
+    -217.327,
+    -174.121567,
+    4.948166,
+    false
+   ],
+   [
+    -183.2243,
+    -217.327,
+    -174.121567,
+    3.10273743,
+    true
+   ],
+   [
+    -180.824875,
+    -217.327,
+    -174.121567,
+    0.7033081,
+    true
+   ],
+   [
+    -194.336655,
+    -217.327,
+    -174.121567,
+    14.2150879,
+    false
+   ],
+   [
+    -195.557022,
+    -217.327,
+    -174.121567,
+    15.4354553,
+    false
+   ],
+   [
+    -195.8254,
+    -217.327,
+    -174.121567,
+    15.5016022,
+    false
+   ],
+   [
+    -201.477676,
+    -217.327,
+    -174.121567,
+    9.849319,
+    false
+   ],
+   [
+    -199.729172,
+    -217.327,
+    -174.121567,
+    11.5978241,
+    false
+   ],
+   [
+    -199.200775,
+    -217.327,
+    -174.121567,
+    12.1262207,
+    false
+   ],
+   [
+    -198.188461,
+    -217.327,
+    -174.121567,
+    13.1385345,
+    false
+   ],
+   [
+    -197.412079,
+    -217.327,
+    -174.121567,
+    13.914917,
+    false
+   ],
+   [
+    -211.953064,
+    -217.327,
+    -174.121567,
+    -0.6260681,
+    true
+   ],
+   [
+    -213.326981,
+    -217.327,
+    -174.121567,
+    -1.99998474,
+    true
+   ],
+   [
+    -213.0626,
+    -217.327,
+    -174.121567,
+    -1.735611,
+    true
+   ],
+   [
+    -233.534943,
+    -246.0,
+    -226.950455,
+    0.5844879,
+    true
+   ],
+   [
+    -230.950455,
+    -246.0,
+    -226.950455,
+    -2.0,
+    true
+   ],
+   [
+    -242.0,
+    -246.0,
+    -226.950455,
+    -2.0,
+    true
+   ]
+  ],
+  "note": "Original active ForestItem rects, native Forest bounds and DistanceFromForestEdge. The final boolean calls real PayableTree.CanPay after temporarily enabling the base payment gate for that object; its original gate is restored before the next observation."
+ }
+}

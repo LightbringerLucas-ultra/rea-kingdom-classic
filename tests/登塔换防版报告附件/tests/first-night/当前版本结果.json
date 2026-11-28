@@ -1,0 +1,63 @@
+{
+  "firstStudyDawn": {
+    "f": 8203,
+    "x": -8.5075,
+    "hour": 5,
+    "wallet": 1,
+    "day": 2,
+    "camp": 1,
+    "status": "playing",
+    "crowned": true,
+    "stage": "买锤",
+    "citizens": 1,
+    "archers": 1,
+    "workers": 0,
+    "raiders": 1,
+    "coinsOnGround": 4
+  },
+  "firstClock": 704,
+  "firstOverflow": null,
+  "roles": [
+    [
+      0,
+      "0/点火/0/0/0"
+    ],
+    [
+      1238,
+      "1/招两人/0/0/0"
+    ],
+    [
+      1312,
+      "1/招两人/1/0/0"
+    ],
+    [
+      1351,
+      "1/买弓/2/0/0"
+    ],
+    [
+      1428,
+      "1/等弓手/2/0/0"
+    ],
+    [
+      1462,
+      "1/买锤/1/1/0"
+    ]
+  ],
+  "spawns": [
+    [
+      5418,
+      "greed",
+      -1,
+      -134,
+      -134
+    ],
+    [
+      5598,
+      "greed",
+      1,
+      114,
+      114
+    ]
+  ],
+  "prelude": 217
+}

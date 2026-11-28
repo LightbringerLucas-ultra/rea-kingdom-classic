@@ -1,0 +1,120 @@
+{
+  "scope": "《狮王边境》独立学习版。策略可读地图，通过移动、奔跑和投币三种普通输入控制玩家。验证器从第一天的新局开始，逐步回放。",
+  "snapshot": "work/certified-r7cayhj5",
+  "seed": "border-map-17",
+  "sourceSHA256": {
+    "assets/price-layout.js": "d3dbcbbab616c4f6afd76a7f142bf40522393a9f0dd9dadb86a58d3dc11f01fd",
+    "background-trees.js": "de7f2ff088b1b87892e231f3b4666eee60209e347050338fd034601057744327",
+    "combat.js": "d893f5faa50fadcc472ce8ccb6cff4835edf1b12d3a227d7a42c4dff49aed5a3",
+    "crown.js": "274d8b83299808af1df2f495bfd95d9a3944c52cc5050f3da92320c11a19d5d0",
+    "fauna.js": "610724c01cf904b8283f117af46a11d37f4c8e452cd970505d4c5ce15753bcba",
+    "forest-regions.js": "58b5d55c3107e4a8db0ebc4dc3b364d426f5cf76280dc4002eae0f67bb6aed1f",
+    "game.js": "9d92c9cdf306334b450de497307d8e4ed40b494333ad494507a4901239f3c790",
+    "initial-colours.js": "fa81c1edfe83f493bc98fd7ac81229e0fbddfe15fba4293f510b92648ebf99c6",
+    "layout.js": "c38cf5b38c4a114de9eae4886f6de9a0fe611d8af44b30fc64875623cdf35975",
+    "monarch.js": "090e4e8004aba4e663d13637034655ec8ecdd4eb5bae8a56bec96f3e03b3bf5e",
+    "purse.js": "f61a469dd9276aacab9c78b1a3dc8191e64b56201abbc7452724908c332eb6ac",
+    "scatter-settings.js": "a74572062929e35a3dec77b0b4c3c4da3458cf154a4b8a06ced7fac8d4c0198d",
+    "scatter.js": "9aa98987a46732658c50b264cea343a80493b054395e26edc9a29850ef04bf1d",
+    "scene-transition.js": "6735794b9b639190e70525107695f6add8df794f6d5114fd15f3d1c6911af418",
+    "scene-variants.js": "f93f2c751b385390dc9758ed96d7d8555826fbf92401a053f0349c053018df2f",
+    "tower-posts.js": "25d7541d193447e4e90601de7bc0113dc11267bf83db19f77877b6fd9182caad",
+    "tree-appearance.js": "d44cc6cf38b7bcf87f396838b15e12712829581c61884419cc2fd1294b7daacd",
+    "tutorial.js": "8a5d9c2bbcea3312f04fb93e870dfeaebb6bea4ec08addaf6a3b2685bb843af4",
+    "variant-settings.js": "a05c68136a583d3f4de1ced980cbf3624ff6ca56deb2634fa10dcb49e6d66419",
+    "vendor/planck.js": "a658235961119ed6849ff97392642d1e0e9b038241aa1dbc01c6ad08b0280ce9",
+    "waves.js": "14feeb7cb3ef02fea34462bf33a1b0b78d3637076ff04d1f6915afeb55fd5190",
+    "world-coins.js": "482c094e7c63b37e5accda8d287b62e4fcf54aacc7e6b29b9016265c70c1cee5",
+    "world.js": "fa5159347693d659edb6e766f393ec71162f01af8ceeb6b4a6be544fbeb099bc"
+  },
+  "input": {
+    "file": "ordinary-victory-inputs.jsonl.gz",
+    "steps": 266489,
+    "bytes": 10659,
+    "sha256": "23281303d15f393ba013b6e2734dae0f3ac0e79d54f62d2f9663aa89a06bc5fc",
+    "encoding": "每行[按键位,每步秒数,连续步数]。1向左、2向右、4奔跑、8投币。",
+    "longestStepSeconds": 0.03333333333333333,
+    "browserStepLimitSeconds": 0.08,
+    "allStepsWithinBrowserLimit": true,
+    "idleStepsAboveBrowserLimit": 0
+  },
+  "gateOrder": [
+    {
+      "day": 15,
+      "time": 3507.7333333308006,
+      "steps": 112558,
+      "direction": "西",
+      "offsetFromCamp": -94
+    },
+    {
+      "day": 17,
+      "time": 4027.8333333303276,
+      "steps": 129245,
+      "direction": "西",
+      "offsetFromCamp": -162
+    },
+    {
+      "day": 24,
+      "time": 5640.266666683262,
+      "steps": 179737,
+      "direction": "东",
+      "offsetFromCamp": 118
+    },
+    {
+      "day": 34,
+      "time": 8174.533333382197,
+      "steps": 259032,
+      "direction": "东",
+      "offsetFromCamp": 202
+    }
+  ],
+  "finalAttack": {
+    "start": {
+      "day": 34,
+      "time": 8174.533333382197,
+      "steps": 259032
+    },
+    "end": {
+      "day": 35,
+      "time": 8423.100000045722,
+      "steps": 266489
+    },
+    "peakEnemiesOnField": 103,
+    "peakActiveAttackers": 99,
+    "pendingFinalBatchesAtWin": []
+  },
+  "end": {
+    "day": 35,
+    "time": 8423.100000045722,
+    "steps": 266489,
+    "status": "won",
+    "crowned": true,
+    "wallet": 56,
+    "peopleFree": {
+      "vagrant": 42,
+      "archer": 10,
+      "merchant": 1,
+      "citizen": 5,
+      "builder": 5,
+      "farmer": 2
+    },
+    "peopleCaptured": {},
+    "enemiesOnField": {
+      "greed": 35,
+      "tough": 4
+    },
+    "activeAttackers": {},
+    "standingWallsOffsetLevelHP": [],
+    "saveSHA256": "2f3bdd87c88b731e1cf43b78b8b7a633d1138c866f959416c0e1097c600acc6b"
+  },
+  "endingScreen": {
+    "from": "继续旅程",
+    "title": "王冠安然无恙。",
+    "dayLabel": "第 35 天",
+    "button": "返回菜单",
+    "uiSourceSHA256": "fac9b7d8880078ada73f3df18401ecd65e225fd19302f7e4a0a6e604a2204e26",
+    "observation": "独立浏览器从真实的结算前存档选择继续，正常进入结算画面。",
+    "buttonVisibleInCredits": true,
+    "menuAfterClick": "王冠已保全"
+  }
+}

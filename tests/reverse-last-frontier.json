@@ -1,0 +1,109 @@
+{
+  "build": 1062187,
+  "scope": "第三座普通门在原版菜单档注销后的首次东线筹款。实际购入一面东盾，随后在抵达前哨前失冠。晨档和第19日三门菜单档均可独立解码。",
+  "start": {
+    "path": "eastfall19/progress-points/menu-after-eastern-inner.dat",
+    "sha256": "8ebc326ba5d261b72eec6800961513ea3e03da9d3f2791977b5bb963b7e646ec",
+    "regular": [
+      [
+        166,
+        100
+      ]
+    ]
+  },
+  "dawn": {
+    "path": "lasttax19/progress-points/day-20.dat",
+    "sha256": "02cca30978c46ccca827992e8381ac9c43dabee37ccb55c42b5589c911f9581f",
+    "regular": [
+      [
+        166,
+        100
+      ]
+    ]
+  },
+  "trace": {
+    "path": "lasttax19/four-gates-lasttax19-observations.log",
+    "sha256": "8558f6924374d641ecd60174d9dbe43211c54cc9fb11541d1877db4f6dabe704",
+    "lines": 497
+  },
+  "load": [
+    3,
+    "natural|day=19|hour=18.10467|scaled=1.094|real=70.844|event=portal-health-on-load|portals=189.000:100:True,166.000:100:False,-240.781:100:True"
+  ],
+  "onLoadWallet": [
+    15,
+    "natural|day=19|hour=18.10467|scaled=1.094|real=74.686|event=western-front|playerX=54.811|wallet=0|shields=-5.375:6:True,-5.906:6:False|flags=|knights=Right:104.942:GrabCoin:0,Left:-103.820:GoToWall:4|site=Wall1(Clone)@-99.995:3:True|gates=189.000:100:True,166.000:100:False,-240.781:100:True"
+  ],
+  "tax": [
+    [
+      84,
+      "natural|day=19|hour=22.62477|scaled=46.294|real=129.222|event=western-front|playerX=-51.025|wallet=1|shields=-5.375:6:True,-5.906:6:False|flags=-100.745:4:False|knights=Right:103.771:GrabCoin:0,Left:-98.425:GoToWall:4|site=Wall1(Clone)@-99.995:3:True|gates=189.000:100:True,166.000:100:False,-240.781:100:True"
+    ],
+    [
+      88,
+      "natural|day=19|hour=22.64478|scaled=46.494|real=129.695|event=western-front|playerX=-51.073|wallet=2|shields=-5.375:6:True,-5.906:6:False|flags=-100.745:4:False|knights=Right:103.771:GrabCoin:0,Left:-98.425:GoToWall:4|site=Wall1(Clone)@-99.995:3:True|gates=189.000:100:True,166.000:100:False,-240.781:100:True"
+    ],
+    [
+      96,
+      "natural|day=19|hour=22.66478|scaled=46.694|real=130.389|event=western-front|playerX=-51.350|wallet=3|shields=-5.375:6:True,-5.906:6:False|flags=-100.745:4:False|knights=Right:103.771:GrabCoin:0,Left:-98.425:Stand:4|site=Wall1(Clone)@-99.995:3:True|gates=189.000:100:True,166.000:100:False,-240.781:100:True"
+    ],
+    [
+      101,
+      "natural|day=19|hour=22.68478|scaled=46.894|real=131.842|event=western-front|playerX=-51.414|wallet=4|shields=-5.375:6:True,-5.906:6:False|flags=-100.745:4:False|knights=Right:103.771:GrabCoin:0,Left:-98.425:GoToWall:4|site=Wall1(Clone)@-99.995:3:True|gates=189.000:100:True,166.000:100:False,-240.781:100:True"
+    ]
+  ],
+  "eastShieldIntent": [
+    416,
+    "natural|day=20|hour=13.80496|scaled=198.094|real=331.677|event=decision|action=commission-east-field-captain|target=-2.094|wallet=7"
+  ],
+  "purseDuringPurchase": [
+    [
+      420,
+      "natural|day=20|hour=14.52833|scaled=205.327|real=340.396|event=western-front|playerX=-1.787|wallet=6|shields=-5.375:6:True,-5.906:6:False|flags=-100.745:4:False|knights=Left:-100.364:Assemble:4|site=Wall1(Clone)@-99.995:3:True|gates=189.000:100:True,166.000:100:False,-240.781:100:True"
+    ],
+    [
+      424,
+      "natural|day=20|hour=14.56166|scaled=205.661|real=341.250|event=western-front|playerX=-1.787|wallet=5|shields=-5.375:6:True,-5.906:6:False|flags=-100.745:4:False|knights=Left:-100.256:Assemble:4|site=Wall1(Clone)@-99.995:3:True|gates=189.000:100:True,166.000:100:False,-240.781:100:True"
+    ],
+    [
+      428,
+      "natural|day=20|hour=14.595|scaled=205.994|real=342.448|event=western-front|playerX=-1.787|wallet=4|shields=-5.375:6:True,-5.906:6:False|flags=-100.745:4:False|knights=Left:-100.173:Assemble:4|site=Wall1(Clone)@-99.995:3:True|gates=189.000:100:True,166.000:100:False,-240.781:100:True"
+    ],
+    [
+      432,
+      "natural|day=20|hour=14.62833|scaled=206.327|real=343.450|event=western-front|playerX=-1.787|wallet=3|shields=-5.375:6:True,-5.906:6:False|flags=-100.745:4:False|knights=Left:-100.130:Assemble:4|site=Wall1(Clone)@-99.995:3:True|gates=189.000:100:True,166.000:100:False,-240.781:100:True"
+    ],
+    [
+      436,
+      "natural|day=20|hour=14.66167|scaled=206.661|real=344.474|event=western-front|playerX=-1.787|wallet=2|shields=-5.375:6:True,-5.906:6:False|flags=-100.745:4:False|knights=Left:-100.130:Assemble:4|site=Wall1(Clone)@-99.995:3:True|gates=189.000:100:True,166.000:100:False,-240.781:100:True"
+    ],
+    [
+      440,
+      "natural|day=20|hour=14.69501|scaled=206.994|real=345.477|event=western-front|playerX=-1.787|wallet=1|shields=-5.375:6:True,-5.906:6:False|flags=-100.745:4:False|knights=Left:-100.130:Assemble:4|site=Wall1(Clone)@-99.995:3:True|gates=189.000:100:True,166.000:100:False,-240.781:100:True"
+    ]
+  ],
+  "receipt": [
+    444,
+    "natural|day=20|hour=14.72834|scaled=207.327|real=346.228|event=two-front-receipt|object=ShopShield(Clone)|x=-2.094|purse=1"
+  ],
+  "shield": [
+    446,
+    "natural|day=20|hour=14.72834|scaled=207.327|real=346.230|event=ShieldPurchased|type=ShopShield(Clone)|x=-2.094|hp=-"
+  ],
+  "outpostIntent": [
+    449,
+    "natural|day=20|hour=14.75501|scaled=207.594|real=346.870|event=decision|action=fund-the-last-eastern-rally-point|target=118.575|wallet=1"
+  ],
+  "endGates": [
+    493,
+    "natural|day=20|hour=20.79655|scaled=268.075|real=438.361|event=western-front|playerX=104.981|wallet=0|shields=-5.375:6:True,-5.906:6:False|flags=-100.745:4:False|knights=Left:-101.556:Assemble:4|site=Wall1(Clone)@-99.995:3:True|gates=189.000:100:True,166.000:100:False,-240.781:100:True"
+  ],
+  "outcome": [
+    497,
+    "natural|day=20|hour=20.79655|scaled=268.075|real=438.581|event=finished|reason=game-over|won=False"
+  ],
+  "gateHits": 0,
+  "orders": 0,
+  "outpostReceipts": 0,
+  "closed": true
+}

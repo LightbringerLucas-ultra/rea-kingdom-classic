@@ -1,0 +1,76 @@
+{
+  "build": 1062187,
+  "说明": "续自双西门已倒、东内门55点的原生观察存档。库存中的东骑士带一弓。观察器逐次记录普通传送门受击后的耐久，未记录这两次的具体攻击源。",
+  "previous": {
+    "path": "easttip75/progress-points/portal-106-hp-55-four-gates-easttip75.dat",
+    "sha256": "eab6e4c988722a421a086bc23c470a44f689ab354529c634eb82718fe0df2f98",
+    "ordinary": [
+      [
+        106,
+        55
+      ],
+      [
+        166,
+        100
+      ]
+    ]
+  },
+  "restore": {
+    "path": "farflank55/progress-points/portal-106-hp-55-four-gates-easttip75.dat",
+    "sha256": "eab6e4c988722a421a086bc23c470a44f689ab354529c634eb82718fe0df2f98"
+  },
+  "intermediate": {
+    "path": "farflank55/progress-points/portal-106-hp-49-four-gates-farflank55.dat",
+    "sha256": "33eaf9e13c5027a60d38ee144ae9d566a3cc094df4243d6a92d73410af242066",
+    "ordinary": [
+      [
+        106,
+        49
+      ],
+      [
+        166,
+        100
+      ]
+    ]
+  },
+  "log": {
+    "path": "farflank55/four-gates-farflank55-observations.log",
+    "sha256": "312e9e2721482dc5e2d97885510bb29dad0117af698c0030ca823cd8ddc10ba4",
+    "lines": 53
+  },
+  "load": [
+    3,
+    "natural|day=19|hour=16.82464|scaled=0.642|real=52.334|event=portal-health-on-load|portals=106.000:55:False,166.000:100:False,-240.781:100:True,189.000:100:True"
+  ],
+  "company": [
+    16,
+    "natural|day=19|hour=16.82464|scaled=0.642|real=57.129|event=army-detail|borders=|knights=103.616:Charge:1:Right,-100.468:Assemble:4:Left"
+  ],
+  "inputs": [
+    13,
+    "natural|day=19|hour=16.82464|scaled=0.642|real=57.118|event=decision|action=ride-past-the-gate-to-draw-defenders-away-from-the-single-bowman|target=119.000|wallet=0"
+  ],
+  "hits": [
+    [
+      25,
+      "natural|day=19|hour=17.02465|scaled=2.642|real=58.701|event=GateHit|type=Portal(Clone)|x=106.000|hp=49"
+    ],
+    [
+      28,
+      "natural|day=19|hour=17.16465|scaled=4.042|real=62.035|event=GateHit|type=Portal(Clone)|x=106.000|hp=43"
+    ]
+  ],
+  "postHitSurvey": [
+    36,
+    "natural|day=19|hour=18.82469|scaled=20.642|real=96.570|event=western-front|playerX=81.352|wallet=0|shields=-5.906:6:False,-5.375:6:True|flags=-100.745:4:False|knights=Right:97.307:Assemble:0,Left:-102.147:Assemble:4|site=Wall1(Clone)@-99.995:3:True|gates=106.000:43:False,166.000:100:False,-240.781:100:True,189.000:100:True"
+  ],
+  "lastSurvey": [
+    48,
+    "natural|day=19|hour=20.74343|scaled=39.896|real=145.895|event=western-front|playerX=115.678|wallet=0|shields=-5.906:6:False,-5.375:6:True|flags=-100.745:4:False|knights=Right:88.250:Assemble:0,Left:-100.593:Assemble:4|site=Wall1(Clone)@-99.995:3:True|gates=106.000:43:False,166.000:100:False,-240.781:100:True,189.000:100:True"
+  ],
+  "outcome": [
+    52,
+    "natural|day=19|hour=20.74343|scaled=39.896|real=145.973|event=finished|reason=game-over|won=False"
+  ],
+  "closed": true
+}

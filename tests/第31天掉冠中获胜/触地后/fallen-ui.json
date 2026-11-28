@@ -1,0 +1,21 @@
+{
+  "from": "继续旅程",
+  "title": "王冠安然无恙。",
+  "returned": "王冠已保全",
+  "errors": [],
+  "observedAtVictory": {
+    "status": "won",
+    "crowned": false,
+    "day": 31,
+    "gates": 4,
+    "crown": {
+      "x": 9778.057753287598,
+      "y": 11.604990700671316,
+      "landed": true,
+      "rest": false,
+      "vy": -17.143943172233747,
+      "age": 1.5950000000000013
+    },
+    "active": false
+  }
+}

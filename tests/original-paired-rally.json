@@ -1,0 +1,165 @@
+{
+  "build": 1062187,
+  "source": "four-gates-bv-ec01dda4e4c8.log",
+  "sha256": "ec01dda4e4c889c2e8be9e337e404b9f48575bf7f86a731b444dcfbc2420180f",
+  "originalSave": {
+    "file": "day-14-L09690e.dat",
+    "sha256": "b892781cdf7b3be3c2950eb98d4d184a0fde9b937c49932cd55905fa39b528b5"
+  },
+  "fundedSave": {
+    "file": "paired-rally-day-16-2-four-gates-bv.dat",
+    "sha256": "6eca80f330e3aba0cc50c8ea7fffe2602f278a232acc490929e5b941c79336b4"
+  },
+  "wallet": [
+    {
+      "line": 476,
+      "day": "16",
+      "hour": "5.004252",
+      "scaled": "480.592",
+      "event": "survey",
+      "wallet": "10",
+      "x": "8.014"
+    },
+    {
+      "line": 482,
+      "day": "16",
+      "hour": "5.157585",
+      "scaled": "482.126",
+      "event": "survey",
+      "wallet": "9",
+      "x": "12.686"
+    },
+    {
+      "line": 485,
+      "day": "16",
+      "hour": "5.190918",
+      "scaled": "482.459",
+      "event": "survey",
+      "wallet": "8",
+      "x": "12.686"
+    },
+    {
+      "line": 488,
+      "day": "16",
+      "hour": "5.224252",
+      "scaled": "482.792",
+      "event": "survey",
+      "wallet": "7",
+      "x": "12.686"
+    },
+    {
+      "line": 491,
+      "day": "16",
+      "hour": "5.257585",
+      "scaled": "483.126",
+      "event": "survey",
+      "wallet": "6",
+      "x": "12.686"
+    }
+  ],
+  "beforeRally": {
+    "line": 489,
+    "day": "16",
+    "hour": "5.257585",
+    "scaled": "483.126",
+    "event": "army-detail",
+    "borders": "12.250:True",
+    "knights": "10.559:Assemble:4:Right,11.098:Assemble:4:Right"
+  },
+  "paid": {
+    "line": 492,
+    "day": "16",
+    "hour": "5.290918",
+    "scaled": "483.459",
+    "event": "PurchaseCompleted",
+    "item": "Border(Clone)",
+    "action": "send-paired-captains",
+    "x": "12.250"
+  },
+  "order": {
+    "line": 493,
+    "day": "16",
+    "hour": "5.290918",
+    "scaled": "483.459",
+    "event": "AttackOrder",
+    "type": "Border(Clone)",
+    "x": "12.250"
+  },
+  "holdAfterPayment": {
+    "line": 494,
+    "day": "16",
+    "hour": "5.290918",
+    "scaled": "483.459",
+    "event": "decision",
+    "wallet": "6"
+  },
+  "march": [
+    {
+      "line": 502,
+      "day": "16",
+      "hour": "5.890924",
+      "scaled": "489.459",
+      "event": "army-detail",
+      "borders": "12.250:False",
+      "knights": "18.239:Charge:4:Right,18.778:Charge:4:Right"
+    },
+    {
+      "line": 548,
+      "day": "16",
+      "hour": "7.730936",
+      "scaled": "507.859",
+      "event": "army-detail",
+      "borders": "12.250:False",
+      "knights": "41.329:Charge:4:Right,41.868:Charge:4:Right"
+    },
+    {
+      "line": 554,
+      "day": "16",
+      "hour": "9.730976",
+      "scaled": "527.859",
+      "event": "army-detail",
+      "borders": "12.250:False",
+      "knights": "66.426:Charge:4:Right,66.965:Charge:4:Right"
+    },
+    {
+      "line": 656,
+      "day": "16",
+      "hour": "13.73107",
+      "scaled": "567.859",
+      "event": "army-detail",
+      "borders": "12.250:False",
+      "knights": "103.855:Charge:4:Right,102.536:Charge:4:Right"
+    }
+  ],
+  "firstHit": {
+    "line": 570,
+    "day": "16",
+    "hour": "12.59104",
+    "scaled": "556.540",
+    "event": "GateHit",
+    "hp": "37",
+    "x": "106.000"
+  },
+  "fall": {
+    "line": 666,
+    "day": "16",
+    "hour": "13.77107",
+    "scaled": "568.320",
+    "event": "GateFell",
+    "hp": "0",
+    "x": "106.000"
+  },
+  "registered": {
+    "line": 688,
+    "day": "16",
+    "hour": "15.0611",
+    "scaled": "581.159",
+    "event": "registered-gates-changed",
+    "registered": "3",
+    "portals": "-240.781:100:True,-146.000:100:False,-198.000:100:False,189.000:100:True,166.000:100:False,106.000:0:False"
+  },
+  "remainingSave": {
+    "file": "remaining-3-four-gates-bv.dat",
+    "sha256": "b5119e69ab0084429480108a48b6f6c7580067a2c92a262d47e7eb5c54b72371"
+  }
+}

@@ -1,0 +1,44 @@
+// Authored Classic 1062187 prefab placement settings and active tile flags.
+(() => {
+  const specs=[
+    {"name":"Farmhouse0","spacing":40.0,"jitter":0.5,"half":2.0,"edge":0.0,"adjacent":false,"layer":"GameLayer","parallax":1.0,"y":0.0,"z":-0.01,"scaleX":1.0,"fixed":{"symmetric":false,"flip":false,"y":null,"z":-0.02,"zOffset":0.0},"avoids":["Wall","Tower"],"tag":"Farmhouse"},
+    {"name":"BackdropNear","spacing":28.0,"jitter":0.0,"half":14.0,"edge":0.0,"adjacent":true,"layer":"BackdropNearLayer","parallax":0.25,"y":0.0,"z":0.0,"scaleX":1.0,"fixed":null,"avoids":[],"tag":"Untagged"},
+    {"name":"BackdropFar","spacing":28.0,"jitter":0.0,"half":14.0,"edge":0.0,"adjacent":true,"layer":"BackdropFarLayer","parallax":0.142857149,"y":0.0,"z":0.0,"scaleX":1.0,"fixed":null,"avoids":[],"tag":"Untagged"},
+    {"name":"Rocks","spacing":20.0,"jitter":0.61,"half":7.0,"edge":0.0,"adjacent":false,"layer":"BackgroundNearLayer","parallax":0.75,"y":0.0,"z":1.0,"scaleX":-1.0,"fixed":null,"avoids":[],"tag":"Untagged"},
+    {"name":"Fireflies","spacing":18.0,"jitter":0.5,"half":1.5,"edge":10.0,"adjacent":false,"layer":"GameLayer","parallax":1.0,"y":0.0,"z":0.109375,"scaleX":1.0,"fixed":null,"avoids":[],"tag":"Untagged"},
+    {"name":"Shrub Birds","spacing":15.0,"jitter":0.432,"half":1.0,"edge":0.0,"adjacent":false,"layer":"GameLayer","parallax":1.0,"y":0.0,"z":-0.1,"scaleX":-1.0,"fixed":null,"avoids":[],"tag":"Untagged"},
+    {"name":"Tower0","spacing":14.0,"jitter":0.8,"half":1.5,"edge":0.0,"adjacent":false,"layer":"GameLayer","parallax":1.0,"y":0.0,"z":1.6,"scaleX":1.0,"fixed":{"symmetric":true,"flip":false,"y":null,"z":1.6,"zOffset":0.01},"avoids":["Farmhouse","Wall"],"tag":"Tower"},
+    {"name":"Light Beam BG","spacing":10.0,"jitter":0.886,"half":1.5,"edge":6.0,"adjacent":false,"layer":"BackgroundNearLayer","parallax":0.75,"y":0.875,"z":-0.9,"scaleX":1.0,"fixed":{"symmetric":false,"flip":false,"y":null,"z":-0.9,"zOffset":0.0},"avoids":[],"tag":"Untagged"},
+    {"name":"Tree Curtain","spacing":10.0,"jitter":0.5,"half":8.0,"edge":0.0,"adjacent":false,"layer":"BackgroundFarLayer","parallax":0.5,"y":0.0,"z":0.0,"scaleX":-1.0,"fixed":null,"avoids":[],"tag":"Untagged"},
+    {"name":"Wall0","spacing":8.0,"jitter":0.7,"half":0.5,"edge":0.0,"adjacent":false,"layer":"GameLayer","parallax":1.0,"y":0.0,"z":0.1,"scaleX":1.0,"fixed":{"symmetric":true,"flip":false,"y":null,"z":0.1,"zOffset":0.01},"avoids":["Farmhouse","Tower"],"tag":"WallFoundation"},
+    {"name":"Shrub","spacing":6.0,"jitter":0.628,"half":1.0,"edge":0.0,"adjacent":false,"layer":"GameLayer","parallax":1.0,"y":0.0,"z":-0.1,"scaleX":1.0,"fixed":null,"avoids":[],"tag":"Untagged"},
+    {"name":"Roots","spacing":6.0,"jitter":0.9,"half":1.0,"edge":0.0,"adjacent":false,"layer":"ForegroundFarLayer","parallax":1.0,"y":0.0,"z":-0.2,"scaleX":1.0,"fixed":{"symmetric":false,"flip":false,"y":null,"z":-0.2,"zOffset":0.01},"avoids":[],"tag":"Untagged"},
+    {"name":"WaterReed","spacing":5.0,"jitter":0.834,"half":1.0,"edge":0.0,"adjacent":false,"layer":"ForegroundFarLayer","parallax":1.0,"y":-0.5625,"z":-0.5,"scaleX":1.0,"fixed":null,"avoids":[],"tag":"Untagged"},
+    {"name":"Moss","spacing":4.0,"jitter":0.685,"half":1.5,"edge":0.5,"adjacent":false,"layer":"GameLayer","parallax":1.0,"y":0.0,"z":-0.05,"scaleX":1.0,"fixed":null,"avoids":[],"tag":"Untagged"},
+    {"name":"Hill","spacing":4.0,"jitter":0.5,"half":2.5,"edge":0.0,"adjacent":false,"layer":"BackgroundNearLayer","parallax":0.75,"y":0.0,"z":-0.19,"scaleX":1.0,"fixed":{"symmetric":false,"flip":false,"y":null,"z":-0.19,"zOffset":0.01},"avoids":[],"tag":"Untagged"},
+    {"name":"Shrub Big","spacing":2.5,"jitter":0.5,"half":1.0,"edge":0.0,"adjacent":false,"layer":"GameLayer","parallax":1.0,"y":0.0,"z":2.5,"scaleX":1.0,"fixed":null,"avoids":[],"tag":"Untagged"},
+    {"name":"Tree","spacing":1.5,"jitter":0.88,"half":2.0,"edge":0.0,"adjacent":false,"layer":"GameLayer","parallax":1.0,"y":0.0,"z":1.60344791,"scaleX":-1.0,"fixed":null,"avoids":[],"tag":"Untagged"},
+    {"name":"TreeBG","spacing":1.5,"jitter":0.72,"half":2.0,"edge":1.0,"adjacent":false,"layer":"BackgroundNearLayer","parallax":0.75,"y":0.0,"z":0.0,"scaleX":1.0,"fixed":{"symmetric":false,"flip":false,"y":null,"z":0.0,"zOffset":0.01},"avoids":[],"tag":"Untagged"},
+    {"name":"Shrub Big BG","spacing":1.4,"jitter":0.5,"half":1.0,"edge":0.5,"adjacent":false,"layer":"BackgroundNearLayer","parallax":0.75,"y":0.0,"z":-0.2,"scaleX":1.0,"fixed":{"symmetric":false,"flip":false,"y":null,"z":-0.2,"zOffset":0.01},"avoids":[],"tag":"Untagged"}
+  ];
+  const masks={
+    "keep":{"Wall0":32771,"Farmhouse0":7,"Tower0":32771,"Hill":65535,"Rocks":65535,"BackdropNear":65535,"BackdropFar":65535,"Tree":53254,"TreeBG":53254,"Shrub":57350,"ShrubBig":61446,"ShrubBigBG":61446,"Moss":61446,"Roots":61446,"WaterReed":1560,"TreeCurtain":61440},
+    "player":{"Tree":793,"TreeBG":1023,"Shrub":1023,"ShrubBig":769,"ShrubBigBG":1023,"ShrubBirds":1,"Moss":1023,"WaterReed":1023,"Roots":1023,"Fireflies":1,"Wall0":1023,"Farmhouse0":1023,"Tower0":1023,"Hill":1,"Rocks":1023,"TreeCurtain":1023,"BackdropNear":1023,"BackdropFar":1023},
+    "cliffWest":{"BackdropNear":31,"BackdropFar":31},
+    "cliffEast":{"BackdropNear":31,"BackdropFar":31},
+    "village":{"Tree":27,"TreeBG":27,"Shrub":27,"ShrubBig":27,"ShrubBigBG":31,"Moss":31,"WaterReed":31,"Roots":31,"Fireflies":31,"Wall0":31,"Farmhouse0":31,"Tower0":31,"Hill":31,"TreeCurtain":31,"BackdropNear":31,"BackdropFar":31,"LightBeamBG":31},
+    "portal":{"Tree":5,"TreeBG":7,"Shrub":7,"ShrubBig":7,"ShrubBigBG":7,"Moss":7,"WaterReed":7,"Roots":7,"Wall0":7,"Farmhouse0":7,"Tower0":7,"Hill":7,"Rocks":7,"TreeCurtain":7,"BackdropNear":7,"BackdropFar":7},
+    "chest":{"Tree":5,"TreeBG":7,"Shrub":5,"ShrubBig":5,"ShrubBigBG":7,"Moss":7,"WaterReed":7,"Roots":7,"Wall0":7,"Farmhouse0":7,"Tower0":7,"Rocks":7,"TreeCurtain":7,"BackdropNear":7,"BackdropFar":7,"LightBeamBG":2},
+    "merchant":{"Tree":1,"TreeBG":1,"Shrub":1,"ShrubBig":1,"ShrubBigBG":1,"Moss":1,"WaterReed":1,"Roots":1,"Rocks":1,"TreeCurtain":1,"BackdropNear":1,"BackdropFar":1},
+    "mason":{"Tree":5,"TreeBG":7,"Shrub":5,"ShrubBig":5,"ShrubBigBG":7,"Moss":7,"WaterReed":7,"Roots":7,"Wall0":5,"Farmhouse0":7,"Tower0":5,"Rocks":7,"TreeCurtain":7,"BackdropNear":7,"BackdropFar":7,"LightBeamBG":2},
+    "archer":{"Tree":9,"TreeBG":15,"Shrub":9,"ShrubBigBG":15,"Moss":15,"WaterReed":15,"Roots":15,"Wall0":9,"Farmhouse0":9,"Tower0":9,"Rocks":15,"TreeCurtain":15,"BackdropNear":15,"BackdropFar":15,"LightBeamBG":15},
+    "builder":{"Tree":9,"TreeBG":15,"Shrub":9,"ShrubBigBG":15,"Moss":15,"WaterReed":15,"Roots":15,"Wall0":9,"Farmhouse0":9,"Tower0":9,"Rocks":15,"TreeCurtain":15,"BackdropNear":15,"BackdropFar":15,"LightBeamBG":15},
+    "meadow":{"Tree":17,"TreeBG":17,"Shrub":17,"ShrubBig":17,"ShrubBigBG":17,"ShrubBirds":17,"Moss":17,"WaterReed":31,"Roots":17,"Fireflies":17,"Wall0":27,"Farmhouse0":27,"Tower0":27,"Hill":31,"TreeCurtain":17,"BackdropNear":31,"BackdropFar":31,"LightBeamBG":17},
+    "clearing":{"WaterReed":15,"Wall0":15,"Farmhouse0":15,"Tower0":15,"Hill":15,"Rocks":6,"BackdropNear":15,"BackdropFar":15,"Tree":9,"TreeBG":9,"Shrub":9,"ShrubBig":9,"ShrubBigBG":9,"ShrubBirds":9,"Moss":9,"Roots":9,"Fireflies":9,"TreeCurtain":9,"LightBeamBG":9}
+  };
+  const layers={"Heaven":{"children":4,"offset":[-68.0,0.0,60.0]},"CloudsStratus":{"children":0,"offset":[-68.0,3.5,50.0]},"CloudsCumulus":{"children":1,"offset":[-68.0,5.5,42.0]},"BackdropFarLayer":{"children":0,"offset":[-58.28125,0.0,30.0]},"BackdropNearLayer":{"children":0,"offset":[-51.0,0.0,26.0]},"Fill":{"children":0,"offset":[-68.0,3.0,12.0]},"BackgroundFarLayer":{"children":2,"offset":[-34.0,0.0,10.0]},"HazeFar":{"children":0,"offset":[-68.0,1.75,4.0]},"BackgroundNearLayer":{"children":6,"offset":[-17.0,0.0,8.0]},"PrecipitationFar":{"children":2,"offset":[-34.0,0.0,1.0]},"HazeNear":{"children":0,"offset":[-68.0,1.75,2.10000038]},"Mists":{"children":0,"offset":[-68.0,0.5,1.5]},"GameLayer":{"children":191,"offset":[0.0,0.0,0.0]},"Ground":{"children":0,"offset":[-38.0,0.0,0.0]},"Water":{"children":0,"offset":[-68.0,-0.75,-0.5]},"PrecipitationNear":{"children":3,"offset":[6.8125,2.1875,-0.6]},"ForegroundFarLayer":{"children":0,"offset":[0.0,0.0,-1.0]},"Fogs":{"children":0,"offset":[-68.0,1.0,-5.0]},"ForegroundNearLayer":{"children":2,"offset":[6.8125,0.0,-3.0]}};
+  const prefill=[{"tag":"Tower","name":"Tower0(Clone)","rect":[-11.75,0.5,1.5,1.0]},{"tag":"Tower","name":"Tower0B 1(Clone)","rect":[9.25,0.5,1.5,1.0]},{"tag":"Tower","name":"Tower0B (1)(Clone)","rect":[-20.25,0.5,1.5,1.0]},{"tag":"Tower","name":"Tower0B 1 (1)(Clone)","rect":[2.25,0.5,1.5,1.0]},{"tag":"Farmhouse","name":"Farmhouse0(Clone)","rect":[20.0,0.5,4.0,1.0]}];
+  const api={specs,masks,layers,prefill};
+  globalThis.classicScatterSettings=api;
+  if(typeof module!=="undefined" && module.exports)module.exports=api;
+})();

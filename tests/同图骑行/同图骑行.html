@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同图骑行 · 狮王边境</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1120px;padding:32px 20px 56px;background:#161d20;color:#e2e6df;font:16px/1.6 system-ui,sans-serif}a{color:#a7d3c2}h1{font-size:clamp(24px,4vw,40px);margin:22px 0 4px}p{max-width:75ch}button{color:inherit;background:#253137;border:1px solid #667775;padding:7px 12px;margin:0 6px 4px 0;border-radius:3px;font:inherit;cursor:pointer}button[aria-pressed=true]{color:#0e2322;background:#b6d4c8}section{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 18px}figure{margin:0}img{display:block;width:100%;height:auto;image-rendering:pixelated;background:black}figcaption{margin:4px 0;color:#c5d0c9;font-size:14px}@media(max-width:690px){section{grid-template-columns:1fr}}
+</style><main>
+<a href="../../研习记录.html#generated-scene">返回研习记录</a><h1>同图骑行</h1>
+<p>地图种子 731615947。两边都从空袋新局开始，按住向右，以每秒 30 帧骑进营地。左侧截取原版主相机，右侧截取学习版游戏画布。每张图为 512 × 256 像素。</p>
+<div role="group" aria-label="选择骑行时刻"><button data-frame="0" aria-pressed="false">开始骑行</button><button data-frame="976" aria-pressed="false">拾到第一枚</button><button data-frame="1106" aria-pressed="true">拾齐十枚</button></div>
+<section><figure><img id="native" src="经典版-1106.png" alt="原版采集的同一帧" width="512" height="256"><figcaption>《王国：经典版》</figcaption></figure><figure><img id="study" src="学习版-1106.png" alt="学习版截取的同一帧" width="512" height="256"><figcaption>《狮王边境》</figcaption></figure></section>
+<p id="sample" role="status">第 1106 帧，两边的钱包都有 10 枚。骑手位置相差约 0.031 个世界单位。</p>
+<p>三种地图的远山、岩石与山坡已经逐件核对位置、朝向及前后层次。云层、光照、动物活动和水面倒影仍有可见差异。</p>
+<a href="三帧实测.json">查看坐标与帧记录</a> · <a href="../树层核对/前景树.html">查看前景树对照</a></main>
+<script>
+const samples={0:'首次可骑行时，两边的骑手都在 −68，钱包为空。',976:'第 976 帧，两边都拾到第一枚金币。骑手位置相差约 0.005 个世界单位。',1106:document.querySelector('#sample').textContent};
+const choices=[...document.querySelectorAll('button[data-frame]')];
+for(const button of choices)button.onclick=()=>{
+  const frame=button.dataset.frame;
+  document.querySelector('#native').src='经典版-'+frame+'.png';
+  document.querySelector('#study').src='学习版-'+frame+'.png';
+  document.querySelector('#sample').textContent=samples[frame];
+  for(const choice of choices)choice.setAttribute('aria-pressed',choice===button?'true':'false');
+};
+</script></html>

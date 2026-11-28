@@ -1,0 +1,92 @@
+{
+  "build": 1062187,
+  "说明": "时间窗起于载入前次西门全倒、东内门49点的观察存档，止于东内门25点的原生存档写盘。观察器只记录游戏伤害入口参数，并在正常受击后另行记录门耐久。",
+  "origin": {
+    "path": "farflank55/progress-points/portal-106-hp-49-four-gates-farflank55.dat",
+    "sha256": "33eaf9e13c5027a60d38ee144ae9d566a3cc094df4243d6a92d73410af242066",
+    "ordinary": [
+      [
+        106,
+        49
+      ],
+      [
+        166,
+        100
+      ]
+    ]
+  },
+  "restored": "33eaf9e13c5027a60d38ee144ae9d566a3cc094df4243d6a92d73410af242066",
+  "reached": {
+    "path": "strike49/progress-points/portal-106-hp-25-four-gates-strike49.dat",
+    "sha256": "2922368a3409c0ad9b2d94a58f9cd7e88ed1b5ad889c6f3bd3239d5df5ebc23b",
+    "ordinary": [
+      [
+        106,
+        25
+      ],
+      [
+        166,
+        100
+      ]
+    ]
+  },
+  "window": {
+    "path": "strike49/four-gates-strike49-observations.log",
+    "through": 30,
+    "normalizedSha256": "5fdf4affa52e075205758f303edb87741068805d05833f7b24e8df77c19fa32d"
+  },
+  "load": [
+    3,
+    "natural|day=19|hour=17.04465|scaled=0.531|real=30.851|event=portal-health-on-load|portals=189.000:100:True,-240.781:100:True,106.000:49:False,166.000:100:False"
+  ],
+  "firstCompany": [
+    16,
+    "natural|day=19|hour=17.04465|scaled=0.531|real=32.877|event=army-detail|borders=|knights=104.942:GrabCoin:0:Right,-101.504:Assemble:4:Left"
+  ],
+  "pairs": [
+    [
+      [
+        19,
+        "natural|day=19|hour=17.08465|scaled=0.931|real=33.350|event=native-gate-damage-request|gate=106.000|before=49|amount=6|source=Knight(Clone)|category=Knight"
+      ],
+      [
+        20,
+        "natural|day=19|hour=17.08465|scaled=0.931|real=33.352|event=GateHit|type=Portal(Clone)|x=106.000|hp=43"
+      ]
+    ],
+    [
+      [
+        23,
+        "natural|day=19|hour=17.22465|scaled=2.331|real=35.803|event=native-gate-damage-request|gate=106.000|before=43|amount=6|source=Knight(Clone)|category=Knight"
+      ],
+      [
+        24,
+        "natural|day=19|hour=17.22465|scaled=2.331|real=35.804|event=GateHit|type=Portal(Clone)|x=106.000|hp=37"
+      ]
+    ],
+    [
+      [
+        25,
+        "natural|day=19|hour=17.36465|scaled=3.731|real=37.399|event=native-gate-damage-request|gate=106.000|before=37|amount=6|source=Knight(Clone)|category=Knight"
+      ],
+      [
+        26,
+        "natural|day=19|hour=17.36465|scaled=3.731|real=37.400|event=GateHit|type=Portal(Clone)|x=106.000|hp=31"
+      ]
+    ],
+    [
+      [
+        28,
+        "natural|day=19|hour=17.50466|scaled=5.131|real=39.021|event=native-gate-damage-request|gate=106.000|before=31|amount=6|source=Knight(Clone)|category=Knight"
+      ],
+      [
+        29,
+        "natural|day=19|hour=17.50466|scaled=5.131|real=39.022|event=GateHit|type=Portal(Clone)|x=106.000|hp=25"
+      ]
+    ]
+  ],
+  "savedRow": [
+    30,
+    "natural|day=19|hour=17.52466|scaled=5.331|real=40.332|event=gate-health-save|file=<project>\\work\\two-front-classic\\strike49\\progress-points\\portal-106-hp-25-four-gates-strike49.dat|portals=189.000:100:True,-240.781:100:True,106.000:25:False,166.000:100:False"
+  ]
+}

@@ -1,0 +1,893 @@
+{
+  "buildId": 1062187,
+  "appId": 368230,
+  "unity": "5.3.4f1",
+  "method": "同版原始游戏资源、脚本与场景的私有副本。隔离 Windows 桌面、存档和 Steam 成就写入。三次分别装入正常生成的世界，在第一天用真实组件和受控初值触发终局。",
+  "conditions": {
+    "end-win": "预先从王国注册表移除两座普通门，给予君主临时免伤。在另两门各调用一次100点箭伤，第二门在第一只反扑出门后受击。门自己排兵、崩塌并启动最外侧波。队列排空后用致命伤移除其他敌人，只向最后一只活地怪发送原版日出通知，让其自身决定撤退。",
+    "end-loss": "预先从王国注册表移除三座普通门，对最后一门施加100点箭伤。外门自己发兵。给空袋君主施加一只实际地怪的接触伤害。将君主向旁移动，随后把地怪放在皇冠碰撞体所在位置；原版处理拾冠与失败。",
+    "end-queue": "预先注销三座普通门，对最后一门施加100点箭伤。在外门仍有待生成敌人时，对当前已登记攻击者调用原版 AttackDone，检查队列与胜利判定的关系。"
+  },
+  "limits": "这些是受控组件测验。两个门同时处于反扑阶段、首日来袭规模和最后一只撤退都由原引擎执行，首日前期经济、真实骑士攻城和完整自然战役未在这些试验中重演。记录的帧号、时刻、随机生成顺序及场地坐标只属于这三次运行。",
+  "sourceAssemblySha256": "f74f9e2266eb1d1b97557a15a249adc46cbe20ddc977d5754fe06e392ec14b8e",
+  "cases": {
+    "end-win": {
+      "events": [
+        {
+          "stage": "initial",
+          "frame": 3158,
+          "scaled": 7.594,
+          "regular": 4,
+          "final": false,
+          "attacking": false,
+          "activeAttackers": 0,
+          "enemies": 0,
+          "outstanding": 0,
+          "queues": [],
+          "game": "Game",
+          "won": false,
+          "crowned": true,
+          "worldCrown": false
+        },
+        {
+          "stage": "fixture-registered-2",
+          "frame": 3158,
+          "scaled": 7.594,
+          "regular": 2,
+          "final": false,
+          "attacking": false,
+          "activeAttackers": 0,
+          "enemies": 0,
+          "outstanding": 0,
+          "queues": [],
+          "game": "Game",
+          "won": false,
+          "crowned": true,
+          "worldCrown": false
+        },
+        {
+          "stage": "first-hit",
+          "frame": 3158,
+          "scaled": 7.594,
+          "regular": 2,
+          "final": false,
+          "attacking": false,
+          "activeAttackers": 0,
+          "enemies": 0,
+          "outstanding": 69,
+          "queues": [
+            {
+              "gate": "regular",
+              "x": 122.0,
+              "units": {
+                "Boss": 3,
+                "Squid": 6,
+                "ToughTroll": 20,
+                "TrollWeak": 40
+              }
+            }
+          ],
+          "game": "Game",
+          "won": false,
+          "crowned": true,
+          "worldCrown": false
+        },
+        {
+          "stage": "second-hit-before-first-crumble",
+          "frame": 3163,
+          "scaled": 7.817,
+          "regular": 2,
+          "final": false,
+          "attacking": true,
+          "activeAttackers": 1,
+          "enemies": 1,
+          "outstanding": 137,
+          "queues": [
+            {
+              "gate": "regular",
+              "x": 122.0,
+              "units": {
+                "Boss": 3,
+                "Squid": 6,
+                "ToughTroll": 20,
+                "TrollWeak": 39
+              }
+            },
+            {
+              "gate": "regular",
+              "x": 138.0,
+              "units": {
+                "Boss": 3,
+                "Squid": 6,
+                "ToughTroll": 20,
+                "TrollWeak": 40
+              }
+            }
+          ],
+          "game": "Game",
+          "won": false,
+          "crowned": true,
+          "worldCrown": false
+        },
+        {
+          "stage": "enter-SpawnFinalWave",
+          "frame": 5046,
+          "scaled": 29.862,
+          "regular": 0,
+          "final": false,
+          "attacking": true,
+          "activeAttackers": 137,
+          "enemies": 137,
+          "outstanding": 0,
+          "queues": [],
+          "game": "Game",
+          "won": false,
+          "crowned": true,
+          "worldCrown": false
+        },
+        {
+          "stage": "outer-waves-enqueued",
+          "frame": 5057,
+          "scaled": 29.977,
+          "regular": 0,
+          "final": true,
+          "attacking": true,
+          "activeAttackers": 137,
+          "enemies": 137,
+          "outstanding": 134,
+          "queues": [
+            {
+              "gate": "outside",
+              "x": -228.781,
+              "units": {
+                "Boss": 5,
+                "KillerBoss": 4,
+                "Squid": 16,
+                "ToughTroll": 18,
+                "TrollWeak": 24
+              }
+            },
+            {
+              "gate": "outside",
+              "x": 201.0,
+              "units": {
+                "Boss": 5,
+                "KillerBoss": 4,
+                "Squid": 16,
+                "ToughTroll": 18,
+                "TrollWeak": 24
+              }
+            }
+          ],
+          "game": "Game",
+          "won": false,
+          "crowned": true,
+          "worldCrown": false
+        },
+        {
+          "stage": "all-blueprints-dequeued",
+          "frame": 6480,
+          "scaled": 52.732,
+          "regular": 0,
+          "final": true,
+          "attacking": true,
+          "activeAttackers": 273,
+          "enemies": 273,
+          "outstanding": 0,
+          "queues": [],
+          "game": "Game",
+          "won": false,
+          "crowned": true,
+          "worldCrown": false
+        },
+        {
+          "stage": "after-targeted-hits",
+          "frame": 6510,
+          "scaled": 53.723,
+          "regular": 0,
+          "final": true,
+          "attacking": true,
+          "activeAttackers": 274,
+          "enemies": 274,
+          "outstanding": 0,
+          "queues": [],
+          "game": "Game",
+          "won": false,
+          "crowned": true,
+          "worldCrown": false
+        },
+        {
+          "stage": "one-attacker-standing",
+          "frame": 7057,
+          "scaled": 63.809,
+          "regular": 0,
+          "final": true,
+          "attacking": true,
+          "activeAttackers": 1,
+          "enemies": 1,
+          "outstanding": 0,
+          "queues": [],
+          "game": "Game",
+          "won": false,
+          "crowned": true,
+          "worldCrown": false
+        },
+        {
+          "stage": "last-troll-received-dawn",
+          "frame": 7057,
+          "scaled": 63.809,
+          "regular": 0,
+          "final": true,
+          "attacking": true,
+          "activeAttackers": 1,
+          "enemies": 1,
+          "outstanding": 0,
+          "queues": [],
+          "game": "Game",
+          "won": false,
+          "crowned": true,
+          "worldCrown": false
+        },
+        {
+          "stage": "StartWinSequence",
+          "frame": 7057,
+          "scaled": 63.809,
+          "regular": 0,
+          "final": true,
+          "attacking": false,
+          "activeAttackers": 0,
+          "enemies": 1,
+          "outstanding": 0,
+          "queues": [],
+          "game": "Game",
+          "won": false,
+          "crowned": true,
+          "worldCrown": false
+        },
+        {
+          "stage": "completed",
+          "frame": 7061,
+          "scaled": 63.912,
+          "regular": 0,
+          "final": true,
+          "attacking": false,
+          "activeAttackers": 0,
+          "enemies": 1,
+          "outstanding": 0,
+          "queues": [],
+          "game": "GameOver",
+          "won": true,
+          "crowned": true,
+          "worldCrown": false
+        }
+      ],
+      "controlledActions": [
+        {
+          "action": "first-hit",
+          "x": "122.000",
+          "hitPoints": "100",
+          "allowedSources": "18"
+        },
+        {
+          "action": "second-hit-before-first-crumble",
+          "x": "138.000",
+          "hitPoints": "100",
+          "allowedSources": "18"
+        },
+        {
+          "action": "defeat-except-last-ground-raider",
+          "count": "273",
+          "keeper": "Troll P10"
+        }
+      ],
+      "outerBatches": [
+        {
+          "TrollWeak": 25,
+          "ToughTroll": 18,
+          "Squid": 16,
+          "Boss": 5,
+          "KillerBoss": 4
+        },
+        {
+          "TrollWeak": 25,
+          "ToughTroll": 18,
+          "Squid": 16,
+          "Boss": 5,
+          "KillerBoss": 4
+        }
+      ],
+      "observationSha256": "d388ccf6e8fb4df7160d3c129bb512a605a3650a84e6d751726712a8425d616b",
+      "originalSaveUnchanged": true
+    },
+    "end-loss": {
+      "events": [
+        {
+          "stage": "initial",
+          "frame": 1548,
+          "scaled": 7.577,
+          "regular": 4,
+          "final": false,
+          "attacking": false,
+          "activeAttackers": 0,
+          "enemies": 0,
+          "outstanding": 0,
+          "queues": [],
+          "game": "Game",
+          "won": false,
+          "crowned": true,
+          "worldCrown": false
+        },
+        {
+          "stage": "fixture-registered-1",
+          "frame": 1548,
+          "scaled": 7.577,
+          "regular": 1,
+          "final": false,
+          "attacking": false,
+          "activeAttackers": 0,
+          "enemies": 0,
+          "outstanding": 0,
+          "queues": [],
+          "game": "Game",
+          "won": false,
+          "crowned": true,
+          "worldCrown": false
+        },
+        {
+          "stage": "first-hit",
+          "frame": 1548,
+          "scaled": 7.577,
+          "regular": 1,
+          "final": false,
+          "attacking": false,
+          "activeAttackers": 0,
+          "enemies": 0,
+          "outstanding": 0,
+          "queues": [],
+          "game": "Game",
+          "won": false,
+          "crowned": true,
+          "worldCrown": false
+        },
+        {
+          "stage": "enter-SpawnFinalWave",
+          "frame": 1548,
+          "scaled": 7.577,
+          "regular": 0,
+          "final": false,
+          "attacking": false,
+          "activeAttackers": 0,
+          "enemies": 0,
+          "outstanding": 0,
+          "queues": [],
+          "game": "Game",
+          "won": false,
+          "crowned": true,
+          "worldCrown": false
+        },
+        {
+          "stage": "outer-waves-enqueued",
+          "frame": 1549,
+          "scaled": 7.784,
+          "regular": 0,
+          "final": true,
+          "attacking": false,
+          "activeAttackers": 0,
+          "enemies": 0,
+          "outstanding": 135,
+          "queues": [
+            {
+              "gate": "outside",
+              "x": -256.781,
+              "units": {
+                "Boss": 5,
+                "KillerBoss": 4,
+                "Squid": 16,
+                "ToughTroll": 18,
+                "TrollWeak": 25
+              }
+            },
+            {
+              "gate": "outside",
+              "x": 173.0,
+              "units": {
+                "Boss": 5,
+                "KillerBoss": 4,
+                "Squid": 16,
+                "ToughTroll": 18,
+                "TrollWeak": 24
+              }
+            }
+          ],
+          "game": "Game",
+          "won": false,
+          "crowned": true,
+          "worldCrown": false
+        },
+        {
+          "stage": "monarch-hit",
+          "frame": 1563,
+          "scaled": 7.894,
+          "regular": 0,
+          "final": true,
+          "attacking": true,
+          "activeAttackers": 1,
+          "enemies": 1,
+          "outstanding": 133,
+          "queues": [
+            {
+              "gate": "outside",
+              "x": -256.781,
+              "units": {
+                "Boss": 5,
+                "KillerBoss": 4,
+                "Squid": 16,
+                "ToughTroll": 18,
+                "TrollWeak": 24
+              }
+            },
+            {
+              "gate": "outside",
+              "x": 173.0,
+              "units": {
+                "Boss": 5,
+                "KillerBoss": 4,
+                "Squid": 16,
+                "ToughTroll": 18,
+                "TrollWeak": 23
+              }
+            }
+          ],
+          "game": "Game",
+          "won": false,
+          "crowned": false,
+          "worldCrown": true
+        },
+        {
+          "stage": "crown-in-flight",
+          "frame": 1572,
+          "scaled": 7.996,
+          "regular": 0,
+          "final": true,
+          "attacking": true,
+          "activeAttackers": 2,
+          "enemies": 2,
+          "outstanding": 133,
+          "queues": [
+            {
+              "gate": "outside",
+              "x": -256.781,
+              "units": {
+                "Boss": 5,
+                "KillerBoss": 4,
+                "Squid": 16,
+                "ToughTroll": 18,
+                "TrollWeak": 24
+              }
+            },
+            {
+              "gate": "outside",
+              "x": 173.0,
+              "units": {
+                "Boss": 5,
+                "KillerBoss": 4,
+                "Squid": 16,
+                "ToughTroll": 18,
+                "TrollWeak": 23
+              }
+            }
+          ],
+          "game": "Game",
+          "won": false,
+          "crowned": false,
+          "worldCrown": true
+        },
+        {
+          "stage": "crown-collider-enabled",
+          "frame": 1585,
+          "scaled": 8.089,
+          "regular": 0,
+          "final": true,
+          "attacking": true,
+          "activeAttackers": 3,
+          "enemies": 3,
+          "outstanding": 132,
+          "queues": [
+            {
+              "gate": "outside",
+              "x": -256.781,
+              "units": {
+                "Boss": 5,
+                "KillerBoss": 4,
+                "Squid": 16,
+                "ToughTroll": 18,
+                "TrollWeak": 23
+              }
+            },
+            {
+              "gate": "outside",
+              "x": 173.0,
+              "units": {
+                "Boss": 5,
+                "KillerBoss": 4,
+                "Squid": 16,
+                "ToughTroll": 18,
+                "TrollWeak": 23
+              }
+            }
+          ],
+          "game": "Game",
+          "won": false,
+          "crowned": false,
+          "worldCrown": true
+        },
+        {
+          "stage": "troll-claimed-crown",
+          "frame": 2154,
+          "scaled": 16.9,
+          "regular": 0,
+          "final": true,
+          "attacking": true,
+          "activeAttackers": 55,
+          "enemies": 55,
+          "outstanding": 80,
+          "queues": [
+            {
+              "gate": "outside",
+              "x": -256.781,
+              "units": {
+                "Boss": 3,
+                "KillerBoss": 1,
+                "Squid": 10,
+                "ToughTroll": 12,
+                "TrollWeak": 13
+              }
+            },
+            {
+              "gate": "outside",
+              "x": 173.0,
+              "units": {
+                "Boss": 3,
+                "KillerBoss": 2,
+                "Squid": 10,
+                "ToughTroll": 12,
+                "TrollWeak": 14
+              }
+            }
+          ],
+          "game": "Game",
+          "won": false,
+          "crowned": false,
+          "worldCrown": true
+        },
+        {
+          "stage": "StartGameOverSequence",
+          "frame": 2154,
+          "scaled": 16.9,
+          "regular": 0,
+          "final": true,
+          "attacking": true,
+          "activeAttackers": 55,
+          "enemies": 55,
+          "outstanding": 80,
+          "queues": [
+            {
+              "gate": "outside",
+              "x": -256.781,
+              "units": {
+                "Boss": 3,
+                "KillerBoss": 1,
+                "Squid": 10,
+                "ToughTroll": 12,
+                "TrollWeak": 13
+              }
+            },
+            {
+              "gate": "outside",
+              "x": 173.0,
+              "units": {
+                "Boss": 3,
+                "KillerBoss": 2,
+                "Squid": 10,
+                "ToughTroll": 12,
+                "TrollWeak": 14
+              }
+            }
+          ],
+          "game": "Game",
+          "won": false,
+          "crowned": false,
+          "worldCrown": true
+        },
+        {
+          "stage": "completed",
+          "frame": 2155,
+          "scaled": 17.027,
+          "regular": 0,
+          "final": true,
+          "attacking": true,
+          "activeAttackers": 11,
+          "enemies": 56,
+          "outstanding": 80,
+          "queues": [
+            {
+              "gate": "outside",
+              "x": -256.781,
+              "units": {
+                "Boss": 3,
+                "KillerBoss": 1,
+                "Squid": 10,
+                "ToughTroll": 12,
+                "TrollWeak": 13
+              }
+            },
+            {
+              "gate": "outside",
+              "x": 173.0,
+              "units": {
+                "Boss": 3,
+                "KillerBoss": 2,
+                "Squid": 10,
+                "ToughTroll": 12,
+                "TrollWeak": 14
+              }
+            }
+          ],
+          "game": "GameOver",
+          "won": false,
+          "crowned": false,
+          "worldCrown": true
+        }
+      ],
+      "controlledActions": [
+        {
+          "action": "first-hit",
+          "x": "150.000",
+          "hitPoints": "100",
+          "allowedSources": "18"
+        },
+        {
+          "action": "one-contact-damage-empty-wallet",
+          "wallet": "0"
+        },
+        {
+          "action": "place-live-raider-on-landed-crown",
+          "raider": "Troll P10"
+        }
+      ],
+      "outerBatches": [
+        {
+          "TrollWeak": 25,
+          "ToughTroll": 18,
+          "Squid": 16,
+          "Boss": 5,
+          "KillerBoss": 4
+        },
+        {
+          "TrollWeak": 25,
+          "ToughTroll": 18,
+          "Squid": 16,
+          "Boss": 5,
+          "KillerBoss": 4
+        }
+      ],
+      "observationSha256": "2dbf0ff037f9dbf1a63be52b982034ff3153ad839dfea89b380fb3b181291f00",
+      "originalSaveUnchanged": true
+    },
+    "end-queue": {
+      "events": [
+        {
+          "stage": "initial",
+          "frame": 3450,
+          "scaled": 7.555,
+          "regular": 4,
+          "final": false,
+          "attacking": false,
+          "activeAttackers": 0,
+          "enemies": 0,
+          "outstanding": 0,
+          "queues": [],
+          "game": "Game",
+          "won": false,
+          "crowned": true,
+          "worldCrown": false
+        },
+        {
+          "stage": "fixture-registered-1",
+          "frame": 3450,
+          "scaled": 7.555,
+          "regular": 1,
+          "final": false,
+          "attacking": false,
+          "activeAttackers": 0,
+          "enemies": 0,
+          "outstanding": 0,
+          "queues": [],
+          "game": "Game",
+          "won": false,
+          "crowned": true,
+          "worldCrown": false
+        },
+        {
+          "stage": "first-hit",
+          "frame": 3450,
+          "scaled": 7.555,
+          "regular": 1,
+          "final": false,
+          "attacking": false,
+          "activeAttackers": 0,
+          "enemies": 0,
+          "outstanding": 0,
+          "queues": [],
+          "game": "Game",
+          "won": false,
+          "crowned": true,
+          "worldCrown": false
+        },
+        {
+          "stage": "enter-SpawnFinalWave",
+          "frame": 3450,
+          "scaled": 7.555,
+          "regular": 0,
+          "final": false,
+          "attacking": false,
+          "activeAttackers": 0,
+          "enemies": 0,
+          "outstanding": 0,
+          "queues": [],
+          "game": "Game",
+          "won": false,
+          "crowned": true,
+          "worldCrown": false
+        },
+        {
+          "stage": "queued-and-active",
+          "frame": 3464,
+          "scaled": 7.768,
+          "regular": 0,
+          "final": true,
+          "attacking": true,
+          "activeAttackers": 1,
+          "enemies": 1,
+          "outstanding": 134,
+          "queues": [
+            {
+              "gate": "outside",
+              "x": -192.781,
+              "units": {
+                "Boss": 5,
+                "KillerBoss": 4,
+                "Squid": 16,
+                "ToughTroll": 18,
+                "TrollWeak": 24
+              }
+            },
+            {
+              "gate": "outside",
+              "x": 237.0,
+              "units": {
+                "Boss": 5,
+                "KillerBoss": 4,
+                "Squid": 15,
+                "ToughTroll": 18,
+                "TrollWeak": 25
+              }
+            }
+          ],
+          "game": "Game",
+          "won": false,
+          "crowned": true,
+          "worldCrown": false
+        },
+        {
+          "stage": "StartWinSequence",
+          "frame": 3464,
+          "scaled": 7.768,
+          "regular": 0,
+          "final": true,
+          "attacking": false,
+          "activeAttackers": 0,
+          "enemies": 1,
+          "outstanding": 134,
+          "queues": [
+            {
+              "gate": "outside",
+              "x": -192.781,
+              "units": {
+                "Boss": 5,
+                "KillerBoss": 4,
+                "Squid": 16,
+                "ToughTroll": 18,
+                "TrollWeak": 24
+              }
+            },
+            {
+              "gate": "outside",
+              "x": 237.0,
+              "units": {
+                "Boss": 5,
+                "KillerBoss": 4,
+                "Squid": 15,
+                "ToughTroll": 18,
+                "TrollWeak": 25
+              }
+            }
+          ],
+          "game": "Game",
+          "won": false,
+          "crowned": true,
+          "worldCrown": false
+        },
+        {
+          "stage": "completed",
+          "frame": 3473,
+          "scaled": 7.869,
+          "regular": 0,
+          "final": true,
+          "attacking": true,
+          "activeAttackers": 1,
+          "enemies": 2,
+          "outstanding": 134,
+          "queues": [
+            {
+              "gate": "outside",
+              "x": -192.781,
+              "units": {
+                "Boss": 5,
+                "KillerBoss": 4,
+                "Squid": 16,
+                "ToughTroll": 18,
+                "TrollWeak": 24
+              }
+            },
+            {
+              "gate": "outside",
+              "x": 237.0,
+              "units": {
+                "Boss": 5,
+                "KillerBoss": 4,
+                "Squid": 15,
+                "ToughTroll": 18,
+                "TrollWeak": 25
+              }
+            }
+          ],
+          "game": "GameOver",
+          "won": true,
+          "crowned": true,
+          "worldCrown": false
+        }
+      ],
+      "controlledActions": [
+        {
+          "action": "first-hit",
+          "x": "214.000",
+          "hitPoints": "100",
+          "allowedSources": "18"
+        },
+        {
+          "action": "signal-native-AttackDone-for-current-attackers",
+          "count": "1"
+        }
+      ],
+      "outerBatches": [
+        {
+          "TrollWeak": 25,
+          "ToughTroll": 18,
+          "Squid": 16,
+          "Boss": 5,
+          "KillerBoss": 4
+        },
+        {
+          "TrollWeak": 25,
+          "ToughTroll": 18,
+          "Squid": 16,
+          "Boss": 5,
+          "KillerBoss": 4
+        }
+      ],
+      "observationSha256": "ffd80ca22241473fb1e407a72757b25f62fa77925ebd6e11ef97ad1337eece08",
+      "originalSaveUnchanged": true
+    }
+  }
+}

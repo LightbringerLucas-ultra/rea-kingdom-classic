@@ -1,0 +1,117 @@
+{
+  "files": {
+    "assets/price-layout.js": "d3dbcbbab616c4f6afd76a7f142bf40522393a9f0dd9dadb86a58d3dc11f01fd",
+    "background-trees.js": "de7f2ff088b1b87892e231f3b4666eee60209e347050338fd034601057744327",
+    "combat.js": "723a19cc429434963dd239631aa73f3bd7b2eee7af49ebfa5c1ae67fdda62645",
+    "crown.js": "274d8b83299808af1df2f495bfd95d9a3944c52cc5050f3da92320c11a19d5d0",
+    "fauna.js": "f2a0fb9e8c83afe02e7cc7ab89d29f9ae8e9f665cd41bf8a1fccbc475e043a75",
+    "forest-regions.js": "58b5d55c3107e4a8db0ebc4dc3b364d426f5cf76280dc4002eae0f67bb6aed1f",
+    "game.js": "a9d4bae947eae9abb8642ed36f27c2e44144fe2d3d2d13623e838ac867300f6a",
+    "initial-colours.js": "fa81c1edfe83f493bc98fd7ac81229e0fbddfe15fba4293f510b92648ebf99c6",
+    "layout.js": "c38cf5b38c4a114de9eae4886f6de9a0fe611d8af44b30fc64875623cdf35975",
+    "monarch.js": "090e4e8004aba4e663d13637034655ec8ecdd4eb5bae8a56bec96f3e03b3bf5e",
+    "purse.js": "f61a469dd9276aacab9c78b1a3dc8191e64b56201abbc7452724908c332eb6ac",
+    "scatter-settings.js": "a74572062929e35a3dec77b0b4c3c4da3458cf154a4b8a06ced7fac8d4c0198d",
+    "scatter.js": "9aa98987a46732658c50b264cea343a80493b054395e26edc9a29850ef04bf1d",
+    "scene-transition.js": "6735794b9b639190e70525107695f6add8df794f6d5114fd15f3d1c6911af418",
+    "scene-variants.js": "f93f2c751b385390dc9758ed96d7d8555826fbf92401a053f0349c053018df2f",
+    "tree-appearance.js": "d44cc6cf38b7bcf87f396838b15e12712829581c61884419cc2fd1294b7daacd",
+    "tutorial.js": "8a5d9c2bbcea3312f04fb93e870dfeaebb6bea4ec08addaf6a3b2685bb843af4",
+    "variant-settings.js": "a05c68136a583d3f4de1ced980cbf3624ff6ca56deb2634fa10dcb49e6d66419",
+    "vendor/planck.js": "a658235961119ed6849ff97392642d1e0e9b038241aa1dbc01c6ad08b0280ce9",
+    "waves.js": "e957d7008879057d960d726c1afe13259ed39f70d7d1cc1b4a3462bcd1e5c6c2",
+    "world-coins.js": "482c094e7c63b37e5accda8d287b62e4fcf54aacc7e6b29b9016265c70c1cee5",
+    "world.js": "fa5159347693d659edb6e766f393ec71162f01af8ceeb6b4a6be544fbeb099bc",
+    "tests/playthrough.cjs": "211845afd16e11d28c4d7547f4af36eb899272f86986a72000c1d134270dba3d"
+  },
+  "runs": [
+    {
+      "seed": "castle",
+      "observationLimit": 365,
+      "day": 44,
+      "seconds": 10513,
+      "purse": 0,
+      "status": "lost",
+      "gates": 1,
+      "enemies": 50,
+      "outputSha256": "a6e8ea7b8a56894f7f7d6eda9fbcb24d0e772f7b60bb6ee0d1508afa347a47f0"
+    },
+    {
+      "seed": "villa",
+      "observationLimit": 110,
+      "day": 17,
+      "seconds": 4107,
+      "purse": 0,
+      "status": "lost",
+      "gates": 0,
+      "enemies": 21,
+      "outputSha256": "98eaa9d4e421910ec7aa54fdd395126502b673ee04b90da797624d93c4d9d823"
+    },
+    {
+      "seed": "amber",
+      "observationLimit": 90,
+      "day": 3,
+      "seconds": 721,
+      "purse": 0,
+      "status": "lost",
+      "gates": 0,
+      "enemies": 2,
+      "outputSha256": "be32bd957abed6287fbf7c9d5f454ea266309fe9d7ae03b1a1c16fc2f1e4e57d"
+    },
+    {
+      "seed": "cedar",
+      "observationLimit": 90,
+      "day": 1,
+      "seconds": 206,
+      "purse": 0,
+      "status": "lost",
+      "gates": 0,
+      "enemies": 2,
+      "outputSha256": "75fe17f1dfadee1c3dd6709469d644359dd659ec281a3d2bddea4f005aee4027"
+    },
+    {
+      "seed": "maple",
+      "observationLimit": 90,
+      "day": 19,
+      "seconds": 4586,
+      "purse": 0,
+      "status": "lost",
+      "gates": 0,
+      "enemies": 16,
+      "outputSha256": "6eb675dd163a3ee155ec2cd4a79f5f8d71a6b0c3b95eca829a945f95848fce12"
+    },
+    {
+      "seed": "brass",
+      "observationLimit": 110,
+      "day": 44,
+      "seconds": 10452,
+      "purse": 0,
+      "status": "lost",
+      "gates": 2,
+      "enemies": 76,
+      "outputSha256": "b75442c3ec1f2a5e534e0194a88e8ae25e59b30a473e1eed86a19b12c17549f3"
+    },
+    {
+      "seed": "oak",
+      "observationLimit": 110,
+      "day": 53,
+      "seconds": 12573,
+      "purse": 0,
+      "status": "lost",
+      "gates": 1,
+      "enemies": 57,
+      "outputSha256": "b3183b0487298a1337c785e5c24754e0464fb001ac36c196e336fb12874f929c"
+    },
+    {
+      "seed": "morning",
+      "observationLimit": 110,
+      "day": 32,
+      "seconds": 7641,
+      "purse": 0,
+      "status": "lost",
+      "gates": 0,
+      "enemies": 11,
+      "outputSha256": "5da1834b17f2d1062684aad9e51b35d49bbb2da41ebf74fc0fa31ce22b5373fe"
+    }
+  ]
+}

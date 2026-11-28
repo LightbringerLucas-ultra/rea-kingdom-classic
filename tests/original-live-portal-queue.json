@@ -1,0 +1,28 @@
+{
+  "build": 1062187,
+  "saveSha256": "5d2a8203fcc7355dfa860da9777ade785578c5b37726f1194d8eacb35fb525c9",
+  "source": "AV, storage read without instantiation. BL, independent native ApplyData callback.",
+  "startingWave": { "line": 243, "day": 19, "hour": 17.27571, "x": 166, "roster": "ToughTroll:6,TrollWeak:19" },
+  "savedAt": { "line": 248, "day": 19, "hour": 17.48572 },
+  "livePortal": {
+    "name": "Portal(Clone)",
+    "x": 166.0,
+    "queue": {
+      "0": 15,
+      "2": 4
+    },
+    "opened": true,
+    "outer": false,
+    "hp": 26
+  },
+  "savedFieldNames": [
+    "outerSpawner",
+    "spawnQueue",
+    "opened"
+  ],
+  "freshLoad": {
+    "line": 6,
+    "x": 166,
+    "roster": "ToughTroll:4,TrollWeak:15"
+  }
+}

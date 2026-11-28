@@ -1,0 +1,62 @@
+{
+  "build": 1062187,
+  "day": 5,
+  "logSHA256": "b5cdc6cd172c4d662df4b0b840a146abb73631bbef62c895d5b7724c519782e8",
+  "saveSHA256": "c4827595d6d0f625c104f26f5ad93907129f2a390119a7a5b657da63a44f4dc2",
+  "kingdom": {
+    "file": "level2",
+    "pathID": 8866,
+    "entity": "Kingdom",
+    "minFreeArchers": 1,
+    "fileSHA256": "9afec74c78e29a36d77bcd262a62737fc42189dba8fb80f0b778a06c91e2df01"
+  },
+  "towerX": -11.0,
+  "startingLevel": 0,
+  "slotX": -10.625,
+  "actor": "Archer(Clone)@-25032",
+  "askedFrame": 376,
+  "assignedFrame": 376,
+  "arrivedFrame": 436,
+  "availableBefore": 4,
+  "availableAfter": 3,
+  "safeAtBothSamples": true,
+  "candidates": [
+    {
+      "actor": "Archer(Clone)@-25032",
+      "x": -13.376338,
+      "free": true
+    },
+    {
+      "actor": "Archer(Clone)@-25068",
+      "x": 9.334059,
+      "free": true
+    },
+    {
+      "actor": "Archer(Clone)@-41628",
+      "x": 9.468796,
+      "free": true
+    },
+    {
+      "actor": "Archer(Clone)@-47744",
+      "x": -16.1261063,
+      "free": true
+    }
+  ],
+  "reaManagedReview": {
+    "id": "ev_e830f0eaaad19b7fc5fc44daa686c1f410e0bc648b1d5297c287c3ebaa4093df",
+    "assemblySHA256": "f74f9e2266eb1d1b97557a15a249adc46cbe20ddc977d5754fe06e392ec14b8e",
+    "types": [
+      "GuardSlot",
+      "Archer",
+      "Kingdom"
+    ],
+    "methods": [
+      "AddGuardSlot",
+      "FetchArchersForJob",
+      "get_isAvailable",
+      "BecomeUnsafe",
+      "ExitArcher",
+      "AddArcher"
+    ]
+  }
+}
