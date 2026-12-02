@@ -30,3 +30,17 @@ for(const [day,gates,wallet] of [[1,0,0],[16,2,23],[38,4,3]]){
   assert.equal(game.save(),second.save());
 }
 console.log('通过：直接读取三份真实旧版学习存档，第 1、16、38 天的地图、居民和钱包均保留，再次保存后两次续玩一致。');
+
+const currentSave=JSON.parse(new Game('damaged-save').saveForMenu());
+const damagedSaves=[
+  {...currentSave,blessing:undefined},
+  {...currentSave,shots:[null]},
+  {...currentSave,dayLength:0},
+  {...currentSave,elapsed:undefined}
+];
+for(const damaged of damagedSaves){
+  const text=JSON.stringify(damaged);
+  assert.throws(()=>Game.load(text),/无法识别此存档/);
+  assert.throws(()=>Game.loadMenuSave(text),/无法识别此存档/);
+}
+console.log('通过：缺少必要字段或含损坏条目的存档在启动游戏前被拒绝。');

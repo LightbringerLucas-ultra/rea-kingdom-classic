@@ -714,8 +714,11 @@
     static load(json,menuResume=false) {
       let s = typeof json === 'string' ? JSON.parse(json) : JSON.parse(JSON.stringify(json));
       const arrays = ['sites','people','enemies','animals','coins','shots','waves','parties'];
-      if (!s || s.version !== 1 || !Number.isFinite(s.player?.x) || !arrays.every(k => Array.isArray(s[k])) ||
-          !s.sites.some(b => b.kind === 'camp') || !['playing','won','lost'].includes(s.status))
+      const record = value => value && typeof value === 'object' && !Array.isArray(value);
+      if (!s || s.version !== 1 || !record(s.player) || !record(s.blessing) ||
+          ![s.player.x,s.player.coins,s.width,s.day,s.elapsed,s.time,s.dayLength,s.accumulator].every(Number.isFinite) ||
+          s.width <= 0 || s.dayLength <= 0 || !arrays.every(k => Array.isArray(s[k]) && s[k].every(record)) ||
+          !s.sites.some(b => b.kind === 'camp' && Number.isFinite(b.x)) || !['playing','won','lost'].includes(s.status))
         throw new Error('无法识别此存档');
       s=persistentState(s);
       const g = Object.create(ClassicGame.prototype);

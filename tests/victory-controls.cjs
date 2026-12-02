@@ -2,6 +2,7 @@
 
 // Arguments may select a different game directory and its recorded campaign.
 const assert = require('node:assert/strict');
+const { spawnSync } = require('node:child_process');
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -18,16 +19,40 @@ const hash = value => crypto.createHash('sha256').update(value).digest('hex');
 const testRoot = path.join(project, 'tests');
 const indexPath = path.join(testRoot, '历史回放源码.json');
 const archives = fs.existsSync(indexPath) ? JSON.parse(fs.readFileSync(indexPath, 'utf8')) : {};
+
+function matchSource(data, expected) {
+  if (hash(data) === expected) return data;
+  // Recordings made on Windows can contain LF, CRLF or a CRLF final line.
+  const lf = data.toString('utf8').replace(/\r\n/g, '\n');
+  const endings = [lf, lf.replace(/\n/g, '\r\n')];
+  if (lf.endsWith('\n')) endings.push(lf.slice(0, -1) + '\r\n');
+  return endings.map(text => Buffer.from(text)).find(bytes => hash(bytes) === expected);
+}
+
+function committedSource(name, expected) {
+  const git = args => spawnSync('git', args, { cwd: project, windowsHide: true });
+  const history = git(['log', '--all', '--format=%H', '--', name]);
+  if (history.status !== 0) return;
+  for (const revision of history.stdout.toString().trim().split(/\r?\n/).filter(Boolean)) {
+    const file = git(['show', revision + ':' + name]);
+    if (file.status !== 0) continue;
+    const matched = matchSource(file.stdout, expected);
+    if (matched) return matched;
+  }
+}
+
 const modules = [];
 for (const [name, expected] of Object.entries(proof.sourceSHA256)) {
   const live = path.join(project, name);
-  const current = fs.existsSync(live) && hash(fs.readFileSync(live)) === expected;
-  let source = live;
-  if (!current) {
-    assert(archives[expected], `缺少录像使用的历史源码 ${name} (${expected})`);
-    source = path.join(testRoot, archives[expected]);
-    assert.equal(hash(fs.readFileSync(source)), expected, `历史源码与录制版本不符 ${name}`);
+  const liveBytes = fs.existsSync(live) ? fs.readFileSync(live) : null;
+  let source = liveBytes && matchSource(liveBytes, expected);
+  const current = Boolean(source);
+  if (!source && archives[expected]) {
+    source = matchSource(fs.readFileSync(path.join(testRoot, archives[expected])), expected);
+    assert(source, `历史源码与录制版本不符 ${name}`);
   }
+  source ??= committedSource(name, expected);
+  assert(source, `缺少录像使用的历史源码 ${name} (${expected})`);
   modules.push({name, source, current});
 }
 const compressed = fs.readFileSync(path.join(recording, proof.input.file));
@@ -84,7 +109,7 @@ try {
     for (const module of modules) {
       const destination = path.join(directory, module.name);
       fs.mkdirSync(path.dirname(destination), {recursive:true});
-      fs.copyFileSync(module.source, destination);
+      fs.writeFileSync(destination, module.source);
     }
   }
   replay(require(path.join(directory, 'game.js')));
