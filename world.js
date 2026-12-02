@@ -77,7 +77,7 @@
     const vagrants=new Map(clones.villagers.map(v=>[pixel(v.x),v]));
     for(const person of s.people)Object.assign(person,colours.vagrant(vagrants.get(person.x)));
     const {objects}=scatter(layout,random);
-    const visual=chooseVariants(layout,objects,random).byScatterIndex;
+    const variants=chooseVariants(layout,objects,random),visual=variants.byScatterIndex;
     const siteKinds={Farmhouse0:'farm',Tower0:'tower',Wall0:'wall'};
     for(const object of objects){
       const kind=siteKinds[object.prefab];
@@ -87,7 +87,7 @@
     const nativeRegions=transition.groupForestItems(items,true);
     const ecology=transition.initializeScene(random,{...clones,...nativeRegions});
     const villages=new Map(s.sites.filter(b=>b.kind==='village').map(b=>[b.x,b]));
-    const herds=[];
+    const herds=[],birdShrubs=[];
     s.generatedBackgroundTrees=true;
     s.forestFoliage=[];
     for(const group of nativeRegions.forests){
@@ -101,6 +101,11 @@
           continue;
         }
         const foliage={grove:key,left:pixel(item.left),right:pixel(item.right),padding:item.padding*U,delay:item.delay};
+        if(item.prefab==='Shrub Birds'){
+          const appearance=visual[item.index]??variants.objects.find(o=>o.index===null && o.prefab.startsWith('Shrub Birds'));
+          birdShrubs.push({foliage,x:pixel(item.x),y:(appearance?.position[1]||0)*U,index:item.index,
+            sprite:appearance?.root?.sprite,scale:appearance?.root?.scaleX??1});
+        }
         if(item.prefab==='TreeBG')foliage.backgroundTree=backgroundTrees.saveAppearance(visual[item.index]);
         if(item.prefab==='Beggar Camp'){
           const village=villages.get(pixel(item.x));
@@ -117,8 +122,12 @@
     const deer=ecology.deer.map(a=>({...a,x:pixel(a.x)}));
     const left=Math.max(...nativeRegions.forests.filter(r=>r.right< -4).map(r=>r.right));
     function startGrass(){
+      const onBirds=globalThis.classicBirds?(index,birds)=>{
+        const shrub=birdShrubs.find(q=>q.index===index);if(shrub)shrub.initial=birds;
+      }:null;
       const delays=transition.initialGrassDelays(random,{blocks:layout,authoredGrass:clones.authoredGrass,
-        objects,forests:nativeRegions.forests,grassBorn:ecology.grassBorn});
+        objects,forests:nativeRegions.forests,grassBorn:ecology.grassBorn,onBirds});
+      globalThis.classicBirds?.configure(s,birdShrubs);
       const now=s.frameClock??s.elapsed;
       for(const [x,delay] of delays)game.grassAt(pixel(x)).next=now+delay;
     }

@@ -4,12 +4,40 @@
   if (!data || typeof Image === 'undefined') return;
   const image = new Image();
   image.src = (globalThis.classicAtlasURL?.('assets/classic-scenery.png') ?? 'assets/classic-scenery.png');
+  const motion=globalThis.ClassicBuildingMotion, poses=new Image();
+  if(motion)poses.src=motion.atlas;
+  function motionFrame(g,index,x,y,size=32){
+    const source=index*32;
+    g.drawImage(poses,source,0,size,size,x,y,size,size);
+    globalThis.classicFire?.cover(g,poses,source,0,size,size,x,y,size,size);
+  }
+  function drawChest(g,site,now,closed,x,y){
+    const age=now-(site.chestOpenedAt??Infinity);
+    if(!closed && age<0)return;
+    const emptyAge=now-(site.chestEmptyAt??Infinity);
+    if(!closed && emptyAge>=11)return;
+    const index=closed?0:emptyAge>=0?4:Math.min(3,Math.floor(age*12+1e-8));
+    g.save();
+    if(!closed && emptyAge>10)g.globalAlpha*=Math.max(0,11-emptyAge);
+    if(motion && poses.complete && poses.naturalWidth)motionFrame(g,index,x-16,y-32);
+    else frame(g,'treasure',x,y);
+    g.restore();
+  }
   const stock = {
     bow: ['ShopBow', 'tools_bow', .4, .3],
     hammer: ['ShopHammer', 'tools_hammer', -1.05, .25],
     scythe: ['ShopScythe', 'tools_scythe', -1.12, .2]
   };
+  // Point-light depths and radii measured with the castle and both tool shops lit.
+  const campLamp={z:-.48781088,range:3.31855869,power:1.7654655};
+  const shopLamp={z:-.05000639,range:3.15152287,power:1.6262691};
   const frame = (g, name, x = 0, y = 0) => {
+    if(name?.sheet){
+      const {sheet,dx,dy}=name,w=sheet.width,h=sheet.height;
+      g.drawImage(sheet,x+dx,y+dy);
+      globalThis.classicFire?.cover(g,sheet,0,0,w,h,x+dx,y+dy,w,h);
+      return;
+    }
     const f = data.frames[name];
     if (f) {
       g.drawImage(image, f[0], f[1], f[2], f[3], x + f[4], y + f[5], f[2], f[3]);
@@ -22,7 +50,8 @@
     if (coat) return coat;
     let hash = 0;
     for (const c of String(state.seed || 'classic')) hash = (Math.imul(hash,31) + c.charCodeAt(0)) >>> 0;
-    coat = data.coats[hash % data.coats.length];
+    coat = globalThis.classicHeraldry && image.complete && image.naturalWidth?
+      globalThis.classicHeraldry.create(state,image,data):data.coats[hash % data.coats.length];
     coatCache.set(state,coat);
     return coat;
   }
@@ -50,16 +79,28 @@
   function drawPrefab(g, name, options) {
     const parts = data.prefabs[name];
     if (!parts) return;
-    for (const [original, x, y, sx, sy, angle, tag, fireWidth] of parts) {
+    let splash;
+    for (const [original, x, y, baseScale, sy, angle, tag, fireWidth] of parts) {
       if (tag.includes('s') && !options.building || tag.includes('h') ||
           tag.includes('m') && !options.mark || tag.includes('t') && options.stump ||
           tag.includes('d') && options.ruins) continue;
-      let sprite = original, rotation = angle;
+      let sprite = original, rotation = angle, sx=baseScale, scaleY=sy;
+      if(name==='Catapult' && original==='catapult_arm_up'){
+        g.save();g.translate(6,-6);g.rotate(-options.armAngle);frame(g,original,-6,6);
+        if(options.loaded && motion && poses.complete && poses.naturalWidth)motionFrame(g,5+(options.stoneVariant||0),-8,-35,16);
+        g.restore();continue;
+      }
+      if(name==='Catapult' && original==='rope'){
+        const c=Math.cos(options.armAngle),s=Math.sin(options.armAngle);
+        const dx=6-4*c-19*s-x,dy=-6+4*s-19*c-y;
+        sx=Math.hypot(dx,dy)/4;rotation=Math.atan2(dy,dx)*180/Math.PI;
+      }
       if (tag.includes('f')) {
         if (options.charges === 0 || tag.includes('n') && !options.night) continue;
         const campfire=fireWidth>=.5;
         const phase=options.time+(options.firePhase||0)+Math.abs(x+y)*.007;
-        if(globalThis.classicFire?.draw(g,campfire?'camp':'small',Math.round(x),Math.round(y),phase))continue;
+        const lamp=name==='Castle1'?campLamp:name==='ShopHammer'||name==='ShopBow'?shopLamp:null;
+        if(globalThis.classicFire?.draw(g,campfire?'camp':'small',Math.round(x),Math.round(y),phase,1,1,lamp))continue;
         sprite=animated('fire_small_burn',phase,'fire_small_burn_0');
       } else if (tag.includes('u') && name === 'Portal') {
         sprite=options.surface;
@@ -76,20 +117,28 @@
         sprite = original.split('_').slice(0, 3).join('_') + '_' + options.crop;
       } else if (original.startsWith('stream_fall_')) {
         sprite = animated('stream_fall',options.time,'stream_fall_' + String(Math.floor(options.time * 12) % 12).padStart(2, '0'));
+        splash={x,y};
       } else if (original.startsWith('castle_shield_banner_')) {
-        sprite = options.taken ? options.coat.full : options.coat.empty;
+        if(name==='ShopShield' && !options.shieldStatus)continue;
+        sprite = options.shieldStatus==='broken' ? options.coat.full : options.coat.empty;
+        scaleY*=options.bannerHeight??1;
       } else if (original.startsWith('banner_1_pattern_')) sprite = options.coat.cloth;
       else if (original.startsWith('banner_1_emblem_')) sprite = options.coat.emblem;
-      if (sx === 1 && sy === 1 && !rotation) {
-        frame(g, sprite, Math.round(x), Math.round(y));
+      if (sx === 1 && scaleY === 1 && !rotation) {
+        frame(g, sprite, x, y);
       } else {
         g.save();
-        g.translate(Math.round(x), Math.round(y));
+        g.translate(x, y);
         if (rotation) g.rotate(rotation * Math.PI / 180);
-        g.scale(sx, sy);
+        g.scale(sx, scaleY);
         frame(g, sprite);
         g.restore();
       }
+    }
+    if(splash && motion?.splash && poses.complete && poses.naturalWidth){
+      const clip=motion.splash;
+      const pose=clip.indices[Math.floor(options.time*clip.hz)%clip.indices.length];
+      motionFrame(g,pose,splash.x-16,splash.y+1-32);
     }
   }
   function localClassicSite(g, q, x, y, t, state, campLevel, pixelsPerUnit = 40) {
@@ -120,7 +169,7 @@
       if (q.cleared || q.active === false) return true;
       prefab = 'Beggar Camp';
     } else if (kind === 'chest') {
-      if (!level) return true;
+      if (!level && q.chestOpenedAt===undefined) return true;
       prefab = 'Chest'; origin = .875;
     } else if (kind === 'portal') {
       if (q.converted) return true;
@@ -141,7 +190,12 @@
     } else if (kind === 'shield') {
       if (campLevel < 6) return true;
       prefab = 'ShopShield';
-      options.taken = state.people?.some(p => p.shieldId === q.id);
+      const taken=q.id!=null && state.people?.some(p=>p.role==='knight' && p.shieldId===q.id);
+      options.shieldStatus=taken?'taken':q.shieldBroken && !q.stock?'broken':null;
+      if(taken && q.bannerRaisedAt!=null){
+        const f=Math.max(0,Math.min(1,((state.frameClock??state.elapsed)-q.bannerRaisedAt)/.6));
+        options.bannerHeight=f<.5?8*f**4:1-(-2*f+2)**4/2;
+      }
       if (q.side < 0) direction = -1;
     } else if (kind === 'workshop') {
       if (campLevel < 4) return true;
@@ -149,6 +203,18 @@
     } else if (kind === 'catapult') {
       if (!q.build && !level) return true;
       prefab = 'Catapult'; origin = .875;
+      const base=q.crankBase||0;
+      const notches=q.wind>=1?Math.ceil((68-base)/6.8):Math.max(0,Math.floor(((q.wind||0)*68-base+1e-6)/6.8));
+      let degrees=base+notches*6.8;
+      if(q.firing && motion){
+        const tick=Math.min(70,Math.max(0,q.firing.age*60)),lo=Math.floor(tick);
+        degrees=motion.armDegrees[lo]+(motion.armDegrees[Math.min(70,lo+1)]-motion.armDegrees[lo])*(tick-lo);
+        // The controller blends from Ready for the first tenth of a second.
+        degrees=motion.armDegrees[0]+(degrees-motion.armDegrees[0])*Math.min(1,q.firing.age/.1);
+      }
+      options.armAngle=degrees*Math.PI/180;
+      options.loaded=q.firing?!q.firing.released:q.wind>=1;
+      options.stoneVariant=q.loadedStone??((q.id||0)&1);
       if (q.side < 0) direction = -1;
     } else if (kind === 'farmField') {
       if (q.dead || !level) return true;
@@ -163,20 +229,35 @@
     g.imageSmoothingEnabled = false;
     g.translate(Math.round(x), Math.round(y + (.875 - origin) * pixelsPerUnit));
     g.scale(scale * direction, scale);
-    drawPrefab(g, prefab, options);
+    const now=state.frameClock??state.elapsed??0;
+    if(kind==='chest')drawChest(g,q,now,!!level,0,0);
+    else drawPrefab(g, prefab, options);
     if (stock[kind] && !q.build) {
       const [, item, first, height] = stock[kind];
       for (let i = 0; i < 4; i++) {
         if (q.toolSlots ? q.toolSlots[i] : i < q.stock)
-          frame(g, item, Math.round((first + i * .2) * 32), Math.round(-height * 32));
+          frame(g, item, (first + i * .2) * 32, -height * 32);
       }
     } else if (kind === 'shield' && q.stock) frame(g, options.coat.shield, 0, -55);
-    else if (kind === 'camp' && state.tax) frame(g, 'treasure', 48, -28);
+    else if (kind === 'camp')drawChest(g,q,now,!!state.tax,48,-28);
     g.restore();
     return true;
   }
   globalThis.localClassicSite = localClassicSite;
+  globalThis.drawClassicSiegeWreck=function(g,wreck,x,y){
+    if(!motion?.wreck || !image.complete || !image.naturalWidth)return;
+    g.save();g.translate(Math.round(x),Math.round(y));g.scale(wreck.side*40/32,40/32);
+    // Back to front, preserving the original depth when the pieces overlap.
+    for(const i of [2,5,4,3,0,1]){
+      const p=wreck.parts[i];if(!p)continue;
+      g.save();g.translate(p.x*32,-p.y*32);g.rotate(-p.angle);frame(g,motion.wreck[i].sprite);g.restore();
+    }
+    g.restore();
+  };
   globalThis.localClassicCoatFor = coatFor;
+  globalThis.drawClassicCoatLayer=(g,sprite,x,y,scale)=>{
+    g.save();g.translate(x,y);g.scale(scale,scale);frame(g,sprite);g.restore();
+  };
   const items = {bow:'tools_bow',indicator:'coin_indicator', crown:'crown', crownGlow:'crown_glow',
     bagBack:'coinbag_back', bagFront:'coinbag_open', bagClosed:'coinbag_closed', bagCoin:'bagcoin'};
   let bowTexels;
