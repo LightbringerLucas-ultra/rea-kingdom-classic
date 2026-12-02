@@ -17,7 +17,7 @@ for(const side of [-1,1])for(const level of [1,2,3,4]){
     const [dx,y]=prefab['Guard Position '+(rank+1)];
     assert.deepEqual(actual,{x:tower.x+side*dx*U,y:(y-.875)*U});
     const enemy={id:g.id(),kind:'greed',x:actual.x+30*side,y:0,hp:10};
-    s.enemies=[enemy];a.timer=0;g.soldierTick(a,0,1/30);
+    s.enemies=[enemy];a.timer=0;a.enemyScan.last=s.elapsed-.5;g.soldierTick(a,0,1/30);
     assert.equal(a.aim.target,enemy.id);assert.equal(a.aim.direction,side);
     const resumed=Game.load(g.save()),archer=resumed.state.people.find(p=>p.id===a.id);
     for(let i=0;i<14;i++)resumed.soldierTick(archer,0,1/30);

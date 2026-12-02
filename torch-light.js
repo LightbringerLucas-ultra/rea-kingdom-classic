@@ -35,31 +35,46 @@
     view.torchTick=index;view.torchPower=1.56313+bonus;return view.torchPower;
   }
   const masks=new Map();
-  function footprint(depth){
-    if(masks.has(depth))return masks.get(depth);
-    const side=200,values=new Float32Array(side*side);
-    for(let y=0;y<side;y++)for(let x=0;x<side;x++)values[y*side+x]=response(x+.5-side/2,y+.5-side/2,depth);
-    masks.set(depth,values);return values;
+  function footprint(depth,sourceRange=range){
+    const key=depth+':'+sourceRange;
+    if(masks.has(key))return masks.get(key);
+    const side=sourceRange===range?200:2*Math.ceil(sourceRange*32),values=new Float32Array(side*side);
+    const scale=range/sourceRange;
+    for(let y=0;y<side;y++)for(let x=0;x<side;x++)
+      values[y*side+x]=response((x+.5-side/2)*scale,(y+.5-side/2)*scale,depth*scale);
+    masks.set(key,values);return values;
   }
-  function add(target,source,view,pose,time,world,depth=.7){
-    if(!pose)return;
-    const side=200,half=side/2,left=Math.round(pose.x*.8)-half,top=Math.round(pose.y*.8)-half;
+  function add(target,source,view,pose,time,world,depth=.7,sourceRange=range,base=1.56313,daylight=1){
+    if(!pose || depth<0 || depth>=sourceRange)return;
+    const mask=footprint(depth,sourceRange),side=Math.sqrt(mask.length),half=side/2;
+    const left=Math.round(pose.x*.8)-half,top=Math.round(pose.y*.8)-half;
     if(!view.torchCanvas){
       view.torchCanvas=document.createElement('canvas');
-      view.torchCanvas.width=side;view.torchCanvas.height=side;
+      view.torchCanvas.width=view.torchCanvas.height=side;
       view.torchContext=view.torchCanvas.getContext('2d',{willReadFrequently:true});
     }
+    if(view.torchCanvas.width<side)view.torchCanvas.width=view.torchCanvas.height=side;
     const work=view.torchContext;
     work.clearRect(0,0,side,side);work.drawImage(source,-left,-top);
-    const image=work.getImageData(0,0,side,side),pixels=image.data,mask=footprint(depth);
-    const power=intensity(view,world,time);
+    const image=work.getImageData(0,0,side,side),pixels=image.data;
+    const power=(intensity(view,world,time)+base-1.56313)*daylight;
     for(let j=0,i=0;j<mask.length;j++,i+=4){
       if(!pixels[i+3])continue;
       const gain=mask[j]*power;
       pixels[i]*=gain*color[0];pixels[i+1]*=gain*color[1];pixels[i+2]*=gain*color[2];
     }
     work.putImageData(image,0,0);
-    target.save();target.globalCompositeOperation='lighter';target.drawImage(view.torchCanvas,left,top);target.restore();
+    target.save();target.globalCompositeOperation='lighter';
+    target.drawImage(view.torchCanvas,0,0,side,side,left,top,side,side);target.restore();
+  }
+  function addBuildings(target,source,view,world,lights,surfaceZ,ambient){
+    const grey=.299*ambient[0]+.587*ambient[1]+.114*ambient[2];
+    const daylight=Math.max(0,Math.min(1,(.8-grey)*5));
+    if(!daylight)return;
+    for(const lamp of lights){
+      const pose={x:lamp.x/.8,y:lamp.y/.8};
+      add(target,source,view,pose,lamp.time,world,surfaceZ-lamp.z,lamp.range,lamp.power,daylight);
+    }
   }
   function haze(g,w,ground,shade,base,ambient,group,view,pose,time,world){
     if(!pose || !base[3])return false;
@@ -80,7 +95,7 @@
       const alpha=255*base[3]*Math.min(1,Math.max(0,(top+row+.5-y*.8)/112));
       for(let col=0;col<side;col++,i+=4){
         const gain=mask[row*side+col]*power;
-        for(let ch=0;ch<3;ch++)pixels[i+ch]=255*base[ch]*(ambient[ch]+gain*color[ch])/group;
+        for(let ch=0;ch<3;ch++)pixels[i+ch]=255*base[ch]*(ambient[ch]+gain*color[ch])/Math.max(.001,group[ch]??group);
         pixels[i+3]=alpha;
       }
     }
@@ -89,5 +104,5 @@
     g.drawImage(view.litHaze,patchX,patchY,250,250);g.restore();
     return true;
   }
-  globalThis.classicRiderLight={add,haze,response,intensity,color,range};
+  globalThis.classicRiderLight={add,addBuildings,haze,response,intensity,color,range};
 })();

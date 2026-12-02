@@ -60,7 +60,7 @@
     }
     return sorted;
   }
-  function litShoreTile(id,frame,ambient) {
+  function litTile(id,frame,ambient) {
     let tile=shoreTiles.get(id);
     if(!tile){
       const [,x,y,w,h]=frame,canvas=document.createElement('canvas');
@@ -84,7 +84,7 @@
     }
     return tile.canvas;
   }
-  globalThis.drawClassicLandscape=function(g,cam,w,foot,s,range,shoreAmbient) {
+  globalThis.drawClassicLandscape=function(g,cam,w,foot,s,range,shoreAmbient,curtain) {
     if(!scene || !atlas.complete || !atlas.naturalWidth)return false;
     const eye=(cam+w/2-s.campX)/worldUnit;
     const backgroundTrees=globalThis.classicBackgroundTrees;
@@ -101,11 +101,14 @@
         const x=w/2+(at-(generated?nativeView:look))*worldUnit, screenY=foot+(.875-y)*worldUnit;
         if(x+sw*unit*Math.abs(sx)<0 || x-sw*unit*Math.abs(sx)>w)continue;
         g.save();
-        if(shoreAmbient){
+        // The atlas includes the serialized colour of the curtain. Its native
+        // renderer replaces that colour with Blender.treeCurtainColor at runtime.
+        const curtainTint=curtain&&frame[0]==='trees_curtain_01'&&[curtain[0]/.25296,curtain[1]/.334,curtain[2]/.28705];
+        if(shoreAmbient || curtainTint){
           // The source camera draws 32 native pixels per world unit.
           const pixel=worldUnit/32;
           g.translate(Math.round(x/pixel)*pixel,Math.round(screenY/pixel)*pixel);g.scale(sx,sy);
-          g.drawImage(litShoreTile(id,frame,shoreAmbient),-px*unit,-py*unit,sw*unit,sh*unit);
+          g.drawImage(litTile(id,frame,shoreAmbient||curtainTint),-px*unit,-py*unit,sw*unit,sh*unit);
         }else if(generated){
           const pixel=worldUnit/32;
           g.translate(Math.round(x/pixel)*pixel,Math.round(screenY/pixel)*pixel);g.scale(sx,sy);

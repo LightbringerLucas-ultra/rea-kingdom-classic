@@ -9,7 +9,10 @@
     "newDay": 49,
     "trollPursuitDefeatFrame": 5437,
     "buildingGrassDefeatFrame": 5447,
-    "forestGrassDefeatFrame": 5435
+    "forestGrassDefeatFrame": 5435,
+    "coinScanAndTaxDefeatFrame": 5556,
+    "coinScanTaxAndVagrantsDefeatFrame": 5531,
+    "enemyScanDefeatFrame": 5471
   },
   {
     "file": "fresh177.json.gz",
@@ -21,6 +24,9 @@
     "newDay": 42,
     "trollPursuitDefeatFrame": 6525,
     "buildingGrassDefeatFrame": 6530,
-    "forestGrassDefeatFrame": 6530
+    "forestGrassDefeatFrame": 6530,
+    "coinScanAndTaxDefeatFrame": 6529,
+    "coinScanTaxAndVagrantsDefeatFrame": 6513,
+    "enemyScanDefeatFrame": 6508
   }
 ]

@@ -24,11 +24,16 @@ k.dir=-1;const follower=assigned[0];g.marchPerson(follower,dt);assert.equal(foll
 // A mobile 1-HP raider cannot distract a bow from a reachable 100-HP gate.
 follower.x=portal.x-4*U;follower.timer=0;
 const raider={id:g.id(),kind:'greed',x:follower.x+15,hp:1,dir:-1};
-s.enemies=[raider];g.soldierTick(follower,0,dt);assert.equal(follower.aim.target,portal.id);
+function nextEnemyScan(){
+  s.elapsed+=.5;
+  g.soldierTick(follower,0,dt);
+  return follower.aim.target;
+}
+s.enemies=[raider];assert.equal(nextEnemyScan(),portal.id);
 const heavy={...raider,id:g.id(),kind:'breeder',hp:70};s.enemies.push(heavy);
-follower.aim=null;g.soldierTick(follower,0,dt);assert.equal(follower.aim.target,portal.id);
-follower.aim=null;portal.hp=69;g.soldierTick(follower,0,dt);assert.equal(follower.aim.target,heavy.id);
-follower.aim=null;portal.hp=100;raider.hp=101;g.soldierTick(follower,0,dt);assert.equal(follower.aim.target,raider.id);
+follower.aim=null;assert.equal(nextEnemyScan(),portal.id);
+follower.aim=null;portal.hp=69;assert.equal(nextEnemyScan(),heavy.id);
+follower.aim=null;portal.hp=100;raider.hp=101;assert.equal(nextEnemyScan(),raider.id);
 // Losing the last archer ends the charge, even while its gate is still healthy.
 for(const p of assigned){p.captured=true;p.knightRoster=false;}
 g.plan();assert.equal(k.party,null);assert.equal(s.parties.length,0);assert.equal(k.knightState,'guard');

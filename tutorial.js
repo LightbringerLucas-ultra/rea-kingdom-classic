@@ -4,6 +4,7 @@
   'use strict';
   const steps=['fire','recruits','buyBow','archer','buyHammer','builder','wallOrder','wallBuilt','gallop','final'];
   function attachTutorial(Game) {
+    Game.tutorialSkip=Object.freeze({seconds:1.2,message:'教学已跳过。向右骑往营火，沿路可拾取金币。'});
     const proto=Game.prototype;
     proto.beginTutorial=function(returning=false,deer) {
       const s=this.state,x=s.player.x;
@@ -34,7 +35,7 @@
         s.player.x=s.intro.triggerX;
         s.intro.stage='ride';s.intro.clockStarted=true;s.intro.clockAt??=s.elapsed;
       }
-      this.say('教学已跳过。向右骑往营火，沿路可拾取金币。');
+      this.say(Game.tutorialSkip.message);
     };
     proto.updateIntro=function(dt,input) {
       const s=this.state,b=s.intro,t=s.tutorial;
@@ -45,7 +46,7 @@
         const ready=b.age>=(b.returning?2:6);
         if(ready && b.returning && input.pay){
           b.skipHold+=dt;
-          if(b.skipHold>=1.2){this.skipTutorial();s.payLatch=true;return true;}
+          if(b.skipHold>=Game.tutorialSkip.seconds){this.skipTutorial();s.payLatch=true;return true;}
         } else b.skipHold=0;
         if(ready && input.move){
           b.stage='pan';b.pan=1.2;
@@ -96,7 +97,7 @@
         case 'builder':return '等居民取锤，成为工匠';
         case 'wallOrder':return guide(site('wall'),'到土堆旁长按 ↓ 建第一道墙');
         case 'wallBuilt':return '等工匠把木墙建好';
-        case 'gallop':return '连按两次同方向疾驰，或按住 Shift 骑行';
+        case 'gallop':return '先按方向键骑行，再按住左 Shift 疾驰。也可以连按两次同一方向。';
         case 'final':return '巡视两翼，准备迎接今晚的袭击';
         default:return '';
       }

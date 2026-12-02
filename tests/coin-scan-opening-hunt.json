@@ -1,0 +1,26 @@
+{
+  "seed": 731615947,
+  "titleFrames": 314,
+  "lastFrame": 1820,
+  "sourceSHA256": {
+    "game.js": "892707f0f9391b0bd7cb95ebc0a1cfb1a7f82a5ed9b3dd6f061d13150afb45be",
+    "combat.js": "e7b6a291c03591f9bebfe0295c7f14ec9255581cb4c488b775664db4273619b6"
+  },
+  "contacts": [
+    [
+      1552,
+      250,
+      33,
+      239,
+      239
+    ],
+    [
+      1794,
+      260,
+      33,
+      225,
+      225
+    ]
+  ],
+  "pickups": []
+}

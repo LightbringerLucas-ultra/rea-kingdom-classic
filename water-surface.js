@@ -76,6 +76,7 @@
     const {out, reflection, scratch, colorMap, lightMap, alphaMap}=cache;
     const {width:w,height:h}=out;
     const dest=reflection;
+    dest.clearRect(0,0,w,h);
     for(let y=0,i=0;y<h;y++){
       for(let x=0;x<w;){
         if(!out.alpha[i]){x++;i++;continue;}
@@ -113,14 +114,16 @@
     const depth=bottom-top;
     maps??=decode(globalThis.classicWaterMaps);
     let c=view.water;
-    if(!c || c.w!==w || c.h!==h || c.seed!==state.seed || time<c.time){
+    if(!c || c.w!==w || c.h!==h || c.state!==state || c.seed!==state.seed || time<c.time){
       c?.gpu?.dispose();
-      c=view.water={w,h,seed:state.seed,center,time,slow:0,fast:0,read:true,hasFrame:false,
+      c=view.water={w,h,state,seed:state.seed,center,time,slow:0,fast:0,read:true,hasFrame:false,
         last:layer(w,h,true),out:makeProjection(w,depth),reflection:layer(w,depth),scratch:layer(w,depth)};
       for(const key of ['colorMap','lightMap','alphaMap','result'])c[key]=c.scratch.createImageData(w,depth);
       c.gpu=globalThis.createClassicWaterGPU?.(w,h,depth,maps);
     }
     const dt=time-c.time,delta=(center-c.center)/160;
+    // A new camera view needs its own reflection source immediately.
+    if(Math.abs(center-c.center)>w/.8/2)c.hasFrame=false;
     c.slow=repeat(c.slow+.08*dt+delta,1);
     c.fast=repeat(c.fast-.1*(light.wind||0)*dt+delta,1);
     c.time=time;c.center=center;
@@ -137,7 +140,10 @@
     }
     project(c.out,maps,geo,material);
     const back=c.last;
-    if(!c.hasFrame)back.drawImage(canvas,0,0);
+    if(!c.hasFrame){
+      back.clearRect(0,0,w,h);
+      back.drawImage(canvas,0,0);
+    }
     if(c.read){
       try{
         const prev=back.getImageData(0,0,w,h), under=screen.getImageData(0,top,w,depth);
@@ -158,6 +164,7 @@
       catch(error){if(error.name!=='SecurityError')throw error;}
       c.gpu.dispose();c.gpu=null;
     }
+    c.last.clearRect(0,0,c.w,c.h);
     c.last.drawImage(canvas,0,0);c.hasFrame=true;
   }
   globalThis.classicWaterSurface={draw,capture};

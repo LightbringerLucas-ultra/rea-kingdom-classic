@@ -1,0 +1,17 @@
+{
+  "rows": [
+    "enemy-setup|5.5|5.5|6|0.5",
+    "enemy-choice|only-one-in-scan|4|2.15815043|2.15815|weaker|True|1|1|Game|True|True|64|69",
+    "enemy-choice|new-enemy-before-refresh|8|2.29148388|2.15815|none|False|0|1|Game|True|True|64|64.5",
+    "enemy-choice|new-enemy-after-refresh|21|2.724817|2.724817|stronger|True|2|1|Game|True|True|64|64.5",
+    "enemy-choice|cached-but-out-of-range|26|2.89148378|2.724817|none|False|0|1|Game|True|True|64|73",
+    "enemy-choice|used-list-before-refresh|30|3.02481723|2.724817|none|False|0|1|Game|True|True|64|64.5",
+    "enemy-choice|updated-hit-points-after-refresh|39|3.32481718|3.324817|weaker|True|2|1|Game|True|True|64|64.5",
+    "enemy-choice|high-hp-above-ballistic-reach|43|3.45815039|3.45815|weaker|True|2|1|Game|True|True|64|63",
+    "enemy-finished|649"
+  ],
+  "sourceSaveSHA256": "e2262240268ef8a0df69417fefea592c9227b83184a9fdd12cfb619ad22c571a",
+  "eventsSHA256": "271dc3269f0e6ddbe70a350260d95b1d4961319bee3e38081e1b09378a2654a7",
+  "observerSHA256": "6ac9237eab0f655840f2a3c0937ccabc69619ef0c8040c9fde9f3e6e5317aefd",
+  "originalSavesUnchanged": true
+}

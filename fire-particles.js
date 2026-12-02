@@ -7,7 +7,7 @@
   const types=['tiny','small','camp'];
   const pending=new WeakMap();
   function begin(g,view){
-    pending.set(g,{view,layer:null});
+    pending.set(g,{view,layer:null,lights:[]});
   }
   function emissionLayer(g,pass){
     if(!pass.layer){
@@ -45,20 +45,24 @@
     }
     return lo;
   }
-  function draw(g,type,x,y,time,scale=1,direction=1){
+  function draw(g,type,x,y,time,scale=1,direction=1,lamp){
     if(!atlas.complete || !atlas.naturalWidth)return false;
+    const pass=pending.get(g);
+    if(lamp && pass){
+      const pos=g.getTransform().transformPoint({x,y});
+      pass.lights.push({x:Math.round(pos.x),y:Math.round(pos.y),z:lamp.z,range:lamp.range,power:lamp.power,time});
+    }
     const n=frameAt(data.variants[type],time);
     const sx=(n%data.columns)*data.width;
     const sy=(types.indexOf(type)*2*data.rows+Math.floor(n/data.columns))*data.height;
     g.save();g.translate(x,y);g.scale(scale*(direction<0?-1:1),scale);
     g.imageSmoothingEnabled=false;g.globalCompositeOperation='source-over';
     g.drawImage(atlas,sx,sy,data.width,data.height,data.x,data.y,data.width,data.height);
-    const pass=pending.get(g);
     if(pass)cover(g,atlas,sx,sy,data.width,data.height,data.x,data.y,data.width,data.height);
     const destination=pass?emissionLayer(g,pass):g;
     destination.globalCompositeOperation='lighter';
     destination.drawImage(atlas,sx,sy+data.rows*data.height,data.width,data.height,data.x,data.y,data.width,data.height);
     g.restore();return true;
   }
-  globalThis.classicFire={draw,frameAt,begin,cover,finish};
+  globalThis.classicFire={draw,frameAt,begin,cover,finish,lights:g=>pending.get(g)?.lights??[]};
 })();

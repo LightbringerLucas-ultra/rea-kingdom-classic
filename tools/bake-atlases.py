@@ -4,7 +4,7 @@ import base64
 import json
 
 assets = Path(__file__).resolve().parents[1] / 'assets'
-names = ('classic-scenery', 'actors', 'actor-dyes', 'landscape', 'grass', 'heaven', 'opening-title', 'opening-dust', 'fire-particles', 'forest-leaves')
+names = ('classic-scenery', 'actors', 'actor-dyes', 'landscape', 'grass', 'heaven', 'opening-title', 'opening-dust', 'fire-particles', 'forest-leaves', 'horse-breath')
 encoded = {
     'assets/' + name + '.png': base64.b64encode((assets / (name + '.png')).read_bytes()).decode('ascii')
     for name in names

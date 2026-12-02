@@ -17,7 +17,10 @@
   const byId = id => document.getElementById(id);
   const canvas = byId('land');
   const menu = byId('menu');
+  const gameTitle = byId('title').textContent;
   const guide = byId('guide');
+  const skipHold = byId('skipHold');
+  skipHold.max = ClassicGame.tutorialSkip.seconds;
   const slot = 'classic-study-save-v1';
   const held = new Set();
   const pointers = new Map();
@@ -132,7 +135,7 @@
     }
     if (next === 'play') { last = performance.now(); document.activeElement?.blur(); return; }
     const screens = {
-      start:['王国经典版',saved?'继续旅程':'开始游戏',''],
+      start:[gameTitle,saved?'继续旅程':'开始游戏',''],
       pause:['暂歇营火','继续游戏','重新开始'],
       victoryMenu:['王冠已保全','继续游戏','重新开始'],
       restart:['重新启程？','建立新王国','返回']
@@ -218,17 +221,32 @@
   document.addEventListener('visibilitychange',() => { if (document.hidden) suspend(); });
   function hud(prompt) {
     const s=game.state;
-    byId('hud').classList.toggle('inLesson',!s.tutorialDone);
-    byId('hud').classList.toggle('travel',!!s.travel);
+    const panel=byId('hud');
+    panel.classList.toggle('inLesson',!s.tutorialDone);
+    panel.classList.toggle('travel',!!s.travel);
+    const message=s.messageTime>0?(s.message??''):'';
+    const skipped=message===ClassicGame.tutorialSkip.message;
+    panel.classList.toggle('lessonSkipped',skipped);
+    const heldSeconds=s.intro?.returning && s.intro.stage==='waiting' ? s.intro.skipHold : 0;
+    skipHold.hidden=!(heldSeconds>0);
+    if(heldSeconds>0)skipHold.value=heldSeconds;
+    const travelResult=message.startsWith('已到达。')?'arrived':
+      message==='传送视野已关闭。'?'closed':'';
+    if(travelResult)panel.dataset.travelResult=travelResult;
+    else delete panel.dataset.travelResult;
     byId('sun').textContent=phases[s.phase] || '白昼';
     byId('day').textContent='第 '+s.day+' 日';
     byId('gold').textContent=s.player.coins;
-    const lesson=game.lesson();
-    byId('event').textContent=s.messageTime>0 ? s.message : lesson;
+    const achievement=!travelResult && !skipped && s.lastAchievement && s.elapsed<s.achievementUntil;
+    const statusText=achievement?'达成本地成就 · '+s.lastAchievement:message||game.lesson()||'';
+    const event=byId('event');
+    if(event.textContent!==statusText)event.textContent=statusText;
     const remaining=prompt && Math.max(0,prompt.cost - (s.tender ? s.tender.reserved+s.tender.original : prompt.paid||0));
-    byId('action').textContent=s.travel?'← →  选择传送落点　↓ 确认　Esc 暂停':prompt ? (prompt.disabled?'':'长按 ↓  ')+prompt.label+(remaining ? ' · 还需 '+remaining+' 枚' : '') : '';
-    if (s.lastAchievement && s.elapsed<s.achievementUntil) {
-      byId('event').textContent='达成本地成就 · '+s.lastAchievement;
+    if(s.travel){
+      const seconds=Math.max(0,Math.ceil(s.travel.remaining));
+      byId('action').textContent='← → 选点　↓ 确认　Esc 暂停　剩 '+seconds+' 秒';
+    } else {
+      byId('action').textContent=prompt ? (prompt.disabled?'':'长按 ↓  ')+prompt.label+(remaining ? ' · 还需 '+remaining+' 枚' : '') : '';
     }
   }
   let padPrevious={};

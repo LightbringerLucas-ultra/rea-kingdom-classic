@@ -1,0 +1,14 @@
+{
+  "rows": [
+    "scan-setup|6|6|1|1|False|True|12|1",
+    "scan-choice|ordinary-nearer|4|1.097897|-0.9021029|1.097897|ordinary|False|2",
+    "scan-choice|ordinary-removed|6|1.16456378|1.097897|1.097897|wildlife|True|1",
+    "scan-choice|reentered-before-refresh|10|1.2978971|1.097897|1.097897|wildlife|True|1",
+    "scan-choice|reentered-after-refresh|37|2.1978972|1.097897|2.197897|ordinary|False|2",
+    "scan-finished|47"
+  ],
+  "sourceSaveSHA256": "e2262240268ef8a0df69417fefea592c9227b83184a9fdd12cfb619ad22c571a",
+  "eventsSHA256": "806352b9aac193c9721511eaebdef544923b8ef46bdb7cd75c082ec8f0036cb5",
+  "observerSHA256": "717517c02fcaf380444445851f310b9348ee505431308a23e5a117786c6c2325",
+  "originalSavesUnchanged": true
+}

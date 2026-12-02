@@ -24,8 +24,7 @@
     // their recoloured pixels to the wooden shield below the silver edge.
     g.globalCompositeOperation='source-atop';
     for(const [sprite,top] of [[coat.cloth,2],[coat.emblem,4]]){
-      const [sx,sy,w,h,dx,dy]=ClassicSceneryData.frames[sprite];
-      g.drawImage(images.scenery,sx,sy,w,h,46+dx*2,top+dy*2,w*2,h*2);
+      globalThis.drawClassicCoatLayer(g,sprite,46,top,2);
     }
     g.globalCompositeOperation='source-over';
     g.drawImage(images.edge,0,0);g.globalAlpha=.172;g.drawImage(images.shine,28,20);g.globalAlpha=1;

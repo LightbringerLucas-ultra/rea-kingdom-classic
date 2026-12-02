@@ -185,22 +185,30 @@
     // components. Each bird starts its own timer, then the shrub places it in 2D.
     return fixed + 2*tiles + fires + 3*foliage + 3*birds;
   }
-  function initialGrassDelays(random,{blocks,authoredGrass,objects,forests,grassBorn}){
+  function initialGrassDelays(random,{blocks,authoredGrass,objects,forests,grassBorn,onBirds}){
     const delays=new Map();
     const advance=count=>{for(let i=0;i<count;i++)random.next();};
+    function consume(group,index){
+      if(!onBirds || !group.birds){advance(startupDraws(group));return;}
+      const count=group.birds;
+      advance(startupDraws(group)-3*count);
+      const birds=[];
+      for(let i=0;i<count;i++)birds.push([random.range(2,7),random.range(-.5,.5),random.range(1.1,1.5)]);
+      onBirds(index,birds);
+    }
     const start=x=>delays.set(x,f(15*random.value()));
     let seedIndex=0;
     for(const block of blocks){
       const groups=blockStartup[block.kind];
       for(let i=0;i<groups.length;i++){
-        advance(startupDraws(groups[i]));
+        consume(groups[i],null);
         if(i+1<groups.length)start(authoredGrass[seedIndex++].x);
       }
     }
     let beforeExpansion=0;
     for(const object of objects){
       const components=scatteredStartup[object.prefab];
-      if(components)beforeExpansion+=startupDraws(components);
+      if(components)consume(components,object.index);
     }
     for(const region of forests){
       for(const item of region.items){

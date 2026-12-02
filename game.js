@@ -5,6 +5,7 @@
   const MAP_WIDTH = 400 * 40, TICK = 1 / 30, WORLD_UNIT = 40;
   const crownPhysics=typeof module!=='undefined' && module.exports?require('./crown.js'):globalThis.classicCrown;
   const fieldCoins=typeof module!=='undefined' && module.exports?require('./world-coins.js'):globalThis.classicFieldCoins;
+  const siegeDebris=typeof module!=='undefined' && module.exports?require('./wreckage.js'):globalThis.classicSiegeWreckage;
   const box=typeof module!=='undefined' && module.exports?require('./vendor/planck.js'):globalThis.planck;
   const cursorWorlds=new WeakMap();
   function cursorBody(s,travel){
@@ -702,9 +703,10 @@
     }
     save(forMenu=false) {
       const saved=persistentState(this.state);
+      if(forMenu)delete saved.siegeWrecks;
       if(forMenu)saved.people=saved.people.map(person=>{
         if(person.role!=='archer')return person;
-        const {wildlifeScan,huntTarget,archerFlee,...archer}=person;
+        const {wildlifeScan,coinScan,enemyScan,huntTarget,archerFlee,...archer}=person;
         return archer;
       });
       return JSON.stringify(saved);
@@ -717,6 +719,18 @@
         throw new Error('无法识别此存档');
       s=persistentState(s);
       const g = Object.create(ClassicGame.prototype);
+      if(menuResume){
+        delete s.siegeWrecks;
+        // The native menu stores the remaining contents, not the opening coroutine.
+        for(const spill of s.chestSpills||[]){
+          if(spill.siteId==null)continue;
+          const site=s.sites.find(b=>b.id===spill.siteId);
+          if(site?.kind==='chest'){site.level=1;site.chestCoins=spill.count;}
+          else if(site?.kind==='camp')s.tax=spill.count;
+        }
+        if(s.chestSpills)s.chestSpills=s.chestSpills.filter(spill=>spill.siteId==null);
+        for(const site of s.sites){delete site.chestOpenedAt;delete site.chestEmptyAt;}
+      }
       s.tools ??= [];
       const frameClock=s.frameClock??s.elapsed+(s.accumulator||0);
       if(s.fauna && !s.fauna.renderedGrowth){
@@ -770,7 +784,7 @@
         s.accumulator+=Math.min(seconds,.25);
         while(s.accumulator+1e-10>=TICK){
           s.accumulator-=TICK;s.elapsed+=TICK;
-          this.enemyTick(TICK);this.shotTick(TICK);this.waveTick(TICK);
+          siegeDebris.advance(s,TICK);this.enemyTick(TICK);this.shotTick(TICK);this.waveTick(TICK);
         }
         return;
       }
@@ -808,6 +822,7 @@
         this.advancePortalCooldowns(s.frameClock-this.previousFrameClock);
         this.advanceGrass(s.frameClock);
         this.advanceHarvests(s.frameClock);
+        this.advanceChestSpills(s.frameClock);
         this.advanceBuilderWork(dt);
         this.advanceResidentTaxes(s.frameClock);
         this.updatePurse(s.frameClock-this.previousFrameClock);
@@ -838,8 +853,10 @@
       this.advanceLooseBows(dt);
       s.aiClock -= dt;
       if (s.aiClock <= 0) { s.aiClock = .22; this.plan(); }
+      siegeDebris.advance(s,dt);
       this.peopleTick(dt); this.enemyTick(dt); this.shotTick(dt); this.coinTick(dt);
       this.animalTick(dt,rideFrame,tenderFrame); this.siegeTick(dt); this.waveTick(dt); this.economyTick(dt);
+      globalThis.classicBirds?.advance(s);
       this.updateVillages();
       this.checkRaidOutcome(wasAttacking);
     }
@@ -973,6 +990,12 @@
           old.restUntil=now+2+this.random()*(old.guarding?6:2);
           return;
         }else if(old.guarding || now<old.until)return;
+      }
+      // A new bow leaves the guard side unset until the first hunt or wall order.
+      // Nightfall or a knight can assign a side before that order starts.
+      if(p.side===0){
+        const offset=p.x-this.center;
+        p.side=Math.abs(offset)<10*WORLD_UNIT ? (this.random()<.5?-1:1) : Math.sign(offset);
       }
       const guarding=!this.safeForHunting(),edge=this.ensureWallBorders().outer[p.side];
       const order={guarding,arrived:false};
@@ -1372,6 +1395,7 @@
           else p.action=p.invulnerable<1?'getup':'stunned';
           continue;
         }
+        if(p.role==='vagrant' && this.duckFromRaider(p)){this.collectForPerson(p);continue;}
         if (p.role === 'merchant') {
           this.moveMerchant(p,dt);
           continue;
@@ -1459,10 +1483,18 @@
     }
     offerResidentTaxes(p) {
       const s=this.state;
-      if(!p.taxOffer && p.held>1 && !s.player.running && Math.abs(s.player.x-p.x)<31 && residentCoinCapacity[p.role]){
-        const now=this.previousFrameClock===undefined?s.elapsed:s.frameClock;
-        p.taxOffer={next:now+.4,left:null};
-      }
+      if(p.taxOffer || !(p.held>1) || s.player.running || !residentCoinCapacity[p.role])return;
+      if(p.role==='archer'){
+        const archer=towerPosts.position(s,p)||p;
+        // The rider's trigger is offset 0.05 world units toward the horse's tail.
+        const dx=(s.player.x-archer.x)/WORLD_UNIT-.05*(s.player.dir||1);
+        const gapX=Math.max(0,Math.abs(dx)-.37-.165);
+        const bottom=(archer.y||0)/WORLD_UNIT,kingY=(s.player.y||0)/WORLD_UNIT;
+        const gapY=Math.max(0,bottom-kingY-1.18,kingY+.04-bottom-.64);
+        if(gapX*gapX+gapY*gapY>.02*.02)return;
+      }else if(Math.abs(s.player.x-p.x)>=31)return;
+      const now=this.previousFrameClock===undefined?s.elapsed:s.frameClock;
+      p.taxOffer={next:now+.4,left:null};
     }
     advanceResidentTaxes(now) {
       // Each WaitForSeconds resumes at the first render frame beyond its deadline.
@@ -1534,20 +1566,12 @@
     }
     economyTick(dt) {
       const s=this.state;
+      this.checkChestContacts();
       s.economyScan=(s.economyScan||0)-dt;
       if (s.economyScan>0) return;
       s.economyScan=.25;
       const elapsed=s.elapsed;
       for(const b of s.sites) {
-        if(b.kind==='camp' && s.tax && Math.abs(s.player.x-b.x-1.5*WORLD_UNIT)<30) {
-          this.startChestSpill(b.x+1.5*WORLD_UNIT,s.tax);
-          s.tax=0;
-        }
-        if(b.kind==='chest' && b.level && Math.abs(s.player.x-b.x)<30) {
-          b.level=0;
-          this.startChestSpill(b.x,8);
-          this.say('林中宝箱打开了。');
-        }
         if(b.kind==='village' && b.clearAt && elapsed>=b.clearAt) {b.level=0;b.cleared=true;b.clearAt=0;}
         if(b.kind==='farm' && b.level && elapsed>=(b.checkFieldsAt||0)) {
           b.checkFieldsAt=elapsed+10;
@@ -1578,13 +1602,15 @@
       this.collectFieldCoin(coin,p);
       const capacity=residentCoinCapacity[p.role]??(p.role==='knight'?8:1);
       p.held=Math.min(capacity,(p.held??0)+1);
+      if(p.role==='knight')p.rallyAt=this.state.elapsed;
     }
     replaceResidentRole(p,role) {
       // The replacement prefab receives the old balance through Wallet.set_coins.
       // The old wallet's in-progress tax coroutine belongs to the destroyed actor.
       p.role=role;
       delete p.peasantOrder;
-      delete p.wildlifeScan;delete p.archerFlee;
+      delete p.duckScanAt;delete p.ducking;
+      delete p.wildlifeScan;delete p.coinScan;delete p.enemyScan;delete p.archerFlee;
       if(role==='archer')this.startWildlifeScan(p);
       delete p.fieldOrder;delete p.huntTarget;delete p.fieldStep;delete p.coinFollow;delete p.coinReached;
         delete p.wandering;delete p.finishedWander;delete p.wanderRestUntil;delete p.wanderAt;
@@ -1607,22 +1633,58 @@
       target.stock--;this.replaceResidentRole(p,TOOLS[target.kind].role);p.timer=0;p.side=target.side||p.side;
       if(p.role==='archer' || p.role==='builder') this.noteTutorial(p.role);
       if(p.role==='knight'){
-        if(target.shieldSlot)p.shieldId=target.id;
+        if(target.shieldSlot){
+          p.shieldId=target.id;delete target.shieldBroken;target.bannerRaisedAt=s.frameClock??s.elapsed;
+        }
         p.rank=s.people.filter(other=>other.role==='knight' && other.side===p.side).length-1;
         p.timer=0;
       }
       if (p.role === 'archer') {
         this.recordEvent('archer');
-        const offset=p.x-this.center;
-        p.side=Math.abs(offset)<10*WORLD_UNIT ? (this.random()<.5?-1:1) : Math.sign(offset);
+        p.side=0;
       }
       p.task=null;
       if(p.role==='builder')this.refreshBuilderOrders();
       if(p.role==='farmer'){p.plotId=null;this.assignFarmers();}
     }
-    startChestSpill(x,count) {
+    checkChestContacts() {
+      const s=this.state,now=s.frameClock??s.elapsed;
+      for(const site of s.sites){
+        if(site.kind!=='camp' && site.kind!=='chest')continue;
+        if(site.chestEmptyAt!==undefined && now>=site.chestEmptyAt+11){
+          delete site.chestOpenedAt;delete site.chestEmptyAt;
+        }
+        const camp=site.kind==='camp';
+        const count=camp?s.tax:site.level?(site.chestCoins??8):0;
+        if(!count)continue;
+        const x=site.x+(camp?1.5*WORLD_UNIT:0);
+        const rider=s.player.x-.05*(s.player.dir||1)*WORLD_UNIT;
+        if(Math.abs(rider-x)>.87*WORLD_UNIT)continue;
+        if(camp)s.tax=0;
+        else {site.level=0;delete site.chestCoins;this.say('林中宝箱打开了。');}
+        site.chestOpenedAt=now;delete site.chestEmptyAt;
+        (s.chestSpills??=[]).push({siteId:site.id,x,count,next:now+.4});
+      }
+    }
+    advanceChestSpills(now) {
       const s=this.state;
-      (s.chestSpills??=[]).push({x,count,next:s.elapsed+.4});
+      if(!s.chestSpills?.length)return;
+      for(const spill of s.chestSpills){
+        if(spill.siteId==null || now<=spill.next+1e-8)continue;
+        // Unity resumes a wait on a rendered frame. Contents decrement after the
+        // post-drop wait, so a menu save made during it still owns that coin.
+        if(spill.released && --spill.count===0){
+          const site=s.sites.find(b=>b.id===spill.siteId);
+          if(site)site.chestEmptyAt=now;
+          continue;
+        }
+        this.dropChestCoin(spill.x);spill.released=true;spill.next=now+.1;
+      }
+      s.chestSpills=s.chestSpills.filter(spill=>spill.count>0);
+    }
+    dropChestCoin(x) {
+      const c=this.coin(x,(this.random()-.5)*6*WORLD_UNIT,.7,false,.25*WORLD_UNIT,3*WORLD_UNIT);
+      c.nobodyUntil=.7;c.royalClaimUntil=5.7;
     }
     collectFieldCoin(c,wallet){
       c.taken=true;
@@ -1654,9 +1716,8 @@
         s.coinPickups=s.coinPickups.filter(f=>f.elapsed<f.duration);
       }
       if(s.chestSpills?.length){
-        for(const spill of s.chestSpills)if(s.elapsed>=spill.next){
-          const c=this.coin(spill.x,(this.random()-.5)*6*WORLD_UNIT,.7,false,.25*WORLD_UNIT,3*WORLD_UNIT);
-          c.nobodyUntil=.7;c.royalClaimUntil=5.7;spill.next+=.1;spill.count--;
+        for(const spill of s.chestSpills)if(spill.siteId==null && s.elapsed>=spill.next){
+          this.dropChestCoin(spill.x);spill.next+=.1;spill.count--;
         }
         s.chestSpills=s.chestSpills.filter(spill=>spill.count>0);
       }

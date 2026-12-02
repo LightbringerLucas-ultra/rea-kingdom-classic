@@ -5,6 +5,25 @@
   const round = Math.round;
   const hash = n => { const h = Math.sin(n * 127.1 + 311.7) * 43758.5453; return h - Math.floor(h); };
   const between = (n, a, b) => Math.max(a, Math.min(b, n));
+  let ambientMatrix,previousAmbient;
+  function ambientFilter(rgb){
+    if(!ambientMatrix){
+      const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+      svg.setAttribute('width','0');svg.setAttribute('height','0');svg.style.position='absolute';
+      svg.setAttribute('aria-hidden','true');
+      const filter=document.createElementNS(ns,'filter');filter.id='classic-surface-ambient';
+      filter.setAttribute('color-interpolation-filters','sRGB');
+      ambientMatrix=document.createElementNS(ns,'feColorMatrix');
+      filter.append(ambientMatrix);svg.append(filter);document.body.append(svg);
+    }
+    const values=rgb.slice(0,3).map(n=>n.toFixed(5));
+    const key=values.join(',');
+    if(previousAmbient!==key){
+      ambientMatrix.setAttribute('values',values[0]+' 0 0 0 0 0 '+values[1]+' 0 0 0 0 0 '+values[2]+' 0 0 0 0 0 1 0');
+      previousAmbient=key;
+    }
+    return 'url(#classic-surface-ambient)';
+  }
   const pricePixel=n=>Math.round(n*.8)/.8;
   function priceOpacity(view,site,tx,clock) {
     let mark=view.priceMark;
@@ -118,10 +137,14 @@
     }
   }
   function sky(g, w, ground, camera, p, time, sec, light, state) {
-    const skyShade = g.createLinearGradient(0, 0, 0, ground*.93);
+    // The sky spans world heights 0 through 6. The road is at height 0.875.
+    const skyBottom = light ? ground + .875 * 40 : ground + 1;
+    const skyTop = light ? skyBottom - 6 * 40 : 0;
+    const skyShade = g.createLinearGradient(0, skyTop, 0, light ? skyBottom : ground*.93);
     const color=c=>'rgb('+c.slice(0,3).map(v=>Math.round(v*255)).join(',')+')';
     skyShade.addColorStop(0,light?color(light.skyTopColor):p[0]);skyShade.addColorStop(1,light?color(light.skyBottomColor):p[1]);
-    g.fillStyle = skyShade; g.fillRect(0, 0, w, ground+1);
+    const skyWidth=light?16*40:w;
+    g.fillStyle = skyShade; g.fillRect((w-skyWidth)/2,skyTop,skyWidth,skyBottom-skyTop);
     const darkness=light?light.stars:between((Math.abs(time-.31)-.19)*4.6,0,1);
     if (darkness > .02) {
       g.globalAlpha = darkness*.8;
@@ -533,10 +556,88 @@
     }
     g.restore();
   }
+  const rainFrames=new Map();
+  function rainStreak(length,slant,far,rgb){
+    const dx=Math.round(slant*(length-1)),key=[length,dx,far,...rgb].join(',');
+    let image=rainFrames.get(key);
+    if(image)return image;
+    if(rainFrames.size>=384)rainFrames.clear();
+    image=document.createElement('canvas');image.width=Math.abs(dx)+1;image.height=length;
+    const ctx=image.getContext('2d'),data=ctx.createImageData(image.width,length);
+    const opacity=far?.35:.75;
+    for(let y=0;y<length;y++){
+      const v=(y+.5)/length,x=Math.round(dx*y/Math.max(1,length-1))-Math.min(0,dx),i=(y*image.width+x)*4;
+      data.data[i]=rgb[0];data.data[i+1]=rgb[1];data.data[i+2]=rgb[2];data.data[i+3]=255*opacity*Math.min(1,v/.7);
+    }
+    ctx.putImageData(data,0,0);rainFrames.set(key,image);return image;
+  }
+  const rainParticles=Array.from({length:256},(_,i)=>({
+    scatter:hash(i*7+23),height:hash(i*7+11),life:hash(i*7+19),phase:hash(i*7+7)
+  }));
+  function rainLayer(g,w,ground,cam,t,light,far,raw=false,motion=light.wind*.54){
+    const active=128-Math.round(128*(1-light.rain)),spread=far?10:12,speed=far?14:20;
+    const tint=far?[.596,.596,.624]:[.612,.612,.612];
+    const rgb=tint.map((v,i)=>Math.round(255*v*(raw?1:light.ambientColor[i])));
+    const slant=20*motion/speed;
+    const eye=cam+w/2,eyeUnit=eye/40;
+    const tile=2*spread;
+    for(let i=128-active;i<128;i++){
+      const p=rainParticles[i+(far?128:0)],life=far?.6:.3+.15*p.life;
+      // Near emitters schedule 128 slots over the maximum lifetime. Shorter
+      // randomly assigned lifetimes leave their slot dormant before rebirth.
+      const period=far?.6:.45,age=((t/period+p.phase)%1)*period;
+      if(age>=life)continue;
+      // The native stretch renderer follows the fall velocity over several frames.
+      const length=Math.max(1,Math.round((far?12:46)*(1-Math.exp(-10*age))));
+      const x=(p.scatter*tile+speed*slant*age-eyeUnit)%tile;
+      const centreX=w/2+40*(x+tile-Math.floor((x+tile+spread)/tile)*tile);
+      const worldY=6.52+(far?2+p.height:.5*p.height)-speed*age;
+      const bottom=Math.round((ground+(.875-worldY)*40)*.8+length/2);
+      if(bottom<=0 || bottom-length>ground*.8+55 || centreX< -65 || centreX>w+65)continue;
+      const image=rainStreak(length,slant,far,rgb);
+      const left=Math.round(centreX*.8)-(slant>0?image.width-1:0);
+      g.drawImage(image,left/.8,(bottom-length)/.8,image.width/.8,length/.8);
+    }
+  }
+  function drawWeather(g,weather,w,ground,cam,t,light,plane,state){
+    if(light){
+      if(light.rain<=.1)return;
+      g.save();g.imageSmoothingEnabled=false;
+      const motion=state&&globalThis.classicWind?classicWind.sample(state,t,light.wind):light.wind*.54;
+      if(plane!=='near')rainLayer(g,w,ground,cam,t,light,true,plane==='far',motion);
+      if(plane!=='far')rainLayer(g,w,ground,cam,t,light,false,false,motion);
+      g.restore();return;
+    }
+    if(!weather||weather==='clear')return;
+    const rain=weather==='rain'||weather==='storm';
+    g.save();
+    if(rain||weather==='cloud'){
+      const veil=g.createLinearGradient(0,0,0,ground);
+      veil.addColorStop(0,'rgba(51,69,84,.19)');
+      veil.addColorStop(.68,'rgba(51,69,84,.13)');
+      veil.addColorStop(1,'rgba(51,69,84,0)');
+      g.fillStyle=veil;
+      g.fillRect(0,0,w,ground);
+    }
+    if(rain||weather==='wind'||weather==='autumn'){
+      const count=rain?(weather==='storm'?100:55):12;
+      for(let i=0;i<count;i++){
+        const x=(hash(i+18)*w+t*(rain?-27:18)-cam*.15)%(w+10);
+        const y=(hash(i+33)*ground+t*(rain?123:9))%ground;
+        if(rain)g.globalAlpha=between((ground-y)/Math.min(64,ground),.18,.65);
+        box(g,x<0?x+w+10:x,y,rain?1:3,rain?4:1,rain?'#acbac1':'#bd9a67');
+      }
+    }
+    g.restore();
+  }
   function draw(canvas,s,dt=.016,selected=null,followEnding=false,creditsCameraX=null){
     if(!canvas||!s||!s.player)return;
     let view=views.get(canvas);
-    if(!view){view={g:canvas.getContext('2d'),camera:null,lastPlayer:s.player.x,walk:0,anim:0};views.set(canvas,view);}
+    if(!view||view.state!==s){
+      view?.water?.gpu?.dispose();
+      view={state:s,g:canvas.getContext('2d'),camera:null,lastPlayer:s.player.x,walk:0,anim:0};
+      views.set(canvas,view);
+    }
     const bounds=canvas.getBoundingClientRect();
     const cssW=bounds.width||960,cssH=bounds.height||450;
     const scale=globalThis.classicViewportZoom(cssW,cssH);
@@ -559,10 +660,15 @@
     g.imageSmoothingEnabled=false;g.globalAlpha=1;
     const light=globalThis.classicLightAt?.(s,cam+w*.5);
     const ambient=light?.ambientColor;
+    if(light)globalThis.classicWind?.sample(s,t,light.wind);
+    const campSite=s.sites?.find(q=>q.kind==='camp');
+    const settlementLighting=light && campSite?.level>0 && s.sites.some(q=>
+      (q.kind==='camp' && q.level===1 || q.kind==='hammer' || q.kind==='bow') && visible(q.x));
     const torchlit=ambient && .299*ambient[0]+.587*ambient[1]+.114*ambient[2]<.5 && globalThis.classicRiderLight;
-    const brightness=ambient?Math.max(.12,Math.pow(.213*ambient[0]+.715*ambient[1]+.072*ambient[2],.74)):1;
     let flame=torchlit && globalThis.localClassicTorchPose?.(s.player.x-cam,ground,s.player,t,view.walk>0);
-    g.clearRect(0,0,w,h);
+    // The reference camera clears to opaque black outside the sky quad. Keep
+    // additive celestial glows premultiplied over that colour in reflections.
+    g.fillStyle='#000';g.fillRect(0,0,w,h);
     sky(g,w,ground,cam,pal,time,t,light,s);
     if(light){
       view.sky??=document.createElement('canvas');
@@ -570,17 +676,29 @@
       const skyCtx=view.sky.getContext('2d');
       skyCtx.clearRect(0,0,nativeW,nativeH);skyCtx.drawImage(canvas,0,0);
       g.clearRect(0,0,w,h);
-      globalThis.drawClassicLandscape?.(g,cam,w,ground,s,[0,1,2,3]);
+      globalThis.drawClassicLandscape?.(g,cam,w,ground,s,[0,1,2,3],null,light.treeCurtainColor);
       globalThis.drawClassicAtmosphere?.(g,w,ground,cam+w/2,t,light,s,'rear',flame,view);
+      drawWeather(g,null,w,ground,cam,t,light,'far',s);
     }
     globalThis.drawClassicOpeningTitle?.(g,s,cam,ground,w);
+    if(settlementLighting){
+      const back=view.sky.getContext('2d');
+      back.save();back.filter=ambientFilter(ambient);back.drawImage(canvas,0,0);back.restore();
+      g.clearRect(0,0,w,h);
+    }
     groundStrip(g,w,ground,cam,pal);
     globalThis.drawClassicLandscape?.(g,cam,w,ground,s,[4]);
-    globalThis.drawClassicGrass?.(g,s,cam,ground,w);
-    if(torchlit){
+    globalThis.drawClassicGrass?.(g,s,cam,ground,w,light);
+    if(settlementLighting){
+      const road=view.roadAlbedo??=document.createElement('canvas');
+      if(road.width!==nativeW || road.height!==nativeH){road.width=nativeW;road.height=nativeH;}
+      const roadCtx=road.getContext('2d');
+      roadCtx.clearRect(0,0,nativeW,nativeH);roadCtx.drawImage(canvas,0,0);
+      g.clearRect(0,0,w,h);
+    }else if(torchlit){
       // The terrain and distant scenery lie outside the actor's lit surface.
       const skyCtx=view.sky.getContext('2d');
-      skyCtx.save();skyCtx.filter='brightness('+brightness+')';skyCtx.drawImage(canvas,0,0);skyCtx.restore();
+      skyCtx.save();skyCtx.filter=ambientFilter(ambient);skyCtx.drawImage(canvas,0,0);skyCtx.restore();
       g.clearRect(0,0,w,h);
     }
     if(light)globalThis.classicFire?.begin(g,view);
@@ -592,7 +710,7 @@
       gate.x=xx;gate.open=s.waves.some(w=>w.x===xx);
       globalThis.localClassicSite?.(g,gate,round(xx-cam),ground,t,s,0);
     }
-    const campLevel=(s.sites||[]).find(site=>site.kind==='camp')?.level||0;
+    const campLevel=campSite?.level||0;
     const treeParts=globalThis.classicForest?.ready() ? globalThis.classicForest.visible(s,cam,w) : null;
     const actorDepth=s.player.z ?? 1.005;
     if(treeParts)globalThis.classicForest.draw(g,treeParts.filter(part=>part.z>actorDepth),cam,ground+35);
@@ -607,9 +725,12 @@
       const px=q.kind==='catapult'&&Number.isFinite(q.unitX)&&q.unitX!==0?q.unitX:q.x;
       if(visible(px) || q.kind==='camp' && px>=cam-400 && px<=cam+w+400)buildSite(g,q,round(px-cam),ground,t,s,campLevel);
     }
+    for(const wreck of s.siegeWrecks||[])if(visible(wreck.x))
+      globalThis.drawClassicSiegeWreck?.(g,wreck,round(wreck.x-cam),ground);
     for(const rock of s.looseStones||[])if(visible(rock.x)){
       globalThis.drawClassicProjectile(g,'boulder_'+(rock.variant??0),rock.x-cam,ground-5);
     }
+    globalThis.drawClassicFallenActors?.(g,s,cam,ground,visible,true);
     for(const a of s.animals||[])if(visible(a.x))animal(g,a.x-cam,ground,a,t);
     for(const a of s.tools||[])if(visible(a.x)&&a.stock>0){
       const y=ground-(a.y||0);
@@ -630,6 +751,7 @@
       if(post)person(g,post.x-cam,ground-post.y,a,t);
       else person(g,a.x-cam,ground,a,t);
     }
+    globalThis.drawClassicFallenActors?.(g,s,cam,ground,visible,false);
     for(const e of s.enemies||[])if(visible(e.x)){
       beast(g,e.x-cam,ground,e,t);
       (e.captives||[]).forEach((id,i)=>{
@@ -638,14 +760,22 @@
       });
     }
     monarch(g,s.player.x-cam,ground,s.player,t,view.walk>0,true,ambient,torchlit?pose=>{flame=pose;}:null);
-    if(s.player.grazing || s.player.exhausted){
+    globalThis.classicBirds?.draw(g,s,cam,ground,visible);
+    if(s.player.grazing){
       const xx=s.player.x-cam+s.player.dir*24;
-      for(let i=0;i<3;i++)box(g,xx+s.player.dir*(i*2),ground-(s.player.grazing?3:24)-((t*7+i*3)%7),2,1,s.player.grazing?'#aac37b':'#d4d1b6');
+      for(let i=0;i<3;i++)box(g,xx+s.player.dir*(i*2),ground-3-((t*7+i*3)%7),2,1,'#aac37b');
     }
     if(light){
       const skyCtx=view.sky.getContext('2d');
-      skyCtx.save();skyCtx.filter='brightness('+brightness+')';
+      const lamps=globalThis.classicFire?.lights(g)||[];
+      if(settlementLighting){
+        skyCtx.save();skyCtx.filter=ambientFilter(ambient);
+        skyCtx.drawImage(view.roadAlbedo,0,0);skyCtx.restore();
+        globalThis.classicRiderLight?.addBuildings(skyCtx,view.roadAlbedo,view,s,lamps,0,ambient);
+      }
+      skyCtx.save();skyCtx.filter=ambientFilter(ambient);
       skyCtx.drawImage(canvas,0,0);skyCtx.restore();
+      if(settlementLighting)globalThis.classicRiderLight?.addBuildings(skyCtx,canvas,view,s,lamps,1,ambient);
       if(flame)globalThis.classicRiderLight.add(skyCtx,canvas,view,flame,t,s);
       g.drawImage(view.sky,0,0,w,h);
       globalThis.classicFire?.finish(g);
@@ -653,7 +783,7 @@
     }
     if(treeParts){
       g.save();
-      if(light)g.filter='brightness('+brightness+')';
+      if(light)g.filter=ambientFilter(ambient);
       globalThis.classicForest.draw(g,treeParts.filter(part=>part.z<=actorDepth),cam,ground+35);
       g.restore();
     }
@@ -700,11 +830,6 @@
         }else view.finishingPrice=null;
       }else view.finishingPrice=null;
     }
-    if(s.travel){
-      const xx=s.travel.cursorX-cam;
-      poly(g,[xx-4,ground-13,xx+4,ground-13,xx,ground-7],'#b6f2da');
-      box(g,xx-5,ground,11,1,'#b6f2da');
-    }
     for(const c of s.coins||[])if(visible(c.x)){
       const refund=c.friendlyClaimedByRider;
       const x=refund?pricePixel(c.x-cam):c.x-cam;
@@ -737,7 +862,7 @@
     }
     for(const a of s.shots||[])if(visible(a.x)){
       const x=a.x-cam,y=ground-(a.y||0);
-      if(a.kind==='stone'||a.kind==='hostileStone')globalThis.drawClassicProjectile(g,'boulder_'+(a.id%2),x,y);
+      if(a.kind==='stone'||a.kind==='hostileStone')globalThis.drawClassicProjectile(g,'boulder_'+(a.variant??a.id%2),x,y);
       else globalThis.drawClassicProjectile(g,'arrow',x,y,a.impactAngle===undefined?Math.atan2(-a.vy,a.vx):-a.impactAngle);
     }
     const crown=s.crown||s.returningCrown;
@@ -750,7 +875,7 @@
     }
     // Darken only the playable plane; torches and their reflections stay warm.
     const shade=time<.12?.09*(1-time/.12):between((time-.56)/.20,0,1)*between((1.03-time)/.11,0,1)*.31;
-    if(shade>0){
+    if(!light && shade>0){
       const evening=g.createLinearGradient(0,ground-115,0,ground-20);
       evening.addColorStop(0,'rgba(22,30,57,0)');evening.addColorStop(1,'rgba(22,30,57,'+shade+')');
       g.fillStyle=evening;g.fillRect(0,ground-115,w,123);
@@ -758,31 +883,25 @@
     if(time>=.595||time<.1){
       for(const q of s.sites||[]){
         if(!visible(q.x))continue;
-        if(q.kind==='camp'&&q.level>0)glow(g,q.x-cam,ground-13,20);
+        if(q.kind==='camp'&&q.level>0&&!(settlementLighting&&q.level===1))glow(g,q.x-cam,ground-13,20);
         else if(q.kind==='village'&&!q.cleared)glow(g,q.x-cam,ground-13,12);
       }
     }
     const weather=s.weatherProfile?.[{dawn:0,day:1,dusk:2,night:3}[s.phase]];
-    if(weather && weather!=='clear'){
-      g.save();
-      const rain=weather==='rain' || weather==='storm';
-      if(rain || weather==='cloud') {g.fillStyle='rgba(51,69,84,.19)';g.fillRect(0,0,w,ground);}
-      if(rain || weather==='wind' || weather==='autumn'){
-        const count=rain?(weather==='storm'?100:55):12;
-        for(let i=0;i<count;i++){
-          const xx=(hash(i+18)*w+t*(rain?-27:18)-cam*.15)%(w+10);
-          const yy=(hash(i+33)*ground+t*(rain?123:9))%ground;
-          box(g,xx<0?xx+w+10:xx,yy,rain?1:3,rain?4:1,rain?'#acbac1':'#bd9a67');
-        }
-      }
-      g.restore();
-    }
+    if(!light)drawWeather(g,weather,w,ground,cam,t);
     if(light)classicWaterSurface.draw(g,canvas,view,cam+w*.5,t,light,s);
     g.save();
     globalThis.drawClassicLandscape?.(g,cam,w,ground,s,[5,6],light?.ambientColor);
     g.restore();
+    if(light)drawWeather(g,weather,w,ground,cam,t,light,'near',s);
     if(light)globalThis.drawClassicAtmosphere?.(g,w,ground,cam+w/2,t,light,s,'front');
     classicWaterSurface.capture(canvas,view);
+    if(s.travel){view.lastTravel=s.travel;view.travelSeenAt=t;}
+    if(view.lastTravel){
+      const closing=Math.max(0,t-view.travelSeenAt);
+      if(closing>=1.6)view.lastTravel=null;
+      else globalThis.drawTravelAperture(g,view.lastTravel,cam,ground,closing,dt);
+    }
     const barY=Math.max(0,(h-6.75*40)/2),barX=Math.max(0,(w-16*40)/2);
     g.fillStyle='#000';
     if(barY){g.fillRect(0,0,w,barY);g.fillRect(0,h-barY,w,barY);}
@@ -805,5 +924,5 @@
       g.globalAlpha=bag.closed;item(g,'bagClosed',bx,by,t);g.restore();
     }
   }
-  window.KingdomArt={draw};
+  window.KingdomArt={draw,drawWeather};
 })();

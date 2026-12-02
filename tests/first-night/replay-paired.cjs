@@ -53,5 +53,5 @@ assert.deepEqual(native.runs.map(r=>r.archerTaxKingReceipts.length),[0,0,10]);
 const out={learningSeed:seed,notes:'三组均以原版新局使用的地图种子开局，逐帧重放相同的338次按键。第一组自行生成全部场景；第二组对齐原机十枚开场金币的横向位置；第三组进一步采用实测的骑手林地边界。动物、居民和后续钱包均独立演算。',
   runs:['new-game','recorded-coins','recorded-coins-and-rider-edges'].map(mode=>run(reference,mode))};
 if(process.argv[3])fs.writeFileSync(path.resolve(process.argv[3]),JSON.stringify(out,null,2)+'\n');
-else assert.deepEqual(out,require('./固定种子首夜学习版.json'));
+else assert.deepEqual(out,require('./固定种子首夜学习版-追币交税.json'));
 for(const r of out.runs)console.log(r.mode,r.firstBow,r.second,r.archerTaxOffers);

@@ -11,6 +11,7 @@ function fixture(paused) {
   s.player.x=shop.x;s.player.coins=5;
   const a=g.person('archer',shop.x+14*U,1);
   const c=g.coin(a.x+2*U,0,0,false,.15*U,0);c.hunt=true;
+  a.coinScan.last=s.elapsed-1;
   g.marchPerson(a,.02);
   const slot=c.poolSlot,id=c.id;
   assert.equal(a.coinFollow,slot);
@@ -73,10 +74,14 @@ for(const paused of [true,false]){
   const {g}=fixture(false),a=g.state.people[0];
   const coin=g.coin(a.x+U,0,0,false,0,0);coin.hunt=true;
   const save=JSON.parse(g.save());delete save.coinPool;
+  for(const person of save.people)delete person.coinScan;
   for(const item of save.coins)delete item.poolSlot;
   for(const f of save.coinPickups||[])delete f.poolSlot;
   const copy=Game.load(save),who=copy.state.people[0];
-  copy.marchPerson(who,dt);assert(who.coinFollow>0);
+  for(let tick=0;tick<=native.rate && !who.coinFollow;tick++){
+    copy.state.elapsed+=dt;copy.marchPerson(who,dt);
+  }
+  assert(who.coinFollow>0);
   assert(copy.state.coins.some(c=>c.id===coin.id && c.poolSlot===who.coinFollow));
 }
 console.log('通过兔币回收复用为付款悬币及退款、追踪中断与继续、三个存档位置和旧档。');

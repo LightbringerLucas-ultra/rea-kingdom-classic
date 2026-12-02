@@ -9,10 +9,12 @@ require('./generated-tree-art.cjs');
 require('./background-trees.cjs');
 require('./panorama.cjs');
 require('./开场金币/verify.cjs');
+require('./首夜逐笔收支/hunting-income.cjs');
 for(const suite of ['observed-map','tutorial','original-route','payable-range','monarch','purse','world-coins','appearance','commerce','economy','worker-slots','rural','fauna','shrines','combat','arrow-crossings','rally','expedition','waves','raid-clock','achievements','scenery','landmarks','scene-light','dawn-display','water-surface']) {
   require('./'+suite+'.cjs');
 }
 require('./atmosphere.cjs');
+require('./building-motion.cjs');
 require('./crown-flight.cjs');
 require('./rider-motion.cjs');
 require('./rider-rear.cjs');
@@ -50,6 +52,9 @@ require('./resident-tax-clock.cjs');
 require('./raider-march.cjs');
 require('./resident-tax-interruption.cjs');
 require('./resident-income.cjs');
+require('./archer-coin-scanner.cjs');
+require('./archer-enemy-scanner.cjs');
+require('./archer-tax-contact.cjs');
 require('./archer-sides.cjs');
 require('./archer-travel.cjs');
 require('./coin-pool-tracking.cjs');

@@ -73,9 +73,9 @@
   globalThis.drawClassicAtmosphere=function(g,w,ground,eye,now,light,world,pass,flame,view){
     const bank=update(g,eye,now,light,world),front=pass==='front',kind=front?'fog':'mist';
     const def=layers[kind],ambient=light.ambientColor;
-    // The existing scene compositor applies this factor to everything behind the actor plane.
-    const group=front?1:Math.max(.12,Math.pow(.213*ambient[0]+.715*ambient[1]+.072*ambient[2],.74));
-    const lit=color=>color.map((v,i)=>i<3?Math.min(1,v*ambient[i]/group):v);
+    // The rear atmosphere receives the same RGB ambient pass as the terrain.
+    const group=front?[1,1,1]:ambient;
+    const lit=color=>front?color.map((v,i)=>i<3?v*ambient[i]:v):color;
     const ink=lit(light[kind+'Color']),haze=front?null:lit(light.hazeColor);
     const riderLamp=!front && flame && [light.hazeColor,ambient,group,view,flame,now,world];
     const ordered=bank.items.filter(item=>item.kind===kind);

@@ -5,7 +5,7 @@ const crypto = require('node:crypto');
 const assert = require('node:assert/strict');
 const hash = x => crypto.createHash('sha256').update(x).digest('hex');
 
-function capture(root, keys, sources) {
+function capture(root, keys, sources, huntCoins) {
   for (const [name, expected] of Object.entries(sources)) {
     assert.equal(hash(fs.readFileSync(path.join(root, name))), expected, name);
   }
@@ -29,6 +29,10 @@ function capture(root, keys, sources) {
   Object.defineProperty(king, 'coins', {
     enumerable:true, configurable:true, get:() => held,
     set(value) {
+      if (huntCoins && lastRoyalPickup?.kind === 'hunt') {
+        Object.assign(huntCoins.get(lastRoyalPickup.coin), {before:held, after:value});
+        if (value === held) lastRoyalPickup = null;
+      }
       if (held !== value) {
         let cause = value > held ? lastRoyalPickup : context;
         if (!cause && value < held) {
@@ -62,6 +66,7 @@ function capture(root, keys, sources) {
       fallen.add(target.id);
       for (const coin of state.coins.filter(c => c.hunt && !quarry.has(c.id) && c.age === 0 && c.x === target.x)) {
         quarry.set(coin.id, [f, target.kind, target.id]);
+        huntCoins?.set(coin.id, {dropFrame:f, prey:target.kind, fate:'on-field'});
       }
     }
     return run(event, ...args);
@@ -70,6 +75,7 @@ function capture(root, keys, sources) {
     const coin = snapshot(c);
     const entry = { f, who:person === king ? 'king' : person.id, role:person === king ? 'king' : person.role, ...coin };
     pickups.push(entry);
+    if (huntCoins && c.hunt) Object.assign(huntCoins.get(c.id), {pickupFrame:f, fate:entry.role});
     if (person === king) {
       lastRoyalPickup = { kind:coin.payer ? 'tax' : coin.opening ? 'opening' : coin.hunt ? 'hunt' : coin.refund ? 'refund' : 'other-pickup',
         coin:coin.id, payer:coin.payer };
@@ -77,6 +83,21 @@ function capture(root, keys, sources) {
     } else if ([32,33].includes(person.id)) receipts.push(entry);
     return run(c, person);
   });
+  if (huntCoins) {
+    watch('receiveResidentCoin', (run, coin, resident) => {
+      const before = resident.held || 0;
+      const result = run(coin, resident);
+      if (coin.hunt) Object.assign(huntCoins.get(coin.id), {before, after:resident.held});
+      return result;
+    });
+    watch('recycleCoinSlot', (run, coin, ...rest) => {
+      const observed = coin?.hunt && huntCoins.get(coin.id);
+      if (observed?.fate === 'on-field' && coin.taken && coin.age > 121 + (coin.initialLock ?? 0)) {
+        Object.assign(observed, {fate:'expired', expiredFrame:f});
+      }
+      return run(coin, ...rest);
+    });
+  }
   watch('offerResidentTaxes', (run, p) => {
     const old = p.taxOffer, result = run(p);
     if (!old && p.taxOffer) offers.push({f, who:p.id, role:p.role, held:p.held});
@@ -120,6 +141,11 @@ function capture(root, keys, sources) {
     return {...t, disposition:pickup ? [pickup.f, pickup.who, pickup.role] : raiderGains.get(t.coin) ??
       [null, coin ? 'on-field' : 'unobserved']};
   });
+  if (huntCoins) {
+    for (const [id, coin] of huntCoins) {
+      if (coin.fate === 'on-field' && !state.coins.some(c => c.id === id && !c.taken)) coin.fate = 'unobserved';
+    }
+  }
   return {royal, offers, receipts, taxFates, dawn:[f-1,king.coins], saveSHA256:hash(game.save())};
 }
 module.exports = { capture, hash };

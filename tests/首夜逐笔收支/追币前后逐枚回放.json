@@ -1,0 +1,431 @@
+{
+  "prior": {
+    "keyEdges": 338,
+    "keySHA256": "538ec89ba65a9920f5ea54f6c5d79e776f523bb631bf8563989605da156f8ae2",
+    "sourceSHA256": {
+      "game.js": "5d521770f13db681df130a0f0c14fc179a3db3accf44925ed1507b8f0c279298",
+      "combat.js": "633808509faf4eb1baf72dee73ad83cd85d7819baa185ac7ac977685da6f62db"
+    },
+    "dawn": [
+      8202,
+      6
+    ],
+    "coins": [
+      {
+        "dropFrame": 1514,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 1703,
+        "before": 1,
+        "after": 2
+      },
+      {
+        "dropFrame": 1651,
+        "prey": "deer",
+        "fate": "expired",
+        "expiredFrame": 5281
+      },
+      {
+        "dropFrame": 1651,
+        "prey": "deer",
+        "fate": "expired",
+        "expiredFrame": 5281
+      },
+      {
+        "dropFrame": 2360,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 2592,
+        "before": 7,
+        "after": 8
+      },
+      {
+        "dropFrame": 2533,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 2698,
+        "before": 8,
+        "after": 9
+      },
+      {
+        "dropFrame": 2722,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 2792,
+        "before": 9,
+        "after": 10
+      },
+      {
+        "dropFrame": 3268,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 3353,
+        "before": 10,
+        "after": 11
+      },
+      {
+        "dropFrame": 3982,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 3983,
+        "before": 11,
+        "after": 12
+      },
+      {
+        "dropFrame": 4736,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 4802,
+        "before": 12,
+        "after": 12
+      },
+      {
+        "dropFrame": 5486,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 5487,
+        "before": 12,
+        "after": 12
+      }
+    ],
+    "gitCommit": "298a51d4b83ad9fc393fe7a036fc133ad9a277b1"
+  },
+  "current": {
+    "keyEdges": 338,
+    "keySHA256": "538ec89ba65a9920f5ea54f6c5d79e776f523bb631bf8563989605da156f8ae2",
+    "sourceSHA256": {
+      "game.js": "ce72ca1229a3d95e92335bee560b3c6bf9a44a41197891fd8202774debbdc2c5",
+      "combat.js": "2e3da5ea05d8da4df18f146631ccd37ff062aaa13fb1a3ac1bd3b01eeb5d56de"
+    },
+    "dawn": [
+      8202,
+      0
+    ],
+    "coins": [
+      {
+        "dropFrame": 1552,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 1941,
+        "before": 1,
+        "after": 2
+      },
+      {
+        "dropFrame": 1900,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 1978,
+        "before": 2,
+        "after": 3
+      },
+      {
+        "dropFrame": 2398,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 2524,
+        "before": 3,
+        "after": 4
+      },
+      {
+        "dropFrame": 2495,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 2587,
+        "before": 4,
+        "after": 5
+      },
+      {
+        "dropFrame": 3216,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 3330,
+        "before": 5,
+        "after": 6
+      },
+      {
+        "dropFrame": 3475,
+        "prey": "deer",
+        "fate": "archer",
+        "pickupFrame": 3586,
+        "before": 7,
+        "after": 8
+      },
+      {
+        "dropFrame": 3475,
+        "prey": "deer",
+        "fate": "archer",
+        "pickupFrame": 3585,
+        "before": 6,
+        "after": 7
+      },
+      {
+        "dropFrame": 4182,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 4263,
+        "before": 8,
+        "after": 9
+      },
+      {
+        "dropFrame": 4447,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 4495,
+        "before": 9,
+        "after": 10
+      },
+      {
+        "dropFrame": 5175,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 5248,
+        "before": 10,
+        "after": 11
+      },
+      {
+        "dropFrame": 5920,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 5963,
+        "before": 11,
+        "after": 12
+      }
+    ]
+  },
+  "beforeVagrantCrouch": {
+    "keyEdges": 338,
+    "keySHA256": "538ec89ba65a9920f5ea54f6c5d79e776f523bb631bf8563989605da156f8ae2",
+    "sourceSHA256": {
+      "game.js": "2d2a073d90df4a958b27a65aaf3a485124c230688397bf579c16c1d73e1d804b",
+      "combat.js": "81929de1e0f423cc5bfed5d64d0a63446623f99c0f6bcca79f4aafde36fcef78"
+    },
+    "dawn": [
+      8202,
+      5
+    ],
+    "coins": [
+      {
+        "dropFrame": 1514,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 1754,
+        "before": 1,
+        "after": 2
+      },
+      {
+        "dropFrame": 1651,
+        "prey": "deer",
+        "fate": "archer",
+        "pickupFrame": 1760,
+        "before": 3,
+        "after": 4
+      },
+      {
+        "dropFrame": 1651,
+        "prey": "deer",
+        "fate": "archer",
+        "pickupFrame": 1756,
+        "before": 2,
+        "after": 3
+      },
+      {
+        "dropFrame": 1730,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 1837,
+        "before": 4,
+        "after": 5
+      },
+      {
+        "dropFrame": 2083,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 2150,
+        "before": 5,
+        "after": 6
+      },
+      {
+        "dropFrame": 2200,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 2201,
+        "before": 6,
+        "after": 7
+      },
+      {
+        "dropFrame": 3339,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 3503,
+        "before": 1,
+        "after": 2
+      },
+      {
+        "dropFrame": 3419,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 3870,
+        "before": 12,
+        "after": 12
+      },
+      {
+        "dropFrame": 3466,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 3622,
+        "before": 11,
+        "after": 12
+      },
+      {
+        "dropFrame": 3888,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 3983,
+        "before": 12,
+        "after": 12
+      },
+      {
+        "dropFrame": 4037,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 4422,
+        "before": 12,
+        "after": 12
+      },
+      {
+        "dropFrame": 4789,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 4838,
+        "before": 12,
+        "after": 12
+      },
+      {
+        "dropFrame": 5541,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 5779,
+        "before": 12,
+        "after": 12
+      }
+    ]
+  },
+  "beforeEnemyScan": {
+    "keyEdges": 338,
+    "keySHA256": "538ec89ba65a9920f5ea54f6c5d79e776f523bb631bf8563989605da156f8ae2",
+    "sourceSHA256": {
+      "game.js": "9733184d86494e5482878d4ca1fb9445c5c453652d353b7776ddfd3f35846868",
+      "combat.js": "d9c4918f0b1a517b298df4ee249d4d61768b294d50833296594a0677b543ecc5"
+    },
+    "dawn": [
+      8202,
+      4
+    ],
+    "coins": [
+      {
+        "dropFrame": 1514,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 1754,
+        "before": 1,
+        "after": 2
+      },
+      {
+        "dropFrame": 1651,
+        "prey": "deer",
+        "fate": "archer",
+        "pickupFrame": 1760,
+        "before": 3,
+        "after": 4
+      },
+      {
+        "dropFrame": 1651,
+        "prey": "deer",
+        "fate": "archer",
+        "pickupFrame": 1756,
+        "before": 2,
+        "after": 3
+      },
+      {
+        "dropFrame": 1730,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 1837,
+        "before": 4,
+        "after": 5
+      },
+      {
+        "dropFrame": 2083,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 2150,
+        "before": 5,
+        "after": 6
+      },
+      {
+        "dropFrame": 2200,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 2201,
+        "before": 6,
+        "after": 7
+      },
+      {
+        "dropFrame": 3339,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 3503,
+        "before": 1,
+        "after": 2
+      },
+      {
+        "dropFrame": 3419,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 3870,
+        "before": 12,
+        "after": 12
+      },
+      {
+        "dropFrame": 3466,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 3622,
+        "before": 11,
+        "after": 12
+      },
+      {
+        "dropFrame": 3888,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 3983,
+        "before": 12,
+        "after": 12
+      },
+      {
+        "dropFrame": 4037,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 4422,
+        "before": 12,
+        "after": 12
+      },
+      {
+        "dropFrame": 4789,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 4838,
+        "before": 12,
+        "after": 12
+      },
+      {
+        "dropFrame": 5541,
+        "prey": "rabbit",
+        "fate": "archer",
+        "pickupFrame": 5779,
+        "before": 12,
+        "after": 12
+      }
+    ]
+  }
+}

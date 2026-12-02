@@ -1,0 +1,36 @@
+'use strict';
+const assert=require('node:assert/strict');
+const Game=require('../game.js');
+const evidence=require('./original-archer-coin-scanner.json');
+const rows=evidence.rows.filter(row=>row.startsWith('scan-choice|')).map(row=>row.split('|'));
+const g=new Game('archer-coin-obstruction'),s=g.state;
+s.people=[];s.coins=[];
+const p=g.person('archer',g.center,1);
+const drop=distance=>g.coin(p.x+distance*40,0,0,false,0,0);
+let ordinary=drop(1.4);
+const wildlife=drop(2.4);wildlife.hunt=true;
+p.held=1;p.coinScan.last=-2;
+for(const [,sample,,time,,,kind,claims,count] of rows){
+  s.elapsed=Number(time);
+  if(sample==='ordinary-removed')ordinary.taken=true;
+  if(sample==='reentered-before-refresh')ordinary=drop(1.4);
+  const target=g.archerHuntCoin(p);
+  assert.equal(target?.id,claims==='True'?wildlife.id:undefined,sample);
+  assert.equal(p.coinScan.members.length,Number(count),sample);
+  assert.equal(p.coinScan.members.includes(ordinary.poolSlot),kind==='ordinary',sample);
+}
+ordinary.taken=true;
+wildlife.claim=p.id;
+assert.equal(g.archerHuntCoin(p),null,'a claimed coin cannot be claimed a second time');
+delete wildlife.claim;
+assert.equal(g.archerHuntCoin(p),wildlife);
+p.held=12;s.elapsed+=2;
+const old=p.coinScan.last;
+assert.equal(g.archerHuntCoin(p),null);
+assert.equal(p.coinScan.last,old,'a full wallet skips the scanner');
+const resumed=Game.load(g.save());
+assert.deepEqual(resumed.state.people[0].coinScan,p.coinScan);
+const menu=g.save(true);
+assert.equal(JSON.parse(menu).people[0].coinScan,undefined);
+assert.deepEqual(Game.load(menu,true).state.people[0].coinScan.members,[]);
+console.log('弓手追币的4次原机查询、普通币遮挡、1秒缓存、满袋和菜单读档通过。');

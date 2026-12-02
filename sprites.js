@@ -7,9 +7,71 @@
   atlas.src=(globalThis.classicAtlasURL?.('assets/actors.png') ?? 'assets/actors.png');
   const dyeMap=new Image();
   dyeMap.src=(globalThis.classicAtlasURL?.('assets/actor-dyes.png') ?? 'assets/actor-dyes.png');
+  const breathAtlas=new Image(),breathing=new WeakMap();
+  breathAtlas.src=(globalThis.classicAtlasURL?.('assets/horse-breath.png') ?? 'assets/horse-breath.png');
+  // Seven 12 Hz frames occupy the start of an 18-tick clip; the last frame is empty.
+  const breathFrames=[[0,2,2,19,-21],[2,3,3,19,-21],[5,4,4,19,-21],[9,5,5,20,-20],
+    [14,7,5,19,-20],[21,7,4,19,-20],[28,7,4,20,-21]];
+  function drawBreath(g,horse,time){
+    let clock=breathing.get(horse);
+    if(!clock && !horse.puff)return;
+    if(!clock){clock={active:false,start:-Infinity};breathing.set(horse,clock);}
+    if(horse.puff && (!clock.active || time<clock.start || time-clock.start>=1.5))clock.start=time;
+    clock.active=!!horse.puff;
+    const tick=Math.floor((time-clock.start)*12+1e-7),frame=breathFrames[tick];
+    if(!frame||!breathAtlas.complete||!breathAtlas.naturalWidth)return;
+    const [sx,w,h,x,y]=frame,scale=data.units/32;
+    g.drawImage(breathAtlas,sx,0,w,h,x*scale,y*scale,w*scale,h*scale);
+    globalThis.classicFire?.cover(g,breathAtlas,sx,0,w,h,x*scale,y*scale,w*scale,h*scale);
+  }
   const coloredFrames=new Map();
   const horseDyes={regular:['#d3d2c3','#be7250'],fast:['#65655c','#2f2c2a']};
   const clocks=new WeakMap();
+  // The native death animation keeps playing after loot and combat have resolved.
+  const fallenByState=new WeakMap();
+  const fallenKinds=new Set(['rabbit','deer','greed','masked','tough','floater','ogre','breeder','killer']);
+  globalThis.recordClassicActorDeath=function(state,target){
+    if(!fallenKinds.has(target.kind))return;
+    let bodies=fallenByState.get(state);
+    if(!bodies){bodies=[];fallenByState.set(state,bodies);}
+    const boss=target.kind==='breeder'||target.kind==='killer';
+    const body={kind:target.kind,x:target.x,y:target.y,dir:target.dir,hp:0,defeatedAt:state.elapsed,
+      boss,wildlife:target.kind==='rabbit'||target.kind==='deer'};
+    if(target.kind==='floater')body.fall={x:target.x,y:target.y??0,dx:target.vx||0,
+      dy:(target.flight?.vy||0)*data.units,lift:target.flight?.lift||0,tick:0};
+    bodies.push(body);
+  };
+  globalThis.drawClassicFallenActors=function(g,state,cam,ground,visible,wildlife){
+    const bodies=fallenByState.get(state);
+    if(!bodies)return;
+    for(let i=bodies.length-1;i>=0;i--){
+      const p=bodies[i];
+      // The native Animator enters Death on the first update following the hit.
+      // When a tab returns from suspension, keep the animation on the world clock.
+      if(p.poseAt==null && state.elapsed>p.defeatedAt)p.poseAt=Math.min(state.elapsed,p.defeatedAt+1/30);
+      const poseAge=state.elapsed-(p.poseAt??p.defeatedAt);
+      if(poseAge>=(p.boss?10:3)){bodies.splice(i,1);continue;}
+      if(p.wildlife!==wildlife)continue;
+      if(p.fall){
+        const fall=p.fall,targetTick=Math.floor((state.elapsed-p.defeatedAt)/.02);
+        const floor=(.22-.875)*data.units;
+        while(fall.tick<targetTick){
+          const thrust=fall.tick*.02<fall.lift?8:0;
+          fall.dy+=(thrust-4.5)*data.units*.02;
+          fall.y+=fall.dy*.02;fall.x+=fall.dx*.02;
+          if(fall.y<=floor){fall.y=floor;fall.dy=0;fall.dx*=.9;}
+          fall.tick++;
+        }
+        p.x=fall.x;p.y=fall.y;
+      }
+      if(!visible(p.x))continue;
+      g.save();
+      if(!p.boss)g.globalAlpha*=Math.min(1,3-poseAge);
+      localClassicActor(g,p.kind,p.x-cam,ground,p,state.elapsed,false);
+      g.restore();
+    }
+    if(!bodies.length)fallenByState.delete(state);
+  };
   function elapsed(actor,slot,clip,t) {
     let record=clocks.get(actor);
     if(!record){record={};clocks.set(actor,record);}
@@ -72,7 +134,7 @@
     if(kind==='farmer')return 'farmer_'+(act==='work'?'work':act==='stunned'?'stunned':step);
     if(kind==='knight')return 'knight_'+(act==='rally'?'rally':act==='block'?'block':act==='retreat'?'retreat':act==='attack'?'slash':step);
     if(kind==='merchant')return 'merchant_'+(walking?'walk':'idle');
-    if(kind==='mule')return 'mule_'+(walking?(p.unpacked?'walk_no_pack':'walk'):'stand');
+    if(kind==='mule')return 'mule_'+(walking?(p.unpacked||p.returning?'walk_no_pack':'walk'):'stand');
     if(kind==='greed'||kind==='masked'||kind==='tough'){
       if(!dead && p.recoveringLoot && p.cooldown>0){
         // The controller exits at 20% of the 1.3-second clip. The pickup lock lasts longer.
@@ -81,9 +143,18 @@
       }
       return 'troll_'+(dead?'die':p.charging?'charge':p.loot?'walk_hold':act==='attack'?'charge':act==='idle'?'stand':'walk');
     }
-    if(kind==='floater')return 'squid_'+(dead?'death':act==='grab'?'attack':act==='dive_in'?'dive_in':act==='dive_out'?'dive_out':'move');
-    if(kind==='ogre')return 'ogre_'+(dead?'die':act==='attack'?'bash':act==='throw'?'throw':act==='idle'?'idle':'walk');
-    if(kind==='breeder'||kind==='killer')return 'boss_'+(dead?'death':act==='attack'?(p.dir<0?'bash_left':'bash_right'):act==='throw'?'throw':act==='puke'?'puke':act==='idle'?'idle':'walk');
+    if(kind==='floater'){
+      if(dead)return 'squid_death';
+      if(p.flight?.clip==='dive_in' && p.flight.fromMove!=null && p.flight.age<.125)return 'squid_move';
+      return 'squid_'+(p.flight?.clip??(act==='grab'?'attack':act==='dive_in'?'dive_in':act==='dive_out'?'dive_out':'move'));
+    }
+    if(kind==='ogre' || kind==='breeder' || kind==='killer'){
+      const ogre=kind==='ogre',left=p.bashLeft??(p.dir<0),length=ogre?1.25:left?1.15:19/15;
+      const swing=p.swingAge??(act==='attack'?1.5-(p.cooldown??1.5):Infinity);
+      const action=dead?(ogre?'die':'death'):act==='throw'?'throw':act==='puke'?'puke':
+        swing<length?(ogre?'bash':left?'bash_left':'bash_right'):act==='idle'||act==='attack'?'idle':'walk';
+      return (ogre?'ogre_':'boss_')+action;
+    }
     return null;
   }
   function tinted(id,colors) {
@@ -149,10 +220,18 @@
     const horse=rider||kind==='horse';
     const gait=horseGait(p,moving);
     const stun=kind==='citizen' && p.stunned?stunnedPose(p):null;
-    const key=stun?.clip || (horse?'player_horse_'+gait:selected(kind,p,moving));
+    const rally=kind==='knight' && Number.isFinite(p.rallyAt) && t>=p.rallyAt && t-p.rallyAt<.875 &&
+      p.action!=='attack' && p.action!=='block';
+    const key=stun?.clip || (rally?'knight_rally':horse?'player_horse_'+gait:selected(kind,p,moving));
     if(!data.clips[key])return false;
-    let time=elapsed(p,kind,key,Number.isFinite(t)?t:0);
+    let time=Number.isFinite(p.defeatedAt)?Math.max(0,t-(p.poseAt??p.defeatedAt)):elapsed(p,kind,key,Number.isFinite(t)?t:0);
     if(stun)time=stun.time;
+    else if(rally)time=t-p.rallyAt;
+    else if(kind==='floater' && !Number.isFinite(p.defeatedAt) && p.flight){
+      time=p.flight.age+(key==='squid_move' && p.flight.clip==='dive_in'?(p.flight.fromMove||0):0);
+    }
+    else if(key.endsWith('_throw') && p.throwPose)time=p.throwPose.age;
+    else if(key.includes('_bash') && Number.isFinite(p.swingAge))time=p.swingAge;
     else if(key==='troll_recover')time=Math.max(0,1-p.cooldown);
     else if(key==='bunny_walk' && Number.isFinite(p.hopAnimTime)){
       const clip=data.clips[key],length=Math.fround(clip.length*Math.fround(1/clip.hz));
@@ -166,7 +245,12 @@
     g.translate(Math.round(x),Math.round(y-(lift??(kind==='floater'?(p.y??0):0))));
     g.scale(p.dir<0?-1:1,1);
     const outfit=p.outfitColor || p.skinColor?[kind==='vagrant'?p.beggarColor:p.outfitColor,p.skinColor]:null;
+    if(horse)drawBreath(g,p,t);
     const pose=drawClip(g,key,time,horse?horseDyes[p.steed||'regular']:outfit);
+    if(p.throwPose && !p.throwPose.released && globalThis.classicBoulderHand){
+      const [dx,dy]=globalThis.classicBoulderHand(p);
+      globalThis.drawClassicProjectile?.(g,'boulder_'+p.throwPose.variant,dx*data.units,-dy*data.units);
+    }
     if(rider){
       const royal=(kind==='queen'||p.gender==='queen'||p.gender==='female')?'queen':'king';
       const monarch=drawClip(g,'player_'+royal+'_'+gait,time,outfit);

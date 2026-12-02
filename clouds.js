@@ -3,7 +3,7 @@
   'use strict';
   const frames=globalThis.classicHeaven;
   const atlas=new Image();atlas.src=(globalThis.classicAtlasURL?.('assets/heaven.png') ?? 'assets/heaven.png');
-  const tinted=new Map(),views=new WeakMap(),U=40;
+  const tinted=new Map(),cloudTiles=new Map(),views=new WeakMap(),U=40;
   function frame(name,color){
     const [x,y,w,h]=frames[name];
     const rgb=color.slice(0,3).map(n=>Math.round(255*n));
@@ -17,9 +17,35 @@
     if(tinted.size>=260)tinted.delete(tinted.keys().next().value);
     tinted.set(key,canvas);return canvas;
   }
-  function sprite(g,name,color,cx,cy,magnitude=1,dir=1,alpha=1){
+  function litCloud(name,base,highlight){
+    let tile=cloudTiles.get(name);
+    if(!tile){
+      const [x,y,w,h]=frames[name],canvas=document.createElement('canvas');
+      canvas.width=w;canvas.height=h;
+      const ctx=canvas.getContext('2d',{willReadFrequently:true});
+      ctx.drawImage(atlas,x,y,w,h,0,0,w,h);
+      const pixels=ctx.getImageData(0,0,w,h);
+      tile={canvas,ctx,pixels,original:pixels.data.slice()};
+      cloudTiles.set(name,tile);
+    }
+    const key=base.slice(0,3).concat(highlight.slice(0,3)).map(v=>Math.round(v*4096)).join(',');
+    if(key!==tile.key){
+      const src=tile.original,out=tile.pixels.data;
+      for(let i=0;i<src.length;i+=4){
+        // The atlas already stores the cloud material's final coverage. Its
+        // remaining transparency sets the strength of the rim light at each texel.
+        const rim=255-src[i+3];
+        for(let channel=0;channel<3;channel++)
+          out[i+channel]=src[i+channel]*base[channel]+rim*highlight[channel];
+      }
+      tile.ctx.putImageData(tile.pixels,0,0);
+      tile.key=key;
+    }
+    return tile.canvas;
+  }
+  function sprite(g,name,color,cx,cy,magnitude=1,dir=1,alpha=1,highlight){
     if(!color || color[3]*alpha<1/255)return;
-    const source=frame(name,color),f=frames[name],k=1.25*magnitude;
+    const source=highlight?litCloud(name,color,highlight):frame(name,color),f=frames[name],k=1.25*magnitude;
     g.save();g.globalAlpha=color[3]*alpha;g.translate(cx,cy);g.scale(dir,1);
     g.drawImage(source,-f[4]*k,-f[5]*k,f[2]*k,f[3]*k);g.restore();
   }
@@ -48,25 +74,37 @@
     bank.list=bank.list.filter(c=>c.ends>now);
     for(const layer of ['stratus','cumulus']){
       const desired=Math.floor(layer==='stratus'?10*light.cloudStratusDensity:160*light.cloudDensity);
-      const active=bank.list.filter(c=>c.layer===layer && !c.retiring);
+      const members=bank.list.filter(c=>c.layer===layer);
+      const active=members.filter(c=>!c.retiring);
       let count=active.length;
-      let at=Math.max(bank.time,bank.next[layer],now-100);
-      while(at<=now && count!==desired){
-        if(count<desired){addCloud(bank,layer,at);count++;}
-        else{const c=active.shift();c.retiring=true;c.ends=Math.min(c.ends,at+8);count--;}
-        at+=.5;
+      let spare=bank.capacity[layer]-members.length;
+      // A newly allocated cloud is inactive until the next half-second
+      // update. Once a retired object is free it can fade in immediately.
+      const steps=Math.max(1,Math.ceil(dt/.1));
+      const elapsed=Math.fround(dt/steps);
+      for(let step=1;step<=steps;step++){
+        bank.timeout[layer]=Math.fround(bank.timeout[layer]-elapsed);
+        if(bank.timeout[layer]>=0 || count===desired)continue;
+        const at=bank.time+dt*step/steps;
+        if(count<desired){
+          if(spare){addCloud(bank,layer,at);spare--;count++;}
+          else{bank.capacity[layer]++;spare++;}
+        }else{
+          const c=active.shift();c.retiring=true;c.ends=Math.min(c.ends,at+8);count--;
+        }
+        bank.timeout[layer]=.5;
       }
-      bank.next[layer]=at;
     }
     bank.time=now;bank.eye=eye;
   }
   function draw(g,w,ground,eye,fraction,elapsed,light,world){
     if(!frames || !light || !atlas.complete || !atlas.naturalWidth)return false;
     let bank=views.get(g);
-    if(!bank || bank.world!==world || elapsed<bank.time){
+    if(!bank || bank.world!==world || elapsed<bank.time || elapsed-bank.time>120){
       let seed=2166136261;
       for(const c of String(world?.seed??0))seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;
-      bank={world,rng:seed,time:Math.max(0,elapsed-100),eye,next:{stratus:0,cumulus:0},list:[]};views.set(g,bank);
+      bank={world,rng:seed,time:Math.max(0,elapsed-100),eye,
+        timeout:{stratus:0,cumulus:0},capacity:{stratus:0,cumulus:0},list:[]};views.set(g,bank);
     }
     update(bank,elapsed,eye,light);
     const hour=modulo(5+24*fraction,24);
@@ -80,7 +118,7 @@
     const ordered=[...bank.list,...bodies].sort((a,b)=>b.z-a.z);
     const shaded=tint=>tint.map((v,i)=>i<3?v*light.ambientColor[i]:v);
     const stratusInk=shaded(light.cloudStratusColor),cumulusInk=shaded(light.cloudBaseColor);
-    const rimInk=cumulusInk.map((v,i)=>i<3?Math.min(1,v+light.cloudHighlightColor[i]*.5):light.cloudHighlightColor[3]);
+    const unlit=[0,0,0];
     for(const c of ordered){
       if(!c.layer){
         g.save();g.globalCompositeOperation='lighter';
@@ -90,14 +128,13 @@
       const low=c.layer==='stratus',alpha=Math.min(1,(elapsed-c.born)/8,(c.ends-elapsed)/8);
       const x=w/2+c.x*U,y=ground+(.875-c.y)*U;
       if(x < -165 || x>w+165)continue;
-      sprite(g,(low?'clouds_stratus_':'clouds_')+c.suffix,low?stratusInk:cumulusInk,x,y,c.magnitude,c.dir,alpha);
-      if(!low)sprite(g,'clouds_highlight_'+c.suffix,rimInk,x,y,c.magnitude,c.dir,alpha);
+      sprite(g,(low?'clouds_stratus_':'clouds_')+c.suffix,low?stratusInk:cumulusInk,x,y,c.magnitude,c.dir,alpha,low?unlit:light.cloudHighlightColor);
     }
     return true;
   }
   globalThis.drawClassicHeaven=draw;
-  globalThis.drawClassicAirSprite=function(g,name,color,x,y,magnitude,dir,alpha){
+  globalThis.drawClassicAirSprite=function(g,name,color,x,y,magnitude,dir,alpha,highlight){
     if(!frames?.[name] || !atlas.complete || !atlas.naturalWidth)return false;
-    sprite(g,name,color,x,y,magnitude,dir,alpha);return true;
+    sprite(g,name,color,x,y,magnitude,dir,alpha,highlight);return true;
   };
 })();

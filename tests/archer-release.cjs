@@ -79,6 +79,16 @@ natural.collectFieldCoin=function(c,person){
 for(let title=0;state.intro.stage!=='ride';title++)natural.step(dt,{move:title>=314?1:0});
 const ordinary=require('./forest-grass-opening-hunt.json');
 for(frame=1;frame<=ordinary.lastFrame;frame++){input=edges.get(frame-1)??input;natural.step(dt,input);}
-assert.deepEqual(contacts,ordinary.contacts);
-assert.deepEqual(picks,ordinary.pickups);
+if(require.main===module && process.argv[2]){
+  const fs=require('node:fs'),crypto=require('node:crypto');
+  const sourceSHA256=Object.fromEntries(['game.js','combat.js'].map(name=>[name,
+    crypto.createHash('sha256').update(fs.readFileSync(require.resolve('../'+name))).digest('hex')]));
+  fs.writeFileSync(process.argv[2],JSON.stringify({seed:ordinary.seed,titleFrames:ordinary.titleFrames,
+    lastFrame:ordinary.lastFrame,sourceSHA256,contacts,pickups:picks},null,2)+'\n');
+}else{
+  const after=require('./coin-scan-opening-hunt.json');
+  assert.equal(after.lastFrame,ordinary.lastFrame);
+  assert.deepEqual(contacts,after.contacts);
+  assert.deepEqual(picks,after.pickups);
+}
 console.log('原机'+shots+'次射箭，左右出弦、猎物换边、旧拉弓存档和首猎币归属通过；复验其中'+checked+'次出弦');

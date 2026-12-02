@@ -31,6 +31,7 @@ function run(g,method,n){for(let i=0;i<n;i++)g[method](1/30);}
   const g=setup(),s=g.state,x=g.center+200;
   const a=g.person('archer',x,1), weak=enemy(g,x+40), strong=enemy(g,x+130,'ogre',20);
   a.timer=0;s.blessing.archerStatue=20;g.random=()=>.5;
+  a.enemyScan.last=s.elapsed-.5;
   g.soldierTick(a,0,1/30);assert.equal(a.aim.target,strong.id);assert.equal(a.aim.remaining,.4/3);
   for(let i=0;i<5;i++)g.soldierTick(a,0,1/30);
   assert.equal(s.shots[0].damage,2);assert.equal(a.volley.left,1);

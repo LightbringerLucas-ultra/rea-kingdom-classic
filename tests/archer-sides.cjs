@@ -13,13 +13,26 @@ for(const [delta,left,right,changed] of original.guesses){
   assert.equal(changed,0);
   for(const roll of [.25,.75]){
     const g=clean(),p=g.person('citizen',g.center+delta*U,1);
-    g.random=()=>roll;
     g.equipCitizen(p,{kind:'bow',stock:1,side:1,x:p.x});
+    assert.equal(p.side,0,'new archer has no side on the equip frame');
+    const resumed=Game.load(g.save()),copy=resumed.state.people.find(n=>n.id===p.id);
+    assert.equal(copy.side,0,'an unassigned side survives saving');
+    g.random=resumed.random=()=>roll;
+    g.step(1/30,{});resumed.step(1/30,{});
     const expected=left && right?(roll<.5?-1:1):left?-1:1;
     assert.equal(p.side,expected);
+    assert.equal(copy.side,expected);
     g.random=()=>1-roll;g.plan();g.plan();assert.equal(p.side,expected);
     assert.equal(Game.load(g.save()).state.people.find(n=>n.id===p.id).side,expected);
   }
+}
+{
+  const g=clean(),p=g.person('citizen',g.center,1);
+  g.equipCitizen(p,{kind:'bow',stock:1,side:-1,x:p.x});
+  g.nightfall();
+  g.random=()=>0;
+  g.step(1/30,{});
+  assert.equal(p.side,1,'a wall assignment takes precedence over guessing a hunting side');
 }
 {
   const g=clean(),s=g.state;
@@ -35,6 +48,7 @@ for(const [delta,left,right,changed] of original.guesses){
 {
   const g=clean(),s=g.state,p=g.person('archer',g.center+2*U,1);
   const rabbitCoin=g.coin(p.x+2*U,0,0,false,0,0);rabbitCoin.hunt=true;
+  p.coinScan.last=s.elapsed-1;
   s.phase='dusk';g.marchPerson(p,1/30);
   assert.equal(p.coinId,rabbitCoin.id,'傍晚王国仍安全时继续追踪狩猎掉币');
   g.nightfall();g.marchPerson(p,1/30);

@@ -7,6 +7,7 @@
   const standingArrowHeight=(.0075+.4)*U;
   const towerPosts=typeof module!=='undefined' && module.exports?require('./tower-posts.js'):globalThis.classicTowerPosts;
   const box2d=typeof module!=='undefined' && module.exports?require('./vendor/planck.js'):globalThis.planck;
+  const wreckage=typeof module!=='undefined' && module.exports?require('./wreckage.js'):globalThis.classicSiegeWreckage;
   const crownPhysics=typeof module!=='undefined' && module.exports?require('./crown.js'):globalThis.classicCrown;
   const fieldCoins=typeof module!=='undefined' && module.exports?require('./world-coins.js'):globalThis.classicFieldCoins;
   const kit = {builder:'hammer', archer:'bow', farmer:'scythe', knight:'shield'};
@@ -238,6 +239,8 @@
         if(follower.knightId!==p.id)continue;
         follower.knightId=null;follower.party=null;delete follower.followGap;
       }
+      const rack=game.state.sites.find(b=>b.kind==='shield' && b.id===p.shieldId);
+      if(rack){rack.shieldBroken=true;delete rack.bannerRaisedAt;}
       delete p.shieldId;delete p.rank;delete p.slash;delete p.blockUntil;
     } else if (p.role==='citizen') {
       spill(game,p,damage,direction);
@@ -280,6 +283,7 @@
       return;
     }
     if (target.kind === 'portal') {game.destroyPortal(target);return;}
+    globalThis.recordClassicActorDeath?.(game.state,target);
     if (target.kind === 'deer' || target.kind === 'rabbit') {
       for (let j=0;j<(target.kind === 'deer'?2:1);j++) {
         const force=target.kind==='deer'?.7:.5;
@@ -356,14 +360,14 @@
   }
   const fixtureFacing=o=>(o.kind==='wall' || o.kind==='portal'?o.side:o.dir)<0?-1:1;
   const fixtureY=o=>(o.y||0)-(o.kind==='wall' || o.kind==='portal'?.875*U:0);
-  function wildlifeOverlapsScan(archer,animal) {
-    const hull=arrowFixture(animal),rightFacing=fixtureFacing(animal)>0;
-    const left=animal.x+(rightFacing?hull.left:-hull.right)*U;
-    const right=animal.x+(rightFacing?hull.right:-hull.left)*U;
-    const bottom=fixtureY(animal)+hull.bottom*U,top=fixtureY(animal)+hull.top*U;
+  function overlapsArcherScan(archer,unit,height) {
+    const hull=arrowFixture(unit),rightFacing=fixtureFacing(unit)>0;
+    const left=unit.x+(rightFacing?hull.left:-hull.right)*U;
+    const right=unit.x+(rightFacing?hull.right:-hull.left)*U;
+    const bottom=fixtureY(unit)+hull.bottom*U,top=fixtureY(unit)+hull.top*U;
     // Scanner.ComputeCorners uses an absolute lower edge of .5 world units.
     return right>=archer.x-5.5*U && left<=archer.x+5.5*U &&
-      top>=(.5-.875)*U && bottom<=(archer.y||0)+4*U;
+      top>=(.5-.875)*U && bottom<=(archer.y||0)+height*U;
   }
   const ARROW_STEP=.02, HALF_LENGTH=.075, HALF_HEIGHT=.03125, CONTACT_RADIUS=.02;
   // The road's collider ends at .8675; character and wildlife pivots stand at .875.
@@ -521,10 +525,6 @@
     const speed2=(8.5*U)**2;
     return speed2*speed2>=GRAVITY*(GRAVITY*dx*dx+2*dy*speed2);
   }
-  function inBowRange(p,unit,height) {
-    const dx=unit.x-p.x;
-    return Math.abs(dx)<=5.5*U && arcReaches(dx,(unit.y||0)-height);
-  }
   const gateLists=new WeakMap();
   function combatGates(s){
     let cache=gateLists.get(s.sites);
@@ -571,15 +571,76 @@
     proto.classicCombat=true;
     proto.startWildlifeScan=function(p) {
       const now=Math.fround(this.state.elapsed);
+      p.enemyScan={last:Math.fround(now-Math.fround(this.random()*.5)),members:[]};
       p.wildlifeScan={last:Math.fround(now-Math.fround(this.random())),members:[]};
+      p.coinScan={last:Math.fround(now-Math.fround(this.random())),members:[]};
+    };
+    proto.archerEnemyTarget=function(p,observer,shooting) {
+      const s=this.state,now=Math.fround(s.elapsed);
+      const cache=p.enemyScan??={last:Math.fround(now-Math.fround(this.random()*.5)),members:[]};
+      const gates=combatGates(s);
+      if(now>=Math.fround(cache.last+.5)){
+        cache.last=now;cache.members=[];
+        for(const list of [s.enemies,gates]){
+          for(const unit of list){
+            if(cache.members.length===12)break;
+            if(unit.hp>0 && (unit.kind!=='portal' || unit.level) && overlapsArcherScan(observer,unit,6))
+              cache.members.push(unit.id);
+          }
+        }
+      }
+      let target=null,count=0,nearest=Infinity;
+      for(let index=0;index<cache.members.length;index++){
+        const id=cache.members[index];
+        if(id==null)continue;
+        const unit=s.enemies.find(e=>e.id===id)||gates.find(b=>b.id===id && b.level);
+        if(!unit)continue;
+        cache.members[count++]=id;
+        const dx=unit.x-observer.x;
+        if(shooting){
+          // The original enumeration writes its compacted entry, then clears the
+          // source slot even when the two indices coincide. The next query sees that hole.
+          cache.members[index]=null;
+          if(unit.hp>(target?.hp||0) && arcReaches(dx,fixtureY(unit)-(observer.y||0)))target=unit;
+        }else if(Math.abs(dx)<nearest){target=unit;nearest=Math.abs(dx);}
+      }
+      cache.members.length=count;
+      return target;
+    };
+    proto.archerHuntCoin=function(p) {
+      if(p.held>=12)return null;
+      const s=this.state,now=Math.fround(s.elapsed);
+      // Old saves predating the coin scanner begin with an empty scanner.
+      const cache=p.coinScan??={last:Math.fround(now-Math.fround(this.random())),members:[]};
+      if(now>=Math.fround(cache.last+1)){
+        cache.last=now;cache.members=[];
+        for(const coin of s.coins){
+          if(coin.taken || Math.abs(coin.x-p.x)>(6+.125)*U ||
+             coin.y>(p.y||0)+U || coin.y+(.3125+.875)*U<.5*U)continue;
+          cache.members.push(coin.poolSlot??=this.borrowCoinSlot());
+          if(cache.members.length===12)break;
+        }
+      }
+      let count=0,nearest=null,gap=Infinity;
+      for(const slot of cache.members){
+        const x=this.coinSlotX(slot);
+        if(x==null)continue;
+        cache.members[count++]=slot;
+        const dx=Math.abs(x-p.x);
+        if(dx<gap){nearest=slot;gap=dx;}
+      }
+      cache.members.length=count;
+      const coin=s.coins.find(c=>c.poolSlot===nearest && !c.taken);
+      // A nearer ordinary or already claimed coin obscures a farther hunting drop.
+      return coin?.hunt && !coin.claim && !coin.friendlyClaimedByRider ? coin : null;
     };
     proto.closestWildlife=function(p) {
-      if(!p.wildlifeScan)this.startWildlifeScan(p);
-      const cache=p.wildlifeScan,now=Math.fround(this.state.elapsed),animals=this.state.animals;
+      const now=Math.fround(this.state.elapsed),animals=this.state.animals;
+      const cache=p.wildlifeScan??={last:Math.fround(now-Math.fround(this.random())),members:[]};
       if(now>=Math.fround(cache.last+1)){
         cache.last=now;cache.members=[];
         for(const animal of animals){
-          if(wildlifeOverlapsScan(p,animal))cache.members.push(animal.id);
+          if(overlapsArcherScan(p,animal,4))cache.members.push(animal.id);
           if(cache.members.length===12)break;
         }
       }
@@ -664,6 +725,10 @@
     };
     proto.marchPerson=function(p,dt) {
       const s=this.state;
+      if(p.role==='knight' && p.rallyAt!=null){
+        if(s.elapsed-p.rallyAt<1){p.vx=0;return 0;}
+        delete p.rallyAt;
+      }
       if(p.role==='archer' && p.station){
         const post=towerPosts.assigned(s,p);
         if(post){
@@ -685,9 +750,11 @@
       }
       if(freeHunter(p)){
         if(p.archerFlee && s.elapsed>=p.archerFlee.until)delete p.archerFlee;
-        if(!p.archerFlee && s.enemies.length){
+        if(!p.archerFlee){
           const edge=this.ensureWallBorders().outer;
-          if((p.x<=edge[-1] || p.x>=edge[1]) && s.enemies.some(e=>e.hp>0 && Math.abs(e.x-p.x)<4*U)){
+          const outside=p.x<=edge[-1] || p.x>=edge[1];
+          const enemy=outside && this.archerEnemyTarget(p,p,false);
+          if(enemy && Math.abs(enemy.x-p.x)<4*U){
             p.archerFlee={until:s.elapsed+2,dir:p.x<this.center?1:-1};
             const coin=s.coins.find(c=>c.id===p.coinId);
             if(coin?.claim===p.id)delete coin.claim;
@@ -723,8 +790,10 @@
         if(previous?.claim===p.id)delete previous.claim;
         p.coinId=null;delete p.coinFollow;delete p.coinReached;
       }
-      const seek=beggar || (knight && s.phase!=='night' && p.party===null) || (freeHunter(p) && this.safeForHunting());
-      const loot=seek && closest(s.coins,p.x,c=>!c.friendlyClaimedByRider && canTakeCoin(p,c),(beggar?4:knight?7:6)*U);
+      let loot=null;
+      if(freeHunter(p) && this.safeForHunting())loot=this.archerHuntCoin(p);
+      else if(beggar || (knight && s.phase!=='night' && p.party===null))
+        loot=closest(s.coins,p.x,c=>!c.friendlyClaimedByRider && canTakeCoin(p,c),(beggar?4:7)*U);
       if (p.coinId && p.coinId!==loot?.id) {
         const old=s.coins.find(c=>c.id===p.coinId);
         if (old?.claim===p.id) delete old.claim;
@@ -735,6 +804,7 @@
         p.goal=loot.x;p.coinId=loot.id;loot.claim=p.id;
         if(beggar){p.wandering=false;delete p.finishedWander;delete p.wanderRestUntil;p.wanderAt=s.elapsed+.3;}
         if(p.role==='archer'){
+          loot.claimUntil=s.elapsed+5;
           delete p.fieldOrder;
           p.coinFollow=loot.poolSlot??=this.borrowCoinSlot();
         }
@@ -783,6 +853,24 @@
       if(!speed)p.vx=0;
       if(knight && p.knightState==='guard' && distance<=U/16)p.dir=p.side;
       return distance;
+    };
+    proto.duckFromRaider=function(p){
+      const s=this.state;
+      const inScan=e=>e.hp>0 && (e.y||0)/U<1.5 && Math.abs(e.x-p.x)<=5*U;
+      if(p.duckScanAt==null){
+        if(!s.enemies.some(inScan))return false;
+        const born=p.bornAt??0;
+        p.duckScanAt=born+Math.floor(s.elapsed-born)+1;
+      }
+      if(s.elapsed+1e-8>=p.duckScanAt){
+        if(!s.enemies.some(inScan)){delete p.duckScanAt;delete p.ducking;return false;}
+        p.duckScanAt=s.elapsed+1;
+        if(!p.ducking){p.wandering=false;delete p.wanderRestUntil;}
+        p.ducking=true;
+      }
+      if(!p.ducking)return false;
+      p.goal=p.x;p.vx=0;p.action='duck';
+      return true;
     };
     proto.collectForPerson=function(p) {
       if (p.role!=='knight' && p.role!=='archer' && p.role!=='vagrant') return;
@@ -836,11 +924,7 @@
         // and finish the shoot cooldown before the next target can be chosen.
         if(!target){p.volley=null;p.timer=p.knightId?1.3:.3;return;}
       }
-      if (!target) {
-        // The enemy scanner chooses the greatest current HP among reachable targets.
-        for (const e of s.enemies) if (e.hp>0 && inBowRange(shooter,e,height) && (!target || e.hp>target.hp)) target=e;
-        for(const b of combatGates(s))if(b.level && b.hp>0 && (!target || b.hp>target.hp) && inBowRange(shooter,b,height))target=b;
-      }
+      if(!target)target=this.archerEnemyTarget(p,shooter,true);
       if (!target && freeHunter(p) && !p.archerFlee && s.time>=0 && s.time<16.5/24){
         const seen=this.closestWildlife(p);
         if(seen && seen.hp>0){
@@ -929,7 +1013,7 @@
           if (!shot.bounced) {
             const damping=.7+.3*this.random();
             shot.y=1;shot.vx*=damping;shot.vy=Math.abs(shot.vy)*.5*damping;shot.bounced=true;
-          } else if (this.random()<.5) (s.looseStones??=[]).push({x:shot.x,age:0,variant:shot.id%2});
+          } else if (this.random()<.5) (s.looseStones??=[]).push({x:shot.x,age:0,variant:shot.variant??shot.id%2});
         }
         if (shot.y<=0 || shot.age>5 || shot.x<0 || shot.x>s.width) shot.spent=true;
       }
@@ -954,7 +1038,9 @@
       // Falling coins bound for the water have no collectible part of their trajectory.
       for (const c of this.state.coins) {
         if (c.waterBound) c.lock=2;
-        if (c.claim && !this.state.people.some(p=>p.id===c.claim && !p.captured && canTakeCoin(p,c))) delete c.claim;
+        if(c.claimUntil!==undefined && this.state.elapsed>=c.claimUntil){delete c.claim;delete c.claimUntil;}
+        if(c.claim && !this.state.people.some(p=>p.id===c.claim && !p.captured &&
+            (p.role==='archer' && c.claimUntil!==undefined || canTakeCoin(p,c))))delete c.claim;
       }
       originalCoinTick.call(this,dt);
     };
@@ -984,17 +1070,46 @@
     proto.siegeTick=function(dt) {
       for(const b of this.state.sites){
         if(b.kind!=='catapult' || !b.level)continue;
-        const crew=this.state.people.filter(p=>b.crew?.includes(p.id) && p.role==='builder' && !p.captured && reach(p.x,b.unitX,30));
-        if(!crew.length)continue;
-        const front=this.front(b.side)-b.side*2.5*U;
-        if(!reach(b.unitX,front,3)){
-          b.unitX+=Math.sign(front-b.unitX)*Math.min(Math.abs(front-b.unitX),crew.length*8*dt);
-          continue;
+        let remaining=dt;
+        if(!b.firing){
+          const crew=this.state.people.filter(p=>b.crew?.includes(p.id) && p.role==='builder' && !p.captured && reach(p.x,b.unitX,30));
+          const front=this.front(b.side)-b.side*2.5*U;
+          if(!reach(b.unitX,front,3)){
+            b.wind=0;delete b.crankBase;
+            for(const worker of crew){worker.action='push';worker.dir=Math.sign(front-b.unitX);}
+            b.unitX+=Math.sign(front-b.unitX)*Math.min(Math.abs(front-b.unitX),crew.length*.15*U*dt);
+            continue;
+          }
+          const wind=b.wind||0;
+          if(wind<1){
+            if(!crew.length)continue;
+            for(const worker of crew)worker.action='work';
+            const rate=crew.length*.1/.7;
+            remaining=Math.max(0,dt-(1-wind)/rate);
+            b.wind=Math.min(1,wind+rate*dt);
+            if(b.wind<1)continue;
+          }
+          const enemy=closest(this.state.enemies,b.unitX,e=>e.hp>0 && !airborne(e) && (e.x-b.unitX)*b.side>=2.5*U,7.5*U);
+          if(!enemy)continue;
+          b.firing={age:0,target:enemy.id};
+          if(wind>=1)remaining=0;
         }
-        b.wind=Math.min(1,(b.wind||0)+crew.length*.1*dt/.7);
-        if(b.wind<1)continue;
-        const enemy=closest(this.state.enemies,b.unitX,e=>e.hp>0 && !airborne(e) && (e.x-b.unitX)*b.side>=2.5*U,7.5*U);
-        if(enemy){this.launch(b.unitX,22,enemy,'stone',15,b.id);b.wind=0;}
+        const shot=b.firing;
+        shot.age+=remaining;
+        if(!shot.released && shot.age+1e-9>=.15){
+          // The event at tick 9/60 reads the last evaluated spoon transform.
+          // At the simulation's 30 Hz this is tick eight, confirmed at release.
+          const angle=31.674*Math.PI/180;
+          const x=b.unitX+b.side*(.1875-.84375*Math.sin(angle))*U;
+          const y=(.1875+.84375*Math.cos(angle))*U;
+          const stone=this.launch(x,y,{id:shot.target,x:x+b.side*U},'stone',15,b.id);
+          stone.variant=b.loadedStone??(b.id&1);
+          shot.released=true;
+        }
+        if(shot.age+1e-9>=70/60){
+          b.crankBase=14.101;b.wind=b.crankBase/68;b.loadedStone=1-(b.loadedStone??(b.id&1));
+          delete b.firing;
+        }
       }
     };
     proto.enemyTick=function(dt){
@@ -1013,6 +1128,36 @@
     wall.wreckLevel=wall.level;wall.hp=0;wall.level=0;wall.build=0;wall.paid=0;
     game.wallsChanged();
   }
+  function flyHeight(e,dt,altitude){
+    // Native Squid checks projected altitude each Update and applies lift at 50 Hz.
+    const motion=e.flight??={vy:0,step:0,lift:0,wait:0,clip:'move',age:0};
+    motion.wait=Math.max(0,motion.wait-dt);
+    motion.step+=dt;
+    while(motion.step>=.02-1e-8){
+      motion.step-=.02;
+      const force=motion.lift>1e-8?8:0;
+      motion.lift=Math.max(0,motion.lift-.02);
+      motion.vy=(motion.vy+(force-4.5)*.02)/1.01;
+      e.y+=motion.vy*U*.02;
+      if(e.y<(.58-.875)*U){e.y=(.58-.875)*U;motion.vy=Math.max(0,motion.vy);}
+    }
+    if(motion.wait<=1e-8 && .875+e.y/U+.5*motion.vy<altitude){
+      motion.lift=.6;motion.wait=1;
+    }
+    const previousAge=motion.age;
+    motion.age+=dt;
+    function pose(clip){motion.clip=clip;motion.age=0;delete motion.fromMove;}
+    if(motion.clip==='attack'){if(motion.age+1e-8>=.75)pose('move');return;}
+    if(motion.clip==='dive_out'){if(motion.age+1e-8>=.375)pose('move');return;}
+    if(motion.clip==='dive_in'){
+      if(motion.age+1e-8>=1/3 && motion.vy>-.3)pose('dive_out');
+      return;
+    }
+    // The one-second Move loop can enter its 0.25-second blend only at its 75% exit.
+    if(Math.floor(previousAge-.75+1e-8)<Math.floor(motion.age-.75+1e-8) && motion.vy<-.3){
+      const from=motion.age;pose('dive_in');motion.fromMove=from;
+    }
+  }
   function fly(game,e,dt) {
     const s=game.state;
     e.captives=captured(e);
@@ -1020,21 +1165,22 @@
     for (const id of e.captives) {const p=s.people.find(p=>p.id===id);if(p)p.x=e.x;}
     if(e.captives.length>=2 || reach(e.x,game.center,2*U)) e.flee=true;
     if(e.flee){
-      const altitude=e.retreatX!=null && reach(e.x,e.retreatX,5*U)?U:2.2*U;
-      e.y+=Math.sign(altitude-e.y)*Math.min(Math.abs(altitude-e.y),dt*90);
+      const altitude=e.retreatX!=null && reach(e.x,e.retreatX,5*U)?1:2.2;
+      flyHeight(e,dt,altitude);
       return;
     }
     const target=closest(s.people,e.x,p=>p.role!=='merchant' && p.role!=='vagrant' && p.role!=='knight' && !p.captured && !p.invulnerable,5*U);
     const goal=target?.x ?? game.center;
     move(e,goal,1.2*U,dt);
     const nearTarget=target && reach(e.x,target.x,35) && e.cooldown<=0;
-    const height=nearTarget?(atTower(target)?40:17):2.2*U;
-    e.y+=Math.sign(height-e.y)*Math.min(Math.abs(height-e.y),dt*100);
-    if(nearTarget && reach(e.y,height,3)){
+    const targetHeight=target && atTower(target)?40:0;
+    flyHeight(e,dt,target && e.cooldown<=0?.875+targetHeight/U:2.2);
+    if(nearTarget && Math.abs(e.y-targetHeight)<=.6*U){
       target.captured=true; target.aim=null;target.volley=null;
       if(target.role==='archer' && target.knightId)target.knightRoster=false;
       e.captives.push(target.id);
       e.carryingPerson=e.captives[0];e.cooldown=4;e.action='grab';
+      e.flight.clip='attack';e.flight.age=0;
     }
   }
   function availableRaidLoot(loot,s){
@@ -1115,16 +1261,49 @@
     if(!reach(e.x,at,range)) return false;
     e.action='attack';e.vx=0;
     if(e.cooldown<=0){
+      beginHeavySwing(e);
       const damage=boss(e)?20:e.kind==='ogre'?5:1;
       structure.hp-=damage;
       if(!tower)game.wallsChanged();
       e.cooldown=big(e)?1.5:1;
       if (structure.hp<=0) {
-        if(tower){structure.hp=0;structure.level=0;structure.build=0;structure.unitX=structure.x;}
+        if(tower){
+          wreckage.create(game,structure);
+          structure.hp=0;structure.level=0;structure.build=0;structure.unitX=structure.x;
+          delete structure.firing;delete structure.crankBase;delete structure.loadedStone;structure.wind=0;
+        }
         else breakWall(game,structure);
       }
     }
     return true;
+  }
+  function beginHeavySwing(e){
+    if(!big(e))return;
+    if(boss(e))e.bashLeft=!e.bashLeft;
+    e.swingAge=0;
+  }
+  // Local Hand transform keys up to the native release event, in world units.
+  const ogreHand=[[0,0],[0,0],[0,0],[0,0],[0,0],[.05,.07],[.16,.22],[.08,.22],[-.059,.234],[-.213,.234],
+    [-.34,.221],[-.375,.221],[-.406,.221],[-.476,.221],[-.187,.313],[.063,.449],[.506,.747],[.607,.993]];
+  const bossHand=[[.4,.125],[.4,.125],[.4,.125],[.4,.125],[.758,.441],[.963,.876]];
+  function boulderHand(e){
+    const ogre=e.kind==='ogre',keys=ogre?ogreHand:bossHand;
+    return keys[Math.min(keys.length-1,Math.floor(e.throwPose.age*(ogre?10:6)+1e-6))];
+  }
+  globalThis.classicBoulderHand=boulderHand;
+  function advanceThrow(game,e,dt){
+    const pose=e.throwPose;
+    pose.age+=dt;
+    if(!pose.released && pose.age+1e-8>=(boss(e)?5/6:1.7)){
+      pose.released=true;
+      const [dx,y]=boulderHand(e),direction=e.dir||-e.side;
+      const x=e.x+direction*dx*U;
+      const shot=game.launch(x,y*U,{x:x+direction},'hostileStone',15,e.id);
+      shot.variant=pose.variant;
+    }
+    const length=boss(e)?2:2.6;
+    e.action=pose.age<length?'throw':'idle';
+    if(pose.age+1e-8>=2.6)delete e.throwPose;
   }
   function enemyTick(dt) {
     const s=this.state;
@@ -1134,6 +1313,11 @@
       if(s.status!==statusAtStart)break;
       if(e.hp<=0)continue;
       e.cooldown=(e.cooldown??0)-dt;
+      if(e.swingAge!=null){
+        e.swingAge+=dt;
+        if(e.swingAge>=(boss(e)?(e.bashLeft?1.15:19/15):1.25))delete e.swingAge;
+      }
+      if(e.throwPose){advanceThrow(this,e,dt);continue;}
       const canCarry=!big(e) && !airborne(e);
       if(canCarry){
         // Raiders in older saves have already left their portal.
@@ -1183,8 +1367,8 @@
       if(big(e) && e.cooldown<=0){
         const stone=closest(s.looseStones||[],e.x,b=>!b.taken,12);
         if(stone){
-          stone.taken=true;this.launch(e.x,25,{x:e.x+(e.dir||-e.side)},'hostileStone',15,e.id);
-          e.cooldown=1.5;continue;
+          stone.taken=true;e.throwPose={age:0,variant:stone.variant??0,released:false};
+          e.vx=0;e.action='throw';continue;
         }
       }
       if(wall && combatStructure(this,e,wall,dt)) continue;
@@ -1198,6 +1382,7 @@
       if(target && reach(target.x,e.x,big(e)?32:15) && e.cooldown<=0){
         const spilledRoyalCoin=target===royal && royal.coins>0;
         const direction=target!==royal&&Math.abs(e.vx)>.2*U?Math.sign(e.vx):e.dir||-e.side;
+        beginHeavySwing(e);
         hitPerson(this,target,boss(e)?20:e.kind==='ogre'?5:1,direction);
         e.charging=false;
         if(!big(e) && spilledRoyalCoin)e.recoveringLoot=true;
