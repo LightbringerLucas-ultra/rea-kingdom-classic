@@ -49,6 +49,7 @@ for(const [delta,left,right,changed] of original.guesses){
   const g=clean(),s=g.state,p=g.person('archer',g.center+2*U,1);
   const rabbitCoin=g.coin(p.x+2*U,0,0,false,0,0);rabbitCoin.hunt=true;
   p.coinScan.last=s.elapsed-1;
+  p.fieldOrder={guarding:false,arrived:true,restUntil:s.elapsed};
   s.phase='dusk';g.marchPerson(p,1/30);
   assert.equal(p.coinId,rabbitCoin.id,'傍晚王国仍安全时继续追踪狩猎掉币');
   g.nightfall();g.marchPerson(p,1/30);

@@ -971,9 +971,6 @@
             if(Math.abs(p.x-p.goal)<=WORLD_UNIT/16)p.assemblyEnds??=s.elapsed+10;
           }
         }
-        else if (p.role === 'archer') {
-          if(!p.station && !p.coinId)this.planFieldArcher(p);
-        }
       }
     }
     safeForHunting() {
@@ -984,15 +981,30 @@
       towerPosts.staff(this.state,retryOpen);
     }
     planFieldArcher(p) {
-      if(p.archerFlee)return;
+      if(p.archerFlee || p.coinFollow!=null)return;
       const s=this.state,now=s.elapsed,old=p.fieldOrder;
       if(old){
-        if(old.restUntil!==undefined){
-          if(now<old.restUntil)return;
-        }else if(old.arrived){
-          old.restUntil=now+2+this.random()*(old.guarding?6:2);
-          return;
-        }else if(old.guarding || now<old.until)return;
+        if(old.standUntil!==undefined){
+          if(now+1e-8<old.standUntil)return;
+        }else{
+          if(old.restUntil!==undefined){
+            if(now<old.restUntil)return;
+          }else if(old.arrived){
+            old.restUntil=now+2+this.random()*(old.guarding?6:2)+TICK;
+            return;
+          }else if(old.guarding || now+1e-8<old.until)return;
+          // GrabCoin is a non-interrupting transition from Hunt. The
+          // movement order can finish and claim a coin even while shooting.
+          if(!old.guarding && this.safeForHunting()){
+            const loot=this.archerHuntCoin(p);
+            if(loot){
+              p.coinId=loot.id;loot.claim=p.id;loot.claimUntil=now+5;
+              p.coinFollow=loot.poolSlot??=this.borrowCoinSlot();
+              delete p.fieldOrder;
+            }else old.standUntil=now+TICK;
+            return;
+          }
+        }
       }
       // A new bow leaves the guard side unset until the first hunt or wall order.
       // Nightfall or a knight can assign a side before that order starts.
@@ -1017,7 +1029,9 @@
           const forest=p.side<0?this.huntWest:this.huntEast;
           order.speed=.65;p.goal=edge+(forest-edge)*this.random();
         }
-        order.until=now+5;
+        // At 30 Hz the float32 elapsed time first reaches 5 s on
+        // step 151. The FSM checks transitions on the following update.
+        order.until=now+5+2*TICK;
       }
       p.fieldOrder=order;
     }
@@ -1401,6 +1415,7 @@
         if(p.role==='vagrant' && this.duckFromRaider(p)){this.collectForPerson(p);continue;}
         if (p.role === 'merchant') {
           this.moveMerchant(p,dt);
+          this.followMerchant(p,dt);
           continue;
         }
         let citizenTarget;
@@ -1451,6 +1466,7 @@
       }
       if (b.kind==='wall' && b.wreckLevel) { b.level=b.wreckLevel;b.wreckLevel=0; }
       else if (b.level < b.maxLevel) b.level++;
+      if(b.kind==='farm')b.farmBuiltAt=s.elapsed;
       if(b.kind==='tower')this.staffTowers();
       if(['bow','hammer','scythe','wall','farm'].includes(b.kind) || (b.kind==='camp' && b.level===4))this.clearGrassFootprints(b);
       if (b.kind === 'camp') {

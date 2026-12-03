@@ -1,6 +1,23 @@
 const assert=require('node:assert/strict');
 const Game=require('../game.js');
 
+{
+  const g=new Game(731615947);
+  g.skipTutorial();
+  const farm=g.state.sites.find(b=>b.kind==='farm');
+  g.complete(farm);
+  g.step(1/30,{});
+  g.complete(farm);
+  assert.equal(farm.level,2);
+  assert.equal(farm.farmBuiltAt,g.state.elapsed);
+  g.step(1/30,{});
+  for(const restored of [Game.load(g.save()),Game.loadMenuSave(g.saveForMenu())]){
+    const copy=restored.state.sites.find(b=>b.id===farm.id);
+    assert.equal(copy.farmBuiltAt,farm.farmBuiltAt);
+    assert.equal(restored.state.elapsed,g.state.elapsed);
+  }
+}
+
 // Eight-coin chest in build 1062187. The first open frame is our time origin.
 const game=new Game(731615947);
 game.skipTutorial();

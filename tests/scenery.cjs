@@ -33,4 +33,16 @@ for(const kind of ['coin','indicator','crown','crownGlow','bagBack','bagFront','
   draws.length=0;assert(runtime.localClassicItem(context,kind,10,20,2));assert.equal(draws.length,1,kind);
 }
 assert.equal(runtime.localClassicItem(context,'invalid',10,20,2),false);
+// Build 1062187: 40 degrees per second, starting on completion, not map birth.
+const turns=[];
+context.rotate=a=>turns.push(a);
+const mill={kind:'farm',level:2,farmBuiltAt:7.75};
+at(mill);
+assert(turns.some(a=>Math.abs(a+Math.PI/2)<1e-10));
+turns.length=0;at({...mill,farmBuiltAt:1});
+assert(!turns.length); // One full revolution
+turns.length=0;at({kind:'farm',level:2});
+assert(turns.some(a=>Math.abs(a+40*Math.PI/180)<1e-10)); // Legacy save
+turns.length=0;at({...mill,level:1,build:1});
+assert(!turns.length);
 console.log('PASS 原版建筑图集、遮挡状态、道具时序与钱袋各层');

@@ -117,7 +117,12 @@
     }
     return {clip:'peasant_idle',time:Math.max(0,recoveryTime-idleAt),lift:0};
   }
-  function selected(kind,p,moving) {
+  function releaseAge(p,t) {
+    if(Number.isFinite(p.bowReleasedAt))return t-p.bowReleasedAt;
+    // Saves written during a volley before the pose clock was recorded.
+    return p.volley && p.timer>=0?1.3-p.timer:Infinity;
+  }
+  function selected(kind,p,moving,t) {
     const act=p.action, walking=moving ?? (act==='walk' || Math.abs(p.vx||0)>1);
     const running=p.running || act==='run' || Math.abs(p.vx||0)>45;
     const step=running?'run':walking?'walk':'idle';
@@ -129,10 +134,23 @@
     if(kind==='rabbit' || kind==='bunny')return 'bunny_'+(dead?'dead':(p.hopWalking??(p.mode==='hop'))?'walk':'stand');
     if(kind==='vagrant')return 'beggar_'+(dead?'die':act==='duck'?'duck':step);
     if(kind==='citizen')return 'peasant_'+(act==='getup'?'getup':act==='ground'?'ground':act==='stunned'?'stunned':step);
-    if(kind==='archer')return 'archer_'+(act==='stunned'?'stunned':p.aim?'shoot_prep':act==='attack'||p.timer>1.13?'shoot':step);
+    if(kind==='archer'){
+      const age=releaseAge(p,t),clip=data.clips.archer_shoot;
+      const releasing=age>=0 && age<=clip.length/clip.hz+poseEpsilon;
+      return 'archer_'+(act==='stunned'?'stunned':p.aim?'shoot_prep':releasing?'shoot':step);
+    }
     if(kind==='builder')return 'worker_'+(act==='work'?'hammer':act==='push'?'push':act==='stunned'?'stunned':step);
     if(kind==='farmer')return 'farmer_'+(act==='work'?'work':act==='stunned'?'stunned':step);
-    if(kind==='knight')return 'knight_'+(act==='rally'?'rally':act==='block'?'block':act==='retreat'?'retreat':act==='attack'?'slash':step);
+    if(kind==='knight'){
+      if(act==='block' && Number.isFinite(p.blockUntil)){
+        // Native hit flinch precedes the half-second guard. The mover is
+        // paused for a full second, independently of this visible gesture.
+        const age=t-p.blockUntil+1;
+        return 'knight_'+(age<1/30?'idle':age<2/30?'walk':age<7/30?'run':
+          age<10/30?'walk':age<.4-poseEpsilon?'idle':age<.9-poseEpsilon?'block':'idle');
+      }
+      return 'knight_'+(act==='rally'?'rally':act==='block'?'block':act==='retreat'?'retreat':act==='attack'?'slash':step);
+    }
     if(kind==='merchant')return 'merchant_'+(walking?'walk':'idle');
     if(kind==='mule')return 'mule_'+(walking?(p.unpacked||p.returning?'walk_no_pack':'walk'):'stand');
     if(kind==='greed'||kind==='masked'||kind==='tough'){
@@ -222,10 +240,28 @@
     const stun=kind==='citizen' && p.stunned?stunnedPose(p):null;
     const rally=kind==='knight' && Number.isFinite(p.rallyAt) && t>=p.rallyAt && t-p.rallyAt<.875 &&
       p.action!=='attack' && p.action!=='block';
-    const key=stun?.clip || (rally?'knight_rally':horse?'player_horse_'+gait:selected(kind,p,moving));
+    const key=stun?.clip || (rally?'knight_rally':horse?'player_horse_'+gait:selected(kind,p,moving,t));
     if(!data.clips[key])return false;
     let time=Number.isFinite(p.defeatedAt)?Math.max(0,t-(p.poseAt??p.defeatedAt)):elapsed(p,kind,key,Number.isFinite(t)?t:0);
     if(stun)time=stun.time;
+    else if(key==='archer_shoot')time=releaseAge(p,t);
+    else if(key==='archer_shoot_prep' && Number.isFinite(p.aim.remaining))
+      time=(p.aim.perfect ? .4/3 : .4)-p.aim.remaining;
+    else if(key==='worker_push'){
+      // Each new two-second work order re-triggers Push on the next
+      // update, before its looping 1.5 s clip has finished a second lap.
+      const clock=clocks.get(p)[kind];
+      if(time>2+poseEpsilon){clock.start=t;time=0;}
+    }
+    else if(key==='merchant_walk'){
+      // Animator advances normalized time in single precision. At six
+      // poses per second an exact frame boundary can fall either way.
+      const clock=clocks.get(p)[kind],c=data.clips[key],length=c.length/c.hz;
+      const delta=t-(clock.last??t);
+      clock.phase=Math.fround((clock.phase||0)+Math.fround(delta/length));
+      clock.last=t;
+      time=Math.floor(Math.fround((clock.phase%1)*c.length))/c.hz;
+    }
     else if(rally)time=t-p.rallyAt;
     else if(kind==='floater' && !Number.isFinite(p.defeatedAt) && p.flight){
       time=p.flight.age+(key==='squid_move' && p.flight.clip==='dive_in'?(p.flight.fromMove||0):0);

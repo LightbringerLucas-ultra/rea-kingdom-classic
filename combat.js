@@ -569,6 +569,17 @@
     const proto=ClassicGame.prototype;
     if (proto.classicCombat) return;
     proto.classicCombat=true;
+    // The pack mule is visual only. Follow the moving trader on its own
+    // clock: it waits while he crosses it instead of jumping on a turn.
+    proto.followMerchant=function(p,dt) {
+      let m=p.mule;
+      if(!Number.isFinite(m?.x) || !Number.isFinite(m.vx) || !(Math.abs(m.fieldStep)<.021))
+        m=p.mule={x:p.x+U,vx:0,dir:-1,fieldStep:0};
+      m.goal=p.x-Math.sign(p.x-m.x)*.5*U;
+      groundWalkerStep(m,dt,.65,Math.abs(p.x-m.x)<=.5625*U);
+      m.action=Math.abs(m.vx)>1?'walk':'idle';
+      m.unpacked=Boolean(p.returnAt || p.returning || p.unpacked);
+    };
     proto.startWildlifeScan=function(p) {
       const now=Math.fround(this.state.elapsed);
       p.enemyScan={last:Math.fround(now-Math.fround(this.random()*.5)),members:[]};
@@ -610,8 +621,8 @@
     proto.archerHuntCoin=function(p) {
       if(p.held>=12)return null;
       const s=this.state,now=Math.fround(s.elapsed);
-      // Old saves predating the coin scanner begin with an empty scanner.
-      const cache=p.coinScan??={last:Math.fround(now-Math.fround(this.random())),members:[]};
+      // Older saves have no cache. Rebuild it on the first completed hunt.
+      const cache=p.coinScan??={last:now-1,members:[]};
       if(now>=Math.fround(cache.last+1)){
         cache.last=now;cache.members=[];
         for(const coin of s.coins){
@@ -766,6 +777,13 @@
           p.goal=p.x+p.archerFlee.dir*4*U;
           return groundWalkerStep(p,dt,1.6,Boolean(p.aim||p.volley));
         }
+        if(p.fieldOrder && p.coinFollow==null){
+          // FixedUpdate moves toward the old goal before this frame's
+          // patrol transition. A claimed coin changes motion next frame.
+          const distance=groundWalkerStep(p,dt,p.fieldOrder.speed??.65,Boolean(p.aim||p.volley));
+          this.planFieldArcher(p);
+          return distance;
+        }
       }
       if ((p.aim || p.volley) && p.role==='archer') {
         if(!p.station && freeHunter(p))return groundWalkerStep(p,dt,0,true);
@@ -791,8 +809,7 @@
         p.coinId=null;delete p.coinFollow;delete p.coinReached;
       }
       let loot=null;
-      if(freeHunter(p) && this.safeForHunting())loot=this.archerHuntCoin(p);
-      else if(beggar || (knight && s.phase!=='night' && p.party===null))
+      if(beggar || (knight && s.phase!=='night' && p.party===null))
         loot=closest(s.coins,p.x,c=>!c.friendlyClaimedByRider && canTakeCoin(p,c),(beggar?4:7)*U);
       if (p.coinId && p.coinId!==loot?.id) {
         const old=s.coins.find(c=>c.id===p.coinId);
@@ -803,11 +820,6 @@
       if (loot) {
         p.goal=loot.x;p.coinId=loot.id;loot.claim=p.id;
         if(beggar){p.wandering=false;delete p.finishedWander;delete p.wanderRestUntil;p.wanderAt=s.elapsed+.3;}
-        if(p.role==='archer'){
-          loot.claimUntil=s.elapsed+5;
-          delete p.fieldOrder;
-          p.coinFollow=loot.poolSlot??=this.borrowCoinSlot();
-        }
       }
       if(beggar && !loot){
         this.planVagrant(p);
@@ -820,8 +832,8 @@
       const border=threatened?this.ensureWallBorders().outer[fieldSide]:null;
       if (threatened && (p.x-border)*fieldSide>0)p.goal=border-fieldSide*35;
       if(!p.station && freeHunter(p)){
-        if(!loot)this.planFieldArcher(p);
-        return groundWalkerStep(p,dt,loot?1.6:p.fieldOrder.speed,false);
+        if(!p.fieldOrder)this.planFieldArcher(p);
+        return groundWalkerStep(p,dt,p.fieldOrder.speed,false);
       }
       const walkSpeed=beggar?.4:knight?.6:.65;
       const runSpeed=beggar?.95:p.role==='archer'?1.6:p.role==='farmer'?1:1.4;
@@ -898,6 +910,9 @@
         p.action='attack'; p.aim.remaining-=dt;
         if (p.aim.remaining>0) return;
         const a=p.aim; p.aim=null;
+        // Both branches of Shoot trigger the release pose, even if the quarry
+        // vanished during the draw. AI cooldowns alone don't trigger it.
+        p.bowReleasedAt=s.elapsed;
         const target=s.enemies.find(i=>i.id===a.target) || s.animals.find(i=>i.id===a.target) || s.sites.find(i=>i.id===a.target);
         if (readyTarget(target)) {
           // Shoot fixes the bow hand's side when the draw begins. The quarry

@@ -556,56 +556,73 @@
     }
     g.restore();
   }
-  const rainFrames=new Map();
-  function rainStreak(length,slant,far,rgb){
-    const dx=Math.round(slant*(length-1)),key=[length,dx,far,...rgb].join(',');
-    let image=rainFrames.get(key);
-    if(image)return image;
-    if(rainFrames.size>=384)rainFrames.clear();
-    image=document.createElement('canvas');image.width=Math.abs(dx)+1;image.height=length;
-    const ctx=image.getContext('2d'),data=ctx.createImageData(image.width,length);
-    const opacity=far?.35:.75;
-    for(let y=0;y<length;y++){
-      const v=(y+.5)/length,x=Math.round(dx*y/Math.max(1,length-1))-Math.min(0,dx),i=(y*image.width+x)*4;
-      data.data[i]=rgb[0];data.data[i+1]=rgb[1];data.data[i+2]=rgb[2];data.data[i+3]=255*opacity*Math.min(1,v/.7);
+  function rainField(g){
+    const {width,height}=g.canvas;
+    let layer=rainField.scratch;
+    if(!layer || layer.width!==width || layer.height!==height){
+      const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
+      const ctx=canvas.getContext('2d');
+      layer=rainField.scratch={width,height,ctx,data:ctx.createImageData(width,height)};
+    }else layer.data.data.fill(0);
+    return layer;
+  }
+  function rainDrop(layer,x,y,vx,vy,far,rgb){
+    // Classic's stretched particle has its leading edge at the particle.
+    // Its quad trails the velocity vector and stays one native pixel wide.
+    if(vy<=0)return;
+    const speed=Math.hypot(vx,vy),length=1+speed,ux=vx/speed,uy=vy/speed;
+    const data=layer.data.data,opacity=(far?90:192)/255;
+    const bottom=Math.min(layer.height-1,Math.floor(y));
+    const first=Math.max(0,Math.floor(y-.75*length*uy-.5));
+    for(let row=first;row<=bottom;row++){
+      const dy=y-row-.5,center=x-dy*ux/uy,half=.5/uy;
+      const left=Math.max(0,Math.ceil(center-half-.5)),end=Math.min(layer.width,Math.ceil(center+half-.5));
+      for(let col=left;col<end;col++){
+        const along=(x-col-.5)*ux+dy*uy;
+        if(along<0 || along>=.75*length)continue;
+        const a=opacity*Math.min(1,1.5-2*along/length);
+        const i=(row*layer.width+col)*4;
+        data[i]=rgb[0];data[i+1]=rgb[1];data[i+2]=rgb[2];data[i+3]+=a*(255-data[i+3]);
+      }
     }
-    ctx.putImageData(data,0,0);rainFrames.set(key,image);return image;
   }
   const rainParticles=Array.from({length:256},(_,i)=>({
     scatter:hash(i*7+23),height:hash(i*7+11),life:hash(i*7+19),phase:hash(i*7+7)
   }));
-  function rainLayer(g,w,ground,cam,t,light,far,raw=false,motion=light.wind*.54){
+  function rainLayer(g,w,ground,cam,t,light,far,raw=false,motion=light.wind*.54,eyeSpeed=0){
     const active=128-Math.round(128*(1-light.rain)),spread=far?10:12,speed=far?14:20;
     const tint=far?[.596,.596,.624]:[.612,.612,.612];
     const rgb=tint.map((v,i)=>Math.round(255*v*(raw?1:light.ambientColor[i])));
     const slant=20*motion/speed;
     const eye=cam+w/2,eyeUnit=eye/40;
     const tile=2*spread;
+    const layer=rainField(g);
     for(let i=128-active;i<128;i++){
       const p=rainParticles[i+(far?128:0)],life=far?.6:.3+.15*p.life;
       // Near emitters schedule 128 slots over the maximum lifetime. Shorter
       // randomly assigned lifetimes leave their slot dormant before rebirth.
       const period=far?.6:.45,age=((t/period+p.phase)%1)*period;
       if(age>=life)continue;
-      // The native stretch renderer follows the fall velocity over several frames.
-      const length=Math.max(1,Math.round((far?12:46)*(1-Math.exp(-10*age))));
+      // At 30 Hz the measured velocity closes a third of the gap per tick.
+      // The near and far renderers stretch by three and one respectively.
+      const vy=(far?1:3)*32*speed/30*(1-Math.pow(2/3,30*age));
       const x=(p.scatter*tile+speed*slant*age-eyeUnit)%tile;
       const centreX=w/2+40*(x+tile-Math.floor((x+tile+spread)/tile)*tile);
       const worldY=6.52+(far?2+p.height:.5*p.height)-speed*age;
-      const bottom=Math.round((ground+(.875-worldY)*40)*.8+length/2);
-      if(bottom<=0 || bottom-length>ground*.8+55 || centreX< -65 || centreX>w+65)continue;
-      const image=rainStreak(length,slant,far,rgb);
-      const left=Math.round(centreX*.8)-(slant>0?image.width-1:0);
-      g.drawImage(image,left/.8,(bottom-length)/.8,image.width/.8,length/.8);
+      const headY=(ground+(.875-worldY)*40)*.8;
+      const vx=slant*vy-eyeSpeed*.005*32*(far?1:3);
+      rainDrop(layer,centreX*.8,headY,vx,vy,far,rgb);
     }
+    layer.ctx.putImageData(layer.data,0,0);
+    g.drawImage(layer.ctx.canvas,0,0,layer.width/.8,layer.height/.8);
   }
-  function drawWeather(g,weather,w,ground,cam,t,light,plane,state){
+  function drawWeather(g,weather,w,ground,cam,t,light,plane,state,eyeSpeed=0){
     if(light){
       if(light.rain<=.1)return;
       g.save();g.imageSmoothingEnabled=false;
       const motion=state&&globalThis.classicWind?classicWind.sample(state,t,light.wind):light.wind*.54;
-      if(plane!=='near')rainLayer(g,w,ground,cam,t,light,true,plane==='far',motion);
-      if(plane!=='far')rainLayer(g,w,ground,cam,t,light,false,false,motion);
+      if(plane!=='near')rainLayer(g,w,ground,cam,t,light,true,plane==='far',motion,eyeSpeed);
+      if(plane!=='far')rainLayer(g,w,ground,cam,t,light,false,false,motion,eyeSpeed);
       g.restore();return;
     }
     if(!weather||weather==='clear')return;
@@ -652,7 +669,11 @@
     const focus=globalThis.classicCameraFollow.focus(view,s,followEnding,creditsCameraX);
     view.camera=between(focus-w*.5,0,Math.max(0,s.width-w));
     const openingShake=globalThis.classicOpeningShake?.(s,view.camera,w);
+    const priorCenter=view.displayedCenter;
     view.displayedCenter=globalThis.classicCameraFollow.displayed((view.camera+w*.5)/40,openingShake?.x);
+    // Portal jumps have no continuous camera velocity across the jump.
+    const displacement=view.displayedCenter-priorCenter;
+    const eyeSpeed=delta>0 && Math.abs(displacement)<w/80?displacement/delta:0;
     const cam=view.displayedCenter*40-w*.5;
     const ground=h*.5+40+globalThis.classicCameraFollow.displayed(0,openingShake?.y)*40;
     const time=s.time<0?1+s.time:between(s.time||0,0,1),pal=palette(time);
@@ -678,7 +699,7 @@
       g.clearRect(0,0,w,h);
       globalThis.drawClassicLandscape?.(g,cam,w,ground,s,[0,1,2,3],null,light.treeCurtainColor);
       globalThis.drawClassicAtmosphere?.(g,w,ground,cam+w/2,t,light,s,'rear',flame,view);
-      drawWeather(g,null,w,ground,cam,t,light,'far',s);
+      drawWeather(g,null,w,ground,cam,t,light,'far',s,eyeSpeed);
     }
     globalThis.drawClassicOpeningTitle?.(g,s,cam,ground,w);
     if(settlementLighting){
@@ -740,10 +761,10 @@
     for(const a of s.people||[])if(visible(a.x)){
       if(a.captured)continue;
       if(a.role==='merchant'){
-        const muleX=a.x-cam-a.dir*25;
-        if(!globalThis.localClassicActor?.(g,'mule',muleX,ground,a,t,a.action==='walk')){
+        const mule=a.mule||a,muleX=(a.mule?.x??(a.x+40))-cam;
+        if(!globalThis.localClassicActor?.(g,'mule',muleX,ground,mule,t,mule.action==='walk')){
         g.save();g.translate(round(muleX),ground);g.scale(.65,.65);
-        monarch(g,0,0,{dir:a.dir,steed:'regular'},t,a.action==='walk',false);
+        monarch(g,0,0,{dir:mule.dir,steed:'regular'},t,mule.action==='walk',false);
         boards(g,-6,-20,11,8);box(g,-3,-20,2,8,'#d2ac75');g.restore();
         }
       }
@@ -893,7 +914,7 @@
     g.save();
     globalThis.drawClassicLandscape?.(g,cam,w,ground,s,[5,6],light?.ambientColor);
     g.restore();
-    if(light)drawWeather(g,weather,w,ground,cam,t,light,'near',s);
+    if(light)drawWeather(g,weather,w,ground,cam,t,light,'near',s,eyeSpeed);
     if(light)globalThis.drawClassicAtmosphere?.(g,w,ground,cam+w/2,t,light,s,'front');
     classicWaterSurface.capture(canvas,view);
     if(s.travel){view.lastTravel=s.travel;view.travelSeenAt=t;}

@@ -49,7 +49,7 @@ for(const side of [-1,1]){
   persisted.marchPerson(twin,.02);assert.equal(twin.goal,original);
   s.kingdomSafe=false;s.elapsed=1;
   g.planFieldArcher(p);assert.equal(p.goal,original,'当前狩猎命令可延续到黄昏后');
-  s.elapsed=5.02;g.planFieldArcher(p);assert(p.fieldOrder.guarding);
+  s.elapsed=152/30;g.planFieldArcher(p);assert(p.fieldOrder.guarding);
   assert(p.goal>=at(r.right)-2*U && p.goal<=at(r.right)-U);
   for(const [x,speed] of r.rangeCases){
     const prey={id:g.id(),x:at(x),hp:1};s.animals=[prey];s.kingdomSafe=true;p.fieldOrder=null;p.huntTarget=prey.id;

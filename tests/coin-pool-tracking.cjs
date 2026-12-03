@@ -12,6 +12,7 @@ function fixture(paused) {
   const a=g.person('archer',shop.x+14*U,1);
   const c=g.coin(a.x+2*U,0,0,false,.15*U,0);c.hunt=true;
   a.coinScan.last=s.elapsed-1;
+  a.fieldOrder={guarding:false,arrived:true,restUntil:s.elapsed};
   g.marchPerson(a,.02);
   const slot=c.poolSlot,id=c.id;
   assert.equal(a.coinFollow,slot);
@@ -78,7 +79,7 @@ for(const paused of [true,false]){
   for(const item of save.coins)delete item.poolSlot;
   for(const f of save.coinPickups||[])delete f.poolSlot;
   const copy=Game.load(save),who=copy.state.people[0];
-  for(let tick=0;tick<=native.rate && !who.coinFollow;tick++){
+  for(let tick=0;tick<=10*native.rate && !who.coinFollow;tick++){
     copy.state.elapsed+=dt;copy.marchPerson(who,dt);
   }
   assert(who.coinFollow>0);

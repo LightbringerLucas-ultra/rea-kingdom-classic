@@ -106,8 +106,10 @@ const prior=summarize(pairedStudy.prior.coins,pairedStudy.prior.dawn[1]);
 assert.equal(pairedStudy.prior.keySHA256, sources.keysSHA256);
 assert.deepEqual([prior.saturated,prior.archerIncome,prior.expired],[[12,12],6,['deer','deer']]);
 assert.equal(pairedStudy.current.keySHA256, sources.keysSHA256);
-assert.deepEqual([...coins.values()],pairedStudy.current.coins);
-assert.deepEqual(live.dawn,pairedStudy.current.dawn);
+const patrolStudy=require('./巡猎结束后追币.json');
+assert.equal(patrolStudy.keySHA256,sources.keysSHA256);
+assert.deepEqual([...coins.values()],patrolStudy.coins);
+assert.deepEqual(live.dawn,patrolStudy.dawn);
 for(const c of coins.values()){
   if(c.fate==='archer')assert.equal(c.after,Math.min(12,c.before+1),'archer balance at '+c.pickupFrame);
 }

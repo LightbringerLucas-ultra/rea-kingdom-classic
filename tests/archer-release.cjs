@@ -86,7 +86,7 @@ if(require.main===module && process.argv[2]){
   fs.writeFileSync(process.argv[2],JSON.stringify({seed:ordinary.seed,titleFrames:ordinary.titleFrames,
     lastFrame:ordinary.lastFrame,sourceSHA256,contacts,pickups:picks},null,2)+'\n');
 }else{
-  const after=require('./coin-scan-opening-hunt.json');
+  const after=require('./patrol-window-opening-hunt.json');
   assert.equal(after.lastFrame,ordinary.lastFrame);
   assert.deepEqual(contacts,after.contacts);
   assert.deepEqual(picks,after.pickups);

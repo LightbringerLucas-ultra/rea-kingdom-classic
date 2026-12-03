@@ -39,6 +39,11 @@
     return gapX*gapX+gapY*gapY<=(.02*U)**2;
   }
   function reachesPerson(c,p){
+    if(p.role==='archer'){
+      const gapX=Math.max(0,Math.abs(c.x-p.x)-(.125+.165)*U);
+      const gapY=Math.max(0,c.y-.64*U,-.3125*U-c.y);
+      return gapX*gapX+gapY*gapY<=(.02*U)**2;
+    }
     const knight=p.role==='knight',offset=knight?.07*(p.dir||1):0;
     return Math.abs(c.x-p.x-offset*U)<=(.125+(knight?.25:.165))*U &&
       c.y<=(knight?.9:.64)*U && c.y>=-.3125*U;

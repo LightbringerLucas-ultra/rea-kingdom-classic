@@ -31,6 +31,16 @@
   // Point-light depths and radii measured with the castle and both tool shops lit.
   const campLamp={z:-.48781088,range:3.31855869,power:1.7654655};
   const shopLamp={z:-.05000639,range:3.15152287,power:1.6262691};
+  let wheel;
+  function wheelFrame(name) {
+    if(wheel || !globalThis.document?.createElement)return wheel||name;
+    // A transparent margin keeps the rotated rectangle's antialiased edge
+    // outside the wood and away from neighbouring sprites on the atlas.
+    const [x,y,w,h,dx,dy]=data.frames[name],sheet=document.createElement('canvas');
+    sheet.width=w+4;sheet.height=h+4;
+    sheet.getContext('2d').drawImage(image,x,y,w,h,2,2,w,h);
+    return wheel={sheet,dx:dx-2,dy:dy-2};
+  }
   const frame = (g, name, x = 0, y = 0) => {
     if(name?.sheet){
       const {sheet,dx,dy}=name,w=sheet.width,h=sheet.height;
@@ -115,6 +125,11 @@
         if (data.frames[variant]) sprite = variant;
       } else if (options.crop && /^farmland_(front|back)_potato/.test(original)) {
         sprite = original.split('_').slice(0, 3).join('_') + '_' + options.crop;
+      } else if (original === 'farmhouse_wheel') {
+        // The wheel starts at rest on completion. Canvas Y points down.
+        if(options.building)continue;
+        sprite=wheelFrame(original);
+        rotation -= (options.time % 9) * 40;
       } else if (original.startsWith('stream_fall_')) {
         sprite = animated('stream_fall',options.time,'stream_fall_' + String(Math.floor(options.time * 12) % 12).padStart(2, '0'));
         splash={x,y};
@@ -151,6 +166,8 @@
       prefab = 'Castle' + level;
       options.building = state.sites?.some(b => b.kind === 'keepScaffold' && b.build > 0);
     } else if (kind === 'wall' || kind === 'tower' || kind === 'farm') {
+      if(kind==='farm' && Number.isFinite(q.farmBuiltAt))
+        options.time=Math.max(0,options.time-q.farmBuiltAt);
       const stem = kind === 'wall' ? 'Wall' : kind === 'tower' ? 'Tower' : 'Farmhouse';
       let shown = level;
       if (options.building) shown = q.wreckLevel || level + 1;
